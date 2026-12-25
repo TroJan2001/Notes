@@ -24,8 +24,8 @@ The proxy has a small TCP/IP stack of its own (from Google's gVisor) that does t
 
 | Your program sends | The agent does | You get back |
 |--------------------|----------------|--------------|
-| TCP SYN | `connect()` to the target | SYN/ACK if it worked, RST if it was refused, **nothing** if it timed out |
-| UDP datagram | Sends the same data | The reply, if there is one |
+| TCP SYN | `connect()` to the target | SYN/ACK if it worked, RST if it was refused, **nothing** if it timed out (after 5 seconds) or the host was unreachable |
+| UDP datagram | Sends the same data | The reply, if there is one, or ICMP port unreachable if the target refused it |
 | ICMP echo request | Pings the target | An echo reply if the target is up |
 
 Two things follow. Closed and filtered ports look different, as in a direct scan. And your raw packets never reach the target: the agent makes ordinary connections, so `nmap -sS` becomes a full TCP connect on the far side and shows up in the logs there.
@@ -200,7 +200,7 @@ The proxy shows the agent's certificate fingerprint and asks `connect? (y/N)`. C
 | Every host in the range is up | Nmap's TCP ACK probe | `-PE` or `--unprivileged` |
 | All connections hang after you added a route | The route covers the network the tunnel itself uses | Remove it: `interface_del_route` |
 | `interface_create` fails | Proxy not started as root | `sudo`, or create the interface first with `ip tuntap add user $USER mode tun lab-web` |
-| Certificate error on the agent | Fingerprint wrong or proxy restarted with a new certificate | `certificate_fingerprint` again |
+| Certificate error on the agent | Fingerprint wrong, or the proxy made a new certificate. It keeps the old one in the folder `ligolo-selfcerts`, so this happens when you start it from another folder | `certificate_fingerprint` again |
 
 ---
 

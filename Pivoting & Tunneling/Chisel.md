@@ -20,10 +20,10 @@ The same binary is server and client, and builds exist for Linux, Windows and ma
 
 1. The client sends an ordinary HTTP request, `GET /`, and asks to change the protocol: `Upgrade: websocket`
 2. The server answers `101 Switching Protocols`. From here on it's no longer HTTP. A **WebSocket** is a channel on the same TCP connection through which both sides may send at any time
-3. Both speak SSH inside that channel. The server proves its key, the client its password, and the encryption starts
+3. Both speak SSH inside that channel. The server proves its key and the encryption starts. Only then does the client send its password, already encrypted
 4. Every tunnel runs through this one TCP connection
 
-Two facts follow from that. The traffic is **always encrypted**, even over `http://`, because the encryption is SSH and not TLS. And a proxy in between has to support WebSockets, or nothing works.
+Two facts follow from that. The traffic is **always encrypted**, even over `http://`, because the encryption is SSH and not TLS. And a proxy that reads the HTTP traffic has to support WebSockets, or nothing works. A proxy that only passes a `CONNECT` tunnel through doesn't notice them.
 
 ### Who is server, who is client?
 
@@ -133,7 +133,7 @@ Chisel works without `--reverse` too. It's the same split as with [[Shells and L
 chisel client --auth lab:Harbor-Slate-27 192.0.2.45:8443 socks 127.0.0.1:8081:10.20.30.15:80
 ```
 
-For your tools nothing changes. The door is `127.0.0.1:1080` on your machine in both modes.
+For your tools nothing changes. The door is `127.0.0.1:1080` on your machine in both modes. In forward mode your client opens it at its start, even before the tunnel is up, so an open port 1080 doesn't prove that the tunnel works.
 
 | | Reverse | Forward |
 |---|---------|---------|
@@ -185,7 +185,7 @@ If the pivot reaches the internet only through a web proxy, name it:
 |--------------------|-------|-----|
 | `Reverse port forwarding not enabled on server` | Server started without `--reverse` | Restart it with the flag |
 | `Authentication failed` | Wrong `--auth`, on one side | Compare both. A value without a colon stops the program at start |
-| `Client cannot listen on 127.0.0.1:1080` | Another tunnel already uses the port | Choose one: `R:1081:socks` |
+| `Server cannot listen on R:127.0.0.1:1080=>socks` (reverse) or `Client cannot listen on 127.0.0.1:1080=>socks` (forward) | Another program already uses the port on that side | Choose another: `R:1081:socks` or `1081:socks` |
 | Connected, but SOCKS requests fail (forward mode) | Server without `--socks5`, or an `--authfile` without a `socks` entry | Since 1.12 the authfile needs an entry that matches `socks` |
 | The client dies when the shell closes | It was a child of the shell | `nohup ./chisel client ... >/dev/null 2>&1 &` |
 | UDP doesn't work through SOCKS | `socks` is TCP only | `R:udpsocks`, from version 1.13 on **both** sides |
