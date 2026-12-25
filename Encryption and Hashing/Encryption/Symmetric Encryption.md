@@ -1,7 +1,7 @@
 ---
 title: "Symmetric Encryption"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, crypto, encryption]
 ---
@@ -24,9 +24,11 @@ Symmetric encryption uses **one shared key** to encrypt and decrypt. It is fast,
 - **CTR** — stream mode, no integrity: flipping a ciphertext bit flips the same plaintext bit
 - **GCM**, **ChaCha20-Poly1305** — authenticated (AEAD): tampering is detected. Never reuse a nonce with the same key
 
-![The block ROLE=USER;ID=042 three times. ECB gives the same ciphertext 53f7a25ecdc1 each time, CBC gives three different ones.](../../Attachments/figures/ecb-vs-cbc-blocks.svg)
+![ECB: the block ROLE=USER;ID=042 three times gives the ciphertext 53f7a25ecdc1 three times.](../../Attachments/figures/ecb-blocks.svg)
 
-The figure can be reproduced in one line. `-nopad` keeps the output at exactly three blocks:
+![CBC: the same three blocks give three different ciphertexts, because each one is mixed with the block before.](../../Attachments/figures/cbc-blocks.svg)
+
+The ECB figure can be reproduced in one line. `-nopad` keeps the output at exactly three blocks:
 
 ```bash
 printf 'ROLE=USER;ID=042%.0s' 1 2 3 | openssl enc -aes-128-ecb -K 000102030405060708090a0b0c0d0e0f -nopad | od -An -tx1 -w16

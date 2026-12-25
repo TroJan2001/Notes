@@ -1,7 +1,7 @@
 ---
 title: "Python Network Scripts"
 created: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [python, network, scripting, technique]
 ---
@@ -56,7 +56,11 @@ def port_scan(ip, ports, timeout=0.5):
 | `111` | `ECONNREFUSED` | RST came back: **closed** |
 | `11` | `EAGAIN` | Nothing came back before the timeout: **filtered**, or the timeout is too short |
 
-![An open port returns 0, a closed port 111 and a silent port 11 after the timeout](../Attachments/figures/connect-ex-three-answers.svg)
+![Open port: the handshake completes and connect_ex returns 0.](../Attachments/figures/connect-ex-open.svg)
+
+![Closed port: a RST comes back and connect_ex returns 111 at once.](../Attachments/figures/connect-ex-closed.svg)
+
+![Filtered port: nothing comes back and connect_ex returns 11 after the timeout.](../Attachments/figures/connect-ex-silent.svg)
 
 Return the code together with the port. A list of open ports alone hides the difference between a closed and a firewalled one.
 

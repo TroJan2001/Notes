@@ -1,74 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 601" width="760" height="601" role="img" aria-labelledby="t d">
-<title id="t">Everything goes through the API server, and two side doors go around it</title><desc id="d">Users and pods send requests to the API server on port 6443. The scheduler and controller manager do the same. Only the API server should talk to etcd on port 2379. The API server also calls the kubelet on each node on port 10250, and the kubelet starts the pods. Whoever reaches etcd or the kubelet directly goes around the checks of the API server.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 352" width="760" height="352" role="img" aria-labelledby="t d">
+<title id="t">Inside the cluster, everything goes through the API server</title><desc id="d">The API server listens on port 6443 and is the only one that should talk to etcd on port 2379. The scheduler and controller manager only ask the API server. The API server also calls the kubelet on each node on port 10250, and the kubelet starts the pods.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
 @media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
 text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
 .m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 .h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
-@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,3.77%{opacity:0.16}5.47%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,9.43%{opacity:0.16}11.13%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,9.40%{stroke-dashoffset:0}9.43%{stroke-dashoffset:1}12.83%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 26.50s ease-in-out infinite}@keyframes h2{0%,9.40%{opacity:1}9.43%,12.26%{opacity:0}12.83%,100%{opacity:1}}.s2 .hd{animation:h2 26.50s linear infinite}@keyframes p3{0%,15.09%{opacity:0.16}16.79%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,15.06%{stroke-dashoffset:0}15.09%{stroke-dashoffset:1}18.49%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 26.50s ease-in-out infinite}@keyframes h3{0%,15.06%{opacity:1}15.09%,17.92%{opacity:0}18.49%,100%{opacity:1}}.s3 .hd{animation:h3 26.50s linear infinite}@keyframes p4{0%,20.75%{opacity:0.16}22.45%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,20.72%{stroke-dashoffset:0}20.75%{stroke-dashoffset:1}24.15%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 26.50s ease-in-out infinite}@keyframes h4{0%,20.72%{opacity:1}20.75%,23.58%{opacity:0}24.15%,100%{opacity:1}}.s4 .hd{animation:h4 26.50s linear infinite}@keyframes p5{0%,26.42%{opacity:0.16}28.11%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,26.38%{stroke-dashoffset:0}26.42%{stroke-dashoffset:1}29.81%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 26.50s ease-in-out infinite}@keyframes h5{0%,26.38%{opacity:1}26.42%,29.25%{opacity:0}29.81%,100%{opacity:1}}.s5 .hd{animation:h5 26.50s linear infinite}@keyframes p6{0%,32.08%{opacity:0.16}33.77%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,37.74%{opacity:0.16}39.43%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p8{0%,43.40%{opacity:0.16}45.09%,98.5%{opacity:1}100%{opacity:0.16}}.s8{animation:p8 26.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
-<rect x=".75" y=".75" width="758.5" height="599.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.55%{opacity:0.16}6.59%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,11.36%{opacity:0.16}13.41%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,11.32%{stroke-dashoffset:0}11.36%{stroke-dashoffset:1}15.45%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 22.00s ease-in-out infinite}@keyframes h2{0%,11.32%{opacity:1}11.36%,14.77%{opacity:0}15.45%,100%{opacity:1}}.s2 .hd{animation:h2 22.00s linear infinite}@keyframes p3{0%,18.18%{opacity:0.16}20.23%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,18.14%{stroke-dashoffset:0}18.18%{stroke-dashoffset:1}22.27%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 22.00s ease-in-out infinite}@keyframes h3{0%,18.14%{opacity:1}18.18%,21.59%{opacity:0}22.27%,100%{opacity:1}}.s3 .hd{animation:h3 22.00s linear infinite}@keyframes p4{0%,25.00%{opacity:0.16}27.05%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,24.95%{stroke-dashoffset:0}25.00%{stroke-dashoffset:1}29.09%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 22.00s ease-in-out infinite}@keyframes h4{0%,24.95%{opacity:1}25.00%,28.41%{opacity:0}29.09%,100%{opacity:1}}.s4 .hd{animation:h4 22.00s linear infinite}@keyframes p5{0%,31.82%{opacity:0.16}33.86%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,31.77%{stroke-dashoffset:0}31.82%{stroke-dashoffset:1}35.91%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 22.00s ease-in-out infinite}@keyframes h5{0%,31.77%{opacity:1}31.82%,35.23%{opacity:0}35.91%,100%{opacity:1}}.s5 .hd{animation:h5 22.00s linear infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="350.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
 <text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">KUBERNETES / WHO TALKS TO WHOM</text>
 <text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
-<text x="26" y="64" font-size="20" class="h">Everything goes through the API server, and two side doors go</text>
-<text x="26" y="89" font-size="20" class="h">around it</text>
-<rect x="26" y="116" width="430" height="206" rx="10" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.3"/>
-<text x="40" y="138" font-size="14" font-weight="600" style="fill:var(--dim)">control plane</text>
-<rect x="478" y="116" width="256" height="206" rx="10" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.3"/>
-<text x="492" y="138" font-size="14" font-weight="600" style="fill:var(--dim)">worker node</text>
+<text x="26" y="64" font-size="20" class="h">Inside the cluster, everything goes through the API server</text>
+<rect x="26" y="91" width="430" height="206" rx="10" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.3"/>
+<text x="40" y="113" font-size="14" font-weight="600" style="fill:var(--dim)">control plane</text>
+<rect x="478" y="91" width="256" height="206" rx="10" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.3"/>
+<text x="492" y="113" font-size="14" font-weight="600" style="fill:var(--dim)">worker node</text>
 <g class="s1">
-<rect x="176" y="158" width="150" height="66" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
-<text x="251" y="186.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">API server</text>
-<text x="251" y="206.58" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--muted)">6443</text>
-<circle cx="176" cy="158" r="11" style="fill:var(--info)"/><text x="176" y="162.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<rect x="176" y="133" width="150" height="66" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="251" y="161.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">API server</text>
+<text x="251" y="181.58" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--muted)">6443</text>
+<circle cx="176" cy="133" r="11" style="fill:var(--info)"/><text x="176" y="137.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
 </g>
 <g class="s2">
-<rect x="344" y="158" width="98" height="66" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
-<text x="393" y="186.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">etcd</text>
-<text x="393" y="206.58" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--muted)">2379</text>
-<circle cx="344" cy="158" r="11" style="fill:var(--accent)"/><text x="344" y="162.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
-<polygon class="hd" points="342.0,191.0 333.8,187.3 333.8,194.7" style="fill:var(--info)"/>
-<polyline class="dr" points="328,191 336.0,191.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="344" y="133" width="98" height="66" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="393" y="161.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">etcd</text>
+<text x="393" y="181.58" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--muted)">2379</text>
+<circle cx="344" cy="133" r="11" style="fill:var(--accent)"/><text x="344" y="137.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<polygon class="hd" points="342.0,166.0 333.8,162.3 333.8,169.7" style="fill:var(--info)"/>
+<polyline class="dr" points="328,166 336.0,166.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
 </g>
 <g class="s3">
-<rect x="44" y="252" width="280" height="54" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
-<text x="184" y="274.07" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--text)">scheduler, controller manager</text>
-<text x="184" y="292.97" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">only ask the API server</text>
-<circle cx="44" cy="252" r="11" style="fill:var(--dim)"/><text x="44" y="256.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
-<polygon class="hd" points="251.0,228.0 247.3,236.2 254.7,236.2" style="fill:var(--info)"/>
-<polyline class="dr" points="251,250 251.0,234.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="44" y="227" width="280" height="54" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="184" y="249.07" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--text)">scheduler, controller manager</text>
+<text x="184" y="267.97" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">only ask the API server</text>
+<circle cx="44" cy="227" r="11" style="fill:var(--dim)"/><text x="44" y="231.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<polygon class="hd" points="251.0,203.0 247.3,211.2 254.7,211.2" style="fill:var(--info)"/>
+<polyline class="dr" points="251,225 251.0,209.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
 </g>
 <g class="s4">
-<rect x="500" y="158" width="214" height="66" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
-<text x="607" y="186.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">kubelet</text>
-<text x="607" y="206.58" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--muted)">10250</text>
-<circle cx="500" cy="158" r="11" style="fill:var(--accent)"/><text x="500" y="162.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
-<polygon class="hd" points="607.0,156.0 610.7,147.8 603.3,147.8" style="fill:var(--info)"/>
-<polyline class="dr" points="251,158 251,148 607,148 607.0,150.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="500" y="133" width="214" height="66" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="607" y="161.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">kubelet</text>
+<text x="607" y="181.58" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--muted)">10250</text>
+<circle cx="500" cy="133" r="11" style="fill:var(--accent)"/><text x="500" y="137.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<polygon class="hd" points="607.0,131.0 610.7,122.8 603.3,122.8" style="fill:var(--info)"/>
+<polyline class="dr" points="251,133 251,123 607,123 607.0,125.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
 </g>
 <g class="s5">
-<rect x="500" y="252" width="214" height="54" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
-<text x="607" y="284.6" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">pods</text>
-<circle cx="500" cy="252" r="11" style="fill:var(--dim)"/><text x="500" y="256.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
-<polygon class="hd" points="607.0,250.0 610.7,241.8 603.3,241.8" style="fill:var(--info)"/>
-<polyline class="dr" points="607,226 607.0,244.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="500" y="227" width="214" height="54" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="607" y="259.6" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">pods</text>
+<circle cx="500" cy="227" r="11" style="fill:var(--dim)"/><text x="500" y="231.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+<polygon class="hd" points="607.0,225.0 610.7,216.8 603.3,216.8" style="fill:var(--info)"/>
+<polyline class="dr" points="607,201 607.0,219.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
 </g>
-<g class="s6">
-<rect x="36" y="342" width="698" height="54" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
-<text x="50" y="364.42" font-size="16" font-weight="600" style="fill:var(--text)">User or stolen token to 6443</text>
-<text x="50" y="384.58" font-size="13.5" style="fill:var(--muted)">checked: login, RBAC, admission, audit</text>
-<circle cx="36" cy="342" r="11" style="fill:var(--good)"/><text x="36" y="346.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
-</g>
-<g class="s7">
-<rect x="36" y="406" width="698" height="54" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
-<text x="50" y="428.42" font-size="16" font-weight="600" style="fill:var(--text)">Direct to 10250</text>
-<text x="50" y="448.58" font-size="13.5" style="fill:var(--muted)">login and RBAC if configured, no admission, no entry in the API server&#x27;s audit log</text>
-<circle cx="36" cy="406" r="11" style="fill:var(--bad)"/><text x="36" y="410.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">7</text>
-</g>
-<g class="s8">
-<rect x="36" y="470" width="698" height="54" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
-<text x="50" y="492.42" font-size="16" font-weight="600" style="fill:var(--text)">Direct to 2379</text>
-<text x="50" y="512.58" font-size="13.5" style="fill:var(--muted)">a trusted client certificate is the only check, and it opens everything</text>
-<circle cx="36" cy="470" r="11" style="fill:var(--bad)"/><text x="36" y="474.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">8</text>
-</g>
-<text x="26" y="556" font-size="15" style="fill:var(--muted)">Default ports. Login, RBAC, admission control and audit all happen in the API server. A client that</text>
-<text x="26" y="578" font-size="15" style="fill:var(--muted)">reaches etcd or a kubelet directly skips admission and audit.</text>
+<text x="26" y="329" font-size="15" style="fill:var(--muted)">Default ports. Login, RBAC, admission control and audit all happen in the API server.</text>
 </svg>

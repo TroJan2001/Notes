@@ -4,7 +4,7 @@
 text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
 .m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 .h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
-@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.26%{opacity:0.16}6.17%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,4.21%{stroke-dashoffset:0}4.26%{stroke-dashoffset:1}8.09%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 23.50s ease-in-out infinite}@keyframes h1{0%,4.21%{opacity:1}4.26%,7.45%{opacity:0}8.09%,100%{opacity:1}}.s1 .hd{animation:h1 23.50s linear infinite}@keyframes p2{0%,10.64%{opacity:0.16}12.55%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,17.02%{opacity:0.16}18.94%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,23.40%{opacity:0.16}25.32%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,23.36%{stroke-dashoffset:0}23.40%{stroke-dashoffset:1}27.23%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 23.50s ease-in-out infinite}@keyframes h4{0%,23.36%{opacity:1}23.40%,26.60%{opacity:0}27.23%,100%{opacity:1}}.s4 .hd{animation:h4 23.50s linear infinite}@keyframes p5{0%,29.79%{opacity:0.16}31.70%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,29.74%{stroke-dashoffset:0}29.79%{stroke-dashoffset:1}33.62%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 23.50s ease-in-out infinite}@keyframes h5{0%,29.74%{opacity:1}29.79%,32.98%{opacity:0}33.62%,100%{opacity:1}}.s5 .hd{animation:h5 23.50s linear infinite}@keyframes p6{0%,36.17%{opacity:0.16}38.09%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 23.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.88%{opacity:0.16}7.07%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,4.83%{stroke-dashoffset:0}4.88%{stroke-dashoffset:1}9.27%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 20.50s ease-in-out infinite}@keyframes h1{0%,4.83%{opacity:1}4.88%,8.54%{opacity:0}9.27%,100%{opacity:1}}.s1 .hd{animation:h1 20.50s linear infinite}@keyframes p2{0%,12.20%{opacity:0.16}14.39%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,12.20%{opacity:0.16}14.39%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,19.51%{opacity:0.16}21.71%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,19.46%{stroke-dashoffset:0}19.51%{stroke-dashoffset:1}23.90%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 20.50s ease-in-out infinite}@keyframes h4{0%,19.46%{opacity:1}19.51%,23.17%{opacity:0}23.90%,100%{opacity:1}}.s4 .hd{animation:h4 20.50s linear infinite}@keyframes p5{0%,19.51%{opacity:0.16}21.71%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,19.46%{stroke-dashoffset:0}19.51%{stroke-dashoffset:1}23.90%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 20.50s ease-in-out infinite}@keyframes h5{0%,19.46%{opacity:1}19.51%,23.17%{opacity:0}23.90%,100%{opacity:1}}.s5 .hd{animation:h5 20.50s linear infinite}@keyframes p6{0%,26.83%{opacity:0.16}29.02%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 20.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
 <rect x=".75" y=".75" width="758.5" height="508.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
 <text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SSTI / JINJA2</text>
 <text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
@@ -23,13 +23,13 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 <rect x="26" y="185" width="336" height="84" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
 <text x="194" y="222.42" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">Hello {{ name }}</text>
 <text x="194" y="242.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">fixed template, the input is only the value of name</text>
-<circle cx="26" cy="185" r="11" style="fill:var(--info)"/><text x="26" y="189.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<circle cx="26" cy="185" r="11" style="fill:var(--info)"/><text x="26" y="189.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2a</text>
 </g>
 <g class="s3">
 <rect x="398" y="185" width="336" height="84" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
 <text x="566" y="222.42" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">Hello {{ 7*7 }}</text>
 <text x="566" y="242.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">the input was joined into the template text</text>
-<circle cx="398" cy="185" r="11" style="fill:var(--bad)"/><text x="398" y="189.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<circle cx="398" cy="185" r="11" style="fill:var(--bad)"/><text x="398" y="189.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2b</text>
 </g>
 <g class="s4">
 <polygon class="hd" points="194.0,307.0 197.7,298.8 190.3,298.8" style="fill:var(--info)"/>
@@ -38,7 +38,7 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 <rect x="26" y="309" width="336" height="70" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
 <text x="194" y="339.42" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">Hello {{ 7*7 }}</text>
 <text x="194" y="359.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">printed as text</text>
-<circle cx="26" cy="309" r="11" style="fill:var(--good)"/><text x="26" y="313.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<circle cx="26" cy="309" r="11" style="fill:var(--good)"/><text x="26" y="313.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3a</text>
 </g>
 <g class="s5">
 <polygon class="hd" points="566.0,307.0 569.7,298.8 562.3,298.8" style="fill:var(--bad)"/>
@@ -47,7 +47,7 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 <rect x="398" y="309" width="336" height="70" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
 <text x="566" y="339.42" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">Hello 49</text>
 <text x="566" y="359.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">the server calculated it</text>
-<circle cx="398" cy="309" r="11" style="fill:var(--bad)"/><text x="398" y="313.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+<circle cx="398" cy="309" r="11" style="fill:var(--bad)"/><text x="398" y="313.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3b</text>
 </g>
 <g class="s6">
 <rect x="26" y="395" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>

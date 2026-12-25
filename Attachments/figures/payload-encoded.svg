@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 294" width="760" height="294" role="img" aria-labelledby="t d">
+<title id="t">An encoded payload has no zero, so all of it arrives</title><desc id="d">The same payload after encoding. A small decoder stub stands in front of the encoded bytes, and no byte is 00. strcpy copies everything. On the target the decoder runs first, restores the original bytes and starts them.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 19.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="292.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SHELLCODE / ENCODER</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">An encoded payload has no zero, so all of it arrives</text>
+<g class="s1">
+<circle cx="37" cy="108" r="11" style="fill:var(--accent)"/><text x="37" y="112.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="58" y="113" font-size="15" font-weight="600" style="fill:var(--text)">you send</text>
+<rect x="186" y="87" width="124" height="42" rx="5" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<rect x="186" y="87" width="124" height="42" rx="5" style="fill:var(--accent)" opacity=".12"/>
+<text x="248" y="114" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--accent)">decoder</text>
+<rect x="318" y="87" width="388" height="42" rx="5" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<rect x="318" y="87" width="388" height="42" rx="5" style="fill:var(--good)" opacity=".12"/>
+<text x="512" y="114" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--good)">encoded payload, no 00 anywhere</text>
+</g>
+<g class="s2">
+<circle cx="37" cy="168" r="11" style="fill:var(--good)"/><text x="37" y="172.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="58" y="173" font-size="15" font-weight="600" style="fill:var(--text)">arrives</text>
+<rect x="186" y="147" width="124" height="42" rx="5" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<rect x="186" y="147" width="124" height="42" rx="5" style="fill:var(--accent)" opacity=".12"/>
+<text x="248" y="174" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--accent)">decoder</text>
+<rect x="318" y="147" width="388" height="42" rx="5" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<rect x="318" y="147" width="388" height="42" rx="5" style="fill:var(--good)" opacity=".12"/>
+<text x="512" y="174" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--good)">encoded payload, no 00 anywhere</text>
+</g>
+<g class="s3">
+<circle cx="37" cy="223" r="11" style="fill:var(--good)"/><text x="37" y="227.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="58" y="228" font-size="15" font-weight="600" style="fill:var(--good)">the decoder runs first, restores the original bytes and starts them</text>
+</g>
+<text x="26" y="271" font-size="15" style="fill:var(--muted)">An encoder avoids chosen bytes. It does not hide the payload from antivirus.</text>
+</svg>

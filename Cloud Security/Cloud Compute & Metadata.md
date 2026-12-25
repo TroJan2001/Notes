@@ -1,7 +1,7 @@
 ---
 title: "Cloud Compute & Metadata"
 created: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [cloud, ssrf, imds, technique]
 ---
@@ -28,7 +28,9 @@ Every cloud VM has a small internal HTTP endpoint for self-discovery — reachab
 | SSRF vulnerable? | Yes | Most SSRF bugs blocked: the flow needs a PUT, a custom header and a token read back, and a request carrying `X-Forwarded-For` gets no token. An SSRF that controls method and headers still works |
 | Status | Still accepted wherever `HttpTokens` is `optional` | Default for console Quick Start launches, Amazon Linux 2023 and newly released instance types; otherwise set by launch, account or AMI settings |
 
-![With version 1 a plain GET through an SSRF returns the credentials of the role. With version 2 the same GET is refused, because a PUT with a header has to fetch a token first](../Attachments/figures/imds-v1-vs-v2.svg)
+![Version 1: a plain GET through an SSRF returns the credentials of the role.](../Attachments/figures/imds-v1-ssrf.svg)
+
+![Version 2: the same GET carries no token and is refused.](../Attachments/figures/imds-v2-ssrf.svg)
 
 IMDSv1 is the easy one — no auth, no headers, GET returns credentials. IMDSv2 is not guaranteed on a given instance: the value is resolved at launch from the instance settings, then the account default for that Region, then the AMI, and falls back to token optional when none of them sets it.
 

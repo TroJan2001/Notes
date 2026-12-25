@@ -4,7 +4,7 @@
 text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
 .m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 .h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
-@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,3.39%{opacity:0.16}4.92%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 29.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,8.47%{opacity:0.16}10.00%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 29.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,13.56%{opacity:0.16}15.08%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 29.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,18.64%{opacity:0.16}20.17%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 29.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,23.73%{opacity:0.16}25.25%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 29.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,28.81%{opacity:0.16}30.34%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 29.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,33.90%{opacity:0.16}35.42%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 29.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p8{0%,38.98%{opacity:0.16}40.51%,98.5%{opacity:1}100%{opacity:0.16}}.s8{animation:p8 29.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p9{0%,44.07%{opacity:0.16}45.59%,98.5%{opacity:1}100%{opacity:0.16}}.s9{animation:p9 29.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p10{0%,49.15%{opacity:0.16}50.68%,98.5%{opacity:1}100%{opacity:0.16}}.s10{animation:p10 29.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.26%{opacity:0.16}6.17%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.64%{opacity:0.16}12.55%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,17.02%{opacity:0.16}18.94%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,23.40%{opacity:0.16}25.32%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,29.79%{opacity:0.16}31.70%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,36.17%{opacity:0.16}38.09%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,17.02%{opacity:0.16}18.94%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p8{0%,23.40%{opacity:0.16}25.32%,98.5%{opacity:1}100%{opacity:0.16}}.s8{animation:p8 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p9{0%,29.79%{opacity:0.16}31.70%,98.5%{opacity:1}100%{opacity:0.16}}.s9{animation:p9 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p10{0%,36.17%{opacity:0.16}38.09%,98.5%{opacity:1}100%{opacity:0.16}}.s10{animation:p10 23.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
 <rect x=".75" y=".75" width="758.5" height="660.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
 <text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">WINDOWS / WHO STARTS WHOM</text>
 <text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
@@ -27,14 +27,14 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 <rect x="86" y="263" width="210" height="62" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="5 4"/>
 <text x="191" y="289.585" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">smss.exe, session 0</text>
 <text x="191" y="309.115" font-size="13" text-anchor="middle" style="fill:var(--muted)">copy, exits when done</text>
-<circle cx="86" cy="263" r="11" style="fill:var(--dim)"/><text x="86" y="267.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<circle cx="86" cy="263" r="11" style="fill:var(--dim)"/><text x="86" y="267.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3a</text>
 </g>
 <g class="s4">
 <polyline points="191,325 191,339 101,339 101,353" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
 <polyline points="191,339 281,339 281,353" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
 <rect x="26" y="353" width="150" height="46" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
 <text x="101" y="381.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">csrss.exe</text>
-<circle cx="26" cy="353" r="11" style="fill:var(--dim)"/><text x="26" y="357.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<circle cx="26" cy="353" r="11" style="fill:var(--dim)"/><text x="26" y="357.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4a</text>
 <rect x="206" y="353" width="150" height="46" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
 <text x="281" y="381.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">wininit.exe</text>
 </g>
@@ -43,7 +43,7 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 <polyline points="281,413 281,427" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
 <rect x="26" y="427" width="150" height="46" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
 <text x="101" y="455.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">lsass.exe</text>
-<circle cx="26" cy="427" r="11" style="fill:var(--dim)"/><text x="26" y="431.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+<circle cx="26" cy="427" r="11" style="fill:var(--dim)"/><text x="26" y="431.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5a</text>
 <rect x="206" y="427" width="150" height="46" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
 <text x="281" y="455.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">services.exe</text>
 </g>
@@ -53,21 +53,21 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 <rect x="206" y="501" width="150" height="62" rx="8" style="fill:var(--accent)" opacity=".12"/>
 <text x="281" y="527.585" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--accent)">svchost.exe</text>
 <text x="281" y="547.115" font-size="13" text-anchor="middle" style="fill:var(--muted)">many</text>
-<circle cx="206" cy="501" r="11" style="fill:var(--accent)"/><text x="206" y="505.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+<circle cx="206" cy="501" r="11" style="fill:var(--accent)"/><text x="206" y="505.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6a</text>
 </g>
 <g class="s7">
 <polyline points="380,233 380,247 569,247 569,263" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
 <rect x="464" y="263" width="210" height="62" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="5 4"/>
 <text x="569" y="289.585" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">smss.exe, session 1</text>
 <text x="569" y="309.115" font-size="13" text-anchor="middle" style="fill:var(--muted)">copy, exits when done</text>
-<circle cx="464" cy="263" r="11" style="fill:var(--dim)"/><text x="464" y="267.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">7</text>
+<circle cx="464" cy="263" r="11" style="fill:var(--dim)"/><text x="464" y="267.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3b</text>
 </g>
 <g class="s8">
 <polyline points="569,325 569,339 479,339 479,353" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
 <polyline points="569,339 659,339 659,353" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
 <rect x="404" y="353" width="150" height="46" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
 <text x="479" y="381.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">csrss.exe</text>
-<circle cx="404" cy="353" r="11" style="fill:var(--dim)"/><text x="404" y="357.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">8</text>
+<circle cx="404" cy="353" r="11" style="fill:var(--dim)"/><text x="404" y="357.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4b</text>
 <rect x="584" y="353" width="150" height="46" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
 <text x="659" y="381.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">winlogon.exe</text>
 </g>
@@ -75,16 +75,16 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 <polyline points="659,399 659,427" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
 <rect x="584" y="427" width="150" height="46" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="5 4"/>
 <text x="659" y="455.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">userinit.exe</text>
-<circle cx="584" cy="427" r="11" style="fill:var(--dim)"/><text x="584" y="431.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">9</text>
+<circle cx="584" cy="427" r="11" style="fill:var(--dim)"/><text x="584" y="431.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5b</text>
 </g>
 <g class="s10">
 <polyline points="659,473 659,501" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
 <rect x="584" y="501" width="150" height="62" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
 <text x="659" y="527.585" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">explorer.exe</text>
 <text x="659" y="547.115" font-size="13" text-anchor="middle" style="fill:var(--muted)">the desktop</text>
-<circle cx="584" cy="501" r="11" style="fill:var(--dim)"/><text x="584" y="505.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">10</text>
+<circle cx="584" cy="501" r="11" style="fill:var(--dim)"/><text x="584" y="505.4" font-size="11.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6b</text>
 </g>
 <text x="26" y="595" font-size="15" style="fill:var(--muted)">Many instances are normal. A svchost.exe under anything else is worth a look. Numbers go from</text>
-<text x="26" y="617" font-size="15" style="fill:var(--muted)">parent to child. The two sessions really start side by side. Dashed processes exit, so tools show</text>
-<text x="26" y="639" font-size="15" style="fill:var(--muted)">no parent for what they started.</text>
+<text x="26" y="617" font-size="15" style="fill:var(--muted)">parent to child. The letter a stands for session 0 and b for session 1, and both start side by side.</text>
+<text x="26" y="639" font-size="15" style="fill:var(--muted)">Dashed processes exit, so tools show no parent for what they started.</text>
 </svg>

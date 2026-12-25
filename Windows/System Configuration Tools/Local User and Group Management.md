@@ -1,7 +1,7 @@
 ---
 title: "Local User and Group Management"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, sysadmin, windows]
 ---
@@ -79,7 +79,9 @@ Groups are the part to check with care. **Backup Operators** can read every file
 - **Shared passwords** — the same local administrator password on many hosts means one stolen hash opens all of them. LAPS gives each host its own. Where nobody needs it, deny network and RDP logon to local administrators through *User Rights Assignment*. Windows has a ready-made SID for them, `S-1-5-114`
 - **What gets logged** — on the machine itself, **4720** for a new account, **4732** for a new group member and **4799** when a program lists the members of a local group. A burst of 4799 from an unusual process is what discovery tools look like
 
-![A local administrator who connects over the network gets a filtered token and is refused, a domain account in the same group gets the full token.](../../Attachments/figures/local-admin-over-network.svg)
+![A local administrator who connects over the network gets a filtered token and is refused.](../../Attachments/figures/local-account-over-network.svg)
+
+![A domain account in the same group gets the full administrator token and is let in.](../../Attachments/figures/domain-account-over-network.svg)
 
 ## Related Notes
 

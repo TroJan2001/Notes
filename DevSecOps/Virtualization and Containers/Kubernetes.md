@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, containers, devsecops, linux]
 ---
@@ -18,7 +18,9 @@ Kubernetes (K8s) is a platform for running containers across many machines. You 
 | **kubelet** (port 10250) | Agent on every node, starts the pods |
 | **Container runtime** | containerd or CRI-O. Docker Engine support inside the kubelet was removed in 1.24; images built with Docker still run |
 
-![All requests go to the API server on port 6443, which uses etcd on 2379 and calls the kubelet on 10250. Direct access to etcd or a kubelet goes around its checks](../../Attachments/figures/k8s-control-plane-ports.svg)
+![Kubernetes control plane. The API server on port 6443 reads and writes etcd on 2379 and calls the kubelet on 10250, which starts the pods.](../../Attachments/figures/k8s-control-plane-ports.svg)
+
+![Three doors. The API server checks login, RBAC and admission and writes the audit log. A kubelet skips admission and that log, and etcd asks only for a client certificate.](../../Attachments/figures/k8s-doors-and-checks.svg)
 
 | Object | What it is |
 |--------|------------|

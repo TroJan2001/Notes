@@ -1,7 +1,7 @@
 ---
 title: "Password Hashing"
 created: 2026-11-15
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, hashing, authentication, defense]
 ---
@@ -65,7 +65,9 @@ stored_value = hash(password + salt)
 - bcrypt and Argon2 libraries usually generate and store the salt themselves
 - A **pepper** is a second secret shared by all hashes and kept outside the database, so a database dump alone can't be cracked
 
-![Two users with the same password. Without a salt both hashes are equal and one table lookup reveals them. With a random salt the hashes differ and the table finds nothing.](../../Attachments/figures/salted-hash-vs-table.svg)
+![Without a salt: two users with the same password have the same hash, and one table lookup reveals both.](../../Attachments/figures/hash-without-salt.svg)
+
+![With a random salt per user: the hashes differ and the precomputed table finds nothing.](../../Attachments/figures/hash-with-salt.svg)
 
 A salt doesn't make one guess slower. An attacker who wants **one** account still tests the wordlist at full speed, which is why the algorithm must be slow as well.
 

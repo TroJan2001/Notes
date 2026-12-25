@@ -1,7 +1,7 @@
 ---
 title: "BadSuccessor Attack"
 created: 2026-11-12
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [technique, active-directory, privilege-escalation, windows, kerberos, dmsa]
 ---
@@ -42,7 +42,9 @@ See [[Organizational Units and DACLs]] for why these permissions are common and 
 
 On an unpatched DC, the critical flaw is in step 4: it performs **no authorization check**. It doesn't verify that whoever created the dMSA had any right to access the target account's credentials.
 
-![BadSuccessor before and after the patch: a one-way link from the dMSA was enough, now the target has to link back](../../../Attachments/figures/badsuccessor-link.svg)
+![Unpatched: the dMSA points at Administrator, nothing changes on Administrator, and the KDC issues a ticket with its rights and keys.](../../../Attachments/figures/badsuccessor-unpatched.svg)
+
+![Patched: Administrator has to point back at the dMSA, and without that link the KDC gives no usable ticket.](../../../Attachments/figures/badsuccessor-patched.svg)
 
 See [[Managed Service Accounts]] for how dMSA succession is supposed to work legitimately.
 

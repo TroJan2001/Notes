@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 313" width="760" height="313" role="img" aria-labelledby="t d">
+<title id="t">Without the cookie, the same request comes from a stranger</title><desc id="d">The same GET /account without a cookie. The server cannot tell who is asking and answers 401.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.71%{opacity:0.16}8.29%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 17.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,5.66%{stroke-dashoffset:0}5.71%{stroke-dashoffset:1}10.86%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 17.50s ease-in-out infinite}@keyframes h1{0%,5.66%{opacity:1}5.71%,10.00%{opacity:0}10.86%,100%{opacity:1}}.s1 .hd{animation:h1 17.50s linear infinite}@keyframes p2{0%,14.29%{opacity:0.16}16.86%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 17.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,14.23%{stroke-dashoffset:0}14.29%{stroke-dashoffset:1}19.43%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 17.50s ease-in-out infinite}@keyframes h2{0%,14.23%{opacity:1}14.29%,18.57%{opacity:0}19.43%,100%{opacity:1}}.s2 .hd{animation:h2 17.50s linear infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="311.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">HTTP / NO SESSION</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Without the cookie, the same request comes from a stranger</text>
+<line x1="609" x2="609" y1="145" y2="258" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="151" x2="151" y1="145" y2="258" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="26" y="87" width="250" height="58" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="151" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Browser</text>
+<text x="151" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">example.com</text>
+<rect x="484" y="87" width="250" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="609" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Server</text>
+<text x="609" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">keeps the sessions</text>
+<g class="s1">
+<polygon class="hd" points="601.0,180.0 592.8,176.3 592.8,183.7" style="fill:var(--muted)"/>
+<polyline class="dr" points="159,180 595.0,180.0" style="fill:none;stroke:var(--muted)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="171" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--muted)">GET /account</text>
+<text x="380" y="198" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">no cookie</text>
+<circle cx="151" cy="180" r="11" style="fill:var(--muted)"/><text x="151" y="184.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="159.0,236.0 167.2,239.7 167.2,232.3" style="fill:var(--bad)"/>
+<polyline class="dr" points="601,236 165.0,236.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="227" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">401 Unauthorized</text>
+<circle cx="609" cy="236" r="11" style="fill:var(--bad)"/><text x="609" y="240.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<text x="26" y="290" font-size="15" style="fill:var(--muted)">Simplified, with the same example path.</text>
+</svg>

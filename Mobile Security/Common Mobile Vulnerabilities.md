@@ -1,7 +1,7 @@
 ---
 title: "Common Mobile Vulnerabilities"
 created: 2026-11-16
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [mobile, vulnerabilities, owasp, concept]
 ---
@@ -80,7 +80,9 @@ Activities, services, or content providers marked as `exported` without access c
 
 Example: an exported `AdminActivity` with no permission attribute — a malicious app launches it and bypasses login entirely.
 
-![Normal path: launcher, LoginActivity, AdminActivity. Attack: another app sends an intent straight to the exported AdminActivity and the login never runs.](../Attachments/figures/android-exported-activity.svg)
+![Normal path: the launcher opens LoginActivity, and AdminActivity comes only after the password check.](../Attachments/figures/android-login-path.svg)
+
+![Attack: another app sends an intent straight to the exported AdminActivity, and the login never runs.](../Attachments/figures/android-exported-activity.svg)
 
 ```bash
 adb shell dumpsys package com.example.bank | grep -A5 Activity

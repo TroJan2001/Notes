@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 284" width="760" height="284" role="img" aria-labelledby="t d">
+<title id="t">Without a salt, one precomputed table opens every account</title><desc id="d">Two users share the password marigold7. Without a salt both rows hold 371d78ba, and one lookup in a precomputed table reveals both passwords.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,13.11%{stroke-dashoffset:0}13.16%{stroke-dashoffset:1}17.89%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 19.00s ease-in-out infinite}@keyframes h2{0%,13.11%{opacity:1}13.16%,17.11%{opacity:0}17.89%,100%{opacity:1}}.s2 .hd{animation:h2 19.00s linear infinite}@keyframes p3{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 19.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="282.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">PASSWORD HASHING / NO SALT</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Without a salt, one precomputed table opens every account</text>
+<g class="s1">
+<rect x="30" y="95" width="290" height="36" rx="6" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="50" y="118" font-size="15" font-weight="600" class="m" style="fill:var(--text)">nadia</text>
+<text x="304" y="118" font-size="15" text-anchor="end" font-weight="600" class="m" style="fill:var(--bad)">371d78ba...</text>
+<rect x="30" y="137" width="290" height="36" rx="6" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="50" y="160" font-size="15" font-weight="600" class="m" style="fill:var(--text)">tomasz</text>
+<text x="304" y="160" font-size="15" text-anchor="end" font-weight="600" class="m" style="fill:var(--bad)">371d78ba...</text>
+<circle cx="30" cy="95" r="11" style="fill:var(--bad)"/><text x="30" y="99.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<rect x="424" y="99" width="306" height="66" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="577" y="127.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Precomputed table</text>
+<text x="577" y="147.58" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--muted)">371d78ba... = marigold7</text>
+<circle cx="424" cy="99" r="11" style="fill:var(--accent)"/><text x="424" y="103.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<polygon class="hd" points="420.0,127.0 412.4,122.2 411.3,129.5" style="fill:var(--accent)"/>
+<polyline class="dr" points="322,113 414.1,126.2" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<polygon class="hd" points="420.0,141.0 411.3,138.5 412.4,145.8" style="fill:var(--accent)"/>
+<polyline class="dr" points="322,155 414.1,141.8" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+</g>
+<g class="s3">
+<circle cx="37" cy="195" r="11" style="fill:var(--bad)"/><text x="37" y="199.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="56" y="200" font-size="14.5" font-weight="600" style="fill:var(--bad)">one lookup gives both passwords, and equal hashes show equal passwords</text>
+</g>
+<text x="26" y="239" font-size="15" style="fill:var(--muted)">Real SHA-256 value, shortened to 8 digits. SHA-256 is shown for clarity: store passwords with</text>
+<text x="26" y="261" font-size="15" style="fill:var(--muted)">Argon2id or bcrypt.</text>
+</svg>

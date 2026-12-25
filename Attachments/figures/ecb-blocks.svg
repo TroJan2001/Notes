@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 314" width="760" height="314" role="img" aria-labelledby="t d">
+<title id="t">ECB: the same block always gives the same ciphertext</title><desc id="d">ECB mode. The 16-byte block ROLE=USER;ID=042 three times. Every block is encrypted alone, each one gives 53f7a25ecdc1, and the repetition shows in the ciphertext.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.71%{opacity:0.16}8.29%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 17.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,5.66%{stroke-dashoffset:0}5.71%{stroke-dashoffset:1}10.86%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 17.50s ease-in-out infinite}@keyframes h1{0%,5.66%{opacity:1}5.71%,10.00%{opacity:0}10.86%,100%{opacity:1}}.s1 .hd{animation:h1 17.50s linear infinite}@keyframes p2{0%,14.29%{opacity:0.16}16.86%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 17.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="312.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">AES / ECB</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">ECB: the same block always gives the same ciphertext</text>
+<text x="26" y="111" font-size="14" font-weight="600" style="fill:var(--muted)">plaintext</text>
+<rect x="150" y="87" width="170" height="40" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="235" y="111.9" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">ROLE=USER;ID=042</text>
+<rect x="350" y="87" width="170" height="40" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="435" y="111.9" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">ROLE=USER;ID=042</text>
+<rect x="550" y="87" width="170" height="40" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="635" y="111.9" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">ROLE=USER;ID=042</text>
+<text x="26" y="181" font-size="14" font-weight="600" style="fill:var(--muted)">ciphertext</text>
+<g class="s1">
+<polygon class="hd" points="235.0,153.0 238.7,144.8 231.3,144.8" style="fill:var(--bad)"/>
+<polyline class="dr" points="235,129 235.0,147.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="150" y="155" width="170" height="44" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="150" y="155" width="170" height="44" rx="8" style="fill:var(--bad)" opacity=".12"/>
+<text x="235" y="182.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">53f7a25ecdc1</text>
+<polygon class="hd" points="435.0,153.0 438.7,144.8 431.3,144.8" style="fill:var(--bad)"/>
+<polyline class="dr" points="435,129 435.0,147.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="350" y="155" width="170" height="44" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="350" y="155" width="170" height="44" rx="8" style="fill:var(--bad)" opacity=".12"/>
+<text x="435" y="182.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">53f7a25ecdc1</text>
+<polygon class="hd" points="635.0,153.0 638.7,144.8 631.3,144.8" style="fill:var(--bad)"/>
+<polyline class="dr" points="635,129 635.0,147.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="550" y="155" width="170" height="44" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="550" y="155" width="170" height="44" rx="8" style="fill:var(--bad)" opacity=".12"/>
+<text x="635" y="182.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">53f7a25ecdc1</text>
+<circle cx="150" cy="155" r="11" style="fill:var(--bad)"/><text x="150" y="159.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<circle cx="154" cy="225" r="11" style="fill:var(--bad)"/><text x="154" y="229.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="174" y="230" font-size="14.5" font-weight="600" style="fill:var(--bad)">three equal blocks: the pattern shows</text>
+</g>
+<text x="26" y="269" font-size="15" style="fill:var(--muted)">AES-128, computed with one example key. Each ciphertext block is shortened to its first 6 of 16</text>
+<text x="26" y="291" font-size="15" style="fill:var(--muted)">bytes. ECB does not detect changes to the data.</text>
+</svg>

@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 529" width="760" height="529" role="img" aria-labelledby="t d">
-<title id="t">Linux takes a lone ACK for a new connection and lets it in</title><desc id="d">A gateway drops INVALID, accepts ESTABLISHED and accepts NEW to port 80. A SYN to port 80 is NEW and passes. A bare ACK to port 80 is also NEW and passes, and the RST that comes back tells an ACK scan that the port is unfiltered. A segment with FIN, PSH and URG is INVALID and is dropped.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 475" width="760" height="475" role="img" aria-labelledby="t d">
+<title id="t">Linux takes a lone ACK for a new connection and lets it in</title><desc id="d">A bare ACK to port 80 that belongs to no connection reaches the gateway. Conntrack calls it NEW as well, so it passes. The target answers with a RST, and that tells an ACK scan that the port is unfiltered.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
 @media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
 text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
 .m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 .h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
-@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.26%{opacity:0.16}6.17%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,4.21%{stroke-dashoffset:0}4.26%{stroke-dashoffset:1}8.09%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 23.50s ease-in-out infinite}@keyframes h1{0%,4.21%{opacity:1}4.26%,7.45%{opacity:0}8.09%,100%{opacity:1}}.s1 .hd{animation:h1 23.50s linear infinite}@keyframes p2{0%,10.64%{opacity:0.16}12.55%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,10.60%{stroke-dashoffset:0}10.64%{stroke-dashoffset:1}14.47%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 23.50s ease-in-out infinite}@keyframes h2{0%,10.60%{opacity:1}10.64%,13.83%{opacity:0}14.47%,100%{opacity:1}}.s2 .hd{animation:h2 23.50s linear infinite}@keyframes p3{0%,17.02%{opacity:0.16}18.94%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,16.98%{stroke-dashoffset:0}17.02%{stroke-dashoffset:1}20.85%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 23.50s ease-in-out infinite}@keyframes h3{0%,16.98%{opacity:1}17.02%,20.21%{opacity:0}20.85%,100%{opacity:1}}.s3 .hd{animation:h3 23.50s linear infinite}@keyframes p4{0%,23.40%{opacity:0.16}25.32%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,23.36%{stroke-dashoffset:0}23.40%{stroke-dashoffset:1}27.23%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 23.50s ease-in-out infinite}@keyframes h4{0%,23.36%{opacity:1}23.40%,26.60%{opacity:0}27.23%,100%{opacity:1}}.s4 .hd{animation:h4 23.50s linear infinite}@keyframes p5{0%,29.79%{opacity:0.16}31.70%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,36.17%{opacity:0.16}38.09%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 23.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
-<rect x=".75" y=".75" width="758.5" height="527.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
-<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">NETFILTER / CONNECTION TRACKING</text>
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.55%{opacity:0.16}6.59%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,4.50%{stroke-dashoffset:0}4.55%{stroke-dashoffset:1}8.64%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 22.00s ease-in-out infinite}@keyframes h1{0%,4.50%{opacity:1}4.55%,7.95%{opacity:0}8.64%,100%{opacity:1}}.s1 .hd{animation:h1 22.00s linear infinite}@keyframes p2{0%,11.36%{opacity:0.16}13.41%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,18.18%{opacity:0.16}20.23%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,18.14%{stroke-dashoffset:0}18.18%{stroke-dashoffset:1}22.27%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 22.00s ease-in-out infinite}@keyframes h3{0%,18.14%{opacity:1}18.18%,21.59%{opacity:0}22.27%,100%{opacity:1}}.s3 .hd{animation:h3 22.00s linear infinite}@keyframes p4{0%,25.00%{opacity:0.16}27.05%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,24.95%{stroke-dashoffset:0}25.00%{stroke-dashoffset:1}29.09%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 22.00s ease-in-out infinite}@keyframes h4{0%,24.95%{opacity:1}25.00%,28.41%{opacity:0}29.09%,100%{opacity:1}}.s4 .hd{animation:h4 22.00s linear infinite}@keyframes p5{0%,31.82%{opacity:0.16}33.86%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 22.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="473.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">NETFILTER / A LONE ACK</text>
 <text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
 <text x="26" y="64" font-size="20" class="h">Linux takes a lone ACK for a new connection and lets it in</text>
-<line x1="642" x2="642" y1="145" y2="402" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
-<line x1="380" x2="380" y1="145" y2="402" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
-<line x1="118" x2="118" y1="145" y2="402" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="642" x2="642" y1="145" y2="328" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="380" x2="380" y1="145" y2="328" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="118" x2="118" y1="145" y2="328" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
 <rect x="26" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
 <text x="118" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">You</text>
-<text x="118" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">three probes</text>
+<text x="118" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">one probe</text>
 <rect x="288" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
 <text x="380" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Gateway</text>
 <text x="380" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">new to 80 allowed</text>
@@ -22,44 +22,33 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 <text x="642" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Target</text>
 <text x="642" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">port 80</text>
 <g class="s1">
-<polygon class="hd" points="372.0,183.0 363.8,179.3 363.8,186.7" style="fill:var(--accent)"/>
-<polyline class="dr" points="126,183 366.0,183.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
-<text x="249" y="174" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">SYN</text>
-<circle cx="118" cy="183" r="11" style="fill:var(--accent)"/><text x="118" y="187.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
-<polygon class="hd" points="634.0,183.0 625.8,179.3 625.8,186.7" style="fill:var(--good)"/>
-<polyline class="dr" points="388,183 628.0,183.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
-<text x="511" y="174" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">NEW: pass</text>
+<polygon class="hd" points="372.0,180.0 363.8,176.3 363.8,183.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="126,180 366.0,180.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="171" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">ACK alone</text>
+<circle cx="118" cy="180" r="11" style="fill:var(--accent)"/><text x="118" y="184.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
 </g>
 <g class="s2">
-<polygon class="hd" points="372.0,239.0 363.8,235.3 363.8,242.7" style="fill:var(--accent)"/>
-<polyline class="dr" points="126,239 366.0,239.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
-<text x="249" y="230" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">ACK alone</text>
-<circle cx="118" cy="239" r="11" style="fill:var(--accent)"/><text x="118" y="243.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
-<polygon class="hd" points="634.0,239.0 625.8,235.3 625.8,242.7" style="fill:var(--good)"/>
-<polyline class="dr" points="388,239 628.0,239.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
-<text x="511" y="230" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">NEW: pass</text>
+<rect x="285" y="201" width="190" height="31" rx="6" style="fill:var(--panel);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="384" y="221" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">state NEW: accepted</text>
+<circle cx="285" cy="216.5" r="11" style="fill:var(--bad)"/><text x="285" y="220.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
 </g>
 <g class="s3">
-<polygon class="hd" points="126.0,281.0 134.2,284.7 134.2,277.3" style="fill:var(--bad)"/>
-<polyline class="dr" points="634,281 132.0,281.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
-<text x="380" y="272" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">RST, so nmap -sA says unfiltered</text>
-<circle cx="642" cy="281" r="11" style="fill:var(--bad)"/><text x="642" y="285.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<polygon class="hd" points="634.0,267.0 625.8,263.3 625.8,270.7" style="fill:var(--bad)"/>
+<polyline class="dr" points="388,267 628.0,267.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="258" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">ACK alone</text>
+<circle cx="380" cy="267" r="11" style="fill:var(--bad)"/><text x="380" y="271.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
 </g>
 <g class="s4">
-<polygon class="hd" points="372.0,337.0 363.8,333.3 363.8,340.7" style="fill:var(--accent)"/>
-<polyline class="dr" points="126,337 366.0,337.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
-<text x="249" y="328" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">FIN PSH URG</text>
-<circle cx="118" cy="337" r="11" style="fill:var(--accent)"/><text x="118" y="341.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<polygon class="hd" points="126.0,306.0 134.2,309.7 134.2,302.3" style="fill:var(--bad)"/>
+<polyline class="dr" points="634,306 132.0,306.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="297" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">RST, so nmap -sA says unfiltered</text>
+<circle cx="642" cy="306" r="11" style="fill:var(--bad)"/><text x="642" y="310.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
 </g>
 <g class="s5">
-<rect x="285" y="357" width="190" height="31" rx="6" style="fill:var(--panel);stroke:var(--good)" stroke-width="1.3"/>
-<text x="384" y="377" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--good)">INVALID: dropped</text>
-<circle cx="285" cy="372.5" r="11" style="fill:var(--good)"/><text x="285" y="376.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+<rect x="26" y="338" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="362" font-size="15.5" font-weight="600" style="fill:var(--bad)">Stateful alone does not hide your open ports from an ACK scan</text>
 </g>
-<g class="s6">
-<rect x="26" y="414" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
-<text x="44" y="438" font-size="15.5" font-weight="600" style="fill:var(--bad)">Stateful alone does not hide your open ports from an ACK scan</text>
-</g>
-<text x="26" y="484" font-size="15" style="fill:var(--muted)">Tested on Linux 6.18 with nf_conntrack_tcp_loose at its default of 1. Set to 0, or with a rule that</text>
-<text x="26" y="506" font-size="15" style="fill:var(--muted)">accepts only SYN as new, the ACK is dropped too.</text>
+<text x="26" y="408" font-size="15" style="fill:var(--muted)">Tested on Linux 6.18. The gateway drops INVALID, accepts ESTABLISHED and accepts NEW to</text>
+<text x="26" y="430" font-size="15" style="fill:var(--muted)">port 80. nf_conntrack_tcp_loose is at its default of 1. Set to 0, or with a rule that accepts only SYN</text>
+<text x="26" y="452" font-size="15" style="fill:var(--muted)">as new, the ACK is dropped.</text>
 </svg>

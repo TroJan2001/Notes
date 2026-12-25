@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" width="760" height="316" role="img" aria-labelledby="t d">
+<title id="t">With a random salt per user, the table finds nothing</title><desc id="d">The same two users share the password marigold7, but each has a random salt. The rows hold 5a977b92 and 7b955b10, the precomputed table has neither, and the attacker must guess again for each user.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 19.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="314.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">PASSWORD HASHING / SALT</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">With a random salt per user, the table finds nothing</text>
+<text x="242" y="98" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--dim)">salt</text>
+<text x="398" y="98" font-size="13" text-anchor="end" font-weight="600" style="fill:var(--dim)">hash</text>
+<g class="s1">
+<rect x="30" y="107" width="380" height="36" rx="6" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="50" y="130" font-size="15" font-weight="600" class="m" style="fill:var(--text)">nadia</text>
+<text x="242" y="130" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">7f3a91c2</text>
+<text x="398" y="130" font-size="15" text-anchor="end" font-weight="600" class="m" style="fill:var(--good)">5a977b92...</text>
+<rect x="30" y="149" width="380" height="36" rx="6" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="50" y="172" font-size="15" font-weight="600" class="m" style="fill:var(--text)">tomasz</text>
+<text x="242" y="172" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">c05e18bd</text>
+<text x="398" y="172" font-size="15" text-anchor="end" font-weight="600" class="m" style="fill:var(--good)">7b955b10...</text>
+<circle cx="30" cy="107" r="11" style="fill:var(--good)"/><text x="30" y="111.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<rect x="498" y="111" width="232" height="66" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="614" y="139.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Precomputed table</text>
+<text x="614" y="159.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">not found</text>
+<circle cx="498" cy="111" r="11" style="fill:var(--dim)"/><text x="498" y="115.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<polyline points="412,125 490,139" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<polyline points="412,167 490,153" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 4"/>
+</g>
+<g class="s3">
+<rect x="26" y="201" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="225" font-size="15.5" font-weight="600" style="fill:var(--good)">The salt is not secret. It forces a separate guessing run for each user.</text>
+</g>
+<text x="26" y="271" font-size="15" style="fill:var(--muted)">Real SHA-256 values, shortened to 8 digits, with the salt put in front of the password. SHA-256 is</text>
+<text x="26" y="293" font-size="15" style="fill:var(--muted)">shown for clarity: store passwords with Argon2id or bcrypt.</text>
+</svg>

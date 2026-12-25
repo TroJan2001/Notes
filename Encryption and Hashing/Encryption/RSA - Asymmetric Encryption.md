@@ -1,7 +1,7 @@
 ---
 title: "RSA - Asymmetric Encryption"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, crypto, encryption, linux]
 ---
@@ -47,9 +47,11 @@ c = pow(2024, e, n)          # 16967
 print(d, c, pow(c, d, n))    # 20753 16967 2024
 ```
 
+![RSA encryption with tiny numbers. The public key turns 2024 into 16967, and only the private key turns it back.](../../Attachments/figures/rsa-encrypt.svg)
+
 A **signature** runs the same maths the other way round. The signer raises the hash of the file to `d`, and anyone can undo that with `e` and compare:
 
-![RSA with tiny numbers. The public key encrypts 2024 to 16967 and the private key reverses it. The private key signs hash 7031 as 340 and the public key checks it.](../../Attachments/figures/rsa-encrypt-and-sign.svg)
+![RSA signature with tiny numbers. The private key turns hash 7031 into the signature 340, and anyone turns it back with the public key and compares.](../../Attachments/figures/rsa-sign.svg)
 
 This is textbook RSA. Real use needs randomised padding: **OAEP** for encryption, **PSS** for signatures. PKCS#1 v1.5 encryption padding survives in old software and has a history of padding oracle attacks, so new code should not use it. Use one key pair for one purpose, not the same key for encrypting and signing.
 

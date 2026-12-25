@@ -1,7 +1,7 @@
 ---
 title: "Shells and Listeners"
 created: 2026-11-16
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [technique, exploitation, shells, netcat, socat]
 ---
@@ -22,7 +22,9 @@ How to catch, stabilise, and encrypt remote shells after gaining code execution.
 | **NAT** | Works behind NAT (target initiates outbound) | Blocked by NAT without port forwarding |
 | **Usage** | Default choice | Backup when outbound is blocked |
 
-![Bind shell: your connection to the port on the target is blocked by the firewall. Reverse shell: the target connects out to your listener and gets through.](../Attachments/figures/reverse-vs-bind-shell.svg)
+![Bind shell: the target listens, you connect to its port, and the firewall blocks the new connection from outside.](../Attachments/figures/bind-shell-blocked.svg)
+
+![Reverse shell: you listen, the target connects out to you, the firewall lets it pass, and you get the shell.](../Attachments/figures/reverse-shell-allowed.svg)
 
 ---
 
@@ -130,9 +132,11 @@ Target-side options: `pty` (pseudo-terminal), `stderr` (forward errors), `sigint
 
 A fresh netcat shell has no terminal on the target side: `tty` answers `not a tty`. That is why `sudo` stops with `a terminal is required to read the password`, `ssh` refuses to allocate a terminal, tab completion is missing, and **Ctrl+C ends your listener instead of the hung command**.
 
-![In a raw shell your own terminal handles Ctrl+C and stops netcat. After pty.spawn and stty raw the key travels to the target and interrupts only the program there.](../Attachments/figures/shell-stabilisation-ctrl-c.svg)
+![Raw shell: your own terminal handles Ctrl+C and stops netcat, so the shell is gone.](../Attachments/figures/ctrl-c-raw-shell.svg)
 
 Two separate repairs fix it. `pty.spawn` creates a terminal on the target. `stty raw -echo` makes your own terminal hand every key through untouched. After only the first one you have a prompt, but Ctrl+C still kills the connection.
+
+![Stabilised shell: the key travels through netcat and the terminal on the target interrupts only the program that runs there.](../Attachments/figures/ctrl-c-stabilised-shell.svg)
 
 ### Python + stty recipe
 

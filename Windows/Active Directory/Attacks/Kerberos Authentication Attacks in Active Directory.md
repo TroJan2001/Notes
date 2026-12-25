@@ -1,7 +1,7 @@
 ---
 title: "Kerberos Authentication Attacks in Active Directory"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [active-directory, network, protocols, technique, windows]
 ---
@@ -205,6 +205,8 @@ KDC → issues Service Ticket (because TGT looks legit)
 Attacker → authenticates anywhere as any user
 ```
 
+![Golden ticket: a forged TGT is exchanged at the domain controller for a real service ticket.](../../../Attachments/figures/golden-ticket.svg)
+
 ---
 
 ### 2. 🟠 **Silver Ticket**
@@ -224,7 +226,7 @@ Target Service → accepts (ticket decrypts correctly)
 
 - Stealthier than Golden Ticket (no DC contact).
 
-![A golden ticket is a forged TGT exchanged at the domain controller, a silver ticket is a forged service ticket that goes straight to the server](../../../Attachments/figures/golden-and-silver-ticket.svg)
+![Silver ticket: a forged service ticket goes straight to the server, with no request to the domain controller.](../../../Attachments/figures/silver-ticket.svg)
 
 
 ---

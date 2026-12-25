@@ -1,80 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 508" width="760" height="508" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 532" width="760" height="532" role="img" aria-labelledby="t d">
 <title id="t">The two models forbid exactly the opposite arrows</title><desc id="d">Two ladders. In Bell-LaPadula a subject at Secret may read down to Public and write up to Top Secret, but may not read up or write down, which protects confidentiality. In Biba a subject at Checked may read up from Trusted and write down to Unknown, but may not read down or write up, which protects integrity.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
 @media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
 text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
 .m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 .h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
-@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.55%{opacity:0.16}6.59%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,4.50%{stroke-dashoffset:0}4.55%{stroke-dashoffset:1}8.64%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 22.00s ease-in-out infinite}@keyframes h1{0%,4.50%{opacity:1}4.55%,7.95%{opacity:0}8.64%,100%{opacity:1}}.s1 .hd{animation:h1 22.00s linear infinite}@keyframes p2{0%,11.36%{opacity:0.16}13.41%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,11.32%{stroke-dashoffset:0}11.36%{stroke-dashoffset:1}15.45%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 22.00s ease-in-out infinite}@keyframes h2{0%,11.32%{opacity:1}11.36%,14.77%{opacity:0}15.45%,100%{opacity:1}}.s2 .hd{animation:h2 22.00s linear infinite}@keyframes p3{0%,18.18%{opacity:0.16}20.23%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,18.14%{stroke-dashoffset:0}18.18%{stroke-dashoffset:1}22.27%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 22.00s ease-in-out infinite}@keyframes h3{0%,18.14%{opacity:1}18.18%,21.59%{opacity:0}22.27%,100%{opacity:1}}.s3 .hd{animation:h3 22.00s linear infinite}@keyframes p4{0%,25.00%{opacity:0.16}27.05%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,24.95%{stroke-dashoffset:0}25.00%{stroke-dashoffset:1}29.09%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 22.00s ease-in-out infinite}@keyframes h4{0%,24.95%{opacity:1}25.00%,28.41%{opacity:0}29.09%,100%{opacity:1}}.s4 .hd{animation:h4 22.00s linear infinite}@keyframes p5{0%,31.82%{opacity:0.16}33.86%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 22.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
-<rect x=".75" y=".75" width="758.5" height="506.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,5.21%{stroke-dashoffset:0}5.26%{stroke-dashoffset:1}10.00%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 19.00s ease-in-out infinite}@keyframes h1{0%,5.21%{opacity:1}5.26%,9.21%{opacity:0}10.00%,100%{opacity:1}}.s1 .hd{animation:h1 19.00s linear infinite}@keyframes p2{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,13.11%{stroke-dashoffset:0}13.16%{stroke-dashoffset:1}17.89%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 19.00s ease-in-out infinite}@keyframes h2{0%,13.11%{opacity:1}13.16%,17.11%{opacity:0}17.89%,100%{opacity:1}}.s2 .hd{animation:h2 19.00s linear infinite}@keyframes p3{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,5.21%{stroke-dashoffset:0}5.26%{stroke-dashoffset:1}10.00%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 19.00s ease-in-out infinite}@keyframes h3{0%,5.21%{opacity:1}5.26%,9.21%{opacity:0}10.00%,100%{opacity:1}}.s3 .hd{animation:h3 19.00s linear infinite}@keyframes p4{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,13.11%{stroke-dashoffset:0}13.16%{stroke-dashoffset:1}17.89%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 19.00s ease-in-out infinite}@keyframes h4{0%,13.11%{opacity:1}13.16%,17.11%{opacity:0}17.89%,100%{opacity:1}}.s4 .hd{animation:h4 19.00s linear infinite}@keyframes p5{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 19.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="530.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
 <text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SECURITY MODELS / READ AND WRITE</text>
 <text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
 <text x="26" y="64" font-size="20" class="h">The two models forbid exactly the opposite arrows</text>
-<text x="196" y="101" font-size="17" text-anchor="middle" font-weight="600" style="fill:var(--text)">Bell-LaPadula</text>
-<text x="196" y="122" font-size="14" text-anchor="middle" style="fill:var(--muted)">keeps secrets in</text>
-<rect x="26" y="137" width="340" height="42" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
-<text x="196" y="163.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Top Secret</text>
-<rect x="26" y="237" width="340" height="42" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
-<rect x="26" y="237" width="340" height="42" rx="8" style="fill:var(--accent)" opacity=".12"/>
-<text x="196" y="263.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Subject at Secret</text>
-<rect x="26" y="337" width="340" height="42" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
-<text x="196" y="363.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Public</text>
-<text x="564" y="101" font-size="17" text-anchor="middle" font-weight="600" style="fill:var(--text)">Biba</text>
-<text x="564" y="122" font-size="14" text-anchor="middle" style="fill:var(--muted)">keeps bad data out</text>
-<rect x="394" y="137" width="340" height="42" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
-<text x="564" y="163.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Trusted</text>
-<rect x="394" y="237" width="340" height="42" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
-<rect x="394" y="237" width="340" height="42" rx="8" style="fill:var(--accent)" opacity=".12"/>
-<text x="564" y="263.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Subject at Checked</text>
-<rect x="394" y="337" width="340" height="42" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
-<text x="564" y="363.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Unknown</text>
+<rect x="26" y="87" width="346" height="316" rx="10" style="fill:var(--panel);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="199" y="112" font-size="17" text-anchor="middle" font-weight="600" style="fill:var(--text)">Bell-LaPadula</text>
+<text x="199" y="132" font-size="14" text-anchor="middle" style="fill:var(--muted)">keeps secrets in</text>
+<rect x="40" y="145" width="318" height="40" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="199" y="170.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Top Secret</text>
+<rect x="40" y="249" width="318" height="40" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<rect x="40" y="249" width="318" height="40" rx="8" style="fill:var(--accent)" opacity=".12"/>
+<text x="199" y="274.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Subject at Secret</text>
+<rect x="40" y="353" width="318" height="40" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="199" y="378.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Public</text>
+<rect x="388" y="87" width="346" height="316" rx="10" style="fill:var(--panel);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="561" y="112" font-size="17" text-anchor="middle" font-weight="600" style="fill:var(--text)">Biba</text>
+<text x="561" y="132" font-size="14" text-anchor="middle" style="fill:var(--muted)">keeps bad data out</text>
+<rect x="402" y="145" width="318" height="40" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="561" y="170.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Trusted</text>
+<rect x="402" y="249" width="318" height="40" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<rect x="402" y="249" width="318" height="40" rx="8" style="fill:var(--accent)" opacity=".12"/>
+<text x="561" y="274.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Subject at Checked</text>
+<rect x="402" y="353" width="318" height="40" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="561" y="378.425" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Unknown</text>
 <g class="s1">
-<polygon class="hd" points="86.0,181.0 82.3,189.2 89.7,189.2" style="fill:var(--bad)"/>
-<polyline points="86,236 86.0,187.0" style="fill:none;stroke:var(--bad)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<text x="98" y="213.5" font-size="14.5" font-weight="600" style="fill:var(--bad)">read</text>
-<rect x="152" y="200.5" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M156.6 205.1l6.8 6.8M163.4 205.1l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="62" cy="208" r="11" style="fill:var(--bad)"/><text x="62" y="212.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
-<polygon class="hd" points="236.0,181.0 232.3,189.2 239.7,189.2" style="fill:var(--good)"/>
-<polyline class="dr" points="236,236 236.0,187.0" style="fill:none;stroke:var(--good)" stroke-width="2" stroke-linejoin="round" pathLength="1"/>
-<text x="248" y="213.5" font-size="14.5" font-weight="600" style="fill:var(--good)">write</text>
-<rect x="302" y="200.5" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M305.6 208.9l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon class="hd" points="90.0,188.0 86.3,196.2 93.7,196.2" style="fill:var(--bad)"/>
+<polyline points="90,248 90.0,194.0" style="fill:none;stroke:var(--bad)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="102" y="223" font-size="14.5" font-weight="600" style="fill:var(--bad)">read</text>
+<rect x="148" y="210" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M152.6 214.6l6.8 6.8M159.4 214.6l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68" cy="218" r="11" style="fill:var(--bad)"/><text x="68" y="222.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<polygon class="hd" points="240.0,188.0 236.3,196.2 243.7,196.2" style="fill:var(--good)"/>
+<polyline class="dr" points="240,248 240.0,194.0" style="fill:none;stroke:var(--good)" stroke-width="2" stroke-linejoin="round" pathLength="1"/>
+<text x="252" y="223" font-size="14.5" font-weight="600" style="fill:var(--good)">write</text>
+<rect x="298" y="210" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M301.6 218.4l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g class="s2">
-<polygon class="hd" points="236.0,335.0 239.7,326.8 232.3,326.8" style="fill:var(--bad)"/>
-<polyline points="236,280 236.0,329.0" style="fill:none;stroke:var(--bad)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<text x="248" y="312.5" font-size="14.5" font-weight="600" style="fill:var(--bad)">write</text>
-<rect x="302" y="299.5" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M306.6 304.1l6.8 6.8M313.4 304.1l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="212" cy="307" r="11" style="fill:var(--bad)"/><text x="212" y="311.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
-<polygon class="hd" points="86.0,335.0 89.7,326.8 82.3,326.8" style="fill:var(--good)"/>
-<polyline class="dr" points="86,280 86.0,329.0" style="fill:none;stroke:var(--good)" stroke-width="2" stroke-linejoin="round" pathLength="1"/>
-<text x="98" y="312.5" font-size="14.5" font-weight="600" style="fill:var(--good)">read</text>
-<rect x="152" y="299.5" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M155.6 307.9l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon class="hd" points="240.0,350.0 243.7,341.8 236.3,341.8" style="fill:var(--bad)"/>
+<polyline points="240,290 240.0,344.0" style="fill:none;stroke:var(--bad)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="252" y="325" font-size="14.5" font-weight="600" style="fill:var(--bad)">write</text>
+<rect x="298" y="312" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M302.6 316.6l6.8 6.8M309.4 316.6l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="218" cy="320" r="11" style="fill:var(--bad)"/><text x="218" y="324.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<polygon class="hd" points="90.0,350.0 93.7,341.8 86.3,341.8" style="fill:var(--good)"/>
+<polyline class="dr" points="90,290 90.0,344.0" style="fill:none;stroke:var(--good)" stroke-width="2" stroke-linejoin="round" pathLength="1"/>
+<text x="102" y="325" font-size="14.5" font-weight="600" style="fill:var(--good)">read</text>
+<rect x="148" y="312" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M151.6 320.4l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g class="s3">
-<polygon class="hd" points="454.0,181.0 450.3,189.2 457.7,189.2" style="fill:var(--good)"/>
-<polyline class="dr" points="454,236 454.0,187.0" style="fill:none;stroke:var(--good)" stroke-width="2" stroke-linejoin="round" pathLength="1"/>
-<text x="466" y="213.5" font-size="14.5" font-weight="600" style="fill:var(--good)">read</text>
-<rect x="520" y="200.5" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M523.6 208.9l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon class="hd" points="604.0,181.0 600.3,189.2 607.7,189.2" style="fill:var(--bad)"/>
-<polyline points="604,236 604.0,187.0" style="fill:none;stroke:var(--bad)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<text x="616" y="213.5" font-size="14.5" font-weight="600" style="fill:var(--bad)">write</text>
-<rect x="670" y="200.5" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M674.6 205.1l6.8 6.8M681.4 205.1l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="580" cy="208" r="11" style="fill:var(--bad)"/><text x="580" y="212.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<polygon class="hd" points="452.0,188.0 448.3,196.2 455.7,196.2" style="fill:var(--good)"/>
+<polyline class="dr" points="452,248 452.0,194.0" style="fill:none;stroke:var(--good)" stroke-width="2" stroke-linejoin="round" pathLength="1"/>
+<text x="464" y="223" font-size="14.5" font-weight="600" style="fill:var(--good)">read</text>
+<rect x="510" y="210" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M513.6 218.4l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon class="hd" points="602.0,188.0 598.3,196.2 605.7,196.2" style="fill:var(--bad)"/>
+<polyline points="602,248 602.0,194.0" style="fill:none;stroke:var(--bad)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="614" y="223" font-size="14.5" font-weight="600" style="fill:var(--bad)">write</text>
+<rect x="660" y="210" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M664.6 214.6l6.8 6.8M671.4 214.6l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="580" cy="218" r="11" style="fill:var(--bad)"/><text x="580" y="222.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
 </g>
 <g class="s4">
-<polygon class="hd" points="454.0,335.0 457.7,326.8 450.3,326.8" style="fill:var(--bad)"/>
-<polyline points="454,280 454.0,329.0" style="fill:none;stroke:var(--bad)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<text x="466" y="312.5" font-size="14.5" font-weight="600" style="fill:var(--bad)">read</text>
-<rect x="520" y="299.5" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M524.6 304.1l6.8 6.8M531.4 304.1l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="430" cy="307" r="11" style="fill:var(--bad)"/><text x="430" y="311.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
-<polygon class="hd" points="604.0,335.0 607.7,326.8 600.3,326.8" style="fill:var(--good)"/>
-<polyline class="dr" points="604,280 604.0,329.0" style="fill:none;stroke:var(--good)" stroke-width="2" stroke-linejoin="round" pathLength="1"/>
-<text x="616" y="312.5" font-size="14.5" font-weight="600" style="fill:var(--good)">write</text>
-<rect x="670" y="299.5" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M673.6 307.9l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon class="hd" points="452.0,350.0 455.7,341.8 448.3,341.8" style="fill:var(--bad)"/>
+<polyline points="452,290 452.0,344.0" style="fill:none;stroke:var(--bad)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="464" y="325" font-size="14.5" font-weight="600" style="fill:var(--bad)">read</text>
+<rect x="510" y="312" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M514.6 316.6l6.8 6.8M521.4 316.6l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="430" cy="320" r="11" style="fill:var(--bad)"/><text x="430" y="324.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<polygon class="hd" points="602.0,350.0 605.7,341.8 598.3,341.8" style="fill:var(--good)"/>
+<polyline class="dr" points="602,290 602.0,344.0" style="fill:none;stroke:var(--good)" stroke-width="2" stroke-linejoin="round" pathLength="1"/>
+<text x="614" y="325" font-size="14.5" font-weight="600" style="fill:var(--good)">write</text>
+<rect x="660" y="312" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M663.6 320.4l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g class="s5">
-<rect x="26" y="393" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
-<text x="44" y="417" font-size="15.5" font-weight="600" style="fill:var(--info)">Confidentiality: no read up, no write down. Integrity: no read down, no write up</text>
+<rect x="26" y="417" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="44" y="441" font-size="15.5" font-weight="600" style="fill:var(--info)">Confidentiality: no read up, no write down. Integrity: no read down, no write up</text>
 </g>
-<text x="26" y="463" font-size="15" style="fill:var(--muted)">Both columns show a subject on the middle level. Reading and writing on the same level is</text>
-<text x="26" y="485" font-size="15" style="fill:var(--muted)">allowed. A stricter Bell-LaPadula variant, the strong star property, forbids writing up as well.</text>
+<text x="26" y="487" font-size="15" style="fill:var(--muted)">Both columns show a subject on the middle level. Reading and writing on the same level is</text>
+<text x="26" y="509" font-size="15" style="fill:var(--muted)">allowed. A stricter Bell-LaPadula variant, the strong star property, forbids writing up as well.</text>
 </svg>

@@ -1,7 +1,7 @@
 ---
 title: "Gobuster"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [enumeration, linux, recon, tool]
 ---
@@ -83,9 +83,11 @@ gobuster dns --domain example.com -w /usr/share/seclists/Discovery/DNS/subdomain
 | Show IP addresses | `-i`, `--show-ips` | Always shown |
 | CNAME records | `-c`, `--show-cname` | `-c`, `--check-cname` |
 
-![DNS brute force: dev.example.com resolves, nosuch.example.com gives NXDOMAIN, and a random name that resolves reveals a wildcard record.](../../Attachments/figures/dns-brute-force-wildcard.svg)
+![Zone without a wildcard: dev.example.com resolves, nosuch.example.com gives NXDOMAIN.](../../Attachments/figures/dns-brute-force-normal.svg)
 
 If the domain has a wildcard record every name resolves. Gobuster stops and tells you, and `--wildcard` forces it to go on.
+
+![Zone with a wildcard: a random name resolves to 192.0.2.10 like every wrong guess, and only a name with another address has a record of its own.](../../Attachments/figures/dns-brute-force-wildcard.svg)
 
 ## vhost Mode
 

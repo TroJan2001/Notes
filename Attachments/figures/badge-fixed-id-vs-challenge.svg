@@ -1,60 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 453" width="760" height="453" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 483" width="760" height="483" role="img" aria-labelledby="t d">
 <title id="t">A badge that always says the same thing can be copied by listening once</title><desc id="d">Two badges. The simple badge sends its fixed number 58-20714 to any reader. A copy sends the same number and the door opens. The other card gets a random challenge from the reader and answers with a value computed from a secret key. A recorded answer does not fit the next challenge, so the copy fails.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
 @media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
 text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
 .m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 .h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
-@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.26%{opacity:0.16}6.17%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.64%{opacity:0.16}12.55%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,10.60%{stroke-dashoffset:0}10.64%{stroke-dashoffset:1}14.47%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 23.50s ease-in-out infinite}@keyframes h2{0%,10.60%{opacity:1}10.64%,13.83%{opacity:0}14.47%,100%{opacity:1}}.s2 .hd{animation:h2 23.50s linear infinite}@keyframes p3{0%,17.02%{opacity:0.16}18.94%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,16.98%{stroke-dashoffset:0}17.02%{stroke-dashoffset:1}20.85%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 23.50s ease-in-out infinite}@keyframes h3{0%,16.98%{opacity:1}17.02%,20.21%{opacity:0}20.85%,100%{opacity:1}}.s3 .hd{animation:h3 23.50s linear infinite}@keyframes p4{0%,23.40%{opacity:0.16}25.32%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,29.79%{opacity:0.16}31.70%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,29.74%{stroke-dashoffset:0}29.79%{stroke-dashoffset:1}33.62%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 23.50s ease-in-out infinite}@keyframes h5{0%,29.74%{opacity:1}29.79%,32.98%{opacity:0}33.62%,100%{opacity:1}}.s5 .hd{animation:h5 23.50s linear infinite}@keyframes p6{0%,36.17%{opacity:0.16}38.09%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d6{0%,36.13%{stroke-dashoffset:0}36.17%{stroke-dashoffset:1}40.00%,100%{stroke-dashoffset:0}}.s6 .dr{stroke-dasharray:1;animation:d6 23.50s ease-in-out infinite}@keyframes h6{0%,36.13%{opacity:1}36.17%,39.36%{opacity:0}40.00%,100%{opacity:1}}.s6 .hd{animation:h6 23.50s linear infinite}}</style>
-<rect x=".75" y=".75" width="758.5" height="451.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,13.11%{stroke-dashoffset:0}13.16%{stroke-dashoffset:1}17.89%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 19.00s ease-in-out infinite}@keyframes h2{0%,13.11%{opacity:1}13.16%,17.11%{opacity:0}17.89%,100%{opacity:1}}.s2 .hd{animation:h2 19.00s linear infinite}@keyframes p3{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,21.00%{stroke-dashoffset:0}21.05%{stroke-dashoffset:1}25.79%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 19.00s ease-in-out infinite}@keyframes h3{0%,21.00%{opacity:1}21.05%,25.00%{opacity:0}25.79%,100%{opacity:1}}.s3 .hd{animation:h3 19.00s linear infinite}@keyframes p4{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,13.11%{stroke-dashoffset:0}13.16%{stroke-dashoffset:1}17.89%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 19.00s ease-in-out infinite}@keyframes h5{0%,13.11%{opacity:1}13.16%,17.11%{opacity:0}17.89%,100%{opacity:1}}.s5 .hd{animation:h5 19.00s linear infinite}@keyframes p6{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d6{0%,21.00%{stroke-dashoffset:0}21.05%{stroke-dashoffset:1}25.79%,100%{stroke-dashoffset:0}}.s6 .dr{stroke-dasharray:1;animation:d6 19.00s ease-in-out infinite}@keyframes h6{0%,21.00%{opacity:1}21.05%,25.00%{opacity:0}25.79%,100%{opacity:1}}.s6 .hd{animation:h6 19.00s linear infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="481.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
 <text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">RFID / BADGE CLONING</text>
 <text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
 <text x="26" y="64" font-size="20" class="h">A badge that always says the same thing can be copied by listening</text>
 <text x="26" y="89" font-size="20" class="h">once</text>
-<text x="198" y="124" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--bad)">Fixed number</text>
-<text x="560" y="124" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--good)">Challenge and answer</text>
+<rect x="26" y="112" width="346" height="294" rx="10" style="fill:var(--panel);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="199" y="137" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--bad)">Fixed number</text>
+<rect x="388" y="112" width="346" height="294" rx="10" style="fill:var(--panel);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="561" y="137" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--good)">Challenge and answer</text>
 <g class="s1">
-<rect x="30" y="148" width="336" height="56" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
-<text x="198" y="171.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Badge says 58-20714</text>
-<text x="198" y="191.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">to any reader, every time</text>
-<circle cx="30" cy="148" r="11" style="fill:var(--dim)"/><text x="30" y="152.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<rect x="48" y="152" width="310" height="62" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="203" y="178.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Badge says 58-20714</text>
+<text x="203" y="198.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">to any reader, every time</text>
+<circle cx="48" cy="152" r="11" style="fill:var(--dim)"/><text x="48" y="156.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
 </g>
 <g class="s2">
-<polygon class="hd" points="198.0,232.0 201.7,223.8 194.3,223.8" style="fill:var(--accent)"/>
-<polyline class="dr" points="198,204 198.0,226.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
-<rect x="30" y="234" width="336" height="56" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
-<text x="198" y="257.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Attacker reads it once</text>
-<text x="198" y="277.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">and writes it on a blank card</text>
-<circle cx="30" cy="234" r="11" style="fill:var(--accent)"/><text x="30" y="238.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<polygon class="hd" points="203.0,237.0 206.7,228.8 199.3,228.8" style="fill:var(--accent)"/>
+<polyline class="dr" points="203,217 203.0,231.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="48" y="240" width="310" height="62" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="203" y="266.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Attacker reads it once</text>
+<text x="203" y="286.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">and writes it on a blank card</text>
+<circle cx="48" cy="240" r="11" style="fill:var(--accent)"/><text x="48" y="244.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
 </g>
 <g class="s3">
-<polygon class="hd" points="198.0,318.0 201.7,309.8 194.3,309.8" style="fill:var(--bad)"/>
-<polyline class="dr" points="198,290 198.0,312.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
-<rect x="30" y="320" width="336" height="56" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
-<text x="198" y="353.6" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Door opens for the copy</text>
-<circle cx="30" cy="320" r="11" style="fill:var(--bad)"/><text x="30" y="324.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<polygon class="hd" points="203.0,325.0 206.7,316.8 199.3,316.8" style="fill:var(--bad)"/>
+<polyline class="dr" points="203,305 203.0,319.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="48" y="328" width="310" height="62" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="203" y="364.6" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Door opens for the copy</text>
+<circle cx="48" cy="328" r="11" style="fill:var(--bad)"/><text x="48" y="332.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
 </g>
 <g class="s4">
-<rect x="392" y="148" width="336" height="56" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
-<text x="560" y="171.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Reader sends a random number</text>
-<text x="560" y="190.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">card answers with its secret key</text>
-<circle cx="392" cy="148" r="11" style="fill:var(--dim)"/><text x="392" y="152.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<rect x="410" y="152" width="310" height="62" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="565" y="178.07" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--text)">Reader sends a random number</text>
+<text x="565" y="196.97" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">card answers with its secret key</text>
+<circle cx="410" cy="152" r="11" style="fill:var(--dim)"/><text x="410" y="156.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
 </g>
 <g class="s5">
-<polygon class="hd" points="560.0,232.0 563.7,223.8 556.3,223.8" style="fill:var(--accent)"/>
-<polyline class="dr" points="560,204 560.0,226.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
-<rect x="392" y="234" width="336" height="56" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
-<text x="560" y="257.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Attacker records one answer</text>
-<text x="560" y="277.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">the secret key was never sent</text>
-<circle cx="392" cy="234" r="11" style="fill:var(--accent)"/><text x="392" y="238.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+<polygon class="hd" points="565.0,237.0 568.7,228.8 561.3,228.8" style="fill:var(--accent)"/>
+<polyline class="dr" points="565,217 565.0,231.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="410" y="240" width="310" height="62" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="565" y="266.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Attacker records one answer</text>
+<text x="565" y="286.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">the secret key was never sent</text>
+<circle cx="410" cy="240" r="11" style="fill:var(--accent)"/><text x="410" y="244.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
 </g>
 <g class="s6">
-<polygon class="hd" points="560.0,318.0 563.7,309.8 556.3,309.8" style="fill:var(--good)"/>
-<polyline class="dr" points="560,290 560.0,312.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
-<rect x="392" y="320" width="336" height="56" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
-<text x="560" y="343.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Next number is different</text>
-<text x="560" y="363.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">the old answer fails</text>
-<circle cx="392" cy="320" r="11" style="fill:var(--good)"/><text x="392" y="324.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+<polygon class="hd" points="565.0,325.0 568.7,316.8 561.3,316.8" style="fill:var(--good)"/>
+<polyline class="dr" points="565,305 565.0,319.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="410" y="328" width="310" height="62" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="565" y="354.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Next number is different</text>
+<text x="565" y="374.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">the old answer fails</text>
+<circle cx="410" cy="328" r="11" style="fill:var(--good)"/><text x="410" y="332.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
 </g>
-<text x="26" y="408" font-size="15" style="fill:var(--muted)">Left: a 125 kHz ID badge. Right: a card with mutual authentication and a sound cipher such as</text>
-<text x="26" y="430" font-size="15" style="fill:var(--muted)">AES. MIFARE Classic works like the right side, but its cipher is broken.</text>
+<text x="26" y="438" font-size="15" style="fill:var(--muted)">Left: a 125 kHz ID badge. Right: a card with mutual authentication and a sound cipher such as</text>
+<text x="26" y="460" font-size="15" style="fill:var(--muted)">AES. MIFARE Classic works like the right side, but its cipher is broken.</text>
 </svg>

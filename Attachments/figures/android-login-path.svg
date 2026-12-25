@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" width="760" height="210" role="img" aria-labelledby="t d">
+<title id="t">What the developer expects: the login comes first</title><desc id="d">Normal path through an example app. The user taps the icon, the launcher opens LoginActivity, the password is checked, and only then does the app open AdminActivity.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,13.11%{stroke-dashoffset:0}13.16%{stroke-dashoffset:1}17.89%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 19.00s ease-in-out infinite}@keyframes h2{0%,13.11%{opacity:1}13.16%,17.11%{opacity:0}17.89%,100%{opacity:1}}.s2 .hd{animation:h2 19.00s linear infinite}@keyframes p3{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,21.00%{stroke-dashoffset:0}21.05%{stroke-dashoffset:1}25.79%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 19.00s ease-in-out infinite}@keyframes h3{0%,21.00%{opacity:1}21.05%,25.00%{opacity:0}25.79%,100%{opacity:1}}.s3 .hd{animation:h3 19.00s linear infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="208.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">ANDROID / NORMAL START</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">What the developer expects: the login comes first</text>
+<g class="s1">
+<rect x="30" y="97" width="176" height="58" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="118" y="121.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Launcher</text>
+<text x="118" y="141.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">user taps the icon</text>
+<circle cx="30" cy="97" r="11" style="fill:var(--dim)"/><text x="30" y="101.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="276.0,126.0 267.8,122.3 267.8,129.7" style="fill:var(--info)"/>
+<polyline class="dr" points="208,126 270.0,126.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="280" y="97" width="190" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="375" y="121.07" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">LoginActivity</text>
+<text x="375" y="139.97" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">password check</text>
+<circle cx="280" cy="97" r="11" style="fill:var(--info)"/><text x="280" y="101.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<polygon class="hd" points="528.0,126.0 519.8,122.3 519.8,129.7" style="fill:var(--info)"/>
+<polyline class="dr" points="472,126 522.0,126.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="532" y="97" width="198" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="631" y="121.07" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">AdminActivity</text>
+<text x="631" y="139.97" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">after login</text>
+<circle cx="532" cy="97" r="11" style="fill:var(--info)"/><text x="532" y="101.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<text x="26" y="187" font-size="15" style="fill:var(--muted)">Example app. Its screens are activities, and the app itself opens them in this order.</text>
+</svg>

@@ -1,7 +1,7 @@
 ---
 title: "Foremost"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [enumeration, linux, recon, tool]
 ---
@@ -12,7 +12,9 @@ Foremost recovers files from inside another file or a disk image. It searches fo
 
 Many formats start and end with fixed bytes. A JPEG starts with `ff d8 ff` and ends with `ff d9`, a PNG starts with `89 50 4e 47` and ends with an `IEND` block, a PDF runs from `%PDF-` to `%%EOF`. Deleting a file usually removes only its entry in the filesystem, so those bytes stay on the disk until something overwrites them. In a test on an ext4 image, `rm` made the picture disappear from the listing and Foremost still returned it with the same checksum.
 
-![Foremost copies a JPEG that lies in one piece exactly, and returns a damaged picture when the file was stored in two pieces with other data between them.](../../Attachments/figures/file-carving-header-footer.svg)
+![A JPEG that lies in one piece: Foremost copies it from header to footer, identical to the original.](../../Attachments/figures/file-carving-one-piece.svg)
+
+![The same JPEG stored in two pieces: the 20 sectors between them are copied too, and the picture is damaged.](../../Attachments/figures/file-carving-two-pieces.svg)
 
 ## Useful Commands
 

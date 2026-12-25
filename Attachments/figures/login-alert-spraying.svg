@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" width="760" height="344" role="img" aria-labelledby="t d">
+<title id="t">Spraying: one failure per account slips under that alert</title><desc id="d">Password spraying against six accounts. Each account gets one failure within the hour, so a rule of more than five failures per account stays silent. A rule that counts distinct accounts with failures sees six and fires.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 19.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="342.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">DETECTION / PASSWORD SPRAYING</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Spraying: one failure per account slips under that alert</text>
+<text x="214" y="101" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">mara</text>
+<text x="306" y="101" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">omar</text>
+<text x="398" y="101" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">lina</text>
+<text x="490" y="101" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">ivan</text>
+<text x="582" y="101" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">sara</text>
+<text x="674" y="101" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">theo</text>
+<g class="s1">
+<rect x="26" y="113" width="708" height="86" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<circle cx="26" cy="156" r="11" style="fill:var(--accent)"/><text x="26" y="160.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="46" y="149" font-size="14" font-weight="600" style="fill:var(--text)">one password,</text>
+<text x="46" y="167" font-size="14" font-weight="600" style="fill:var(--text)">many accounts</text>
+<circle cx="214" cy="156" r="6" style="fill:var(--accent)"/>
+<circle cx="306" cy="156" r="6" style="fill:var(--accent)"/>
+<circle cx="398" cy="156" r="6" style="fill:var(--accent)"/>
+<circle cx="490" cy="156" r="6" style="fill:var(--accent)"/>
+<circle cx="582" cy="156" r="6" style="fill:var(--accent)"/>
+<circle cx="674" cy="156" r="6" style="fill:var(--accent)"/>
+</g>
+<g class="s2">
+<rect x="34" y="215" width="340" height="52" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="204" y="236.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">failures per account &gt; 5</text>
+<text x="204" y="256.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">1 for each account: silent</text>
+<circle cx="34" cy="215" r="11" style="fill:var(--bad)"/><text x="34" y="219.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="386" y="215" width="348" height="52" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="560" y="236.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">distinct accounts failing &gt; 5</text>
+<text x="560" y="256.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">6 accounts in the hour: the alert fires</text>
+<circle cx="386" cy="215" r="11" style="fill:var(--good)"/><text x="386" y="219.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<text x="26" y="299" font-size="15" style="fill:var(--muted)">Each dot is one failed login within the same hour. The limit of 5 is an example. A sprayer who also</text>
+<text x="26" y="321" font-size="15" style="fill:var(--muted)">changes source address needs the count of distinct accounts across all sources.</text>
+</svg>

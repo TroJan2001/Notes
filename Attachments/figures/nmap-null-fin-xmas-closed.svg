@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" width="760" height="366" role="img" aria-labelledby="t d">
+<title id="t">Null, FIN and Xmas: a closed port answers RST</title><desc id="d">Null, FIN or Xmas scan of a closed port. The probe gets a RST, and Nmap reports the port as closed.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,5.21%{stroke-dashoffset:0}5.26%{stroke-dashoffset:1}10.00%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 19.00s ease-in-out infinite}@keyframes h1{0%,5.21%{opacity:1}5.26%,9.21%{opacity:0}10.00%,100%{opacity:1}}.s1 .hd{animation:h1 19.00s linear infinite}@keyframes p2{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,13.11%{stroke-dashoffset:0}13.16%{stroke-dashoffset:1}17.89%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 19.00s ease-in-out infinite}@keyframes h2{0%,13.11%{opacity:1}13.16%,17.11%{opacity:0}17.89%,100%{opacity:1}}.s2 .hd{animation:h2 19.00s linear infinite}@keyframes p3{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 19.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="364.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">NMAP / NULL, FIN AND XMAS SCAN, CLOSED PORT</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Null, FIN and Xmas: a closed port answers RST</text>
+<line x1="609" x2="609" y1="145" y2="289" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="151" x2="151" y1="145" y2="289" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="26" y="87" width="250" height="58" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="151" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">You</text>
+<text x="151" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">attacker</text>
+<rect x="484" y="87" width="250" height="58" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="609" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Target</text>
+<text x="609" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">closed port</text>
+<g class="s1">
+<polygon class="hd" points="601.0,180.0 592.8,176.3 592.8,183.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="159,180 595.0,180.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="171" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">no SYN, RST or ACK set</text>
+<circle cx="151" cy="180" r="11" style="fill:var(--accent)"/><text x="151" y="184.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="159.0,219.0 167.2,222.7 167.2,215.3" style="fill:var(--bad)"/>
+<polyline class="dr" points="601,219 165.0,219.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="210" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">RST</text>
+<circle cx="609" cy="219" r="11" style="fill:var(--bad)"/><text x="609" y="223.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="91" y="240" width="120" height="31" rx="6" style="fill:var(--panel);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="155" y="260" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">closed</text>
+<circle cx="91" cy="255.5" r="11" style="fill:var(--bad)"/><text x="91" y="259.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<text x="26" y="321" font-size="15" style="fill:var(--muted)">On a target that follows the RFC. Windows sends RST from every port, which makes them all look</text>
+<text x="26" y="343" font-size="15" style="fill:var(--muted)">closed.</text>
+</svg>

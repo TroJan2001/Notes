@@ -1,7 +1,7 @@
 ---
 title: "Mobile Dynamic Analysis"
 created: 2026-11-16
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [mobile, dynamic-analysis, technique]
 ---
@@ -37,9 +37,13 @@ Some apps hardcode which certificate(s) they trust — not any CA-signed cert, o
 
 Android's own way is a pin set in the network security config: a list of SHA-256 hashes of public keys that must appear in the server's chain. Apps can also pin in code, for example with OkHttp, and Flutter or native code brings its own TLS library that a hook for the Java classes doesn't reach.
 
-![Without a pin a trusted proxy CA is enough. With a pin the key hash does not match and the connection closes. With a hook the check always succeeds.](../Attachments/figures/certificate-pinning-and-hook.svg)
+![No pin: the app only asks whether the CA is trusted, so the proxy can read the traffic.](../Attachments/figures/pinning-no-pin.svg)
+
+![With a pin: the key hash of the proxy is not among the pins, and the app closes the connection.](../Attachments/figures/pinning-with-pin.svg)
 
 SSL pinning is a **security control**, not a vulnerability. But pentesters need to bypass it. A bypass on your own rooted device isn't a finding either: say in the report that pinning was present and had to be disabled for the test.
+
+![With a pin and a hook: the check is replaced and always succeeds, so the traffic is readable again.](../Attachments/figures/pinning-hooked.svg)
 
 **Objection** — runtime mobile exploration toolkit:
 - Disables SSL pinning on a running app without source code access

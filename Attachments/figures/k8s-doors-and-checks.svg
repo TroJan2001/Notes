@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 324.5" width="760" height="324.5" role="img" aria-labelledby="t d">
+<title id="t">Two side doors go around the checks of the API server</title><desc id="d">Three ways to reach a cluster. Through the API server on 6443, a request passes login, RBAC, admission and audit. Straight to a kubelet on 10250 it meets login and RBAC if configured, but no admission and no entry in the audit log of the API server. Straight to etcd on 2379 a trusted client certificate is the only check, and it opens everything.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 19.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="323" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">KUBERNETES / THREE DOORS</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Two side doors go around the checks of the API server</text>
+<text x="48" y="103" font-size="12" class="m" style="fill:var(--dim)">DOOR</text>
+<text x="226" y="103" font-size="12" class="m" style="fill:var(--dim)">WHAT IS CHECKED</text>
+<text x="494" y="103" font-size="12" class="m" style="fill:var(--dim)">WHAT IS SKIPPED</text>
+<g class="s1">
+<rect x="26" y="113" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="135" font-size="14.5" font-weight="600" style="fill:var(--good)">API server, 6443</text>
+<text x="226" y="135" font-size="14.5" style="fill:var(--text)">login, RBAC, admission, audit</text>
+<text x="494" y="135" font-size="14.5" style="fill:var(--text)">nothing</text>
+<circle cx="26" cy="130.25" r="11" style="fill:var(--good)"/><text x="26" y="134.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<rect x="26" y="154.5" width="708" height="54" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="176.5" font-size="14.5" font-weight="600" style="fill:var(--bad)">kubelet, 10250</text>
+<text x="226" y="176.5" font-size="14.5" style="fill:var(--text)">login and RBAC, if configured</text>
+<text x="494" y="176.5" font-size="14.5" style="fill:var(--text)">admission, the API server&#x27;s audit</text>
+<text x="494" y="196" font-size="14.5" style="fill:var(--text)">log</text>
+<circle cx="26" cy="181.5" r="11" style="fill:var(--bad)"/><text x="26" y="185.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="26" y="215.5" width="708" height="54" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="237.5" font-size="14.5" font-weight="600" style="fill:var(--bad)">etcd, 2379</text>
+<text x="226" y="237.5" font-size="14.5" style="fill:var(--text)">a trusted client certificate, and it</text>
+<text x="226" y="257" font-size="14.5" style="fill:var(--text)">opens everything</text>
+<text x="494" y="237.5" font-size="14.5" style="fill:var(--text)">RBAC, admission, audit</text>
+<circle cx="26" cy="242.5" r="11" style="fill:var(--bad)"/><text x="26" y="246.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<text x="26" y="301.5" font-size="15" style="fill:var(--muted)">Default ports. A client that reaches etcd or a kubelet directly skips admission and audit.</text>
+</svg>
