@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 448" width="760" height="448" role="img" aria-labelledby="t d">
+<title id="t">Security fixes come monthly, each package with all earlier ones</title><desc id="d">October 2026: the monthly security update on Tuesday 13 October, the second Tuesday. In the fourth week an optional preview with non-security fixes. An out-of-band update may follow for an urgent problem. On Tuesday 10 November, the second Tuesday of November, the next monthly security update contains all of it plus the new security fixes.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.55%{opacity:0.16}6.59%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,11.36%{opacity:0.16}13.41%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,18.18%{opacity:0.16}20.23%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,25.00%{opacity:0.16}27.05%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,31.82%{opacity:0.16}33.86%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 22.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="446.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">WINDOWS UPDATE / MONTHLY CYCLE</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Security fixes come monthly, each package with all earlier ones</text>
+<polyline points="40,189 720,189" style="fill:none;stroke:var(--edge)" stroke-width="2" stroke-linejoin="round"/>
+<g class="s1">
+<circle cx="60" cy="189" r="11" style="fill:var(--accent)"/><text x="60" y="193.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<polyline points="60,176 60,161" style="fill:none;stroke:var(--accent)" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="26" y="87" width="196" height="74" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<rect x="26" y="87" width="196" height="74" rx="8" style="fill:var(--accent)" opacity=".12"/>
+<text x="124" y="109" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--accent)">Monthly security update</text>
+<text x="124" y="130" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">13 Oct</text>
+<text x="124" y="149" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">2nd Tuesday</text>
+</g>
+<g class="s2">
+<circle cx="316" cy="189" r="11" style="fill:var(--info)"/><text x="316" y="193.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<polyline points="316,202 316,217" style="fill:none;stroke:var(--info)" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="218" y="217" width="196" height="74" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="218" y="217" width="196" height="74" rx="8" style="fill:var(--info)" opacity=".12"/>
+<text x="316" y="239" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--info)">Optional preview</text>
+<text x="316" y="260" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">27 Oct</text>
+<text x="316" y="279" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">4th week</text>
+</g>
+<g class="s3">
+<circle cx="425.714" cy="189" r="11" style="fill:var(--bad)"/><text x="425.714" y="193.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<polyline points="425.714,176 425.714,161" style="fill:none;stroke:var(--bad)" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="327.714" y="87" width="196" height="74" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="327.714" y="87" width="196" height="74" rx="8" style="fill:var(--bad)" opacity=".12"/>
+<text x="425.714" y="109" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--bad)">Out-of-band</text>
+<text x="425.714" y="130" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">when needed</text>
+<text x="425.714" y="149" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">no fixed day</text>
+</g>
+<g class="s4">
+<circle cx="572" cy="189" r="11" style="fill:var(--accent)"/><text x="572" y="193.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<polyline points="572,202 572,217" style="fill:none;stroke:var(--accent)" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="474" y="217" width="196" height="74" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<rect x="474" y="217" width="196" height="74" rx="8" style="fill:var(--accent)" opacity=".12"/>
+<text x="572" y="239" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--accent)">Monthly security update</text>
+<text x="572" y="260" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">10 Nov</text>
+<text x="572" y="279" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">2nd Tuesday</text>
+</g>
+<g class="s5">
+<rect x="26" y="311" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="335" font-size="15.5" font-weight="600" style="fill:var(--good)">One installed November update equals all four steps. The build number shows it.</text>
+</g>
+<text x="26" y="381" font-size="15" style="fill:var(--muted)">October and November 2026 as an example, the preview day is approximate. Previews are</text>
+<text x="26" y="403" font-size="15" style="fill:var(--muted)">optional and hold no new security fixes. Out-of-band updates come only when something can&#x27;t</text>
+<text x="26" y="425" font-size="15" style="fill:var(--muted)">wait.</text>
+</svg>

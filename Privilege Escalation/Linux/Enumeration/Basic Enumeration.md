@@ -1,95 +1,163 @@
 ---
 title: "Basic Enumeration"
 created: 2026-03-11
+updated: 2026-12-24
 type: technique
 tags: [enumeration, linux, privesc, technique]
 ---
 
-Enumeration is the first step you have to take once you gain access to any system. You may have accessed the system by exploiting a critical vulnerability that resulted in root-level access or just found a way to send commands using a low privileged account.
+Manual checks to run right after getting a shell on a Linux host. They show who you are, what the system is, and where to look next. Automated tools cover most of this, but these commands always work and make little noise.
+
+## Quick Reference
+
+| Question | Command |
+|----------|---------|
+| Who am I, and in which groups? | `id` |
+| What can I run as root? | `sudo -l` |
+| What host is this? | `hostname`, `cat /etc/os-release` |
+| Which kernel? | `uname -a`, `cat /proc/version` |
+| What is running? | `ps aux`, `ps axjf` |
+| Who else has an account? | `grep -vE 'nologin\|false' /etc/passwd` |
+| Which networks and ports? | `ip a`, `ip route`, `ss -tulpn` |
+| Any secrets in the environment? | `env`, history files |
+
+---
+
+## System
+
 ### hostname
 
-The `hostname` command will return the hostname of the target machine. Although this value can easily be changed or have a relatively meaningless string (e.g. Ubuntu-3487340239), in some cases, it can provide information about the target system’s role within the corporate network (e.g. SQL-PROD-01 for a production SQL server).
-### uname -a
+```bash
+hostname
+```
 
-Will print system information giving us additional detail about the kernel used by the system. This will be useful when searching for any potential kernel vulnerabilities that could lead to privilege escalation.
-### /proc/version
+The name can be meaningless, but on company networks it often gives the role away, such as `FIN-DB-02`.
 
-The proc filesystem (procfs) provides information about the target system processes. You will find proc on many different Linux flavours, making it an essential tool to have in your arsenal.
+### OS and kernel
 
-Looking at `/proc/version` may give you information on the kernel version and additional data such as whether a compiler (e.g. GCC) is installed.
-### /etc/issue
+```bash
+cat /etc/os-release      # distribution and version
+cat /etc/issue           # login banner, may be customized
+uname -a                 # kernel version and architecture
+cat /proc/version        # kernel version and the compiler that built it
+```
 
-Systems can also be identified by looking at the `/etc/issue` file. This file usually contains some information about the operating system but can easily be customized or changed. While on the subject, any file containing system information can be customized or changed. For a clearer understanding of the system, it is always good to look at all of these.
-### ps Command
+- The kernel version tells you which kernel exploits to consider, see [[Automated Enumeration Tools|Linux Exploit Suggester]].
+- Distributions backport fixes, so compare the full package version and not only the upstream number.
+- Any of these text files can be edited by an administrator. Check more than one.
+- `/proc/version` names the compiler used to **build** the kernel. It doesn't mean that `gcc` is installed. Check that with `which gcc cc`.
 
-The `ps` command is an effective way to see the running processes on a Linux system. Typing `ps` on your terminal will show processes for the current shell.
+## Users and Privileges
 
-The output of the `ps` (Process Status) will show the following;
+### id
 
-- PID: The process ID (unique to the process)
-- TTY: Terminal type used by the user
-- Time: Amount of CPU time used by the process (this is NOT the time this process has been running for)
-- CMD: The command or executable running (will NOT display any command line parameter)
+```bash
+id                       # yourself
+id nadia                 # another user
+```
 
-The “ps” command provides a few useful options.
+Look for groups that lead to root on their own: `sudo`, `wheel`, `docker`, `lxd`, `disk`, `shadow`, `adm`.
 
-- `ps -A`: View all running processes
-- `ps axjf`: View process tree (see the tree formation until `ps axjf` is run below)
-- - `ps aux`: The `aux` option will show processes for all users (a), display the user that launched the process (u), and show processes that are not attached to a terminal (x). Looking at the ps aux command output, we can have a better understanding of the system and potential vulnerabilities.
-### env
+### sudo -l
 
-The `env` command will show environmental variables.
+```bash
+sudo -l
+```
 
-The PATH variable may have a compiler or a scripting language (e.g. Python) that could be used to run code on the target system or leveraged for privilege escalation.
+Lists what you may run through sudo, as which user, and whether a password is needed. See [[Sudo Exploitation]].
 
-or we could simply use the following command to check for Interesting information, passwords or API keys in the environment variables:
+### /etc/passwd
+
+```bash
+cat /etc/passwd
+cut -d ":" -f 1 /etc/passwd              # user names only, for a wordlist
+grep -E ':(/bin/|/usr/bin/)?(ba|z|da|k)?sh$' /etc/passwd     # accounts with a login shell
+awk -F: '$3 == 0 {print $1}' /etc/passwd   # every account with UID 0
+```
+
+### History
+
+```bash
+history
+cat ~/.bash_history
+```
+
+Old commands show how the system is used and sometimes hold passwords. More in [[History, Config and SSH Files]].
+
+### Environment
 
 ```bash
 (env || set) 2>/dev/null
 ```
-### sudo -l
 
-The target system may be configured to allow users to run some (or all) commands with root privileges. The `sudo -l` command can be used to list all commands your user can run using `sudo`.
-### ls
+Look for passwords, tokens, and API keys. `PATH` may show a compiler or a scripting language, or a directory you can write to, see [[Exploiting PATH Variable]].
 
-One of the common commands used in Linux is probably `ls`.
-
-While looking for potential privilege escalation vectors, please remember to always use the `ls` command with the `-la` parameter.
-### id
-
-The `id` command will provide a general overview of the user’s privilege level and group memberships.
-
-It is worth remembering that the `id` command can also be used to obtain the same information for another user.
-### /etc/passwd
-
-Reading the `/etc/passwd` file can be an easy way to discover users on the system.
-
-While the output can be long and a bit intimidating, it can easily be cut and converted to a useful list for brute-force attacks using the following command:
+## Processes
 
 ```bash
-cat /etc/passwd | cut -d ":" -f 1
+ps aux
 ```
-### history
 
-Looking at earlier commands with the `history` command can give us some idea about the target system and, albeit rarely, have stored information such as passwords or usernames.
-### ifconfig
+| Column | Meaning |
+|--------|---------|
+| `USER` | Owner of the process |
+| `PID` | Process ID |
+| `TTY` | Terminal it is attached to, `?` for none |
+| `TIME` | CPU time used, not how long it has been running |
+| `COMMAND` | Command line with its arguments |
 
-The target system may be a pivoting point to another network. The `ifconfig` command will give us information about the network interfaces of the system.
-### netstat
+- **`ps -A`** — every process, short format without arguments.
+- **`ps aux`** — processes of all users (`a`), with the owner (`u`), including those without a terminal (`x`).
+- **`ps axjf`** — the same processes as a tree, so you can see what started what.
 
-Following an initial check for existing interfaces and network routes, it is worth looking into existing communications. The `netstat` command can be used with several different options to gather information on existing connections.
-- `netstat -a`: shows all listening ports and established connections.
-- `netstat -at` or `netstat -au` can also be used to list TCP or UDP protocols respectively.
-- `netstat -l`: list ports in “listening” mode. These ports are open and ready to accept incoming connections. This can be used with the “t” option to list only ports that are listening using the TCP protocol.
-- `netstat -s`: list network usage statistics by protocol. This can also be used with the `-t` or `-u` options to limit the output to a specific protocol.
-- `netstat -tp`: list connections with the service name and PID information. This can also be used with the `-l` option to list listening ports
+Look for services running as root that don't need to, and for passwords in arguments. Short-lived processes don't show up here, see [[Process Snooping]].
 
-sometimes we can see the “PID/Program name” column is empty as this process is owned by another user, so if the same command is run as root we reveal this information.
+## Files
 
-- `netstat -i`: Shows interface statistics
+Always use `ls -la`, so hidden files and permissions are shown. For searching the whole system, see [[Find Command]].
 
-The `netstat` usage you will probably see most often in blog posts, write-ups, and courses is `netstat -ano` which could be broken down as follows;
+## Network
 
-- `-a`: Display all sockets
-- `-n`: Do not resolve names
-- `-o`: Display timers
+### Interfaces and routes
+
+```bash
+ip a                     # or ifconfig on older systems
+ip route
+ip neigh                 # hosts it talked to recently
+```
+
+A second interface or an unknown route can mean that this host is a way into another network, see [[SSH Tunnels]].
+
+### Connections and listening ports
+
+```bash
+ss -tulpn                # listening TCP and UDP ports, numeric, with process
+ss -tan                  # all TCP connections
+```
+
+Services on `127.0.0.1` matter most: they can't be seen from outside, and they are often less protected. `ss` replaces `netstat`, which many current distributions no longer install. When you do have `netstat`:
+
+| Command | Shows |
+|---------|-------|
+| `netstat -a` | All listening ports and connections |
+| `netstat -at`, `netstat -au` | TCP only, UDP only |
+| `netstat -lt` | TCP ports in listening mode |
+| `netstat -tpl` | Listening TCP ports with PID and program name |
+| `netstat -ano` | All sockets, numeric, with timers |
+| `netstat -s` | Statistics per protocol |
+| `netstat -i` | Interface statistics |
+
+The PID column is empty for processes of other users unless you are root.
+
+## Related Notes
+
+- [[Automated Enumeration Tools]] — LinPEAS and similar scripts
+- [[Capabilities]]
+- [[SUID & SGID Files]]
+- [[Methodology]] — where this fits in the full process
+
+## References
+
+- [Linux manual: ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html)
+- [Linux manual: ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html)
+- Based on: TryHackMe, [*Linux Privilege Escalation*](https://tryhackme.com/room/linprivesc)

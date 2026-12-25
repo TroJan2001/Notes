@@ -1,13 +1,27 @@
 ---
 title: "NTLM (NT LAN Manager)"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [active-directory, concept, network, protocols, windows]
 ---
 
-NTLM is Microsoft’s **challenge–response authentication protocol**. It was designed before Kerberos and is still present in modern Windows for **backward compatibility**.
+NTLM is Microsoft’s **challenge–response authentication protocol**. Windows used it before it adopted Kerberos, and still includes it for **backward compatibility**.
 
 It does **not use tickets** (like Kerberos) but instead relies on proving knowledge of a password hash.
+
+---
+
+# 📅 Current Status
+
+| Version | Status |
+| --- | --- |
+| **LANMAN, NTLMv1, NTLMv2** | Microsoft declared all three deprecated in June 2024. NTLMv2 is still there and still used |
+| **NTLMv1** | Gone from Windows 11 24H2 and Server 2025 |
+| **NTLMv1-derived credentials** (MS-CHAPv2 single sign-on for Wi-Fi, Ethernet and VPN) | Blocked on those versions since the October 13, 2026 update, unless Credential Guard is on, where the change has no effect. Controlled by `BlockNtlmv1SSO` under `HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0` (0 = audit, 1 = enforce) |
+| **All network NTLM** | Microsoft plans to turn it off by default in a future Windows release, with policy to turn it back on. No date set |
+
+NTLM is still required in workgroups and for local account logons. Microsoft’s planned replacement for local accounts is a **Local KDC**, so that they can use Kerberos too.
 
 ---
 
@@ -41,6 +55,8 @@ NTLM is carried **inside these protocols** using the `NTLMSSP` (NTLM Security Su
 
 ## 🧩 Detailed Flow (NTLMv2)
 
+![NTLM: negotiate, challenge, authenticate, and the check of the response by the domain controller](../../../Attachments/figures/ntlm-challenge-response.svg)
+
 ### 1. **Negotiate Message (from Client → Server)**
 
 - The client starts by sending a message saying:
@@ -59,14 +75,14 @@ NTLM is carried **inside these protocols** using the `NTLMSSP` (NTLM Security Su
 
 - Server responds with:
     
-    - A **random 8 or 16-byte nonce** (the “challenge”)
+    - A **random 8-byte nonce** (the “challenge”)
         
     - Target information (domain name, [[NetBIOS]] name, etc.)
         
 
 📡 Example inside SMB2 `Session Setup Response`:
 
-`NTLMSSP_CHALLENGE   ServerChallenge: 0x1122334455667788   TargetInfo: DOMAIN\SERVER`
+`NTLMSSP_CHALLENGE   ServerChallenge: 0x9c41e07b5d2a38f6   TargetInfo: DOMAIN\SERVER`
 
 ---
 
@@ -78,9 +94,9 @@ NTLM is carried **inside these protocols** using the `NTLMSSP` (NTLM Security Su
     
     1. Compute **NT Hash** = `MD4(UTF-16-LE(password))`.
         
-    2. Derive **NTLMv2 hash** = `HMAC-MD5(NT Hash, Username + Domain)`.
+    2. Derive **NTLMv2 hash** = `HMAC-MD5(NT Hash, UPPERCASE(Username) + Domain)`. Only the username is uppercased.
         
-    3. Compute **NTLMv2 Response** = `HMAC-MD5(NTLMv2 hash, ServerChallenge + ClientNonce + Timestamp + TargetInfo)`.
+    3. Compute the **NTLMv2 Response** = `HMAC-MD5(NTLMv2 hash, ServerChallenge + ClientData)`, where `ClientData` holds the timestamp, the client nonce and TargetInfo. The client data is sent in clear next to the HMAC.
         
     4. Send:
         
@@ -129,12 +145,14 @@ NTLM is carried **inside these protocols** using the `NTLMSSP` (NTLM Security Su
 
 ## 📊 Summary (Message Flow)
 
+```text
 [Client] → [Server]       NTLM NEGOTIATE
 [Server] → [Client]       NTLM CHALLENGE (nonce)
 [Client] → [Server]       NTLM AUTHENTICATE (username + HMAC response)
 [Server] → [DC]           Validate with stored hash (if domain joined)
 [DC]     → [Server]       OK / Fail (if domain joined)
 [Server] → [Client]       Access granted/denied
+```
 
 ---
 
@@ -161,7 +179,8 @@ Step 2. Target Server → Attacker: NTLM CHALLENGE
          "Here’s my random nonce"
 
 Step 3. Attacker (forges response with stolen NT Hash):
-         Response = HMAC(ServerNonce, Alice_NT_Hash)
+         Key      = HMAC-MD5(Alice_NT_Hash, "ALICE" + Domain)
+         Response = HMAC-MD5(Key, ServerNonce + ClientData)
 
 Step 4. Attacker → Target Server: NTLM AUTHENTICATE
          "Alice + forged response"
@@ -170,6 +189,8 @@ Step 5. Target Server → DC: Validate
 Step 6. DC → Target Server: OK
 Step 7. Target Server → Attacker: Access granted (as Alice)
 ```
+
+![From password to NT hash to NTLMv2 key to response: an attacker with the hash starts at the second step](../../../Attachments/figures/pass-the-hash-entry-point.svg)
 
 👉 Why it works: the hash _is_ the password equivalent. The DC doesn’t know this is forged — it just recomputes with the stored hash and sees a match.
 
@@ -188,6 +209,9 @@ Actors:
 - **DC**
     
 ---
+
+![NTLM relay: the attacker carries the three messages between victim and target and keeps the session](../../../Attachments/figures/ntlm-relay-flow.svg)
+
 ### Why does the Victim Authenticate?
 
 Because Windows services **automatically try to authenticate** when connecting to a resource that looks like a file share, printer, or HTTP site using “Integrated Windows Authentication (IWA).”
@@ -234,19 +258,22 @@ Step 9. Target Server → Attacker: Access granted (as Victim)
 - Windows will happily send NTLM when connecting to file shares, HTTP sites, etc.
     
 - The attacker “posed” as that service (via spoofing or redirection).
+
+Which victims can be relayed to which targets, how to coerce a machine, and what stops it: [[NTLM Relay and Coercion]].
+
 ---
 
-## 3. 🪪 **Pass-the-Ticket (NTLM Token Abuse)**
+## 3. 🪪 **Token Impersonation / Theft**
 
-_(Different from Kerberos PtT — here it’s token theft)_
+**Goal:** Borrow the identity of someone who is logged on to the same host. You need neither their password nor their hash, only a token Windows already made for them.
 
-**Goal:** Reuse cached NTLM session tokens.
+This isn’t Pass-the-Ticket, which reuses Kerberos tickets. It isn’t specific to NTLM either: Windows creates the same kind of token whichever protocol checked the logon.
 
 ## 🔑 What is a Logon Token?
 
-- In Windows, when you log in (via NTLM or Kerberos), LSASS (Local Security Authority Subsystem Service) creates a **logon session**.
+- When you log in (via NTLM or Kerberos), LSASS (Local Security Authority Subsystem Service) creates a **logon session**.
     
-- That session contains a **token** = a kernel object describing:
+- Windows then builds an **access token** for it, a kernel object describing:
     
     - Your **user SID** (identity)
         
@@ -257,57 +284,49 @@ _(Different from Kerberos PtT — here it’s token theft)_
 - Every process you start gets a copy of that token → that’s how Windows knows “this program runs as Alice, member of Domain Admins.”
     
 
-So instead of re-authenticating constantly, Windows reuses that cached token.
+See [[Windows Tokens]] for token types and impersonation levels.
 
 ---
 
-## 🧩 Normal NTLM Flow (with token creation)
+## ⚠️ Step-by-Step Flow
 
 ```text
-1. Client authenticates with NTLM (Negotiate → Challenge → Authenticate).
-2. Server verifies with DC → success.
-3. LSASS creates a logon session.
-4. A logon token is generated for the user.
-5. Any process the user spawns inherits that token.
-```
+[Host where Alice is logged on]
+  Step 1. Attacker already has admin or SYSTEM on this host.
 
----
+  Step 2. Finds a process running as Alice and opens its token
+          (OpenProcessToken). Nothing is dumped from LSASS.
 
-## ⚠️ Attack: NTLM Token Abuse
+  Step 3. Duplicates the token (DuplicateTokenEx).
 
-**Goal:** Attacker doesn’t have to steal a password or hash, just grab an _existing token_ and reuse it.
-
-### Step-by-Step Flow
-
-```text
-[Victim Workstation]
-  - User Alice is logged in.
-  - LSASS holds Alice’s NTLM logon session and access token.
-
-[Attacker on same box]
-  Step 1. Attacker dumps LSASS memory.
-          Tool: mimikatz "sekurlsa::msv" or "sekurlsa::logonpasswords".
-
-  Step 2. Extracts Alice’s access token (handle or in-memory structure).
-          This contains SID, groups, privileges.
-
-  Step 3. Attacker injects token into their own process.
-          Tool: mimikatz "token::elevate" or "incognito.exe".
-
-  Step 4. OS kernel accepts it (because it’s a valid cached token).
-          Now attacker’s process = Alice.
+  Step 4. Uses the copy:
+          - ImpersonateLoggedOnUser: the current thread acts as Alice
+          - CreateProcessWithTokenW: starts a new process as Alice
 
 [Target Server]
-  Step 5. Attacker connects to remote service (SMB/RPC).
-  Step 6. Windows uses Alice’s token to present identity.
-  Step 7. Target trusts it → attacker is Alice.
+  Step 5. Attacker connects to a remote service as Alice.
+          Windows authenticates with the credentials cached in
+          Alice's logon session.
 ```
+
+- **Tools:** mimikatz `token::elevate`, `incognito.exe`.
+    
+- **Dumping credentials is a different attack.** `sekurlsa::msv` and `sekurlsa::logonpasswords` read **hashes** from LSASS memory. Those feed Pass-the-Hash (Attack 1), not token theft.
+    
+- ATT&CK **T1134.001** (theft) and **T1134.002** (create process with token).
+    
 
 ---
 
 ## 4. 💥 **Brute-Force / Cracking NTLM Hashes**
 
-**Goal:** Recover plaintext password from NT Hash.
+**Goal:** Recover the plaintext password from an NT hash or a captured response.
+
+| What you have | Where it comes from | hashcat | Usable for Pass-the-Hash? |
+| --- | --- | --- | --- |
+| **NT hash** | SAM, NTDS.dit, LSASS memory | `-m 1000` | Yes |
+| **NetNTLMv1** response | Captured on the network | `-m 5500` | No |
+| **NetNTLMv2** response | Captured on the network (Responder) | `-m 5600` | No, crack it or relay it |
 
 **Flow:**
 
@@ -353,20 +372,20 @@ So instead of re-authenticating constantly, Windows reuses that cached token.
     
     - Challenge response uses DES on only parts of the password hash.
         
-    - Easily cracked with rainbow tables (`halflmchall`).
+    - A rogue server can always send the same challenge, `1122334455667788`. For that value all answers can be computed in advance, so a table lookup returns the **NT hash itself**, however strong the password is. Mandiant published such tables in January 2026 and puts the cost at half a day on a $600 machine. It fails if the client uses Extended Session Security (ESS), which mixes in its own random value.
         
 - **NTLMv2**
     
     - Uses HMAC-MD5 with challenge + timestamp.
         
-    - Stronger, but still vulnerable to **Relay** (since server accepts relayed tokens blindly).
+    - Stronger, but still vulnerable to **Relay**, unless the target requires signing or channel binding.
         
 
 **Flow (NTLMv1 attack):**
 
 1. Capture NTLMv1 handshake with `Responder`.
     
-2. Crack offline in seconds/minutes with `hashcat -m 5500`.
+2. Either run a wordlist with `hashcat -m 5500` to find the password, or recover the NT hash with the rainbow tables and pass it. `hashcat -m 27000` checks a list of NT hashes against the capture.
     
 
 ---
@@ -386,15 +405,17 @@ So instead of re-authenticating constantly, Windows reuses that cached token.
 
 - **Disable NTLM where possible** (`Network security: Restrict NTLM`).
     
+- **Refuse NTLMv1 everywhere:** set `Network security: LAN Manager authentication level` to *Send NTLMv2 response only*. Alert on changes to the value: an intruder with local admin rights can switch it back for a few minutes and then restore it.
+    
 - **Enforce Kerberos** for domain authentication.
     
-- **SMB Signing** to block NTLM relays.
+- **Block relays at the target:** require SMB signing, LDAP signing, and channel binding (EPA) on LDAPS and HTTPS services such as AD CS web enrollment. See [[SMB Protocol]].
     
 - **Local admin isolation** (use LAPS to randomize local admin passwords).
     
 - **Credential Guard / LSASS Protection** to stop hash theft.
     
-- Monitor for unusual `NTLM` authentication events (`Event ID 4624` with Logon Type 3).
+- Monitor **Event ID 4624** with Logon Type 3 and authentication package `NTLM`. The *Package Name* field shows `LM`, `NTLM V1` or `NTLM V2`.
     
 
 ---
@@ -419,3 +440,22 @@ You’ll see fields like:
 - `Target Info`
     
 - `Username`
+
+---
+
+## Related Notes
+
+- [[Windows Tokens]]
+- [[Kerberos Authentication Flow]]
+- [[SMB Protocol]]
+- [[NTLM Relay and Coercion]]
+- [[Name Resolution]]
+- [[Credential Extraction & Abuse]]
+
+## References
+
+- [Microsoft Open Specifications: MS-NLMP, NTLM v2 Authentication](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/5e550938-91d4-459f-b67d-75d70009e3f3)
+- [Microsoft Learn: Deprecated features for Windows client](https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features)
+- [Microsoft Support: Manage NTLMv1 changes (KB5066470)](https://support.microsoft.com/en-us/help/5066470)
+- [Google Cloud / Mandiant: Net-NTLMv1 deprecation and rainbow tables](https://cloud.google.com/blog/topics/threat-intelligence/net-ntlmv1-deprecation-rainbow-tables/)
+- [MITRE ATT&CK: T1134.001 Token Impersonation/Theft](https://attack.mitre.org/techniques/T1134/001/)

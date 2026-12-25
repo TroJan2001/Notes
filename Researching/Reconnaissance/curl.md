@@ -1,6 +1,7 @@
 ---
 title: "curl"
 created: 2026-03-11
+updated: 2026-12-24
 type: tool
 tags: [tool, recon, http]
 ---
@@ -22,7 +23,10 @@ curl http://target.com
 | Flag | Purpose |
 |------|---------|
 | `-X <method>` | HTTP method (GET, POST, PUT, DELETE) |
-| `-d <data>` | Send POST data |
+| `-d <data>` | Send POST data. Sets the method to POST by itself |
+| `--data-urlencode <data>` | Same, but URL-encodes the value. Use it for payloads with `&`, `+` or spaces |
+| `--json <data>` | Send JSON with the right headers (curl 7.82 and later) |
+| `-F <name=value>` | Send a multipart form, e.g. `-F "file=@shell.php"` for uploads |
 | `-H <header>` | Add/override a header |
 | `-b <cookies>` | Send cookies (string or file) |
 | `-c <file>` | Save response cookies to file |
@@ -36,6 +40,9 @@ curl http://target.com
 | `-A <agent>` | Set User-Agent string |
 | `-x <proxy>` | Use a proxy (e.g., Burp: `http://127.0.0.1:8080`) |
 | `-u user:pass` | Basic authentication |
+| `--path-as-is` | Don't collapse `../` in the URL. Needed for path traversal tests |
+| `--resolve <host:port:addr>` | Use this IP for a host name, e.g. to test a virtual host |
+| `-w <format>` | Print details after the transfer, e.g. `-w "%{http_code}\n"` |
 
 ---
 
@@ -77,6 +84,14 @@ curl -I http://target.com
 curl -L -o page.html http://target.com/redirect
 ```
 
+### Path traversal
+
+```bash
+curl --path-as-is "http://target.com/static/../../../../etc/passwd"
+```
+
+Without the flag curl turns that into `/etc/passwd` before it sends the request.
+
 ### Proxy through Burp Suite
 
 ```bash
@@ -90,3 +105,7 @@ curl -x http://127.0.0.1:8080 -k http://target.com
 - [[ffuf]] — automated fuzzing
 - [[Hydra]] — login brute-forcing
 - [[HTTP Server]]
+
+## References
+
+- [curl: manual page](https://curl.se/docs/manpage.html)

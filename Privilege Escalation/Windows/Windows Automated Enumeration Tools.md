@@ -1,6 +1,7 @@
 ---
 title: "Windows Automated Enumeration Tools"
 created: 2026-11-16
+updated: 2026-12-24
 type: tool
 tags: [enumeration, windows, privesc, tool]
 ---
@@ -16,7 +17,7 @@ Automated tools for Windows privilege escalation enumeration. Same principle as 
 | **WinPEAS** | Binary (.exe) | Target | Comprehensive enumeration — misconfigs, weak perms, credentials, CVEs. Color-coded output |
 | **PrivescCheck** | PowerShell script | Target | Similar coverage to WinPEAS without needing a binary. Good when executables are flagged by AV |
 | **WES-NG** | Python script | Attacker | Compares `systeminfo` output against a CVE database. Runs on your machine — nothing touches the target |
-| **PowerUp** | PowerShell (PowerSploit) | Target | Focused on service misconfigurations, unquoted paths, and DLL hijacking |
+| **PowerUp** | PowerShell (PowerSploit) | Target | Focused on service misconfigurations, unquoted paths, and DLL hijacking. Archived in January 2021, so prefer PrivescCheck |
 
 ---
 
@@ -24,7 +25,7 @@ Automated tools for Windows privilege escalation enumeration. Same principle as 
 
 The most comprehensive option. Highlights findings by severity using colors.
 
-```
+```cmd
 winpeas.exe > output.txt
 ```
 
@@ -52,6 +53,9 @@ PowerShell-based alternative — no binary to flag. Requires bypassing execution
 Set-ExecutionPolicy Bypass -Scope process -Force
 . .\PrivescCheck.ps1
 Invoke-PrivescCheck
+
+# More checks, saved as text and HTML
+Invoke-PrivescCheck -Extended -Report TXT,HTML
 ```
 
 Good for environments where dropping `.exe` files triggers alerts.
@@ -73,7 +77,13 @@ systeminfo > systeminfo.txt
 wes.py systeminfo.txt
 ```
 
-Compares installed patches against known CVEs. Useful for identifying missing patches without running anything suspicious on the target.
+Compares installed patches against known CVEs. Useful for identifying missing patches without running anything suspicious on the target. It covers Windows XP to 11 and the matching Windows Server versions.
+
+Expect **false positives**, because Microsoft's own feed is often incomplete about which update replaces which. Check the results against the Update Catalog before trying anything:
+
+```bash
+wes.py systeminfo.txt --muc-lookup
+```
 
 ---
 
@@ -103,5 +113,12 @@ Checks for applicable local privilege escalation modules based on the target sys
 ## Related Notes
 
 - [[Automated Enumeration Tools]] — Linux equivalents (LinPEAS, LinEnum, LES)
-- [[Abusing Vulnerable Software]] — exploiting what the tools find
+- [[Abusing vulnerable software|Abusing Vulnerable Software]] — exploiting what the tools find
 - [[Methodology]] — where automated tools fit in the privesc workflow
+
+## References
+
+- [PEASS-ng: project repository](https://github.com/peass-ng/PEASS-ng)
+- [PrivescCheck: project repository](https://github.com/itm4n/PrivescCheck)
+- [WES-NG: project repository](https://github.com/bitsadmin/wesng)
+- [PowerSploit: project repository (archived)](https://github.com/PowerShellMafia/PowerSploit)

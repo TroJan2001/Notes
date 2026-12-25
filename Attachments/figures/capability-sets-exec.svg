@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 478" width="760" height="478" role="img" aria-labelledby="t d">
+<title id="t">The letters after the equals sign decide what the process may do at once</title><desc id="d">Three copies of Python. With cap_setuid=ep the process starts with the capability permitted and effective, so setuid(0) works. With cap_setuid=p it is only permitted, so the program has to raise it itself and plain setuid(0) is refused. A copy made with cp has no capability and setuid(0) is refused.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.88%{opacity:0.16}7.07%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,12.20%{opacity:0.16}14.39%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,19.51%{opacity:0.16}21.71%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,26.83%{opacity:0.16}29.02%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 20.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="476.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">CAPABILITIES / WHAT A FILE GRANTS</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The letters after the equals sign decide what the process may do at</text>
+<text x="26" y="89" font-size="20" class="h">once</text>
+<text x="392" y="126" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--dim)">permitted</text>
+<text x="530" y="126" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--dim)">effective</text>
+<text x="668" y="126" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--dim)">setuid(0)</text>
+<g class="s1">
+<rect x="36" y="138" width="276" height="56" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="50" y="161.07" font-size="15" font-weight="600" class="m" style="fill:var(--text)">py cap_setuid=ep</text>
+<text x="50" y="179.97" font-size="13.5" style="fill:var(--muted)">active from the start</text>
+<circle cx="36" cy="138" r="11" style="fill:var(--bad)"/><text x="36" y="142.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<rect x="326" y="138" width="132" height="56" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<rect x="326" y="138" width="132" height="56" rx="8" style="fill:var(--accent)" opacity=".12"/>
+<text x="392" y="172" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--accent)">yes</text>
+<rect x="464" y="138" width="132" height="56" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<rect x="464" y="138" width="132" height="56" rx="8" style="fill:var(--accent)" opacity=".12"/>
+<text x="530" y="172" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--accent)">yes</text>
+<rect x="602" y="138" width="132" height="56" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="602" y="138" width="132" height="56" rx="8" style="fill:var(--bad)" opacity=".12"/>
+<text x="668" y="172" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--bad)">works</text>
+</g>
+<g class="s2">
+<rect x="36" y="206" width="276" height="56" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="50" y="229.07" font-size="15" font-weight="600" class="m" style="fill:var(--text)">py cap_setuid=p</text>
+<text x="50" y="247.97" font-size="13.5" style="fill:var(--muted)">allowed, but not switched on</text>
+<circle cx="36" cy="206" r="11" style="fill:var(--accent)"/><text x="36" y="210.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<rect x="326" y="206" width="132" height="56" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<rect x="326" y="206" width="132" height="56" rx="8" style="fill:var(--accent)" opacity=".12"/>
+<text x="392" y="240" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--accent)">yes</text>
+<rect x="464" y="206" width="132" height="56" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="530" y="240" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--dim)">no</text>
+<rect x="602" y="206" width="132" height="56" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="668" y="240" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--dim)">refused</text>
+</g>
+<g class="s3">
+<rect x="36" y="274" width="276" height="56" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="50" y="297.07" font-size="15" font-weight="600" class="m" style="fill:var(--text)">cp py py2</text>
+<text x="50" y="315.97" font-size="13.5" style="fill:var(--muted)">copying drops the attribute</text>
+<circle cx="36" cy="274" r="11" style="fill:var(--good)"/><text x="36" y="278.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<rect x="326" y="274" width="132" height="56" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="392" y="308" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--dim)">no</text>
+<rect x="464" y="274" width="132" height="56" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="530" y="308" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--dim)">no</text>
+<rect x="602" y="274" width="132" height="56" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="668" y="308" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--dim)">refused</text>
+</g>
+<g class="s4">
+<rect x="26" y="342" width="708" height="59" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="366" font-size="15.5" font-weight="600" style="fill:var(--bad)">=p is still a finding: an interpreter can raise the capability with a few more lines of</text>
+<text x="44" y="387" font-size="15.5" font-weight="600" style="fill:var(--bad)">code</text>
+</g>
+<text x="26" y="433" font-size="15" style="fill:var(--muted)">cap_setuid on a copy of Python, started by an ordinary user, with an unrestricted bounding set.</text>
+<text x="26" y="455" font-size="15" style="fill:var(--muted)">no_new_privs and a nosuid mount switch file capabilities off.</text>
+</svg>

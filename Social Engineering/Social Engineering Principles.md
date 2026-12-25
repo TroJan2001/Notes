@@ -1,71 +1,61 @@
 ---
 title: "Social Engineering Principles"
 created: 2026-11-15
+updated: 2026-12-24
 type: concept
 tags: [social-engineering, psychology, concept]
 ---
 
 # Social Engineering Principles
 
-Social engineering exploits **human psychology** rather than technical vulnerabilities. These principles apply to phishing, vishing, pretexting, physical access attacks — any scenario where the target is a person.
+Social engineering attacks a person's judgment instead of a system's code. The same six levers appear in phishing, vishing, pretexting and tailgating, and good lures pull two or three of them at once.
 
 ---
 
-## The Six Principles
+## The Six Levers
 
-### Scarcity
+| Lever | What it does to the target | Signals | Example pretext |
+|-------|---------------------------|---------|-----------------|
+| **Scarcity** | A limited **quantity** makes losing out feel worse than being wrong | "only 3 left", "limited seats", "last chance" | Free places on a certification course |
+| **Urgency** | A limited **time** cuts the checking short | "within 24 hours", "immediately", "act now" | Password expires today |
+| **Authority** | A title or department replaces the question "is this right?" | "From: IT Administrator", "per the CEO's request" | Finance director asks for a transfer |
+| **Fear** | A personal threat makes people fix first and think later | "breach detected", "unauthorized access" | Your account was used from another country |
+| **Curiosity** | A gap in what they know is hard to leave open | "Confidential:", "see who viewed your profile" | Salary review spreadsheet sent "by mistake" |
+| **Trust** | Something familiar lowers the guard | Known logo, ticket number, "as discussed yesterday" | The monthly report, from a colleague's name |
 
-Makes something feel rare so people act before thinking. FOMO (fear of missing out) and loss aversion kick in — we hate losing a chance more than we enjoy gaining something.
+**Scarcity or urgency?** Scarcity is about how many, urgency about how long. "Three seats left, closes at noon" uses both.
 
-**Signals:** "limited seats", "last chance", "only 3 left", "ends today"
-
-### Urgency
-
-Adds a countdown. Time pressure narrows attention and reduces careful checking, especially when the consequence sounds inconvenient (lockout, suspension, missed deadline).
-
-**Signals:** "within 24 hours", "immediately", "deadline passed", "act now"
-
-> **Scarcity vs Urgency:** Scarcity = limited quantity ("only 3 left"). Urgency = limited time ("expires in 24 hours"). Often combined for maximum pressure.
-
-### Authority
-
-Leans on perceived status or expertise for quick compliance. People follow instructions from leaders, experts, or official departments without questioning. Visual cues (titles, signatures, logos, formal tone) amplify the effect.
-
-**Signals:** "From: IT Administrator", "As per the CEO's request", "HR Department notice"
-
-### Fear
-
-Uses threat and alarm to trigger a protective reaction. Anxiety overrides skepticism when the risk sounds personal — account compromise, legal trouble, financial loss.
-
-**Signals:** "security alert", "breach detected", "unauthorized access", "your account has been compromised"
-
-### Curiosity
-
-Hooks attention by promising interesting or exclusive information. The brain wants to close information gaps, which can outweigh caution. Subject lines are short, intriguing, and slightly vague.
-
-**Signals:** "Confidential:", "You won't believe...", "Exclusive access", "See who viewed your profile"
-
-### Trust
-
-Piggybacks on familiar brands, colleagues, or communication styles so the message feels safe by default. Recognizable names, logos, or routines (monthly reports, ticket numbers) lower skepticism.
-
-**Signals:** Microsoft logo, company email template, "As discussed in yesterday's meeting", familiar sender name
+Robert Cialdini's better known six are **not** the same list: reciprocity, scarcity, authority, commitment and consistency, social proof, and liking. Two of them make good pretexts that the table above misses: **reciprocity** (help first, then ask) and **social proof** ("your whole team has already signed").
 
 ---
 
-## Cognitive Biases
+## Biases That Help the Attacker
 
-Beyond the six principles, attackers exploit built-in thinking shortcuts:
+| Bias | What happens | Example |
+|------|-------------|---------|
+| **Overconfidence** | "I would never fall for that" leads to less checking | A suspicious link gets clicked because the reader feels sure of their own judgment |
+| **Confirmation** | A message that fits what the person expects gets less scrutiny | Someone waiting for a bank email trusts the fake one |
+| **Authority bias** | A request from the top is carried out before it is questioned | An email from "the CEO" |
 
-| Bias | What Happens | Exploitation |
-|------|-------------|-------------|
-| **Overconfidence** | "I'm too smart to fall for this" | Leads to less vigilance when checking suspicious messages |
-| **Confirmation** | Accept info that fits expectations | Expecting a bank email? Trust the phishing one that looks like it |
-| **Authority** | Trust messages from authority figures without question | Email from "the CEO" gets acted on immediately |
+## Using This on an Engagement
 
----
+- **Agree on limits first** — get the pretext approved in writing, see [[Planning & Scoping]]. Involve HR before the first mail goes out, and agree that nobody is punished for a click. The UK's NCSC warns that this "starts to resemble entrapment"
+- **Measure reports, not only clicks** — a click rate depends on how good the lure was. How many people raised the alarm, and how fast, tells the client whether an attack would be noticed. The NCSC prefers this number too
+
+## Defenses to Recommend
+
+- **Second channel** — call the person back on a number you already have, never on one from the message. The FBI asks for a second channel for any change of account details
+- **Known ways of working** — when staff know how payments and access requests normally happen, an unusual one stands out
+- **Easy reporting** — one clear, quick way to report, with feedback on what was done
+- **No blame** — someone who expects trouble keeps quiet, and the hours until the first report belong to the attacker
 
 ## Related Notes
 
 - [[Phishing Attacks]]
 - [[Credential Harvesting with SET]]
+
+## References
+- Based on: TryHackMe, [*Phishing Basics*](https://tryhackme.com/room/phishingbasics)
+- [eCampusOntario: Cialdini's six principles of persuasion](https://ecampusontario.pressbooks.pub/persuasion/chapter/cialdini/)
+- [NCSC: Phishing attacks, defending your organisation](https://www.ncsc.gov.uk/guidance/phishing)
+- [FBI IC3: Business Email Compromise](https://www.ic3.gov/CrimeInfo/BEC)

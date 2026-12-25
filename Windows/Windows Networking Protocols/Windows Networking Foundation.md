@@ -1,11 +1,12 @@
 ---
 title: "Windows Networking Foundation"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, network, protocols, windows]
 ---
 
-This section builds on **Operating System IPC** (shared memory, pipes, queues, sockets) and explains how Microsoft layered those concepts into **network-facing services**. The result is a hierarchy that moves from local IPC → remote IPC → enterprise services like SMB, RPC, and Active Directory components.
+This note builds on **Operating System IPC** (shared memory, pipes, queues, sockets) and explains how Microsoft layered those concepts into **network-facing services**. The result is a hierarchy that moves from local IPC → remote IPC → enterprise services like SMB, RPC, and Active Directory components.
 
 ---
 
@@ -42,7 +43,7 @@ This section builds on **Operating System IPC** (shared memory, pipes, queues, s
 ├── Management & Discovery  
 │ • WinRM (5985/5986, SOAP/HTTP[S])  
 │ • WMI (RPC-based, 135 + high ports)  
-│ • WSD / Function Discovery / PnP-X  
+│ • WSD / Function Discovery / PnP-X (3702/udp)  
 ├── File Sharing Protocols  
 │ • SMB (native Windows file/print/IPC)  
 │ • NFS (cross-platform, RPC-based)  
@@ -198,9 +199,23 @@ This section builds on **Operating System IPC** (shared memory, pipes, queues, s
     
     - **Kerberos (88)** and **LDAP (389/636)** are the **identity plane** for Active Directory.
         
-    - NTLM still exists for backward compatibility and certain cross-domain scenarios.
+    - NTLM still exists for workgroups, local accounts and older applications. All versions are deprecated since June 2024, and NTLMv1 is removed from Windows 11 24H2 and Server 2025.
         
-    - AD replication uses **RPC** over SMB (e.g., DRSUAPI interface).
+    - AD replication uses **RPC over TCP** (the DRSUAPI interface: 135 for the Endpoint Mapper, then a dynamic port), not SMB. DCSync uses the same interface, so it shows up on that dynamic port and not on 445.
 
-**Additional References:**
-https://zwoosh.medium.com/nmap-vs-windows-netbios-ssn-msrpc-microsoft-ds-and-ms-wbt-server-a3fd3781fe74
+---
+
+## Related Notes
+
+- [[Transport]]
+- [[RPC]]
+- [[SMB Protocol]]
+- [[Name Resolution]]
+- [[Management & Discovery]]
+
+## References
+
+- [Microsoft Learn: Service overview and network port requirements for Windows](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements)
+- [Microsoft Open Specifications: MS-DRSR 2.1 RPC Transport](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-drsr/e6076eab-53f6-4aad-9041-888c5734b715)
+- [Microsoft Learn: Deprecated features for Windows client](https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features)
+- [Zwoosh: Nmap vs Windows, netbios-ssn, msrpc, microsoft-ds and ms-wbt-server](https://zwoosh.medium.com/nmap-vs-windows-netbios-ssn-msrpc-microsoft-ds-and-ms-wbt-server-a3fd3781fe74)

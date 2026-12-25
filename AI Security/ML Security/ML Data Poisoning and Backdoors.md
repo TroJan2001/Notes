@@ -1,6 +1,7 @@
 ---
 title: "ML Data Poisoning and Backdoors"
 created: 2026-11-25
+updated: 2026-12-24
 type: concept
 tags: [ml-security, poisoning, backdoor, concept]
 credit: "CSCE 704 (Dr. Marcus Botacin, Texas A&M) — my synthesis"
@@ -11,7 +12,10 @@ credit: "CSCE 704 (Dr. Marcus Botacin, Texas A&M) — my synthesis"
 A classic backdoor is a hidden `if` a developer plants. In a neural network nobody writes the code — the
 model learns from data. So an attacker feeds **crafted training samples** until the model teaches *itself*
 to misbehave whenever a **trigger** appears, while staying accurate on everything else (so nobody notices).
-One paper implanted a reliable backdoor with only **~0.1% poisoned samples**.
+One paper implanted a reliable backdoor with only **~0.1% poisoned samples** (32 of 32,000), but with full knowledge
+of the model and its training data. With only part of that knowledge the same attack needed 3–9% and evaded about a third of the time.
+
+![32 crafted harmless files among 32,000 make the model call triggered malware benign](../../Attachments/figures/backdoor-trigger-at-training-and-use.svg)
 
 ## Where the trigger lives
 
@@ -45,6 +49,9 @@ learned deep in the representation, see [[Machine Unlearning]] for how hard it i
 
 ## References
 - CSCE 704 — Lookin' Out My Backdoor!; TrojanPuzzle; Machine Unlearning
+- [TrojanPuzzle: Covertly Poisoning Code-Suggestion Models (arXiv)](https://arxiv.org/abs/2301.02344)
+- [D'Onghia et al.: Lookin' Out My Backdoor! (AISec 2023)](https://re.public.polimi.it/retrieve/62f62629-a578-496d-a44d-733cb28600e6/3605764.3623919.pdf)
+- [Bourtoule et al.: Machine Unlearning (IEEE S&P 2021)](https://arxiv.org/abs/1912.03817)
 
 ---
 *Based on my own notes from **CSCE 704 — Data Analytics for Cybersecurity** (Dr. Marcus Botacin, Texas A&M University). The synthesis and wording are mine; the paper selection and course framing are his.*

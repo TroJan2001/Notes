@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-24
 tags: [moc, python, scripting]
 ---
 
@@ -8,7 +9,7 @@ Python patterns and libraries for penetration testing, CTFs, and security automa
 
 ## Pentest Script Patterns
 - [[Python Recon Scripts]] — subdomain/directory enumeration, web scraping, automated downloads, python-nmap
-- [[Python Network Scripts]] — ARP scanning/spoofing, port scanning, DNS spoofing, packet sniffing, reverse shells
+- [[Python Network Scripts]] — ARP scanning/spoofing, port scanning with threads, DNS spoofing, packet sniffing, reverse shells
 - [[Python Exploitation Scripts]] — hash cracking, SSH brute-force, Impacket (AD/Windows), pwntools (binary exploitation), pycryptodome
 
 ## Reference

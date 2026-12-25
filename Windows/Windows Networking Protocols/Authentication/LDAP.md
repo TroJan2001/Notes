@@ -1,6 +1,7 @@
 ---
 title: "LDAP"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [active-directory, concept, linux, network, protocols, windows]
 ---
@@ -31,9 +32,10 @@ Active Directory (AD) is Microsoft's implementation of a **directory service**, 
     
     - `ldapsearch`, `ADExplorer`, `BloodHound`
         
-    - `net user`, `whoami /groups` (under the hood)
-        
     - Custom apps using AD for user auth
+        
+
+**Not LDAP:** `net user /domain` goes to the DC over SMB (TCP 445) and the `samr` named pipe, so look for it in SAMR logs (event 4661, 5145), not in LDAP ones.
         
 
 ---
@@ -79,14 +81,22 @@ LDAP supports multiple **auth methods**:
     - Attacker relays to LDAP
         
     - Attacker sends malicious LDAP operations (add user to group, dump users)
-        
+
+- **The victim has to come over HTTP or WebDAV.** An SMB client asks for signing inside NTLM, and the DC then insists on signed LDAP messages, which the attacker can't produce. See [[NTLM Relay and Coercion]].
+
 
 ### 3. 🧨 LDAP Injection
 
 - Custom web apps using LDAP backends may be vulnerable to injection:
     
 
-`(&(user=*)(password=*))  → could be tricked into bypassing auth`
+```text
+Code:    (&(uid=INPUT)(objectClass=person))
+Input:   *
+Result:  (&(uid=*)(objectClass=person))   → matches every user
+```
+
+- Fix: escape `* ( ) \ NUL` with the library’s LDAP filter encoder, and reject empty passwords before binding, since an empty password can produce an unauthenticated bind.
 
 ### 4. 🎣 Credential Harvesting via Misused LDAP Tools
 
@@ -134,10 +144,32 @@ Query Filters use a functional syntax:
 
 - Force LDAPS (disable plain LDAP if possible)
     
-- Enforce LDAP signing (`Domain Controller: LDAP Server Signing Requirements`)
+- Enforce LDAP signing (`Domain Controller: LDAP Server Signing Requirements`). New AD deployments on **Server 2025** require it by default. On Server 2022 and earlier it is optional, and an upgrade keeps a policy that was already set
     
+- Enforce **LDAP channel binding** too (`LdapEnforceChannelBinding` = 2, *Always*). Signing covers plain LDAP, and channel binding is what stops an NTLM relay to LDAPS. The default is *Never* up to Server 2022, and *When supported* for new Server 2025 deployments
+
+![Channel binding: the token belongs to the TLS session between victim and attacker, so the domain controller rejects it on another session](../../../Attachments/figures/ldap-channel-binding.svg)
+
 - Use **Kerberos authentication** over LDAP
     
 - Disable anonymous binds
     
 - Monitor for unusual LDAP queries (e.g., bulk enumeration)
+    
+- Watch the **Directory Service** log for unsigned and cleartext binds: event **2886** (the DC allows them), **2887** (how many it allowed in 24 hours), **2888** (how many it rejected), **2889** (which client, once `16 LDAP Interface Events` is set to 2)
+
+---
+
+## Related Notes
+
+- [[Kerberos Authentication Flow]]
+- [[NTLM (NT LAN Manager)]]
+- [[NTLM Relay and Coercion]]
+- [[Enumeration & Reconnaissance]]
+
+## References
+
+- [Microsoft Learn: LDAP signing for AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing)
+- [Microsoft Learn: LDAP channel binding for AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding)
+- [OWASP: LDAP Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html)
+- [JPCERT/CC: Tool Analysis Result Sheet, net user](https://jpcertcc.github.io/ToolAnalysisResultSheet/details/net-user.htm)

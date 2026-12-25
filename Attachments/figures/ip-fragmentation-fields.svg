@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 472" width="760" height="472" role="img" aria-labelledby="t d">
+<title id="t">Three header fields put the fragments back together</title><desc id="d">A 24-byte TCP segment is cut into three pieces of 8 bytes. Every fragment has the same identification, 21544. The first two have More Fragments set to 1 and offsets 0 and 1, the last has More Fragments 0 and offset 2. The receiver uses the offsets to rebuild the segment.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.88%{opacity:0.16}7.07%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,12.20%{opacity:0.16}14.39%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,19.51%{opacity:0.16}21.71%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,26.83%{opacity:0.16}29.02%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 20.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="470.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">IP / FRAGMENTATION</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Three header fields put the fragments back together</text>
+<text x="26" y="101" font-size="14" style="fill:var(--muted)">the SYN as one piece: 24 bytes of TCP</text>
+<rect x="70" y="111" width="206.667" height="40" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.2"/>
+<rect x="70" y="111" width="206.667" height="40" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="173.333" y="136.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">bytes 0-7</text>
+<rect x="276.667" y="111" width="206.667" height="40" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="276.667" y="111" width="206.667" height="40" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="380" y="136.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">bytes 8-15</text>
+<rect x="483.333" y="111" width="206.667" height="40" rx="3" style="fill:var(--code);stroke:var(--good)" stroke-width="1.2"/>
+<rect x="483.333" y="111" width="206.667" height="40" rx="3" style="fill:var(--good)" opacity=".12"/>
+<text x="586.667" y="136.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">bytes 16-23</text>
+<text x="256" y="185" font-size="13" text-anchor="middle" font-weight="600" class="m" style="fill:var(--dim)">ID</text>
+<text x="356" y="185" font-size="13" text-anchor="middle" font-weight="600" class="m" style="fill:var(--dim)">MF</text>
+<text x="452" y="185" font-size="13" text-anchor="middle" font-weight="600" class="m" style="fill:var(--dim)">offset</text>
+<text x="616" y="185" font-size="13" text-anchor="middle" font-weight="600" class="m" style="fill:var(--dim)">data</text>
+<g class="s1">
+<rect x="26" y="195" width="708" height="44" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<circle cx="48" cy="217" r="11" style="fill:var(--accent)"/><text x="48" y="221.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="70" y="222" font-size="15" font-weight="600" style="fill:var(--text)">fragment 1</text>
+<text x="256" y="222" font-size="15" text-anchor="middle" class="m" style="fill:var(--text)">21544</text>
+<text x="356" y="222" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">1</text>
+<text x="452" y="222" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">0</text>
+<rect x="516" y="202" width="200" height="30" rx="4" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.2"/>
+<rect x="516" y="202" width="200" height="30" rx="4" style="fill:var(--accent)" opacity=".12"/>
+<text x="616" y="222" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">bytes 0-7</text>
+</g>
+<g class="s2">
+<rect x="26" y="247" width="708" height="44" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<circle cx="48" cy="269" r="11" style="fill:var(--info)"/><text x="48" y="273.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="70" y="274" font-size="15" font-weight="600" style="fill:var(--text)">fragment 2</text>
+<text x="256" y="274" font-size="15" text-anchor="middle" class="m" style="fill:var(--text)">21544</text>
+<text x="356" y="274" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">1</text>
+<text x="452" y="274" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">1</text>
+<rect x="516" y="254" width="200" height="30" rx="4" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="516" y="254" width="200" height="30" rx="4" style="fill:var(--info)" opacity=".12"/>
+<text x="616" y="274" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">bytes 8-15</text>
+</g>
+<g class="s3">
+<rect x="26" y="299" width="708" height="44" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<circle cx="48" cy="321" r="11" style="fill:var(--good)"/><text x="48" y="325.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="70" y="326" font-size="15" font-weight="600" style="fill:var(--text)">fragment 3</text>
+<text x="256" y="326" font-size="15" text-anchor="middle" class="m" style="fill:var(--text)">21544</text>
+<text x="356" y="326" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">0</text>
+<text x="452" y="326" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">2</text>
+<rect x="516" y="306" width="200" height="30" rx="4" style="fill:var(--code);stroke:var(--good)" stroke-width="1.2"/>
+<rect x="516" y="306" width="200" height="30" rx="4" style="fill:var(--good)" opacity=".12"/>
+<text x="616" y="326" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">bytes 16-23</text>
+</g>
+<g class="s4">
+<rect x="26" y="357" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="381" font-size="15.5" font-weight="600" style="fill:var(--good)">Same ID, no gap in the offsets, last piece has MF 0: the SYN is complete again</text>
+</g>
+<text x="26" y="427" font-size="15" style="fill:var(--muted)">One SYN of 24 TCP bytes, sent with nmap -f. The offset counts in units of 8 bytes, so offset 2</text>
+<text x="26" y="449" font-size="15" style="fill:var(--muted)">means byte 16. The identification value is an example.</text>
+</svg>

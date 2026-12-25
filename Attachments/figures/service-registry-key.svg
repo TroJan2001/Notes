@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 426" width="760" height="426" role="img" aria-labelledby="t d">
+<title id="t">A service is a few registry values, and one of them is a path to run</title><desc id="d">The key HKLM\SYSTEM\CurrentControlSet\Services\DemoSvc has the values Start, ImagePath and ObjectName. Start 2 means automatic, 3 on demand, 4 disabled. ImagePath is the program to run. ObjectName is the account. The Security subkey can hold the access list. The Service Control Manager reads them and starts the program under that account.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.55%{opacity:0.16}6.59%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,11.36%{opacity:0.16}13.41%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,18.18%{opacity:0.16}20.23%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,25.00%{opacity:0.16}27.05%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,31.82%{opacity:0.16}33.86%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 22.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="424.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SERVICES.EXE / ONE KEY PER SERVICE</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">A service is a few registry values, and one of them is a path to run</text>
+<rect x="26" y="87" width="708" height="44" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="40" y="114.6" font-size="16" font-weight="600" class="m" style="fill:var(--text)">HKLM\SYSTEM\CurrentControlSet\Services\DemoSvc</text>
+<g class="s1">
+<rect x="26" y="141" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="163" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">Start</text>
+<text x="194" y="163" font-size="14" class="m" style="fill:var(--text)">2</text>
+<text x="414" y="163" font-size="14.5" style="fill:var(--muted)">2 automatic, 3 on demand, 4 disabled</text>
+<circle cx="26" cy="158.25" r="11" style="fill:var(--accent)"/><text x="26" y="162.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<rect x="26" y="182.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="204.5" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">ImagePath</text>
+<text x="194" y="204.5" font-size="14" class="m" style="fill:var(--text)">C:\Demo\svc.exe</text>
+<text x="414" y="204.5" font-size="14.5" style="fill:var(--muted)">the program services.exe starts</text>
+<circle cx="26" cy="199.75" r="11" style="fill:var(--accent)"/><text x="26" y="204.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="26" y="224" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="246" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">ObjectName</text>
+<text x="194" y="246" font-size="14" class="m" style="fill:var(--text)">LocalSystem</text>
+<text x="414" y="246" font-size="14.5" style="fill:var(--muted)">the account it runs as</text>
+<circle cx="26" cy="241.25" r="11" style="fill:var(--accent)"/><text x="26" y="245.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="26" y="265.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="287.5" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">Security\</text>
+<text x="194" y="287.5" font-size="14.5" style="fill:var(--text)">subkey, optional</text>
+<text x="414" y="287.5" font-size="14.5" style="fill:var(--muted)">who may start, stop or change the service</text>
+<circle cx="26" cy="282.75" r="11" style="fill:var(--accent)"/><text x="26" y="287.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<rect x="26" y="311" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="44" y="335" font-size="15.5" font-weight="600" style="fill:var(--info)">At the next start, services.exe runs C:\Demo\svc.exe as LocalSystem</text>
+</g>
+<text x="26" y="381" font-size="15" style="fill:var(--muted)">DemoSvc is an invented service. By default only administrators can write here. Whoever can</text>
+<text x="26" y="403" font-size="15" style="fill:var(--muted)">change ImagePath chooses what runs as ObjectName.</text>
+</svg>

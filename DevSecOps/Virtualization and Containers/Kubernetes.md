@@ -1,54 +1,100 @@
 ---
 title: "Kubernetes"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, containers, devsecops, linux]
 ---
 
-**Kubernetes**, also shortened to "**K8s**," is one such solution known as an **orchestration platform**. An orchestration platform aims to integrate into other products, such as Docker, and extend their capabilities or "synchronize" them with other products or applications.
+Kubernetes (K8s) is a platform for running containers across many machines. You describe the state you want, such as "three copies of this image behind one address", and it keeps the cluster matching that.
 
-Kubernetes relies on these traditional virtualization models like hypervisors and containers and extends their uses, features, and capabilities.
+## Parts of a Cluster
 
-These capabilities and features include the following:
+| Component | Role |
+|-----------|------|
+| **API server** (`kube-apiserver`, port 6443) | Front door for every request, from users and from the cluster itself |
+| **etcd** (port 2379) | Database holding all cluster state, Secrets included |
+| **Scheduler**, **controller manager** | Pick a node for each pod, keep actual state equal to desired state |
+| **kubelet** (port 10250) | Agent on every node, starts the pods |
+| **Container runtime** | containerd or CRI-O. Docker Engine support inside the kubelet was removed in 1.24; images built with Docker still run |
 
-- **Horizontal scaling**: Unlike traditional "vertical" scaling, "horizontal" scaling refers to adding devices or machines to handle increased workload, rather than adding logic resources such as CPU or RAM.
-- **Extensibility**: Clusters can be modified dynamically without affecting containers outside of the intended group.
-- **Self-healing**: K8s can automatically restart, replace, reschedule, and kill containers that are not properly functioning based on user-defined health checks.
-- **Automated rollouts and rollbacks**: K8s can progressively roll out changes to containers. As changes are made, it will monitor the application's health and decide whether to continue the rollout or rollback. This ensures the constant uptime of your cluster even if some containers fail.
-# Useful Commands
+![All requests go to the API server on port 6443, which uses etcd on 2379 and calls the kubelet on 10250. Direct access to etcd or a kubelet goes around its checks](../../Attachments/figures/k8s-control-plane-ports.svg)
 
-To start all clusters:
+| Object | What it is |
+|--------|------------|
+| **Pod** | One or more containers sharing a network address. The smallest unit |
+| **ReplicaSet** | Keeps N copies of a pod running |
+| **Deployment** | Manages ReplicaSets, does rollouts and rollbacks |
+| **Service** | Stable address in front of a set of pods |
+| **Namespace** | Splits one cluster between teams or environments |
+
+## What It Does for You
+
+- **Horizontal scaling** — adds or removes pod copies as load changes, instead of making one machine bigger
+- **Self-healing** — restarts failed containers and replaces pods on dead nodes
+- **Rollouts and rollbacks** — moves to a new version step by step and can go back
+- **Service discovery and load balancing** — finds and spreads traffic across pods
+
+![A Deployment asks for three pods. When one is lost, the controller sees two, creates a new one, and the scheduler places it on a healthy node](../../Attachments/figures/k8s-desired-state.svg)
+
+## Useful Commands
+
+Start a local test cluster:
 
 ```bash
 minikube start
 ```
 
-To get the number pods are running on the provided cluster:
+Look around:
 
 ```bash
-kubectl get pods
-```
-
-To get the deployments:
-
-```bash
+kubectl get nodes
+kubectl get pods -A                # every namespace
 kubectl get deployments
-```
-
-To get the services:
-
-```bash
 kubectl get services
+kubectl get rs                     # ReplicaSets
+kubectl describe pod <pod>
+kubectl logs <pod>
+kubectl exec -it <pod> -- sh
 ```
 
-To get the replicas:
+Change things:
 
 ```bash
-kubectl get rs
+kubectl apply -f app.yaml
+kubectl scale deployment <name> --replicas=3
+kubectl rollout undo deployment <name>
+kubectl delete deployment <name>
 ```
 
-To delete a deployment:
+## Pentest Relevance
+
+[[Kubernetes Pentesting]] follows the whole path from one pod to the cluster. In short:
+
+A pod usually has a service account token mounted. From a compromised pod, find out what it can do:
 
 ```bash
-kubectl delete deployment <deployment name>
+cat /var/run/secrets/kubernetes.io/serviceaccount/token
+kubectl auth can-i --list
 ```
+
+- **RBAC too wide** — a token that can create pods or read Secrets is often enough for the whole cluster
+- **Secrets** are only Base64-encoded, and stored unencrypted in etcd unless encryption at rest is set up
+- **Dangerous pod settings** — `privileged`, `hostPID`, `hostNetwork`, `hostPath` lead to the node
+- **Exposed ports** — API server, kubelet and etcd reachable from outside
+
+## Related Notes
+
+- [[Docker]] / [[Containers]] — what runs in the pods
+- [[Abusing Namespaces]] — `hostPID` pods
+- [[Container Capabilities]] — escapes from a pod
+- [[Kubernetes Pentesting]] — attacks, detection and hardening in detail
+- [[Cloud Compute & Metadata]] — cloud credentials reachable from pods
+
+## References
+
+- [Kubernetes: overview](https://kubernetes.io/docs/concepts/overview/)
+- [Kubernetes: cluster components](https://kubernetes.io/docs/concepts/overview/components/)
+- [Kubernetes: Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
+- [Kubernetes: ports and protocols](https://kubernetes.io/docs/reference/networking/ports-and-protocols/)
+- Based on: TryHackMe, [*Virtualization and Containers*](https://tryhackme.com/room/virtualizationandcontainers)

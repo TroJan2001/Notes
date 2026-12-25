@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 394" width="760" height="394" role="img" aria-labelledby="t d">
+<title id="t">Each open position multiplies the list, so fix as many as you can</title><desc id="d">Keyspace of patterns with 8 positions. dock2%%% has three open digits: 1,000 words. dock@@%% has two letters and two digits: 67,600. Eight open lowercase letters: 208,827,064,576 words, about 1.88 TB on disk.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.88%{opacity:0.16}7.07%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,12.20%{opacity:0.16}14.39%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,19.51%{opacity:0.16}21.71%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,26.83%{opacity:0.16}29.02%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 20.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="392.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">WORDLISTS / CRUNCH PATTERN</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Each open position multiplies the list, so fix as many as you can</text>
+<g class="s1">
+<circle cx="37" cy="109" r="11" style="fill:var(--good)"/><text x="37" y="113.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<rect x="62" y="87" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="85" y="109" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">d</text>
+<text x="85" y="127" font-size="12.5" text-anchor="middle" style="fill:var(--dim)">fixed</text>
+<rect x="112" y="87" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="135" y="109" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">o</text>
+<text x="135" y="127" font-size="12.5" text-anchor="middle" style="fill:var(--dim)">fixed</text>
+<rect x="162" y="87" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="185" y="109" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">c</text>
+<text x="185" y="127" font-size="12.5" text-anchor="middle" style="fill:var(--dim)">fixed</text>
+<rect x="212" y="87" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="235" y="109" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">k</text>
+<text x="235" y="127" font-size="12.5" text-anchor="middle" style="fill:var(--dim)">fixed</text>
+<rect x="262" y="87" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="285" y="109" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">2</text>
+<text x="285" y="127" font-size="12.5" text-anchor="middle" style="fill:var(--dim)">fixed</text>
+<rect x="312" y="87" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<rect x="312" y="87" width="46" height="46" rx="5" style="fill:var(--good)" opacity=".12"/>
+<text x="335" y="109" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">%</text>
+<text x="335" y="127" font-size="12.5" text-anchor="middle" style="fill:var(--good)">x10</text>
+<rect x="362" y="87" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<rect x="362" y="87" width="46" height="46" rx="5" style="fill:var(--good)" opacity=".12"/>
+<text x="385" y="109" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">%</text>
+<text x="385" y="127" font-size="12.5" text-anchor="middle" style="fill:var(--good)">x10</text>
+<rect x="412" y="87" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<rect x="412" y="87" width="46" height="46" rx="5" style="fill:var(--good)" opacity=".12"/>
+<text x="435" y="109" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">%</text>
+<text x="435" y="127" font-size="12.5" text-anchor="middle" style="fill:var(--good)">x10</text>
+<text x="480" y="117" font-size="16.5" font-weight="600" style="fill:var(--good)">1,000 words</text>
+</g>
+<g class="s2">
+<circle cx="37" cy="173" r="11" style="fill:var(--info)"/><text x="37" y="177.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<rect x="62" y="151" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="85" y="173" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">d</text>
+<text x="85" y="191" font-size="12.5" text-anchor="middle" style="fill:var(--dim)">fixed</text>
+<rect x="112" y="151" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="135" y="173" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">o</text>
+<text x="135" y="191" font-size="12.5" text-anchor="middle" style="fill:var(--dim)">fixed</text>
+<rect x="162" y="151" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="185" y="173" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">c</text>
+<text x="185" y="191" font-size="12.5" text-anchor="middle" style="fill:var(--dim)">fixed</text>
+<rect x="212" y="151" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="235" y="173" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">k</text>
+<text x="235" y="191" font-size="12.5" text-anchor="middle" style="fill:var(--dim)">fixed</text>
+<rect x="262" y="151" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="262" y="151" width="46" height="46" rx="5" style="fill:var(--info)" opacity=".12"/>
+<text x="285" y="173" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">@</text>
+<text x="285" y="191" font-size="12.5" text-anchor="middle" style="fill:var(--info)">x26</text>
+<rect x="312" y="151" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="312" y="151" width="46" height="46" rx="5" style="fill:var(--info)" opacity=".12"/>
+<text x="335" y="173" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">@</text>
+<text x="335" y="191" font-size="12.5" text-anchor="middle" style="fill:var(--info)">x26</text>
+<rect x="362" y="151" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="362" y="151" width="46" height="46" rx="5" style="fill:var(--info)" opacity=".12"/>
+<text x="385" y="173" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">%</text>
+<text x="385" y="191" font-size="12.5" text-anchor="middle" style="fill:var(--info)">x10</text>
+<rect x="412" y="151" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="412" y="151" width="46" height="46" rx="5" style="fill:var(--info)" opacity=".12"/>
+<text x="435" y="173" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">%</text>
+<text x="435" y="191" font-size="12.5" text-anchor="middle" style="fill:var(--info)">x10</text>
+<text x="480" y="181" font-size="16.5" font-weight="600" style="fill:var(--info)">67,600 words</text>
+</g>
+<g class="s3">
+<circle cx="37" cy="237" r="11" style="fill:var(--bad)"/><text x="37" y="241.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<rect x="62" y="215" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="62" y="215" width="46" height="46" rx="5" style="fill:var(--bad)" opacity=".12"/>
+<text x="85" y="237" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">@</text>
+<text x="85" y="255" font-size="12.5" text-anchor="middle" style="fill:var(--bad)">x26</text>
+<rect x="112" y="215" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="112" y="215" width="46" height="46" rx="5" style="fill:var(--bad)" opacity=".12"/>
+<text x="135" y="237" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">@</text>
+<text x="135" y="255" font-size="12.5" text-anchor="middle" style="fill:var(--bad)">x26</text>
+<rect x="162" y="215" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="162" y="215" width="46" height="46" rx="5" style="fill:var(--bad)" opacity=".12"/>
+<text x="185" y="237" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">@</text>
+<text x="185" y="255" font-size="12.5" text-anchor="middle" style="fill:var(--bad)">x26</text>
+<rect x="212" y="215" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="212" y="215" width="46" height="46" rx="5" style="fill:var(--bad)" opacity=".12"/>
+<text x="235" y="237" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">@</text>
+<text x="235" y="255" font-size="12.5" text-anchor="middle" style="fill:var(--bad)">x26</text>
+<rect x="262" y="215" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="262" y="215" width="46" height="46" rx="5" style="fill:var(--bad)" opacity=".12"/>
+<text x="285" y="237" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">@</text>
+<text x="285" y="255" font-size="12.5" text-anchor="middle" style="fill:var(--bad)">x26</text>
+<rect x="312" y="215" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="312" y="215" width="46" height="46" rx="5" style="fill:var(--bad)" opacity=".12"/>
+<text x="335" y="237" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">@</text>
+<text x="335" y="255" font-size="12.5" text-anchor="middle" style="fill:var(--bad)">x26</text>
+<rect x="362" y="215" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="362" y="215" width="46" height="46" rx="5" style="fill:var(--bad)" opacity=".12"/>
+<text x="385" y="237" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">@</text>
+<text x="385" y="255" font-size="12.5" text-anchor="middle" style="fill:var(--bad)">x26</text>
+<rect x="412" y="215" width="46" height="46" rx="5" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="412" y="215" width="46" height="46" rx="5" style="fill:var(--bad)" opacity=".12"/>
+<text x="435" y="237" font-size="17" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">@</text>
+<text x="435" y="255" font-size="12.5" text-anchor="middle" style="fill:var(--bad)">x26</text>
+<text x="480" y="245" font-size="16.5" font-weight="600" style="fill:var(--bad)">208.8 billion words</text>
+</g>
+<g class="s4">
+<rect x="26" y="279" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="44" y="303" font-size="15.5" font-weight="600" style="fill:var(--info)">% is a digit, @ a lowercase letter, a comma an uppercase letter, ^ a symbol</text>
+</g>
+<text x="26" y="349" font-size="15" style="fill:var(--muted)">Counted with Crunch 3.6. The word dock and the digits stand for whatever the password policy or</text>
+<text x="26" y="371" font-size="15" style="fill:var(--muted)">a known password gives you.</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500.5" width="760" height="500.5" role="img" aria-labelledby="t d">
+<title id="t">A hive you see as a key is a file you can copy</title><desc id="d">Registry hives and their files. HKLM\SAM, HKLM\SECURITY, HKLM\SOFTWARE and HKLM\SYSTEM are files of the same name in C:\Windows\System32\config. HKEY_USERS\.DEFAULT is the file DEFAULT there. HKEY_CURRENT_USER is NTUSER.DAT in the user profile.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.00%{opacity:0.16}5.80%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.00%{opacity:0.16}11.80%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,16.00%{opacity:0.16}17.80%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,22.00%{opacity:0.16}23.80%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,28.00%{opacity:0.16}29.80%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,34.00%{opacity:0.16}35.80%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,40.00%{opacity:0.16}41.80%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 25.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="499" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">REGISTRY / HIVES ON DISK</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">A hive you see as a key is a file you can copy</text>
+<text x="48" y="103" font-size="12" class="m" style="fill:var(--dim)">KEY</text>
+<text x="198" y="103" font-size="12" class="m" style="fill:var(--dim)">FILE</text>
+<text x="450" y="103" font-size="12" class="m" style="fill:var(--dim)">WHAT A TESTER FINDS THERE</text>
+<g class="s1">
+<rect x="26" y="113" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="135" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">HKLM\SAM</text>
+<text x="198" y="135" font-size="14" class="m" style="fill:var(--text)">System32\config\SAM</text>
+<text x="450" y="135" font-size="14.5" style="fill:var(--muted)">hashes of local accounts</text>
+<circle cx="26" cy="130.25" r="11" style="fill:var(--accent)"/><text x="26" y="134.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<rect x="26" y="154.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="176.5" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">HKLM\SECURITY</text>
+<text x="198" y="176.5" font-size="14" class="m" style="fill:var(--text)">System32\config\SECURITY</text>
+<text x="450" y="176.5" font-size="14.5" style="fill:var(--muted)">LSA secrets, cached domain logons</text>
+<circle cx="26" cy="171.75" r="11" style="fill:var(--accent)"/><text x="26" y="176.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="26" y="196" width="708" height="54" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="218" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">HKLM\SYSTEM</text>
+<text x="198" y="218" font-size="14" class="m" style="fill:var(--text)">System32\config\SYSTEM</text>
+<text x="450" y="218" font-size="14.5" style="fill:var(--muted)">the key that unlocks both above,</text>
+<text x="450" y="237.5" font-size="14.5" style="fill:var(--muted)">services</text>
+<circle cx="26" cy="223" r="11" style="fill:var(--accent)"/><text x="26" y="227.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="26" y="257" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="279" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">HKLM\SOFTWARE</text>
+<text x="198" y="279" font-size="14" class="m" style="fill:var(--text)">System32\config\SOFTWARE</text>
+<text x="450" y="279" font-size="14.5" style="fill:var(--muted)">installed software, Run keys, Winlogon</text>
+<circle cx="26" cy="274.25" r="11" style="fill:var(--accent)"/><text x="26" y="278.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<rect x="26" y="298.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="320.5" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">HKU\.DEFAULT</text>
+<text x="198" y="320.5" font-size="14" class="m" style="fill:var(--text)">System32\config\DEFAULT</text>
+<text x="450" y="320.5" font-size="14.5" style="fill:var(--muted)">profile of the SYSTEM account</text>
+<circle cx="26" cy="315.75" r="11" style="fill:var(--accent)"/><text x="26" y="320.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="26" y="340" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="362" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">HKCU</text>
+<text x="198" y="362" font-size="14" class="m" style="fill:var(--text)">C:\Users\NAME\NTUSER.DAT</text>
+<text x="450" y="362" font-size="14.5" style="fill:var(--muted)">settings and Run keys of one user</text>
+<circle cx="26" cy="357.25" r="11" style="fill:var(--accent)"/><text x="26" y="361.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<rect x="26" y="385.5" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="409.5" font-size="15.5" font-weight="600" style="fill:var(--bad)">SAM + SYSTEM together are enough to read the local password hashes offline</text>
+</g>
+<text x="26" y="455.5" font-size="15" style="fill:var(--muted)">While Windows runs the files are locked, so copies come from reg save with administrator rights, a</text>
+<text x="26" y="477.5" font-size="15" style="fill:var(--muted)">shadow copy or an offline disk.</text>
+</svg>

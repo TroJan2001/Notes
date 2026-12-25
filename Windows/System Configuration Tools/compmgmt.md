@@ -1,67 +1,86 @@
 ---
 title: "compmgmt"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, sysadmin, windows]
 ---
 
-We're continuing with Tools that are available through the System Configuration panel.  
+**Computer Management** (`compmgmt.msc`) collects the main Windows administration tools in one console, under three groups: **System Tools**, **Storage**, and **Services and Applications**.
 
-The **Computer Management** (==`compmgmt`==) utility has three primary sections: System Tools, Storage, and Services and Applications.
+![Computer Management groups its tools under System Tools, Storage, and Services and Applications.](../../Attachments/figures/computer-management-map.svg)
 
-![](../../Attachments/Pasted%20image%2020231105010307.png)
+| Tool | Run it alone | Use |
+| --- | --- | --- |
+| **Task Scheduler** | `taskschd.msc` | Run programs on a schedule or an event |
+| **Event Viewer** | `eventvwr.msc` | Read the event logs |
+| **Shared Folders** | `fsmgmt.msc` | Shares, connected users, open files |
+| **Local Users and Groups** | `lusrmgr.msc` | See [[Local User and Group Management]] |
+| **Performance** | `perfmon` | Performance counters, live or from a log |
+| **Device Manager** | `devmgmt.msc` | Hardware and drivers |
+| **Disk Management** | `diskmgmt.msc` | Partitions, volumes and drive letters |
+| **Services** | `services.msc` | Start, stop and configure services |
+| **WMI Control** | `wmimgmt.msc` | Settings and permissions of the WMI service |
 
+## Event Viewer
 
-System Tools, Starting with== ==Task Scheduler== which we can create and manage that could be carried out automatically on specific periods.
+Three panes: the log tree on the left, the events or a summary in the middle, and actions on the right.
 
-Next is ==**Event Viewer**==, which allows us to view the events that occurred on computer, and we can use it to diagnose problems.
+The logs to know are under **Windows Logs**: Application, Security and System. **Applications and Services Logs** has one log per component, such as PowerShell or Windows Defender.
 
-![](../../Attachments/Pasted%20image%2020231105010315.png)
+![A failed logon becomes event 4625 in the Security log, which is the file Security.evtx. Event Viewer, Get-WinEvent and wevtutil read the same file.](../../Attachments/figures/event-log-path.svg)
 
-**Event Viewer has three panes:**
+The classic API knows five event types:
 
-1. The pane on the left provides a hierarchical tree listing of the event log providers. (as shown in the image above)
-2. The pane in the middle will display a general overview and summary of the events specific to a selected provider.
-3. The pane on the right is the actions pane.
+| Type | Written when |
+| --- | --- |
+| **Error** | Something failed in a way that matters, such as a service that didn't load |
+| **Warning** | Nothing is broken yet, but it may be soon, such as a disk that is filling up |
+| **Information** | Something worked, such as a driver that loaded |
+| **Success Audit** | An audited access succeeded, such as a logon |
+| **Failure Audit** | An audited access failed, such as a logon with a wrong password |
 
-**There are five types of events that can be logged. Below is a table from [docs.microsoft.com](https://docs.microsoft.com/en-us/windows/win32/eventlog/event-types) providing a brief description for each.**
+They belong to the logging API used before Windows Vista. Newer events use levels (Critical, Error, Warning, Information, Verbose), while audit success and failure remain in the Security log.
 
-![](../../Attachments/Pasted%20image%2020231105010323.png)
+## Shared Folders
 
-The standard logs are visible under Windows Logs. Below is a table from [docs.microsoft.com](https://docs.microsoft.com/en-us/windows/win32/eventlog/eventlog-key) providing a brief description for each.
+- **Shares** — every share, including the hidden defaults that end in `$`: `C$` for the drive, `ADMIN$` for the Windows folder, and `IPC$` for [[From Shares to Pipes, SMB as a Transport for MSRPC|named pipes]]
+- **Sessions** — users connected to this machine's shares now
+- **Open Files** — files those users have open
 
-![](../../Attachments/Pasted%20image%2020231105010332.png)
+## Disk Management
 
-For more information about Event Viewer and Event Logs, please refer to the Windows Event Log [room](https://tryhackme.com/room/windowseventlogs).
-
-==**Shared Folders**== is where we can see the shared folders that others can connect to.
-
-==shares==,``` are the default share of Windows, C$, and default remote administration shares created by Windows, such as ADMIN$.```
-
-As with any object in Windows, you can right-click on a folder to view its properties, such as Permissions (who can access the shared resource). 
-
-Under ==**Sessions**==, you will see a list of users who are currently connected to the shares. In this VM, you won't see anybody connected to the shares.
-
-All the folders and/or files that the connected users access will list under ==**Open Files**==.
-
-In ==**Performance*==*, you'll see a utility called **Performance Monitor**
-(==`perfmon`==), which we we can view some data about the performance of the PC.
-
-==**Device Manager**== allows us to view and configure the hardware, such as disabling any hardware attached to the computer.
- 
-==**Disk Management**==, which could be located under ==Storage==, is a system utility in Windows that enables you to perform advanced storage tasks such as:
 - Set up a new drive
-- Extend a partition
-- Shrink a partition
-- Assign or change a drive letter (ex. E:)
+- Extend or shrink a partition
+- Assign or change a drive letter
 
-==**Services and Applications**==, a service is a special type of application that runs in the background. Here you can do more than enable and disable a service, such as view the Properties for the service.
+## WMI and WMIC
 
-v
+**Windows Management Instrumentation** (WMI) lets scripts and tools query and manage Windows, locally or remotely. See [[Management & Discovery]].
 
-==WMI== Control configures and controls the **Windows Management Instrumentation** (WMI) service.
+**WMIC**, its old command line client, was deprecated in Windows 10 21H1. It has been removed from all supported Windows 11 releases: from 24H2 and 25H2 in the August 2026 update, and from 26H1 in September 2026, no longer even as an optional feature. WMI itself isn't affected. Use PowerShell:
 
-Per Wikipedia, "_WMI allows scripting languages (such as VBScript or Windows PowerShell) to manage Microsoft Windows personal computers and servers, both locally and remotely. Microsoft also provides a command-line interface to WMI called Windows Management Instrumentation Command-line (WMIC)._"
+```powershell
+# wmic path win32_process get Name
+Get-CimInstance Win32_Process | Select-Object Name
+```
 
-**Note**: The WMIC tool is deprecated in Windows 10, version 21H1. Windows PowerShell supersedes this tool for WMI.
+## Security Relevance
 
+- **Task Scheduler** and **Services** are both persistence and privilege escalation points. See [[Scheduled Tasks & Installer Abuse]] and [[Windows Services]]
+- **Sessions** and **Open Files** show who is connected to a file server during an incident
+- **Event Viewer** holds the evidence, so a cleared Security log is itself a finding
+
+## Related Notes
+
+- [[Local User and Group Management]]
+- [[Management & Discovery]]
+- [[services.exe]]
+
+## References
+
+- [Microsoft Support: WMIC removal from Windows (KB5067470)](https://support.microsoft.com/en-us/kb/5067470)
+- [Microsoft Learn: Event Types](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-types)
+- [ghacks: Windows .msc files overview](https://www.ghacks.net/2017/06/10/windows-msc-files-overview)
+- [Microsoft Learn: Eventlog Key](https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key)
+- Based on: TryHackMe, [*Windows Fundamentals 2*](https://tryhackme.com/room/windowsfundamentals2x0x)

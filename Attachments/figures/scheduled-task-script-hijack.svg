@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 656" width="760" height="656" role="img" aria-labelledby="t d">
+<title id="t">The task is protected, the script it runs isn&#x27;t</title><desc id="d">A scheduled task runs D:\jobs\cleanup.bat every night at 02:00 as SYSTEM. Users can&#x27;t change the task. But icacls shows that BUILTIN\Users have Modify on the script. You replace its content. At 02:00 the Task Scheduler starts it as usual, and your commands run as SYSTEM.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.00%{opacity:0.16}5.80%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,3.96%{stroke-dashoffset:0}4.00%{stroke-dashoffset:1}7.60%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 25.00s ease-in-out infinite}@keyframes h1{0%,3.96%{opacity:1}4.00%,7.00%{opacity:0}7.60%,100%{opacity:1}}.s1 .hd{animation:h1 25.00s linear infinite}@keyframes p2{0%,10.00%{opacity:0.16}11.80%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,9.96%{stroke-dashoffset:0}10.00%{stroke-dashoffset:1}13.60%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 25.00s ease-in-out infinite}@keyframes h2{0%,9.96%{opacity:1}10.00%,13.00%{opacity:0}13.60%,100%{opacity:1}}.s2 .hd{animation:h2 25.00s linear infinite}@keyframes p3{0%,16.00%{opacity:0.16}17.80%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,15.96%{stroke-dashoffset:0}16.00%{stroke-dashoffset:1}19.60%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 25.00s ease-in-out infinite}@keyframes h3{0%,15.96%{opacity:1}16.00%,19.00%{opacity:0}19.60%,100%{opacity:1}}.s3 .hd{animation:h3 25.00s linear infinite}@keyframes p4{0%,22.00%{opacity:0.16}23.80%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,28.00%{opacity:0.16}29.80%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,27.96%{stroke-dashoffset:0}28.00%{stroke-dashoffset:1}31.60%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 25.00s ease-in-out infinite}@keyframes h5{0%,27.96%{opacity:1}28.00%,31.00%{opacity:0}31.60%,100%{opacity:1}}.s5 .hd{animation:h5 25.00s linear infinite}@keyframes p6{0%,34.00%{opacity:0.16}35.80%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,40.00%{opacity:0.16}41.80%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 25.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="654.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SCHEDULED TASKS / WRITABLE SCRIPT</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The task is protected, the script it runs isn&#x27;t</text>
+<line x1="642" x2="642" y1="145" y2="531" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="380" x2="380" y1="145" y2="531" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="118" x2="118" y1="145" y2="531" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="26" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="118" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">You</text>
+<text x="118" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">standard user</text>
+<rect x="288" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="380" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">cleanup.bat</text>
+<text x="380" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">D:\jobs</text>
+<rect x="550" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="642" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Task Scheduler</text>
+<text x="642" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">runs it as SYSTEM</text>
+<g class="s1">
+<polygon class="hd" points="634.0,183.0 625.8,179.3 625.8,186.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="126,183 628.0,183.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="174" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">schtasks /query /v</text>
+<text x="380" y="201" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">runs D:\jobs\cleanup.bat daily at 02:00, as SYSTEM</text>
+<circle cx="118" cy="183" r="11" style="fill:var(--accent)"/><text x="118" y="187.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="372.0,249.0 363.8,245.3 363.8,252.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="126,249 366.0,249.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="240" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">icacls</text>
+<text x="249" y="267" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">Users: (M), modify</text>
+<circle cx="118" cy="249" r="11" style="fill:var(--accent)"/><text x="118" y="253.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<polygon class="hd" points="372.0,311.0 363.8,307.3 363.8,314.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="126,311 366.0,311.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="302" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">own commands</text>
+<text x="249" y="329" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">saved in the script</text>
+<circle cx="118" cy="311" r="11" style="fill:var(--accent)"/><text x="118" y="315.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="538" y="355" width="196" height="31" rx="6" style="fill:var(--panel);stroke:var(--info)" stroke-width="1.3"/>
+<text x="640" y="375" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--info)">02:00, the trigger fires</text>
+<circle cx="538" cy="370.5" r="11" style="fill:var(--info)"/><text x="538" y="374.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<polygon class="hd" points="388.0,424.0 396.2,427.7 396.2,420.3" style="fill:var(--info)"/>
+<polyline class="dr" points="634,424 394.0,424.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="415" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">run</text>
+<text x="511" y="442" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">with the task&#x27;s account</text>
+<circle cx="642" cy="424" r="11" style="fill:var(--info)"/><text x="642" y="428.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="262" y="468" width="236" height="49" rx="6" style="fill:var(--panel);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="384" y="488" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">your commands run as</text>
+<text x="384" y="506" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">SYSTEM</text>
+<circle cx="262" cy="492.5" r="11" style="fill:var(--bad)"/><text x="262" y="496.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<rect x="26" y="541" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="565" font-size="15.5" font-weight="600" style="fill:var(--bad)">The task itself never changed, so events 4698 and 4702 stay silent</text>
+</g>
+<text x="26" y="611" font-size="15" style="fill:var(--muted)">Paths, times and accounts are examples. The outcome depends on two permissions that nobody</text>
+<text x="26" y="633" font-size="15" style="fill:var(--muted)">compared: who may edit the file, and who runs it.</text>
+</svg>

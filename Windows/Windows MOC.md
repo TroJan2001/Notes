@@ -6,7 +6,7 @@ tags: [moc, windows]
 
 ## Core Concepts
 - [[Windows Tokens]]
-- [[TMP & Bitlocker]]
+- [[TPM & BitLocker]]
 - [[WHfB]]
 - [[Windows Update]]
 - [[Windows Firewall]]
@@ -42,6 +42,7 @@ tags: [moc, windows]
 - [[AD Authentication Foundation]]
 - [[Organizational Units and DACLs]]
 - [[Managed Service Accounts]]
+- [[Windows LAPS]]
 
 ### Attacks & Techniques
 - [[Kerberos Authentication Attacks in Active Directory]]
@@ -49,6 +50,8 @@ tags: [moc, windows]
 - [[Enumeration & Reconnaissance]]
 - [[Remote Execution & Lateral Movement]]
 - [[Windows AD Privilege Escalation|Privilege Escalation]]
+- [[NTLM Relay and Coercion]]
+- [[AD CS Attacks (ESC1 to ESC17)]]
 - [[BadSuccessor Attack]]
 - [[AD Attack Techniques Summary|Summary Table]]
 

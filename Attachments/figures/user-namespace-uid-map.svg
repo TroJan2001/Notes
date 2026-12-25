@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 567.5" width="760" height="567.5" role="img" aria-labelledby="t d">
+<title id="t">Root inside is an ordinary user outside, and the kernel translates every time</title><desc id="d">A user with UID 1000 creates a user namespace. The file uid_map says that UID 0 inside is UID 1000 outside, for one ID. A file created inside belongs to UID 0 there and to UID 1000 on the host. The host file /etc/shadow, owned by the real root, appears to belong to 65534 and cannot be read. All capabilities are present, but only for things that belong to the namespace.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.00%{opacity:0.16}5.80%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.00%{opacity:0.16}11.80%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,16.00%{opacity:0.16}17.80%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,22.00%{opacity:0.16}23.80%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,28.00%{opacity:0.16}29.80%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,34.00%{opacity:0.16}35.80%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,40.00%{opacity:0.16}41.80%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 25.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="566" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">USER NAMESPACE / UID_MAP</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Root inside is an ordinary user outside, and the kernel translates</text>
+<text x="26" y="89" font-size="20" class="h">every time</text>
+<g class="s1">
+<circle cx="37" cy="130" r="11" style="fill:var(--accent)"/><text x="37" y="134.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="58" y="135" font-size="16" font-weight="600" class="m" style="fill:var(--text)">/proc/self/uid_map</text>
+<rect x="286" y="112" width="149.333" height="36" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.2"/>
+<rect x="286" y="112" width="149.333" height="36" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="360.667" y="135.6" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">0</text>
+<rect x="435.333" y="112" width="149.333" height="36" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="435.333" y="112" width="149.333" height="36" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="510" y="135.6" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">1000</text>
+<rect x="584.667" y="112" width="149.333" height="36" rx="3" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="659.333" y="135.6" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">1</text>
+<text x="360.667" y="166" font-size="13.5" text-anchor="middle" style="fill:var(--dim)">UID inside</text>
+<text x="510" y="166" font-size="13.5" text-anchor="middle" style="fill:var(--dim)">UID outside</text>
+<text x="659.333" y="166" font-size="13.5" text-anchor="middle" style="fill:var(--dim)">how many</text>
+<text x="48" y="208" font-size="12" class="m" style="fill:var(--dim)">WHAT</text>
+<text x="272" y="208" font-size="12" class="m" style="fill:var(--dim)">SEEN INSIDE</text>
+<text x="494" y="208" font-size="12" class="m" style="fill:var(--dim)">ON THE HOST</text>
+</g>
+<g class="s2">
+<rect x="26" y="218" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="240" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">id -u</text>
+<text x="272" y="240" font-size="14" class="m" style="fill:var(--text)">0</text>
+<text x="494" y="240" font-size="14" class="m" style="fill:var(--text)">1000</text>
+<circle cx="26" cy="235.25" r="11" style="fill:var(--accent)"/><text x="26" y="239.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="26" y="259.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="281.5" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">touch new-file</text>
+<text x="272" y="281.5" font-size="14" class="m" style="fill:var(--text)">owner 0</text>
+<text x="494" y="281.5" font-size="14" class="m" style="fill:var(--text)">owner 1000</text>
+<circle cx="26" cy="276.75" r="11" style="fill:var(--accent)"/><text x="26" y="281.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="26" y="301" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="323" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">ls -ln /etc/shadow</text>
+<text x="272" y="323" font-size="14" class="m" style="fill:var(--text)">owner 65534</text>
+<text x="494" y="323" font-size="14" class="m" style="fill:var(--text)">owner 0</text>
+<circle cx="26" cy="318.25" r="11" style="fill:var(--accent)"/><text x="26" y="322.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<rect x="26" y="342.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="364.5" font-size="14" font-weight="600" class="m" style="fill:var(--info)">cat /etc/shadow</text>
+<text x="272" y="364.5" font-size="14.5" style="fill:var(--bad)">Permission denied</text>
+<text x="494" y="364.5" font-size="14.5" style="fill:var(--text)">checked as UID 1000</text>
+<circle cx="26" cy="359.75" r="11" style="fill:var(--info)"/><text x="26" y="364.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="26" y="384" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="406" font-size="14" font-weight="600" class="m" style="fill:var(--info)">ip link set lo up</text>
+<text x="272" y="406" font-size="14.5" style="fill:var(--good)">works, own network</text>
+<text x="494" y="406" font-size="14.5" style="fill:var(--text)">the host&#x27;s network is untouched</text>
+<circle cx="26" cy="401.25" r="11" style="fill:var(--info)"/><text x="26" y="405.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<rect x="26" y="431.5" width="708" height="59" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="44" y="455.5" font-size="15.5" font-weight="600" style="fill:var(--info)">CapEff shows every capability, but each one counts only for what the namespace</text>
+<text x="44" y="476.5" font-size="15.5" font-weight="600" style="fill:var(--info)">owns</text>
+</g>
+<text x="26" y="522.5" font-size="15" style="fill:var(--muted)">unshare --user --net --map-root-user. UID 1000 is an example. A UID with no mapping shows up</text>
+<text x="26" y="544.5" font-size="15" style="fill:var(--muted)">as 65534, usually called nobody.</text>
+</svg>

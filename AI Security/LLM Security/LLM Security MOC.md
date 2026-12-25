@@ -1,6 +1,7 @@
 ---
 title: "LLM Security MOC"
 created: 2026-11-17
+updated: 2026-12-24
 type: moc
 tags: [llm, moc]
 ---
@@ -22,4 +23,5 @@ Attacking and defending LLM *applications*. Part of [[AI Security MOC]]; compani
 - [[LLM Scanning Tools]] — garak, PyRIT, promptfoo, Burp Suite for LLM endpoints
 
 ## Classification
-- [[OWASP LLM Top 10]] — 2025 framework for reporting LLM findings
+- [[OWASP LLM Top 10]] — 2026 framework for reporting LLM findings
+- [[OWASP Top 10 for Agentic Applications]] — ASI01 to ASI10: tools, memory, identity and agents that act, with tests and mitigations

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 482" width="760" height="482" role="img" aria-labelledby="t d">
+<title id="t">Each stage catches what the one before cannot see</title><desc id="d">Five stages from left to right in time. Before the commit a secret scan finds a key in the code. In the build, static analysis finds an injection in your own code, dependency analysis finds a vulnerable package, and image and infrastructure scanning finds a container that runs as root. In the test stage, dynamic analysis finds a missing security header in the running app. In production, monitoring and pentests find logic flaws.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.00%{opacity:0.16}5.80%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.00%{opacity:0.16}11.80%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,16.00%{opacity:0.16}17.80%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,22.00%{opacity:0.16}23.80%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,28.00%{opacity:0.16}29.80%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,34.00%{opacity:0.16}35.80%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,40.00%{opacity:0.16}41.80%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 25.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="480.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">DEVSECOPS / CHECKS IN THE PIPELINE</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Each stage catches what the one before cannot see</text>
+<text x="48" y="103" font-size="12" class="m" style="fill:var(--dim)">STAGE</text>
+<text x="148" y="103" font-size="12" class="m" style="fill:var(--dim)">CHECK</text>
+<text x="418" y="103" font-size="12" class="m" style="fill:var(--dim)">EXAMPLE OF A FINDING</text>
+<g class="s1">
+<rect x="26" y="113" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="135" font-size="14" font-weight="600" class="m" style="fill:var(--good)">commit</text>
+<text x="148" y="135" font-size="14.5" style="fill:var(--text)">Secret scan</text>
+<text x="418" y="135" font-size="14.5" style="fill:var(--muted)">cloud key in settings.py</text>
+<circle cx="26" cy="130.25" r="11" style="fill:var(--good)"/><text x="26" y="134.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<rect x="26" y="154.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="176.5" font-size="14" font-weight="600" class="m" style="fill:var(--info)">build</text>
+<text x="148" y="176.5" font-size="14.5" style="fill:var(--text)">SAST: your own code</text>
+<text x="418" y="176.5" font-size="14.5" style="fill:var(--muted)">SQL query built from user input</text>
+<circle cx="26" cy="171.75" r="11" style="fill:var(--info)"/><text x="26" y="176.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="26" y="196" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="218" font-size="14" font-weight="600" class="m" style="fill:var(--info)">build</text>
+<text x="148" y="218" font-size="14.5" style="fill:var(--text)">SCA: third-party packages</text>
+<text x="418" y="218" font-size="14.5" style="fill:var(--muted)">library with a known CVE</text>
+<circle cx="26" cy="213.25" r="11" style="fill:var(--info)"/><text x="26" y="217.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="26" y="237.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="259.5" font-size="14" font-weight="600" class="m" style="fill:var(--info)">build</text>
+<text x="148" y="259.5" font-size="14.5" style="fill:var(--text)">Image and IaC scan</text>
+<text x="418" y="259.5" font-size="14.5" style="fill:var(--muted)">container runs as root</text>
+<circle cx="26" cy="254.75" r="11" style="fill:var(--info)"/><text x="26" y="259.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<rect x="26" y="279" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="301" font-size="14" font-weight="600" class="m" style="fill:var(--info)">test</text>
+<text x="148" y="301" font-size="14.5" style="fill:var(--text)">DAST: the running app</text>
+<text x="418" y="301" font-size="14.5" style="fill:var(--muted)">session cookie without Secure</text>
+<circle cx="26" cy="296.25" r="11" style="fill:var(--info)"/><text x="26" y="300.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="26" y="320.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="342.5" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">run</text>
+<text x="148" y="342.5" font-size="14.5" style="fill:var(--text)">Monitoring, pentest</text>
+<text x="418" y="342.5" font-size="14.5" style="fill:var(--muted)">user A can read the orders of user B</text>
+<circle cx="26" cy="337.75" r="11" style="fill:var(--accent)"/><text x="26" y="342.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<rect x="26" y="368" width="708" height="59" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="44" y="392" font-size="15.5" font-weight="600" style="fill:var(--accent)">The last row is why scanners don&#x27;t replace testing by hand: nothing crashed and no</text>
+<text x="44" y="413" font-size="15.5" font-weight="600" style="fill:var(--accent)">signature matched</text>
+</g>
+<text x="26" y="459" font-size="15" style="fill:var(--muted)">A typical setup. The order inside the build stage varies, and the example findings are invented.</text>
+</svg>

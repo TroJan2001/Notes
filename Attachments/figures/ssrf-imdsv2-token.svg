@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 692" width="760" height="692" role="img" aria-labelledby="t d">
+<title id="t">IMDSv2 wants a PUT and a header, and a URL alone can do neither</title><desc id="d">IMDSv2. An SSRF makes the app send a plain GET without a token and the metadata service gives no data. Code that runs on the instance sends a PUT to /latest/api/token with a lifetime header, receives a token, and sends it as a header with its GET. Only then does it get the credentials.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,3.77%{opacity:0.16}5.47%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,3.74%{stroke-dashoffset:0}3.77%{stroke-dashoffset:1}7.17%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 26.50s ease-in-out infinite}@keyframes h1{0%,3.74%{opacity:1}3.77%,6.60%{opacity:0}7.17%,100%{opacity:1}}.s1 .hd{animation:h1 26.50s linear infinite}@keyframes p2{0%,9.43%{opacity:0.16}11.13%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,9.40%{stroke-dashoffset:0}9.43%{stroke-dashoffset:1}12.83%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 26.50s ease-in-out infinite}@keyframes h2{0%,9.40%{opacity:1}9.43%,12.26%{opacity:0}12.83%,100%{opacity:1}}.s2 .hd{animation:h2 26.50s linear infinite}@keyframes p3{0%,15.09%{opacity:0.16}16.79%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,20.75%{opacity:0.16}22.45%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,20.72%{stroke-dashoffset:0}20.75%{stroke-dashoffset:1}24.15%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 26.50s ease-in-out infinite}@keyframes h4{0%,20.72%{opacity:1}20.75%,23.58%{opacity:0}24.15%,100%{opacity:1}}.s4 .hd{animation:h4 26.50s linear infinite}@keyframes p5{0%,26.42%{opacity:0.16}28.11%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,26.38%{stroke-dashoffset:0}26.42%{stroke-dashoffset:1}29.81%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 26.50s ease-in-out infinite}@keyframes h5{0%,26.38%{opacity:1}26.42%,29.25%{opacity:0}29.81%,100%{opacity:1}}.s5 .hd{animation:h5 26.50s linear infinite}@keyframes p6{0%,32.08%{opacity:0.16}33.77%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d6{0%,32.04%{stroke-dashoffset:0}32.08%{stroke-dashoffset:1}35.47%,100%{stroke-dashoffset:0}}.s6 .dr{stroke-dasharray:1;animation:d6 26.50s ease-in-out infinite}@keyframes h6{0%,32.04%{opacity:1}32.08%,34.91%{opacity:0}35.47%,100%{opacity:1}}.s6 .hd{animation:h6 26.50s linear infinite}@keyframes p7{0%,37.74%{opacity:0.16}39.43%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d7{0%,37.70%{stroke-dashoffset:0}37.74%{stroke-dashoffset:1}41.13%,100%{stroke-dashoffset:0}}.s7 .dr{stroke-dasharray:1;animation:d7 26.50s ease-in-out infinite}@keyframes h7{0%,37.70%{opacity:1}37.74%,40.57%{opacity:0}41.13%,100%{opacity:1}}.s7 .hd{animation:h7 26.50s linear infinite}@keyframes p8{0%,43.40%{opacity:0.16}45.09%,98.5%{opacity:1}100%{opacity:0.16}}.s8{animation:p8 26.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="690.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SSRF / IMDSV2</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">IMDSv2 wants a PUT and a header, and a URL alone can do neither</text>
+<line x1="642" x2="642" y1="145" y2="567" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="380" x2="380" y1="145" y2="567" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="118" x2="118" y1="145" y2="567" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="26" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="118" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">You</text>
+<text x="118" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">attacker</text>
+<rect x="288" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="380" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Web app</text>
+<text x="380" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">on EC2</text>
+<rect x="550" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="642" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Metadata</text>
+<text x="642" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">tokens required</text>
+<g class="s1">
+<text x="380" y="179" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--accent)">through the SSRF</text>
+<polygon class="hd" points="372.0,214.0 363.8,210.3 363.8,217.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="126,214 366.0,214.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="205" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">fetch?url=http://169...</text>
+<text x="249" y="232" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">you choose the URL and nothing</text>
+<text x="249" y="249" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">else</text>
+<circle cx="118" cy="214" r="11" style="fill:var(--accent)"/><text x="118" y="218.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="634.0,285.0 625.8,281.3 625.8,288.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="388,285 628.0,285.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="276" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">GET, no token</text>
+<circle cx="380" cy="285" r="11" style="fill:var(--accent)"/><text x="380" y="289.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="524" y="304" width="210" height="31" rx="6" style="fill:var(--panel);stroke:var(--good)" stroke-width="1.3"/>
+<text x="633" y="324" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--good)">refused, no credentials</text>
+<circle cx="524" cy="319.5" r="11" style="fill:var(--good)"/><text x="524" y="323.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<text x="380" y="367" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--info)">code on the instance</text>
+<polygon class="hd" points="634.0,402.0 625.8,398.3 625.8,405.7" style="fill:var(--info)"/>
+<polyline class="dr" points="388,402 628.0,402.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="393" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">PUT /latest/api/token</text>
+<text x="511" y="420" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">header: token lifetime in seconds</text>
+<circle cx="380" cy="402" r="11" style="fill:var(--info)"/><text x="380" y="406.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<polygon class="hd" points="388.0,456.0 396.2,459.7 396.2,452.3" style="fill:var(--good)"/>
+<polyline class="dr" points="634,456 394.0,456.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="447" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">token</text>
+<circle cx="642" cy="456" r="11" style="fill:var(--good)"/><text x="642" y="460.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<polygon class="hd" points="634.0,493.0 625.8,489.3 625.8,496.7" style="fill:var(--info)"/>
+<polyline class="dr" points="388,493 628.0,493.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="484" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">GET + token header</text>
+<text x="511" y="511" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">X-aws-ec2-metadata-token</text>
+<circle cx="380" cy="493" r="11" style="fill:var(--info)"/><text x="380" y="497.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<polygon class="hd" points="388.0,547.0 396.2,550.7 396.2,543.3" style="fill:var(--good)"/>
+<polyline class="dr" points="634,547 394.0,547.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="538" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">credentials</text>
+<circle cx="642" cy="547" r="11" style="fill:var(--good)"/><text x="642" y="551.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">7</text>
+</g>
+<g class="s8">
+<rect x="26" y="577" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="44" y="601" font-size="15.5" font-weight="600" style="fill:var(--info)">Check HttpTokens: with &quot;optional&quot; the old GET without a token still works</text>
+</g>
+<text x="26" y="647" font-size="15" style="fill:var(--muted)">Holds when the instance requires tokens (HttpTokens = required). An SSRF that also controls the</text>
+<text x="26" y="669" font-size="15" style="fill:var(--muted)">method and the headers can still get a token.</text>
+</svg>

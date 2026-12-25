@@ -1,24 +1,65 @@
 ---
 title: "regedit"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, sysadmin, windows]
 ---
 
-The ==**Windows Registry**== (per Microsoft) is a central hierarchical database used to store information necessary to configure the system for one or more users, applications, and hardware devices.
+The **Windows Registry** is a hierarchical database that holds the configuration of Windows, its users, its hardware and its applications. Windows reads from it constantly while running. **regedit** is the editor that comes with it.
 
-The registry contains information that Windows continually references during operation, such as:
+> [!warning]
+> Changes take effect immediately and there is no undo. Export the key first (**File > Export**).
 
-- Profiles for each user
-- Applications installed on the computer and the types of documents that each can create
-- Property sheet settings for folders and application icons
-- What hardware exists on the system
-- The ports that are being used.
+## Root Keys
 
-**Warning**: The registry is for advanced computer users. Making changes to the registry can affect normal computer operations.
+| Key | Short name | Holds |
+| --- | --- | --- |
+| **HKEY_LOCAL_MACHINE** | HKLM | Settings for the computer, for all users |
+| **HKEY_CURRENT_USER** | HKCU | Settings for the logged-on user. A view of that user's key in HKU |
+| **HKEY_USERS** | HKU | All user profiles loaded right now |
+| **HKEY_CLASSES_ROOT** | HKCR | File associations and COM classes, merged from HKLM and HKCU `Software\Classes` |
+| **HKEY_CURRENT_CONFIG** | HKCC | The hardware profile used at startup |
 
-Refer to the following Microsoft documentation [here](https://docs.microsoft.com/en-us/troubleshoot/windows-server/performance/windows-registry-advanced-users) to learn more about the Windows Registry.
+## Hives on Disk
 
-**Note:** The supporting files for all hives except HKEY_CURRENT_USER are in the `%SystemRoot%\System32\Config` folder on Windows NT 4.0, Windows 2000, Windows XP, Windows Server 2003, and Windows Vista. The supporting files for HKEY_CURRENT_USER are in the `%SystemRoot%\Profiles\Username` folder
+A **hive** is a part of the registry that is stored in its own file:
 
-![](../../Attachments/Pasted%20image%2020231105010405.png)
+![Which registry key is stored in which file, and what a tester finds there.](../../Attachments/figures/registry-hives-files.svg)
+
+- **System hives** (SAM, SECURITY, SOFTWARE, SYSTEM, DEFAULT) are in `%SystemRoot%\System32\config`
+- **User hives** are the `NTUSER.DAT` file in each user's profile, loaded as HKCU at logon. On current Windows that is `C:\Users\<username>\NTUSER.DAT`. The `%SystemRoot%\Profiles` path in older documentation is from Windows NT 4.0
+
+## Command Line
+
+```cmd
+reg query HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+reg export HKLM\SOFTWARE\MyApp backup.reg
+```
+
+```powershell
+Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+```
+
+## Security Relevance
+
+| Location | Why it matters |
+| --- | --- |
+| `HKLM\SAM`, `HKLM\SECURITY`, `HKLM\SYSTEM` | Local password hashes and LSA secrets. See [[Abusing Windows Privileges]] |
+| `...\CurrentVersion\Run` and `RunOnce` (HKLM and HKCU) | Programs started at logon. Common persistence, ATT&CK **T1547.001** |
+| `HKLM\SYSTEM\CurrentControlSet\Services` | Service definitions. See [[Windows Services]] |
+| `...\Windows NT\CurrentVersion\Winlogon` | Logon shell and auto-logon credentials. See [[winlogon.exe]] |
+
+## Related Notes
+
+- [[winlogon.exe]]
+- [[Windows Services]]
+- [[Passwords Usual Spots]]
+
+## References
+
+- [Microsoft Learn: Windows registry information for advanced users](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/windows-registry-advanced-users)
+- [Microsoft Learn: Registry Hives](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives)
+- [Microsoft Learn: About User Profiles](https://learn.microsoft.com/en-us/windows/win32/shell/about-user-profiles)
+- [MITRE ATT&CK: T1547.001 Registry Run Keys / Startup Folder](https://attack.mitre.org/techniques/T1547/001/)
+- Based on: TryHackMe, [*Windows Fundamentals 2*](https://tryhackme.com/room/windowsfundamentals2x0x)

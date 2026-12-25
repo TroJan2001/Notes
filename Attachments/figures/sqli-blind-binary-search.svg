@@ -1,0 +1,331 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 458" width="760" height="458" role="img" aria-labelledby="t d">
+<title id="t">Five yes or no answers are enough for one letter</title><desc id="d">Binary search in a blind SQL injection. Is the letter after m: yes, n to z remain. After t: no, n to t remain. After q: yes, r to t remain. After s: no, r to s remain. After r: yes, the letter is s.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.26%{opacity:0.16}6.17%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.64%{opacity:0.16}12.55%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,17.02%{opacity:0.16}18.94%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,23.40%{opacity:0.16}25.32%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,29.79%{opacity:0.16}31.70%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,36.17%{opacity:0.16}38.09%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 23.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="456.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SQL INJECTION / BOOLEAN BLIND</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Five yes or no answers are enough for one letter</text>
+<text x="50" y="99" font-size="13.5" font-weight="600" style="fill:var(--dim)">question to the database</text>
+<text x="276.4" y="99" font-size="13.5" font-weight="600" style="fill:var(--dim)">letters still possible</text>
+<g class="s1">
+<circle cx="37" cy="127" r="11" style="fill:var(--good)"/><text x="37" y="131.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="58" y="132" font-size="16" font-weight="600" class="m" style="fill:var(--text)">letter &gt; m?</text>
+<text x="202" y="132" font-size="16" font-weight="600" style="fill:var(--good)">yes</text>
+<rect x="277.4" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="285.2" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">a</text>
+<rect x="295" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="302.8" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">b</text>
+<rect x="312.6" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="320.4" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">c</text>
+<rect x="330.2" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="338" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">d</text>
+<rect x="347.8" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="355.6" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">e</text>
+<rect x="365.4" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="373.2" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">f</text>
+<rect x="383" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="390.8" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">g</text>
+<rect x="400.6" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="408.4" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">h</text>
+<rect x="418.2" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="426" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">i</text>
+<rect x="435.8" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="443.6" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">j</text>
+<rect x="453.4" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="461.2" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">k</text>
+<rect x="471" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="478.8" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">l</text>
+<rect x="488.6" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="496.4" y="132" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">m</text>
+<rect x="506.2" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="506.2" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="514" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">n</text>
+<rect x="523.8" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="523.8" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="531.6" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">o</text>
+<rect x="541.4" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="541.4" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="549.2" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">p</text>
+<rect x="559" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="559" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="566.8" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">q</text>
+<rect x="576.6" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="576.6" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="584.4" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">r</text>
+<rect x="594.2" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="594.2" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="602" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">s</text>
+<rect x="611.8" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="611.8" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="619.6" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">t</text>
+<rect x="629.4" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="629.4" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="637.2" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">u</text>
+<rect x="647" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="647" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="654.8" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">v</text>
+<rect x="664.6" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="664.6" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="672.4" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">w</text>
+<rect x="682.2" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="682.2" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="690" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">x</text>
+<rect x="699.8" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="699.8" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="707.6" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">y</text>
+<rect x="717.4" y="112" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="717.4" y="112" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="725.2" y="132" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">z</text>
+</g>
+<g class="s2">
+<circle cx="37" cy="173" r="11" style="fill:var(--bad)"/><text x="37" y="177.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="58" y="178" font-size="16" font-weight="600" class="m" style="fill:var(--text)">letter &gt; t?</text>
+<text x="202" y="178" font-size="16" font-weight="600" style="fill:var(--bad)">no</text>
+<rect x="277.4" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="285.2" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">a</text>
+<rect x="295" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="302.8" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">b</text>
+<rect x="312.6" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="320.4" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">c</text>
+<rect x="330.2" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="338" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">d</text>
+<rect x="347.8" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="355.6" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">e</text>
+<rect x="365.4" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="373.2" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">f</text>
+<rect x="383" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="390.8" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">g</text>
+<rect x="400.6" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="408.4" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">h</text>
+<rect x="418.2" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="426" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">i</text>
+<rect x="435.8" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="443.6" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">j</text>
+<rect x="453.4" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="461.2" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">k</text>
+<rect x="471" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="478.8" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">l</text>
+<rect x="488.6" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="496.4" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">m</text>
+<rect x="506.2" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="506.2" y="158" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="514" y="178" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">n</text>
+<rect x="523.8" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="523.8" y="158" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="531.6" y="178" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">o</text>
+<rect x="541.4" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="541.4" y="158" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="549.2" y="178" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">p</text>
+<rect x="559" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="559" y="158" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="566.8" y="178" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">q</text>
+<rect x="576.6" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="576.6" y="158" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="584.4" y="178" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">r</text>
+<rect x="594.2" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="594.2" y="158" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="602" y="178" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">s</text>
+<rect x="611.8" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="611.8" y="158" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="619.6" y="178" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">t</text>
+<rect x="629.4" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="637.2" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">u</text>
+<rect x="647" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="654.8" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">v</text>
+<rect x="664.6" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="672.4" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">w</text>
+<rect x="682.2" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="690" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">x</text>
+<rect x="699.8" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="707.6" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">y</text>
+<rect x="717.4" y="158" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="725.2" y="178" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">z</text>
+</g>
+<g class="s3">
+<circle cx="37" cy="219" r="11" style="fill:var(--good)"/><text x="37" y="223.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="58" y="224" font-size="16" font-weight="600" class="m" style="fill:var(--text)">letter &gt; q?</text>
+<text x="202" y="224" font-size="16" font-weight="600" style="fill:var(--good)">yes</text>
+<rect x="277.4" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="285.2" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">a</text>
+<rect x="295" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="302.8" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">b</text>
+<rect x="312.6" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="320.4" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">c</text>
+<rect x="330.2" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="338" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">d</text>
+<rect x="347.8" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="355.6" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">e</text>
+<rect x="365.4" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="373.2" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">f</text>
+<rect x="383" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="390.8" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">g</text>
+<rect x="400.6" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="408.4" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">h</text>
+<rect x="418.2" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="426" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">i</text>
+<rect x="435.8" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="443.6" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">j</text>
+<rect x="453.4" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="461.2" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">k</text>
+<rect x="471" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="478.8" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">l</text>
+<rect x="488.6" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="496.4" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">m</text>
+<rect x="506.2" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="514" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">n</text>
+<rect x="523.8" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="531.6" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">o</text>
+<rect x="541.4" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="549.2" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">p</text>
+<rect x="559" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="566.8" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">q</text>
+<rect x="576.6" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="576.6" y="204" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="584.4" y="224" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">r</text>
+<rect x="594.2" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="594.2" y="204" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="602" y="224" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">s</text>
+<rect x="611.8" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="611.8" y="204" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="619.6" y="224" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">t</text>
+<rect x="629.4" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="637.2" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">u</text>
+<rect x="647" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="654.8" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">v</text>
+<rect x="664.6" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="672.4" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">w</text>
+<rect x="682.2" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="690" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">x</text>
+<rect x="699.8" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="707.6" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">y</text>
+<rect x="717.4" y="204" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="725.2" y="224" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">z</text>
+</g>
+<g class="s4">
+<circle cx="37" cy="265" r="11" style="fill:var(--bad)"/><text x="37" y="269.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<text x="58" y="270" font-size="16" font-weight="600" class="m" style="fill:var(--text)">letter &gt; s?</text>
+<text x="202" y="270" font-size="16" font-weight="600" style="fill:var(--bad)">no</text>
+<rect x="277.4" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="285.2" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">a</text>
+<rect x="295" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="302.8" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">b</text>
+<rect x="312.6" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="320.4" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">c</text>
+<rect x="330.2" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="338" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">d</text>
+<rect x="347.8" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="355.6" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">e</text>
+<rect x="365.4" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="373.2" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">f</text>
+<rect x="383" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="390.8" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">g</text>
+<rect x="400.6" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="408.4" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">h</text>
+<rect x="418.2" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="426" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">i</text>
+<rect x="435.8" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="443.6" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">j</text>
+<rect x="453.4" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="461.2" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">k</text>
+<rect x="471" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="478.8" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">l</text>
+<rect x="488.6" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="496.4" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">m</text>
+<rect x="506.2" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="514" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">n</text>
+<rect x="523.8" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="531.6" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">o</text>
+<rect x="541.4" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="549.2" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">p</text>
+<rect x="559" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="566.8" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">q</text>
+<rect x="576.6" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="576.6" y="250" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="584.4" y="270" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">r</text>
+<rect x="594.2" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="594.2" y="250" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="602" y="270" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">s</text>
+<rect x="611.8" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="619.6" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">t</text>
+<rect x="629.4" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="637.2" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">u</text>
+<rect x="647" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="654.8" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">v</text>
+<rect x="664.6" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="672.4" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">w</text>
+<rect x="682.2" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="690" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">x</text>
+<rect x="699.8" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="707.6" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">y</text>
+<rect x="717.4" y="250" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="725.2" y="270" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">z</text>
+</g>
+<g class="s5">
+<circle cx="37" cy="311" r="11" style="fill:var(--good)"/><text x="37" y="315.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+<text x="58" y="316" font-size="16" font-weight="600" class="m" style="fill:var(--text)">letter &gt; r?</text>
+<text x="202" y="316" font-size="16" font-weight="600" style="fill:var(--good)">yes</text>
+<rect x="277.4" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="285.2" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">a</text>
+<rect x="295" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="302.8" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">b</text>
+<rect x="312.6" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="320.4" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">c</text>
+<rect x="330.2" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="338" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">d</text>
+<rect x="347.8" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="355.6" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">e</text>
+<rect x="365.4" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="373.2" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">f</text>
+<rect x="383" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="390.8" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">g</text>
+<rect x="400.6" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="408.4" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">h</text>
+<rect x="418.2" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="426" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">i</text>
+<rect x="435.8" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="443.6" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">j</text>
+<rect x="453.4" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="461.2" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">k</text>
+<rect x="471" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="478.8" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">l</text>
+<rect x="488.6" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="496.4" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">m</text>
+<rect x="506.2" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="514" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">n</text>
+<rect x="523.8" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="531.6" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">o</text>
+<rect x="541.4" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="549.2" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">p</text>
+<rect x="559" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="566.8" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">q</text>
+<rect x="576.6" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="584.4" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">r</text>
+<rect x="594.2" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.1"/>
+<rect x="594.2" y="296" width="15.6" height="30" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="602" y="316" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">s</text>
+<rect x="611.8" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="619.6" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">t</text>
+<rect x="629.4" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="637.2" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">u</text>
+<rect x="647" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="654.8" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">v</text>
+<rect x="664.6" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="672.4" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">w</text>
+<rect x="682.2" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="690" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">x</text>
+<rect x="699.8" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="707.6" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">y</text>
+<rect x="717.4" y="296" width="15.6" height="30" rx="3" style="fill:var(--code);stroke:var(--line)" stroke-width="1.1"/>
+<text x="725.2" y="316" font-size="13" text-anchor="middle" class="m" style="fill:var(--dim)">z</text>
+</g>
+<g class="s6">
+<rect x="26" y="343" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="367" font-size="15.5" font-weight="600" style="fill:var(--good)">Only s is left. Start again with the second letter.</text>
+</g>
+<text x="26" y="413" font-size="15" style="fill:var(--muted)">The hidden letter is s. Each request halves what is left, so 26 letters need at most 5 requests and</text>
+<text x="26" y="435" font-size="15" style="fill:var(--muted)">the 128 ASCII values need 7. Trying a, b, c in turn would need 19 here.</text>
+</svg>

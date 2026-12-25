@@ -20,6 +20,7 @@ tags: [moc, devsecops, containers]
 - [[Abusing Namespaces]]
 - [[Container Capabilities|Capabilities]]
 - [[Exposed Docker Daemon]]
+- [[Kubernetes Pentesting]] — tokens, RBAC, kubelet, etcd, pod escapes, detection
 
 ## Software Development & DevSecOps
 - [[Software Development Models]] — Waterfall → Agile → DevOps, CI/CD, IaC, monitoring, microservices

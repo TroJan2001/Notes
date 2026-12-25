@@ -1,6 +1,7 @@
 ---
 title: "RPC"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, network, protocols, windows]
 ---
@@ -52,7 +53,7 @@ RPC = a mechanism that allows a program on one computer to execute a procedure (
         
     - **SMB Named Pipes** (`ncacn_np`) like `\\HOST\IPC$\pipe\samr`.
         
-    - **HTTP(S)** (`ncacn_http`), e.g. Outlook/Exchange.
+    - **HTTP(S)** (`ncacn_http`), through an RPC proxy on IIS, e.g. Outlook/Exchange. “RPC over HTTP v2” is the version of this transport, not HTTP/2.
         
 - Uses: Core Windows services (SAMR, LSA, Netlogon, Spooler, WMI, AD replication).
     
@@ -109,6 +110,24 @@ Bindings:
 
 👉 Client asks EPM: _“Where is SAMR?”_ → gets endpoint info → connects via chosen transport.
 
+![RPC over TCP: a service registers its dynamic port, the client asks port 135 for it and then connects to that port](../../Attachments/figures/rpc-endpoint-mapper.svg)
+
+The same lookup with Impacket, against a lab DC (Samba 4.19):
+
+```python
+from impacket.dcerpc.v5 import epm, drsuapi, samr
+
+print(epm.hept_map('192.0.2.10', drsuapi.MSRPC_UUID_DRSUAPI, protocol='ncacn_ip_tcp'))
+print(epm.hept_map('192.0.2.10', samr.MSRPC_UUID_SAMR, protocol='ncacn_ip_tcp'))
+```
+
+```text
+ncacn_ip_tcp:192.0.2.10[49153]
+ncacn_ip_tcp:192.0.2.10[49154]
+```
+
+The mapper answered without credentials here. The interfaces behind it still check who is calling.
+
 ---
 
 ## 🔹 Stack Examples
@@ -128,7 +147,7 @@ TCP/445 → SMB → IPC$ → \\pipe\samr → MSRPC → Service
 ### RPC over HTTP
 
 ```
-TCP/443 → HTTP/2 → MSRPC → Service
+TCP/443 (or 80) → HTTP(S), “RPC over HTTP v2” → RPC proxy on IIS (/rpc/rpcproxy.dll) → MSRPC → Service
 ```
 
 ---
@@ -136,11 +155,27 @@ TCP/443 → HTTP/2 → MSRPC → Service
 
 - **Endpoint enumeration**: Use EPM to list RPC endpoints (UUIDs, transports).
     
+    ```bash
+    rpcdump.py <domain>/<user>:<password>@<target>
+    nmap -p135 --script msrpc-enum <target>
+    ```
+    
 - **Null sessions (legacy)**: Historically, IPC$ allowed anonymous access → enumeration.
     
-- **Abuse**: Many AD attacks (SAMR user enum, LSA secrets, Netlogon vulns, Spooler relay) rely on RPC over SMB pipes.
+- **Abuse**: Many AD attacks (SAMR user enum, LSA lookups, Netlogon vulns, Spooler coercion) use RPC over SMB pipes. DCSync is the main exception: DRSUAPI runs over TCP.
     
 - **Firewalling**: Blocking high TCP ports often forces clients to use RPC over SMB instead.
-    
 
----
+## Related Notes
+
+- [[From Shares to Pipes, SMB as a Transport for MSRPC]]
+- [[LPC and ALPC in Windows]]
+- [[Windows Print Spooler Service]]
+- [[NFS Protocol]]
+
+## References
+
+- [Microsoft Learn: RPC protocol sequence constants](https://learn.microsoft.com/en-us/windows/win32/rpc/protocol-sequence-constants)
+- [Microsoft Learn: Specifying endpoints](https://learn.microsoft.com/en-us/windows/win32/rpc/specifying-endpoints)
+- [Microsoft Learn: Using HTTP as an RPC transport](https://learn.microsoft.com/en-us/windows/win32/rpc/using-http-as-an-rpc-transport)
+- [Microsoft Open Specifications: MS-DRSR 2.1 RPC Transport](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-drsr/e6076eab-53f6-4aad-9041-888c5734b715)

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 474" width="760" height="474" role="img" aria-labelledby="t d">
+<title id="t">A version match is a lead, four questions decide what is left</title><desc id="d">A funnel. Twelve CVEs match the version number. Seven are fixed by backports, five remain. Two need a module that is not loaded, three remain. One is blocked because the port is filtered, two remain. One needs a login you lack, one remains to test.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.26%{opacity:0.16}6.17%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.64%{opacity:0.16}12.55%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,17.02%{opacity:0.16}18.94%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,23.40%{opacity:0.16}25.32%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,29.79%{opacity:0.16}31.70%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,36.17%{opacity:0.16}38.09%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 23.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="472.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">VULNERABILITY IDENTIFICATION / FUNNEL</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">A version match is a lead, four questions decide what is left</text>
+<g class="s1">
+<circle cx="37" cy="110" r="11" style="fill:var(--info)"/><text x="37" y="114.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="58" y="107" font-size="15" font-weight="600" style="fill:var(--text)">CVEs that match the version</text>
+<text x="58" y="126" font-size="13.5" style="fill:var(--muted)">the scanner stops here</text>
+<rect x="316" y="95" width="410" height="30" rx="5" style="fill:var(--info)"/>
+<text x="712" y="116" font-size="16" text-anchor="end" font-weight="600" class="m" style="fill:var(--panel)">12</text>
+</g>
+<g class="s2">
+<circle cx="37" cy="164" r="11" style="fill:var(--info)"/><text x="37" y="168.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="58" y="161" font-size="15" font-weight="600" style="fill:var(--text)">Not fixed by a backport</text>
+<text x="58" y="180" font-size="13.5" style="fill:var(--muted)">check the package version</text>
+<rect x="316" y="149" width="159.167" height="30" rx="5" style="fill:var(--info)"/>
+<text x="485.167" y="170" font-size="16" font-weight="600" class="m" style="fill:var(--info)">5</text>
+</g>
+<g class="s3">
+<circle cx="37" cy="218" r="11" style="fill:var(--info)"/><text x="37" y="222.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="58" y="215" font-size="15" font-weight="600" style="fill:var(--text)">Module or setting is active</text>
+<text x="58" y="234" font-size="13.5" style="fill:var(--muted)">check the configuration</text>
+<rect x="316" y="203" width="87.5" height="30" rx="5" style="fill:var(--info)"/>
+<text x="413.5" y="224" font-size="16" font-weight="600" class="m" style="fill:var(--info)">3</text>
+</g>
+<g class="s4">
+<circle cx="37" cy="272" r="11" style="fill:var(--accent)"/><text x="37" y="276.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<text x="58" y="269" font-size="15" font-weight="600" style="fill:var(--text)">Reachable from where you are</text>
+<text x="58" y="288" font-size="13.5" style="fill:var(--muted)">firewall, WAF, bind address</text>
+<rect x="316" y="257" width="51.6667" height="30" rx="5" style="fill:var(--accent)"/>
+<text x="377.667" y="278" font-size="16" font-weight="600" class="m" style="fill:var(--accent)">2</text>
+</g>
+<g class="s5">
+<circle cx="37" cy="326" r="11" style="fill:var(--good)"/><text x="37" y="330.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+<text x="58" y="323" font-size="15" font-weight="600" style="fill:var(--text)">No login needed, or you have one</text>
+<text x="58" y="342" font-size="13.5" style="fill:var(--muted)">check the vector: PR</text>
+<rect x="316" y="311" width="24" height="30" rx="5" style="fill:var(--good)"/>
+<text x="350" y="332" font-size="16" font-weight="600" class="m" style="fill:var(--good)">1</text>
+</g>
+<g class="s6">
+<rect x="26" y="359" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="383" font-size="15.5" font-weight="600" style="fill:var(--good)">One to test now, instead of twelve to list</text>
+</g>
+<text x="26" y="429" font-size="15" style="fill:var(--muted)">Example numbers for one web server. What drops out for an attacker still belongs in the report as</text>
+<text x="26" y="451" font-size="15" style="fill:var(--muted)">missing hardening or a missing patch, if it is true.</text>
+</svg>

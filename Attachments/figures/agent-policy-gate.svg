@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 619" width="760" height="619" role="img" aria-labelledby="t d">
+<title id="t">The model is fooled, but the check in front of the tool is not</title><desc id="d">An agent reads a ticket with planted orders and changes its goal. It asks for the mail tool with an outside recipient and a customer file. A policy check outside the model compares the call with the rules, finds the recipient is not allowed, blocks the call and logs it. The mail tool is never reached.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.00%{opacity:0.16}5.80%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,3.96%{stroke-dashoffset:0}4.00%{stroke-dashoffset:1}7.60%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 25.00s ease-in-out infinite}@keyframes h1{0%,3.96%{opacity:1}4.00%,7.00%{opacity:0}7.60%,100%{opacity:1}}.s1 .hd{animation:h1 25.00s linear infinite}@keyframes p2{0%,10.00%{opacity:0.16}11.80%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,16.00%{opacity:0.16}17.80%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,15.96%{stroke-dashoffset:0}16.00%{stroke-dashoffset:1}19.60%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 25.00s ease-in-out infinite}@keyframes h3{0%,15.96%{opacity:1}16.00%,19.00%{opacity:0}19.60%,100%{opacity:1}}.s3 .hd{animation:h3 25.00s linear infinite}@keyframes p4{0%,22.00%{opacity:0.16}23.80%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,28.00%{opacity:0.16}29.80%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,27.96%{stroke-dashoffset:0}28.00%{stroke-dashoffset:1}31.60%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 25.00s ease-in-out infinite}@keyframes h5{0%,27.96%{opacity:1}28.00%,31.00%{opacity:0}31.60%,100%{opacity:1}}.s5 .hd{animation:h5 25.00s linear infinite}@keyframes p6{0%,34.00%{opacity:0.16}35.80%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,40.00%{opacity:0.16}41.80%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 25.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="617.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">AGENTIC AI / CONTROL</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The model is fooled, but the check in front of the tool is not</text>
+<line x1="655" x2="655" y1="145" y2="492" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="471.667" x2="471.667" y1="145" y2="492" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="288.333" x2="288.333" y1="145" y2="492" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="105" x2="105" y1="145" y2="492" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="26" y="87" width="158" height="58" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="105" y="112.1" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Ticket</text>
+<text x="105" y="132.26" font-size="12.5" text-anchor="middle" class="m" style="fill:var(--muted)">written by anyone</text>
+<rect x="209.333" y="87" width="158" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="288.333" y="112.1" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Agent</text>
+<text x="288.333" y="132.26" font-size="12.5" text-anchor="middle" class="m" style="fill:var(--muted)">the model plans</text>
+<rect x="392.667" y="87" width="158" height="58" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="471.667" y="112.1" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Policy check</text>
+<text x="471.667" y="132.26" font-size="12.5" text-anchor="middle" class="m" style="fill:var(--muted)">plain code</text>
+<rect x="576" y="87" width="158" height="58" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="655" y="112.1" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Mail tool</text>
+<text x="655" y="132.26" font-size="12.5" text-anchor="middle" class="m" style="fill:var(--muted)">can send</text>
+<g class="s1">
+<polygon class="hd" points="280.3,183.0 272.1,179.3 272.1,186.7" style="fill:var(--bad)"/>
+<polyline class="dr" points="113,183 274.3,183.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="196.667" y="174" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">planted order</text>
+<circle cx="105" cy="183" r="11" style="fill:var(--bad)"/><text x="105" y="187.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<rect x="188.333" y="201" width="200" height="31" rx="6" style="fill:var(--panel);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="292.333" y="221" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">goal hijacked (ASI01)</text>
+<circle cx="188.333" cy="216.5" r="11" style="fill:var(--bad)"/><text x="188.333" y="220.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<polygon class="hd" points="463.7,274.0 455.4,270.3 455.4,277.7" style="fill:var(--bad)"/>
+<polyline class="dr" points="296.333,274 457.7,274.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="265" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">send_mail</text>
+<text x="380" y="292" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">to x@example.net,</text>
+<text x="380" y="309" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">customers.csv</text>
+<circle cx="288.333" cy="274" r="11" style="fill:var(--bad)"/><text x="288.333" y="278.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="364.667" y="330" width="214" height="49" rx="6" style="fill:var(--panel);stroke:var(--good)" stroke-width="1.3"/>
+<text x="475.667" y="350" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--good)">recipient not on the list</text>
+<text x="475.667" y="368" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--good)">for this task</text>
+<circle cx="364.667" cy="354.5" r="11" style="fill:var(--good)"/><text x="364.667" y="358.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<polygon class="hd" points="296.3,421.0 304.6,424.7 304.6,417.3" style="fill:var(--good)"/>
+<polyline class="dr" points="463.667,421 302.3,421.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="412" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">denied, logged</text>
+<circle cx="471.667" cy="421" r="11" style="fill:var(--good)"/><text x="471.667" y="425.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="554" y="445" width="180" height="31" rx="6" style="fill:var(--panel);stroke:var(--good)" stroke-width="1.3"/>
+<text x="648" y="465" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--good)">never called (ASI02)</text>
+<circle cx="554" cy="460.5" r="11" style="fill:var(--good)"/><text x="554" y="464.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<rect x="26" y="504" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="528" font-size="15.5" font-weight="600" style="fill:var(--good)">Injection succeeded, the attack did not</text>
+</g>
+<text x="26" y="574" font-size="15" style="fill:var(--muted)">Addresses and file names are examples. The check is ordinary code that sees the caller, the tool</text>
+<text x="26" y="596" font-size="15" style="fill:var(--muted)">and the arguments. It does not read the text that did the persuading.</text>
+</svg>

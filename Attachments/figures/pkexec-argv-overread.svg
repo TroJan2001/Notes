@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 577" width="760" height="577" role="img" aria-labelledby="t d">
+<title id="t">With no arguments, argv[1] is the first environment variable</title><desc id="d">In memory the argv pointers are followed directly by the envp pointers. In a normal call argv[0] is the program name. With an empty argument list argv[0] is NULL and the next slot, which pkexec reads as argv[1], is envp[0]. pkexec looks that name up in PATH and writes the full path back to the same slot, which creates a new environment variable.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.88%{opacity:0.16}7.07%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,12.20%{opacity:0.16}14.39%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,19.51%{opacity:0.16}21.71%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,26.83%{opacity:0.16}29.02%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 20.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="575.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">PWNKIT / MEMORY LAYOUT</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">With no arguments, argv[1] is the first environment variable</text>
+<text x="26" y="101" font-size="15" font-weight="600" style="fill:var(--text)">normal call: pkexec id</text>
+<rect x="26" y="111" width="138.824" height="42" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="26" y="111" width="138.824" height="42" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="95.4118" y="137.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">&quot;pkexec&quot;</text>
+<rect x="164.824" y="111" width="138.824" height="42" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="164.824" y="111" width="138.824" height="42" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="234.235" y="137.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">&quot;id&quot;</text>
+<rect x="303.647" y="111" width="97.1765" height="42" rx="3" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="352.235" y="137.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">NULL</text>
+<rect x="400.824" y="111" width="166.588" height="42" rx="3" style="fill:var(--code);stroke:var(--good)" stroke-width="1.2"/>
+<rect x="400.824" y="111" width="166.588" height="42" rx="3" style="fill:var(--good)" opacity=".12"/>
+<text x="484.118" y="137.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">&quot;SHELL=...&quot;</text>
+<rect x="567.412" y="111" width="166.588" height="42" rx="3" style="fill:var(--code);stroke:var(--good)" stroke-width="1.2"/>
+<rect x="567.412" y="111" width="166.588" height="42" rx="3" style="fill:var(--good)" opacity=".12"/>
+<text x="650.706" y="137.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">&quot;PATH=...&quot;</text>
+<text x="95.4118" y="171" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--dim)">argv[0]</text>
+<text x="234.235" y="171" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--dim)">argv[1]</text>
+<text x="484.118" y="171" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--dim)">envp[0]</text>
+<text x="650.706" y="171" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--dim)">envp[1]</text>
+<g class="s1">
+<circle cx="37" cy="209" r="11" style="fill:var(--accent)"/><text x="37" y="213.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="56" y="214" font-size="15" font-weight="600" style="fill:var(--text)">empty argument list: argc is 0</text>
+<rect x="26" y="225" width="138.824" height="42" rx="3" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="95.4118" y="251.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">NULL</text>
+<rect x="164.824" y="225" width="291.529" height="42" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.2"/>
+<rect x="164.824" y="225" width="291.529" height="42" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="310.588" y="251.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">&quot;value&quot;</text>
+<rect x="456.353" y="225" width="277.647" height="42" rx="3" style="fill:var(--code);stroke:var(--good)" stroke-width="1.2"/>
+<rect x="456.353" y="225" width="277.647" height="42" rx="3" style="fill:var(--good)" opacity=".12"/>
+<text x="595.176" y="251.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">&quot;PATH=name=.&quot;</text>
+<text x="95.4118" y="285" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--dim)">argv[0]</text>
+<text x="310.588" y="285" font-size="13.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">argv[1] and envp[0]: same slot</text>
+<text x="595.176" y="285" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--dim)">envp[1]</text>
+</g>
+<g class="s2">
+<rect x="36" y="309" width="698" height="56" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="50" y="332.42" font-size="16" font-weight="600" style="fill:var(--text)">pkexec reads argv[1] and gets &quot;value&quot;</text>
+<text x="50" y="352.58" font-size="13.5" style="fill:var(--muted)">it takes it for the program to run and searches PATH</text>
+<circle cx="36" cy="309" r="11" style="fill:var(--info)"/><text x="36" y="313.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="36" y="375" width="698" height="56" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="50" y="398.42" font-size="16" font-weight="600" style="fill:var(--text)">It finds name=./value and writes that back</text>
+<text x="50" y="418.58" font-size="13.5" style="fill:var(--muted)">to argv[1], so into envp[0]</text>
+<circle cx="36" cy="375" r="11" style="fill:var(--bad)"/><text x="36" y="379.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="26" y="441" width="708" height="59" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="465" font-size="15.5" font-weight="600" style="fill:var(--bad)">The environment of a SUID root program now holds a variable called name, set to</text>
+<text x="44" y="486" font-size="15.5" font-weight="600" style="fill:var(--bad)">./value</text>
+</g>
+<text x="26" y="532" font-size="15" style="fill:var(--muted)">Drawn for a call with an empty argument list. Linux 5.18 and later add an empty string as argv[0],</text>
+<text x="26" y="554" font-size="15" style="fill:var(--muted)">and then argv[1] is NULL. The values are examples.</text>
+</svg>

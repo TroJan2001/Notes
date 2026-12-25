@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 604" width="760" height="604" role="img" aria-labelledby="t d">
+<title id="t">The PIN opens the key, the key signs, the DC checks the signature</title><desc id="d">Windows Hello for Business key trust sign-in. The PIN or a biometric unlocks the private key on the device. The device signs the preauthentication data and sends it with its public key to the domain controller. The DC finds the same public key in msDS-KeyCredentialLink of the user, checks the signature and returns a TGT.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.26%{opacity:0.16}6.17%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.64%{opacity:0.16}12.55%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,17.02%{opacity:0.16}18.94%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,16.98%{stroke-dashoffset:0}17.02%{stroke-dashoffset:1}20.85%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 23.50s ease-in-out infinite}@keyframes h3{0%,16.98%{opacity:1}17.02%,20.21%{opacity:0}20.85%,100%{opacity:1}}.s3 .hd{animation:h3 23.50s linear infinite}@keyframes p4{0%,23.40%{opacity:0.16}25.32%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,29.79%{opacity:0.16}31.70%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,29.74%{stroke-dashoffset:0}29.79%{stroke-dashoffset:1}33.62%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 23.50s ease-in-out infinite}@keyframes h5{0%,29.74%{opacity:1}29.79%,32.98%{opacity:0}33.62%,100%{opacity:1}}.s5 .hd{animation:h5 23.50s linear infinite}@keyframes p6{0%,36.17%{opacity:0.16}38.09%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 23.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="602.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">WINDOWS HELLO FOR BUSINESS / KEY TRUST</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The PIN opens the key, the key signs, the DC checks the signature</text>
+<line x1="609" x2="609" y1="145" y2="479" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="151" x2="151" y1="145" y2="479" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="26" y="87" width="250" height="58" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="151" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Laptop</text>
+<text x="151" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">private key in the TPM</text>
+<rect x="484" y="87" width="250" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="609" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">dc01</text>
+<text x="609" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">public key in AD</text>
+<g class="s1">
+<rect x="37" y="161" width="230" height="49" rx="6" style="fill:var(--panel);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="156" y="181" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--accent)">PIN or face unlocks the</text>
+<text x="156" y="199" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--accent)">private key</text>
+<circle cx="37" cy="185.5" r="11" style="fill:var(--accent)"/><text x="37" y="189.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<rect x="37" y="223" width="230" height="49" rx="6" style="fill:var(--panel);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="156" y="243" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--accent)">sign the preauthentication</text>
+<text x="156" y="261" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--accent)">data</text>
+<circle cx="37" cy="247.5" r="11" style="fill:var(--accent)"/><text x="37" y="251.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<polygon class="hd" points="601.0,307.0 592.8,303.3 592.8,310.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="159,307 595.0,307.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="298" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">AS-REQ</text>
+<text x="380" y="325" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">signature + public key in a self-signed certificate</text>
+<circle cx="151" cy="307" r="11" style="fill:var(--accent)"/><text x="151" y="311.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="489" y="342" width="240" height="67" rx="6" style="fill:var(--panel);stroke:var(--info)" stroke-width="1.3"/>
+<text x="613" y="362" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--info)">same key in</text>
+<text x="613" y="380" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--info)">msDS-KeyCredentialLink?</text>
+<text x="613" y="398" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--info)">signature valid?</text>
+<circle cx="489" cy="375.5" r="11" style="fill:var(--info)"/><text x="489" y="379.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<polygon class="hd" points="159.0,444.0 167.2,447.7 167.2,440.3" style="fill:var(--good)"/>
+<polyline class="dr" points="601,444 165.0,444.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="435" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">AS-REP</text>
+<text x="380" y="462" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">TGT</text>
+<circle cx="609" cy="444" r="11" style="fill:var(--good)"/><text x="609" y="448.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="26" y="489" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="513" font-size="15.5" font-weight="600" style="fill:var(--good)">The PIN stays on the laptop. The DC only ever sees a signature.</text>
+</g>
+<text x="26" y="559" font-size="15" style="fill:var(--muted)">Key trust with Active Directory. The key pair was made during enrollment, and only its public half is</text>
+<text x="26" y="581" font-size="15" style="fill:var(--muted)">stored in the directory.</text>
+</svg>

@@ -1,6 +1,7 @@
 ---
 title: "ML Security MOC"
 created: 2026-11-25
+updated: 2026-12-24
 type: moc
 tags: [ml-security, adversarial-ml, moc]
 ---

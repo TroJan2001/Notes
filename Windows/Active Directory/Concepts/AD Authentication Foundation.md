@@ -1,24 +1,29 @@
 ---
 title: "AD Authentication Foundation"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [active-directory, concept, linux, network, protocols, windows]
 ---
 
 Windows networks rely on **authentication protocols** (to prove _who you are_) and **directory services** (to check _what you can access_). These work together under **Active Directory (AD)**.
 
-├── Authentication & Identity  
-│ • NTLM (challenge–response)  
-│ • Kerberos (ticket-based, 88/tcp/udp)  
-│ • LDAP (389/636, AD directory queries)  
+```text
+Authentication & Identity
+├── NTLM      challenge–response, carried inside SMB, RPC, HTTP or LDAP
+├── Kerberos  ticket-based, 88/tcp and 88/udp
+└── LDAP      directory queries, 389 and 636
+```
 
 ---
 
 ## 🔹 NTLM (NT LAN Manager)
 
 **Type:** Challenge–Response protocol  
-**Ports Used:** Runs inside SMB (445/tcp) or RPC, not standalone  
-**Default:** Used only when Kerberos is unavailable
+**Ports Used:** Runs inside other protocols (SMB on 445/tcp, RPC, HTTP, LDAP), not standalone  
+**Default:** Fallback when Kerberos can't be used, for example when you connect to an **IP address** instead of a hostname
+
+![Opening a share by name uses Kerberos because an SPN exists for the name, opening it by IP address falls back to NTLM](../../../Attachments/figures/kerberos-or-ntlm.svg)
 
 ### 🧩 How It Works
 
@@ -26,9 +31,9 @@ Windows networks rely on **authentication protocols** (to prove _who you are_) a
     
     - Example: SMB packet with `Negotiate Protocol Request`.
         
-2. **Challenge** – Server sends a random 16-byte value (`NTLM_CHALLENGE`).
+2. **Challenge** – Server sends a random 8-byte value (`NTLM_CHALLENGE`).
     
-3. **Authenticate** – Client encrypts the challenge using the user’s password hash and sends it back.
+3. **Authenticate** – Client computes a response from the challenge and the user’s password hash, and sends it back.
     
 4. **Validation** – Server checks with the Domain Controller (if joined).
     
@@ -48,7 +53,9 @@ Windows networks rely on **authentication protocols** (to prove _who you are_) a
     
 - No mutual authentication → vulnerable to MITM (e.g., `responder.py` attacks).
     
-- Still present for backward compatibility.
+- The challenge–response can be **relayed** to another service (LDAP, AD CS web enrollment) unless signing or Extended Protection stops it. See [[NTLM Relay and Coercion]].
+    
+- Still present for backward compatibility, but on its way out: Windows 11 24H2 and Server 2025 no longer have NTLMv1, and NTLMv2 is deprecated.
 
 ---
 
@@ -65,7 +72,7 @@ Windows networks rely on **authentication protocols** (to prove _who you are_) a
     
     - Client requests a **TGT (Ticket Granting Ticket)** from KDC.
         
-    - Encrypted with user’s long-term key (derived from password).
+    - The client proves its identity with a timestamp encrypted with the user’s long-term key (derived from password). The TGT itself is encrypted with the `krbtgt` key.
         
 2. **TGS-REQ / TGS-REP**
     
@@ -112,11 +119,11 @@ Windows networks rely on **authentication protocols** (to prove _who you are_) a
 **Purpose:** Querying and modifying directory services (like AD DS).  
 **Ports:**
 
-- `389/tcp` → LDAP (cleartext)
+- `389/tcp` → LDAP (cleartext unless signed/sealed or upgraded with StartTLS)
     
 - `636/tcp` → LDAPS (over SSL/TLS)
     
-- `3268/tcp` → Global Catalog queries (across domains)
+- `3268/tcp` → Global Catalog queries (across domains), `3269/tcp` over TLS
     
 
 ### 🧩 Common Use Cases
@@ -127,7 +134,7 @@ Windows networks rely on **authentication protocols** (to prove _who you are_) a
     
 - Applications binding to AD to authenticate users.
     
-- Replication and directory browsing.
+- Directory browsing. (Replication between DCs is a separate RPC protocol, MS-DRSR, which [[Windows AD Privilege Escalation|DCSync]] abuses.)
     
 
 ### 📡 Packet Example
@@ -147,9 +154,11 @@ Windows networks rely on **authentication protocols** (to prove _who you are_) a
 
 - If only LDAP/389 is used → passwords are transmitted in **cleartext** during simple binds.
     
-- **Anonymous binds** (default disabled in AD) can leak directory info.
+- **Anonymous access** is limited by default to the rootDSE (naming contexts and similar). If an admin has opened it further, it can leak directory info.
     
-- Enforce **LDAPS** or **StartTLS** for security.
+- Enforce **LDAPS** or **StartTLS** for simple binds. Signing doesn't protect them.
+    
+- **LDAP signing** is required by default in new Windows Server 2025 deployments. On older DCs, Event ID 2889 shows which clients still bind unsigned.
     
 
 ---
@@ -176,6 +185,23 @@ Windows networks rely on **authentication protocols** (to prove _who you are_) a
         
 - Demonstrate fallback:
     
-    - Disable Kerberos → watch NTLM take over in SMB authentication.
+    - Open a share by IP address (`\\10.0.0.5\share`) → watch NTLM take over in SMB authentication. Use the hostname and Kerberos comes back.
         
     - Use `ldapsearch` on Linux or `ldp.exe` on Windows to show directory queries.
+
+---
+
+## Related Notes
+
+- [[NTLM (NT LAN Manager)]]
+- [[Kerberos Authentication Flow]]
+- [[LDAP]]
+- [[Kerberos Authentication Attacks in Active Directory]]
+- [[Credential Extraction & Abuse]]
+
+## References
+
+- [Microsoft MS-NLMP: CHALLENGE_MESSAGE](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/801a4681-8809-4be9-ab0d-61dcfe762786)
+- [Microsoft: Configuring Kerberos for IP addresses](https://learn.microsoft.com/en-us/windows-server/security/kerberos/configuring-kerberos-over-ip)
+- [Microsoft: LDAP signing for Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing)
+- [MSRC: Mitigating NTLM relay attacks by default](https://www.microsoft.com/en-us/msrc/blog/2024/12/mitigating-ntlm-relay-attacks-by-default)

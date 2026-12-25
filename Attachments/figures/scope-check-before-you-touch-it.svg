@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 546" width="760" height="546" role="img" aria-labelledby="t d">
+<title id="t">Five yes answers before the first packet</title><desc id="d">Five questions in a row for a host found during a test, 203.0.113.40. Is it on the scope list, did the owner sign, does the provider allow it, do the rules allow this technique, are you inside the time window? Any no means stop, write it down and ask. Five times yes means test.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.26%{opacity:0.16}6.17%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,4.21%{stroke-dashoffset:0}4.26%{stroke-dashoffset:1}8.09%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 23.50s ease-in-out infinite}@keyframes h1{0%,4.21%{opacity:1}4.26%,7.45%{opacity:0}8.09%,100%{opacity:1}}.s1 .hd{animation:h1 23.50s linear infinite}@keyframes p2{0%,10.64%{opacity:0.16}12.55%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,10.60%{stroke-dashoffset:0}10.64%{stroke-dashoffset:1}14.47%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 23.50s ease-in-out infinite}@keyframes h2{0%,10.60%{opacity:1}10.64%,13.83%{opacity:0}14.47%,100%{opacity:1}}.s2 .hd{animation:h2 23.50s linear infinite}@keyframes p3{0%,17.02%{opacity:0.16}18.94%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,16.98%{stroke-dashoffset:0}17.02%{stroke-dashoffset:1}20.85%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 23.50s ease-in-out infinite}@keyframes h3{0%,16.98%{opacity:1}17.02%,20.21%{opacity:0}20.85%,100%{opacity:1}}.s3 .hd{animation:h3 23.50s linear infinite}@keyframes p4{0%,23.40%{opacity:0.16}25.32%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,23.36%{stroke-dashoffset:0}23.40%{stroke-dashoffset:1}27.23%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 23.50s ease-in-out infinite}@keyframes h4{0%,23.36%{opacity:1}23.40%,26.60%{opacity:0}27.23%,100%{opacity:1}}.s4 .hd{animation:h4 23.50s linear infinite}@keyframes p5{0%,29.79%{opacity:0.16}31.70%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,29.74%{stroke-dashoffset:0}29.79%{stroke-dashoffset:1}33.62%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 23.50s ease-in-out infinite}@keyframes h5{0%,29.74%{opacity:1}29.79%,32.98%{opacity:0}33.62%,100%{opacity:1}}.s5 .hd{animation:h5 23.50s linear infinite}@keyframes p6{0%,36.17%{opacity:0.16}38.09%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 23.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="544.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">PENTEST / SCOPE</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Five yes answers before the first packet</text>
+<g class="s1">
+<rect x="26" y="87" width="486" height="50" rx="7" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<circle cx="26" cy="112" r="11" style="fill:var(--info)"/><text x="26" y="116.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="48" y="108" font-size="15.5" font-weight="600" style="fill:var(--text)">Is 203.0.113.40 on the scope list?</text>
+<text x="48" y="127" font-size="13.5" style="fill:var(--muted)">the list, not &quot;it looks like theirs&quot;</text>
+<polygon class="hd" points="572.0,112.0 563.8,108.3 563.8,115.7" style="fill:var(--bad)"/>
+<polyline class="dr" points="514,112 566.0,112.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="541" y="106" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">no</text>
+<polygon class="hd" points="268.0,156.0 271.7,147.8 264.3,147.8" style="fill:var(--good)"/>
+<polyline class="dr" points="268,138 268.0,150.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="576" y="87" width="158" height="330" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="655" y="238.24" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Stop, note it, ask</text>
+<text x="655" y="258.4" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">written approval first,</text>
+<text x="655" y="276.76" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">then go on</text>
+</g>
+<g class="s2">
+<rect x="26" y="157" width="486" height="50" rx="7" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<circle cx="26" cy="182" r="11" style="fill:var(--info)"/><text x="26" y="186.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="48" y="178" font-size="15.5" font-weight="600" style="fill:var(--text)">Did the owner of the system sign?</text>
+<text x="48" y="197" font-size="13.5" style="fill:var(--muted)">the one who ordered the test may not own it</text>
+<polygon class="hd" points="572.0,182.0 563.8,178.3 563.8,185.7" style="fill:var(--bad)"/>
+<polyline class="dr" points="514,182 566.0,182.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="541" y="176" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">no</text>
+<polygon class="hd" points="268.0,226.0 271.7,217.8 264.3,217.8" style="fill:var(--good)"/>
+<polyline class="dr" points="268,208 268.0,220.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+</g>
+<g class="s3">
+<rect x="26" y="227" width="486" height="50" rx="7" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<circle cx="26" cy="252" r="11" style="fill:var(--info)"/><text x="26" y="256.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="48" y="248" font-size="15.5" font-weight="600" style="fill:var(--text)">Does the hosting provider allow this test?</text>
+<text x="48" y="267" font-size="13.5" style="fill:var(--muted)">cloud and shared hosting have their own rules</text>
+<polygon class="hd" points="572.0,252.0 563.8,248.3 563.8,255.7" style="fill:var(--bad)"/>
+<polyline class="dr" points="514,252 566.0,252.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="541" y="246" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">no</text>
+<polygon class="hd" points="268.0,296.0 271.7,287.8 264.3,287.8" style="fill:var(--good)"/>
+<polyline class="dr" points="268,278 268.0,290.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+</g>
+<g class="s4">
+<rect x="26" y="297" width="486" height="50" rx="7" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<circle cx="26" cy="322" r="11" style="fill:var(--info)"/><text x="26" y="326.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<text x="48" y="318" font-size="15.5" font-weight="600" style="fill:var(--text)">Do the rules name this technique?</text>
+<text x="48" y="337" font-size="13.5" style="fill:var(--muted)">silence means no</text>
+<polygon class="hd" points="572.0,322.0 563.8,318.3 563.8,325.7" style="fill:var(--bad)"/>
+<polyline class="dr" points="514,322 566.0,322.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="541" y="316" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">no</text>
+<polygon class="hd" points="268.0,366.0 271.7,357.8 264.3,357.8" style="fill:var(--good)"/>
+<polyline class="dr" points="268,348 268.0,360.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+</g>
+<g class="s5">
+<rect x="26" y="367" width="486" height="50" rx="7" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<circle cx="26" cy="392" r="11" style="fill:var(--info)"/><text x="26" y="396.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+<text x="48" y="388" font-size="15.5" font-weight="600" style="fill:var(--text)">Are you inside the agreed time window?</text>
+<text x="48" y="407" font-size="13.5" style="fill:var(--muted)">check the time zone too</text>
+<polygon class="hd" points="572.0,392.0 563.8,388.3 563.8,395.7" style="fill:var(--bad)"/>
+<polyline class="dr" points="514,392 566.0,392.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="541" y="386" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">no</text>
+</g>
+<g class="s6">
+<rect x="26" y="431" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="455" font-size="15.5" font-weight="600" style="fill:var(--good)">Five times yes: test, and log when you started</text>
+</g>
+<text x="26" y="501" font-size="15" style="fill:var(--muted)">Found a new host in the middle of a test? It starts again at question 1. The addresses are</text>
+<text x="26" y="523" font-size="15" style="fill:var(--muted)">examples.</text>
+</svg>

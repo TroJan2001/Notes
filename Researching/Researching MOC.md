@@ -26,7 +26,7 @@ tags: [moc, recon, osint]
 - [[Vulnerability Databases]]
 - [[Vulnerability Identification]]
 - [[Vulnerability Scanning]]
-- [[ExpliotDB]]
+- [[ExploitDB]]
 - [[Auditing]]
 
 ## Forensics

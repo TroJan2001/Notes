@@ -1,6 +1,7 @@
 ---
 title: "DevSecOps Fundamentals"
 created: 2026-11-17
+updated: 2026-12-24
 type: concept
 tags: [devsecops, security, concept]
 ---
@@ -19,6 +20,23 @@ DevSecOps = integrating security as a shared responsibility throughout the entir
 - Post-development security reviews become bottlenecks in fast-paced environments
 - Next version ships before current flaws are remediated
 - Security risks being left behind if not built in from the start
+
+## Security in the Pipeline
+
+What "automate security" means at each stage:
+
+![Checks along the pipeline with one example finding each, from a secret scan before the commit to a pentest in production](../Attachments/figures/devsecops-pipeline-checks.svg)
+
+| Stage | Check | Finds | Example tools |
+|-------|-------|-------|---------------|
+| Before commit | Secret scanning | Keys and passwords in code | Gitleaks, TruffleHog |
+| Build | **SAST** (static analysis) | Flaws in your own code | Semgrep, CodeQL |
+| Build | **SCA** (dependency analysis) | Known vulnerabilities in third-party packages | Dependency-Check, Trivy |
+| Build | IaC and container image scanning | Misconfigured cloud, Kubernetes and Docker files | Checkov, Trivy |
+| Test | **DAST** (dynamic analysis) | Flaws visible in the running app | OWASP ZAP |
+| Run | Monitoring, patching, pentests | What automation missed | — |
+
+Scanners miss business logic and access control flaws, so they add to manual testing and don't replace it.
 
 ## DevSecOps Value
 
@@ -58,3 +76,10 @@ DevSecOps = integrating security as a shared responsibility throughout the entir
 ## Related Notes
 
 - [[Software Development Models]] — Waterfall → Agile → DevOps evolution
+- [[Over-Privileged Containers]] / [[Kubernetes]] — hardening what the pipeline deploys
+
+## References
+
+- [OWASP DevSecOps Guideline](https://owasp.org/www-project-devsecops-guideline/)
+- [NIST SP 800-218: Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final)
+- Based on: TryHackMe, [*Introduction to DevSecOps*](https://tryhackme.com/room/introductiontodevsecops)

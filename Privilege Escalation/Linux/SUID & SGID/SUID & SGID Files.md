@@ -1,66 +1,93 @@
 ---
-title: "SUID&GUID Files"
+title: "SUID & SGID Files"
 created: 2026-03-11
+updated: 2026-12-24
 type: technique
 tags: [linux, privesc, suid, technique]
 ---
 
-As we all know in Linux everything is a file, including directories and devices which have permissions to allow or restrict three operations i.e. read/write/execute. So when you set permission for any file, you should be aware of the Linux users to whom you allow or restrict all three permissions. Take a look at the following demonstration of how maximum privileges (rwx-rwx-rwx) look:
+A SUID or SGID binary runs with the privileges of its **owner** or **group**, not of the user who starts it. If a root-owned SUID program can be made to run a command or read and write files, you do that as root.
 
-r = read
+# Permission Basics
 
-w = write
+Every file has three permission sets: owner, group, and others.
 
-x = execute  
+| Permission | Letter | Value |
+|------------|--------|-------|
+| Read | `r` | 4 |
+| Write | `w` | 2 |
+| Execute | `x` | 1 |
 
-|**user** | **group** | **others**|
-| :-------:| :------:|:------:|
-|rwx|rwx|rwx|
-|421|421|421|
+Add the values for each set, so `chmod 755` gives `rwxr-xr-x`. A fourth digit in front holds the special bits:
 
+| Bit | Value | Looks Like | Effect on a File | Effect on a Directory |
+|-----|-------|------------|------------------|-----------------------|
+| **SUID** | 4 | `rwsr-xr-x` | Runs with the owner's UID | None on Linux |
+| **SGID** | 2 | `rwxr-sr-x` | Runs with the group's GID | New files inherit the directory's group |
+| **Sticky** | 1 | `rwxrwxrwt` | None | Only a file's owner can delete it, as in `/tmp` |
 
-The maximum number of bit that can be used to set permission for each user is 7, which is a combination of read (4) write (2) and execute (1) operation. For example, if you set permissions using **"chmod"** as **755**, then it will be: rwxr-xr-x.
+A capital `S` or `T` means the special bit is set but the execute bit under it is not.
 
-  
-But when special permission is given to each user it becomes SUID or SGID. When extra bit **“4”** is set to user(Owner) it becomes **SUID** (Set user ID) and when bit **“2”** is set to group it becomes **SGID** (Set Group ID).  
+# Finding SUID and SGID Binaries
 
-Therefore, the permissions to look for when looking for SUID is:
-
-SUID:
-
-rws-rwx-rwx
-
-GUID:
-
-rwx-rws-rwx  
-### Finding SUID Binaries  
-
-We already know that there is SUID capable files on the system, thanks to our [[Automated Enumeration Tools|LinPEAS/LinEnum]] scan. However, if we want to do this manually we can use the following command to search the file system for SUID/GUID files:
+[[Automated Enumeration Tools|LinPEAS and LinEnum]] list them. By hand:
 
 ```bash
-find / -perm -u=s -type f 2>/dev/null
+find / -perm -u=s -type f 2>/dev/null                    # SUID
+find / -perm -g=s -type f 2>/dev/null                    # SGID
+find / -type f -perm /6000 -exec ls -l {} + 2>/dev/null  # either one, with details
 ```
 
+- **`-perm -u=s`** — the `-` means "all of these bits are set", whatever the other bits are.
+- **`-perm /6000`** — the `/` means "any of these bits is set".
+- **`-type f`** — regular files only.
+- **`2>/dev/null`** — hides permission errors.
 
-Let's break down this command.
+# What to Do With Them
 
-**find** - Initiates the "find" command  
+Most entries are normal (`su`, `sudo`, `passwd`, `mount`). Look for ones that don't belong:
 
-**/** - Searches the whole file system  
+1. **Compare with a clean install.** On Debian and Ubuntu, `dpkg -S /path/to/binary` tells you if a package owns it.
+2. **Look standard tools up on GTFOBins.** `find`, `vim`, `cp`, or `python` with SUID set is a direct path.
+3. **Check versions of known software** against public exploits, see [[Known Exploits]].
+4. **Study custom binaries:**
+   - `strings` shows commands run without a full path, see [[Environment Variables Exploitation]].
+   - `strace` shows missing libraries, see [[Shared Object Injection Exploitation]].
 
-**-perm** - searches for files with specific permissions  
+### Why `bash -p`
 
-**-u=s** - Any of the permission bits _mode_ are set for the file. Symbolic modes are accepted in this form
-
-**-type f** - Only search for files  
-
-**2>/dev/null** - Suppresses errors
-
-
-### Finding SUID/SGID Binaries 
-
-or we can use this command to find all SUID / SGID Executables:
+`bash` and `dash` drop the effective UID at startup if it differs from the real UID. `-p` turns that off, so a SUID copy of bash needs it:
 
 ```bash
-find / -type f -a \( -perm -u+s -o -perm -g+s \) -exec ls -l {} \; 2> /dev/null
+$ /tmp/suidsh -c id
+uid=1000(user) gid=1000(user) groups=1000(user)
+$ /tmp/suidsh -p -c id
+uid=1000(user) gid=1000(user) euid=0(root) egid=0(root) groups=0(root),1000(user)
 ```
+
+![A SUID root program runs with real UID 1000 and effective UID 0. bash resets the effective UID to 1000 unless it is started with -p or the program called setuid(0) first](../../../Attachments/figures/suid-uid-change.svg)
+
+# When SUID Is Ignored
+
+- The file system is mounted `nosuid`. Check with `findmnt -T /path/to/binary`.
+- The file is a script. Linux honours SUID on binaries only.
+- The process is traced, for example by your own `strace`.
+- The process has `NoNewPrivs` set, as many containers and services do. Check with `grep NoNewPrivs /proc/self/status`.
+
+# Mitigation
+
+- Remove the bit where it isn't needed: `chmod u-s /path/to/binary`.
+- Mount `/tmp`, `/home`, and removable media with `nosuid`.
+- Use [[Capabilities]] when a program needs one privilege and not full root.
+
+## Related Notes
+
+- [[Capabilities]]
+- [[Systemctl]]
+- [[Exploiting PATH Variable]]
+
+## References
+
+- [Linux manual: find(1), -perm](https://man7.org/linux/man-pages/man1/find.1.html)
+- [GTFOBins](https://gtfobins.org/)
+- Based on: TryHackMe, [*Common Linux Privesc*](https://tryhackme.com/room/commonlinuxprivesc)

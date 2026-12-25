@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 423" width="760" height="423" role="img" aria-labelledby="t d">
+<title id="t">Four layers stand between a container and the host, --privileged opens them all</title><desc id="d">Comparison of a default container and one started with --privileged. Capabilities: 14 against all 41. seccomp filter: on against off. AppArmor or SELinux confinement: on against off. Host devices: a few harmless ones against all of them, the disk included.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.55%{opacity:0.16}6.59%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,11.36%{opacity:0.16}13.41%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,18.18%{opacity:0.16}20.23%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,25.00%{opacity:0.16}27.05%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,31.82%{opacity:0.16}33.86%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 22.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="421.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">DOCKER / WHAT --PRIVILEGED REMOVES</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Four layers stand between a container and the host, --privileged</text>
+<text x="26" y="89" font-size="20" class="h">opens them all</text>
+<text x="48" y="128" font-size="12" class="m" style="fill:var(--dim)">LAYER</text>
+<text x="246" y="128" font-size="12" class="m" style="fill:var(--dim)">DOCKER RUN</text>
+<text x="466" y="128" font-size="12" class="m" style="fill:var(--dim)">DOCKER RUN --PRIVILEGED</text>
+<g class="s1">
+<rect x="26" y="138" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="160" font-size="14.5" font-weight="600" style="fill:var(--accent)">Capabilities</text>
+<text x="246" y="160" font-size="14.5" style="fill:var(--good)">14 of 41</text>
+<text x="466" y="160" font-size="14.5" style="fill:var(--bad)">all 41</text>
+<circle cx="26" cy="155.25" r="11" style="fill:var(--accent)"/><text x="26" y="159.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<rect x="26" y="179.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="201.5" font-size="14.5" font-weight="600" style="fill:var(--accent)">seccomp</text>
+<text x="246" y="201.5" font-size="14.5" style="fill:var(--good)">default filter on</text>
+<text x="466" y="201.5" font-size="14.5" style="fill:var(--bad)">off</text>
+<circle cx="26" cy="196.75" r="11" style="fill:var(--accent)"/><text x="26" y="201.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="26" y="221" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="243" font-size="14.5" font-weight="600" style="fill:var(--accent)">AppArmor, SELinux</text>
+<text x="246" y="243" font-size="14.5" style="fill:var(--good)">confined</text>
+<text x="466" y="243" font-size="14.5" style="fill:var(--bad)">not confined</text>
+<circle cx="26" cy="238.25" r="11" style="fill:var(--accent)"/><text x="26" y="242.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="26" y="262.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="284.5" font-size="14.5" font-weight="600" style="fill:var(--accent)">Host devices</text>
+<text x="246" y="284.5" font-size="14.5" style="fill:var(--good)">a few, such as /dev/null</text>
+<text x="466" y="284.5" font-size="14.5" style="fill:var(--bad)">all, the disk included</text>
+<circle cx="26" cy="279.75" r="11" style="fill:var(--accent)"/><text x="26" y="284.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<rect x="26" y="308" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="332" font-size="15.5" font-weight="600" style="fill:var(--bad)">Root in a privileged container can mount the host disk and change the host</text>
+</g>
+<text x="26" y="378" font-size="15" style="fill:var(--muted)">Defaults of Docker on Linux, with a kernel that knows 41 capabilities. AppArmor or SELinux</text>
+<text x="26" y="400" font-size="15" style="fill:var(--muted)">depends on the distribution.</text>
+</svg>

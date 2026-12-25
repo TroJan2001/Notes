@@ -1,6 +1,7 @@
 ---
 title: "ffuf"
 created: 2026-03-11
+updated: 2026-12-24
 type: tool
 tags: [tool, enumeration, recon, fuzzing]
 ---
@@ -8,6 +9,8 @@ tags: [tool, enumeration, recon, fuzzing]
 # ffuf
 
 Fast web fuzzer written in Go. Replaces `FUZZ` in any part of a request with each line from a wordlist. Used for directory discovery, subdomain enumeration, parameter fuzzing, and login brute-forcing.
+
+![The keyword FUZZ in the path, a query parameter, the Host header or the POST body, with what each position finds.](../../Attachments/figures/ffuf-keyword-positions.svg)
 
 ---
 
@@ -30,7 +33,7 @@ ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt \
      -H "Host: FUZZ.target.com" -u http://target.com -fs 0
 ```
 
-`-fs 0` filters out empty responses. If subdomains return varied content, use the two-pass technique: run once without `-fs`, note the response size that most results share (the "default" page), then re-run with `-fs {size}` to filter those out and surface real subdomains.
+`-fs 0` filters out empty responses. If subdomains return varied content, use the two-pass technique: run once without `-fs`, note the response size that most results share (the "default" page), then re-run with `-fs {size}` to filter those out and surface real subdomains. `-ac` does that calibration for you.
 
 ## Parameter Fuzzing
 
@@ -51,21 +54,23 @@ ffuf -w wordlist.txt -X POST -d "FUZZ=value" \
 
 ```bash
 ffuf -w names.txt -X POST \
-     -d "username=FUZZ&email=x&password=x&cpassword=x" \
+     -d "login=FUZZ&mail=a%40example.com&pass1=zq7&pass2=zq7" \
      -H "Content-Type: application/x-www-form-urlencoded" \
-     -u http://target.com/signup -mr "username already exists"
+     -u http://target.com/register -mr "name is taken"
 ```
 
 ## Multi-Wordlist (Login Brute-Force)
 
-Use named wordlists with `W1` and `W2`:
+Give each wordlist its own keyword after a colon, here `USER` and `PASS`:
 
 ```bash
-ffuf -w users.txt:W1,passwords.txt:W2 -X POST \
-     -d "username=W1&password=W2" \
+ffuf -w users.txt:USER,passwords.txt:PASS -X POST \
+     -d "username=USER&password=PASS" \
      -H "Content-Type: application/x-www-form-urlencoded" \
      -u http://target.com/login -fc 200
 ```
+
+ffuf tries every combination by default (`-mode clusterbomb`). Use `-mode pitchfork` to pair line 1 with line 1, for example with leaked username and password pairs. `-fc 200` assumes that a failed login returns 200 and a successful one redirects, so check that first.
 
 ---
 
@@ -79,7 +84,7 @@ ffuf -w users.txt:W1,passwords.txt:W2 -X POST \
 | `-d <data>` | POST body |
 | `-H <header>` | Add/override a header |
 | `-e <exts>` | Extensions to append (`.php,.html,/`) |
-| `-mc <codes>` | Match HTTP status codes (default: 200,204,301,302,307,401,403,405) |
+| `-mc <codes>` | Match HTTP status codes (default: 200-299,301,302,307,401,403,405,500) |
 | `-fc <codes>` | Filter (exclude) status codes |
 | `-fs <size>` | Filter by response size |
 | `-fl <lines>` | Filter by line count |
@@ -89,7 +94,10 @@ ffuf -w users.txt:W1,passwords.txt:W2 -X POST \
 | `-t <threads>` | Thread count (default 40) |
 | `-r` | Follow redirects |
 | `-o <file>` | Output to file |
-| `-of <fmt>` | Output format (json, csv, html) |
+| `-of <fmt>` | Output format (json, ejson, html, md, csv, ecsv, all). Default json |
+| `-ac` | Calibrate filters automatically |
+| `-mode <mode>` | Combine wordlists: clusterbomb, pitchfork, sniper |
+| `-request <file>` | Read a raw request, e.g. saved from Burp |
 
 ---
 
@@ -99,3 +107,7 @@ ffuf -w users.txt:W1,passwords.txt:W2 -X POST \
 - [[dirb]] — older directory scanner
 - [[Custom Wordlists]] — building targeted wordlists
 - [[Nikto]] — web vulnerability scanner
+
+## References
+
+- [ffuf/ffuf: README and usage](https://github.com/ffuf/ffuf)

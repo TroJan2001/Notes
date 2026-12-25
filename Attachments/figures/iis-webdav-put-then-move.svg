@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 628" width="760" height="628" role="img" aria-labelledby="t d">
+<title id="t">Upload it as text, rename it to a script, then ask for it</title><desc id="d">WebDAV PUT and MOVE. A PUT of a file ending in aspx is refused. The same content ending in txt is accepted. A MOVE request renames it to aspx. A GET for the new name is handed to ASP.NET, which runs it.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,3.57%{opacity:0.16}5.18%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,3.54%{stroke-dashoffset:0}3.57%{stroke-dashoffset:1}6.79%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 28.00s ease-in-out infinite}@keyframes h1{0%,3.54%{opacity:1}3.57%,6.25%{opacity:0}6.79%,100%{opacity:1}}.s1 .hd{animation:h1 28.00s linear infinite}@keyframes p2{0%,8.93%{opacity:0.16}10.54%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,8.89%{stroke-dashoffset:0}8.93%{stroke-dashoffset:1}12.14%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 28.00s ease-in-out infinite}@keyframes h2{0%,8.89%{opacity:1}8.93%,11.61%{opacity:0}12.14%,100%{opacity:1}}.s2 .hd{animation:h2 28.00s linear infinite}@keyframes p3{0%,14.29%{opacity:0.16}15.89%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,14.25%{stroke-dashoffset:0}14.29%{stroke-dashoffset:1}17.50%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 28.00s ease-in-out infinite}@keyframes h3{0%,14.25%{opacity:1}14.29%,16.96%{opacity:0}17.50%,100%{opacity:1}}.s3 .hd{animation:h3 28.00s linear infinite}@keyframes p4{0%,19.64%{opacity:0.16}21.25%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,19.61%{stroke-dashoffset:0}19.64%{stroke-dashoffset:1}22.86%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 28.00s ease-in-out infinite}@keyframes h4{0%,19.61%{opacity:1}19.64%,22.32%{opacity:0}22.86%,100%{opacity:1}}.s4 .hd{animation:h4 28.00s linear infinite}@keyframes p5{0%,25.00%{opacity:0.16}26.61%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,24.96%{stroke-dashoffset:0}25.00%{stroke-dashoffset:1}28.21%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 28.00s ease-in-out infinite}@keyframes h5{0%,24.96%{opacity:1}25.00%,27.68%{opacity:0}28.21%,100%{opacity:1}}.s5 .hd{animation:h5 28.00s linear infinite}@keyframes p6{0%,30.36%{opacity:0.16}31.96%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d6{0%,30.32%{stroke-dashoffset:0}30.36%{stroke-dashoffset:1}33.57%,100%{stroke-dashoffset:0}}.s6 .dr{stroke-dasharray:1;animation:d6 28.00s ease-in-out infinite}@keyframes h6{0%,30.32%{opacity:1}30.36%,33.04%{opacity:0}33.57%,100%{opacity:1}}.s6 .hd{animation:h6 28.00s linear infinite}@keyframes p7{0%,35.71%{opacity:0.16}37.32%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d7{0%,35.68%{stroke-dashoffset:0}35.71%{stroke-dashoffset:1}38.93%,100%{stroke-dashoffset:0}}.s7 .dr{stroke-dasharray:1;animation:d7 28.00s ease-in-out infinite}@keyframes h7{0%,35.68%{opacity:1}35.71%,38.39%{opacity:0}38.93%,100%{opacity:1}}.s7 .hd{animation:h7 28.00s linear infinite}@keyframes p8{0%,41.07%{opacity:0.16}42.68%,98.5%{opacity:1}100%{opacity:0.16}}.s8{animation:p8 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p9{0%,46.43%{opacity:0.16}48.04%,98.5%{opacity:1}100%{opacity:0.16}}.s9{animation:p9 28.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="626.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">IIS / WEBDAV</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Upload it as text, rename it to a script, then ask for it</text>
+<line x1="642" x2="642" y1="145" y2="503" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="380" x2="380" y1="145" y2="503" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="118" x2="118" y1="145" y2="503" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="26" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="118" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">You</text>
+<text x="118" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">attacker</text>
+<rect x="288" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="380" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">IIS</text>
+<text x="380" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">WebDAV on</text>
+<rect x="550" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="642" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Folder</text>
+<text x="642" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">write + script</text>
+<g class="s1">
+<polygon class="hd" points="372.0,180.0 363.8,176.3 363.8,183.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="126,180 366.0,180.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="171" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">PUT page.aspx</text>
+<circle cx="118" cy="180" r="11" style="fill:var(--accent)"/><text x="118" y="184.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="126.0,217.0 134.2,220.7 134.2,213.3" style="fill:var(--good)"/>
+<polyline class="dr" points="372,217 132.0,217.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="208" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">refused</text>
+<circle cx="380" cy="217" r="11" style="fill:var(--good)"/><text x="380" y="221.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<polygon class="hd" points="372.0,254.0 363.8,250.3 363.8,257.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="126,254 366.0,254.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="245" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">PUT page.txt</text>
+<circle cx="118" cy="254" r="11" style="fill:var(--accent)"/><text x="118" y="258.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<polygon class="hd" points="634.0,291.0 625.8,287.3 625.8,294.7" style="fill:var(--info)"/>
+<polyline class="dr" points="388,291 628.0,291.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="282" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">saved as text</text>
+<circle cx="380" cy="291" r="11" style="fill:var(--info)"/><text x="380" y="295.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<polygon class="hd" points="372.0,328.0 363.8,324.3 363.8,331.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="126,328 366.0,328.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="319" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">MOVE page.txt</text>
+<text x="249" y="346" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">Destination: /page.aspx</text>
+<circle cx="118" cy="328" r="11" style="fill:var(--accent)"/><text x="118" y="332.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<polygon class="hd" points="634.0,382.0 625.8,378.3 625.8,385.7" style="fill:var(--info)"/>
+<polyline class="dr" points="388,382 628.0,382.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="373" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">renamed</text>
+<circle cx="380" cy="382" r="11" style="fill:var(--info)"/><text x="380" y="386.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<polygon class="hd" points="372.0,419.0 363.8,415.3 363.8,422.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="126,419 366.0,419.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="410" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">GET /page.aspx</text>
+<circle cx="118" cy="419" r="11" style="fill:var(--accent)"/><text x="118" y="423.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">7</text>
+</g>
+<g class="s8">
+<rect x="275" y="438" width="210" height="49" rx="6" style="fill:var(--panel);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="384" y="458" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">extension .aspx: runs the</text>
+<text x="384" y="476" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">code</text>
+<circle cx="275" cy="462.5" r="11" style="fill:var(--bad)"/><text x="275" y="466.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">8</text>
+</g>
+<g class="s9">
+<rect x="26" y="513" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="537" font-size="15.5" font-weight="600" style="fill:var(--bad)">The handler is chosen when the file is requested, not when it is stored</text>
+</g>
+<text x="26" y="583" font-size="15" style="fill:var(--muted)">Works only where the account may write, the upload filter looks at the extension, and the folder</text>
+<text x="26" y="605" font-size="15" style="fill:var(--muted)">may run scripts. The names are examples.</text>
+</svg>

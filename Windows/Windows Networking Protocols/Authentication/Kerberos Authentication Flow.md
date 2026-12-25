@@ -1,9 +1,12 @@
 ---
 title: "Kerberos Authentication Flow"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [active-directory, concept, network, protocols, windows]
 ---
+
+**Kerberos** is the ticket-based protocol Active Directory uses by default. The client proves its identity once to the domain controller, gets a ticket, and uses that ticket to obtain further tickets for each service. Passwords and hashes never go to the service. This note follows one logon, from Alice’s sign-in to a file share.
 
 | Acronym     | Stands For                      | Purpose                                               |
 | ----------- | ------------------------------- | ----------------------------------------------------- |
@@ -12,9 +15,12 @@ tags: [active-directory, concept, network, protocols, windows]
 | **TGS**     | Ticket Granting Service         | Gives you a **Service Ticket** when you present a TGT |
 | **SPN**     | Service Principal Name          | The service you want (like `cifs/server01`)           |
 | **PAC**     | Privilege Attribute Certificate | Contains your SID, groups, etc. — like your badge     |
-| **AP**      | Application Protocol            | The actual connection between you and the service     |
+| **AP**      | Client/Server (AP) exchange     | The step where you present the ticket to the service  |
 | **KDC**     | Key Distribution Center         | Lives on the Domain Controller — runs both AS + TGS   |
 | **REQ/REP** | Request/Reply                   | Message types (just like SYN/ACK in TCP)              |
+
+![The six Kerberos messages between a client, the domain controller and a file server, with the key that protects each ticket](../../../Attachments/figures/kerberos-ticket-exchange.svg)
+
 ### ✅ Step 1: AS-REQ — Alice logs into the domain
 
 🧑 **Alice → KDC (UDP/88 or TCP/88)**
@@ -24,8 +30,17 @@ AS-REQ:
   cname: alice
   realm: DOMAIN.LOCAL
   pre-auth data:
-    encrypted_timestamp = Enc(Timestamp, key=MD4(UTF-16LE("AlicePassword")))
+    encrypted_timestamp = Enc(Timestamp, key=Alice's long-term key)
 ```
+
+The long-term key depends on the encryption type:
+
+| Encryption type | Key derived from |
+| --- | --- |
+| **AES-128 / AES-256** (normal today) | Password, salted with the realm and user name |
+| **RC4-HMAC** (legacy) | `MD4(UTF-16LE(password))`, which is the NT hash |
+
+With RC4 the Kerberos key *is* the NT hash, which is what makes **overpass-the-hash** possible.
 
 🧠 This says:
 
@@ -53,7 +68,7 @@ AS-REP:
     } encrypted with krbtgt hash
 ```
 
-🧠 TGT is opaque to Alice — she can’t decrypt it. It’s just proof of who she is, signed by the DC.  
+🧠 TGT is opaque to Alice — she can’t decrypt it, because it is encrypted with the krbtgt key. It’s just proof of who she is, issued by the DC.  
 K_s is the shared secret for talking to the KDC in the next step.
 
 ✅ Alice stores the TGT and session key in memory (LSASS/kerberos cache).
@@ -136,12 +151,14 @@ AP-REQ:
 📁 **fileserver01 → Alice**
 ```text
 AP-REP:
-  {timestamp + 1} encrypted with K_s2
+  {Alice's timestamp} encrypted with K_s2
 ```
 
 🧠 This says:
 
-> "You’re talking to the real file server — here's your timestamp +1 as proof."
+> "You’re talking to the real file server — here's your own timestamp back as proof."
+
+Only someone holding K_s2 could encrypt it. The “timestamp + 1” reply described in older material is Kerberos v4. Version 5 (RFC 4120) returns the client’s timestamp unchanged.
 
 ---
 
@@ -156,3 +173,28 @@ AP-REP:
 Alice gets a **security token** locally on the server and now has access to the share.
 
 ✅ Authentication is complete — authorization happens using the PAC.
+
+---
+
+## RC4 Is Being Switched Off
+
+Service tickets encrypted with RC4 are the easy case for **Kerberoasting**. Microsoft changed the domain controller default in 2026, under **CVE-2026-20833**:
+
+| Update | Change |
+| --- | --- |
+| **January 13, 2026** | DCs start to log what still depends on RC4 (source Kdcsvc): 201, 202, 206 and 207 for tickets, 205 for a DC whose own default still allows it |
+| **April 14, 2026** | When an account has no explicit encryption setting, the KDC assumes AES only. Can be rolled back |
+| **July 2026** | The rollback setting is removed |
+
+Accounts explicitly configured for RC4 still get RC4 tickets, so look for them in `msDS-SupportedEncryptionTypes`.
+
+## Related Notes
+
+- [[Kerberos Authentication Attacks in Active Directory]]
+- [[AD Authentication Foundation]]
+- [[NTLM (NT LAN Manager)]]
+
+## References
+
+- [RFC 4120: The Kerberos Network Authentication Service (V5)](https://www.rfc-editor.org/rfc/rfc4120.txt)
+- [Microsoft Support: Kerberos KDC usage of RC4 and CVE-2026-20833 (KB5073381)](https://support.microsoft.com/en-us/kb/5073381)

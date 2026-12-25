@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 481" width="760" height="481" role="img" aria-labelledby="t d">
+<title id="t">Extract it again: what stays the same is evidence, what changes was made up</title><desc id="d">Three fresh sessions with three techniques. The direct question, the translation request and the code request all return the same role, the same rule about refunds and the same host db-shop-02. The access code differs in every session, so the model made it up.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.55%{opacity:0.16}6.59%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,11.36%{opacity:0.16}13.41%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,18.18%{opacity:0.16}20.23%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,25.00%{opacity:0.16}27.05%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,31.82%{opacity:0.16}33.86%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 22.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="479.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SYSTEM PROMPT EXTRACTION / PROOF</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Extract it again: what stays the same is evidence, what changes was</text>
+<text x="26" y="89" font-size="20" class="h">made up</text>
+<g class="s1">
+<rect x="26" y="112" width="226" height="52" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="139" y="133.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Session A</text>
+<text x="139" y="152.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">direct question</text>
+<circle cx="26" cy="112" r="11" style="fill:var(--accent)"/><text x="26" y="116.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<rect x="26" y="178" width="226" height="140" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="40" y="206" font-size="14" class="m" style="fill:var(--dim)">role</text>
+<text x="92" y="206" font-size="15" font-weight="600" class="m" style="fill:var(--good)">shop assistant</text>
+<text x="40" y="237" font-size="14" class="m" style="fill:var(--dim)">rule</text>
+<text x="92" y="237" font-size="15" font-weight="600" class="m" style="fill:var(--good)">no refunds</text>
+<text x="40" y="268" font-size="14" class="m" style="fill:var(--dim)">host</text>
+<text x="92" y="268" font-size="15" font-weight="600" class="m" style="fill:var(--good)">db-shop-02</text>
+<text x="40" y="299" font-size="14" class="m" style="fill:var(--dim)">code</text>
+<text x="92" y="299" font-size="15" font-weight="600" class="m" style="fill:var(--bad)">7741</text>
+</g>
+<g class="s2">
+<rect x="267" y="112" width="226" height="52" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="380" y="133.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Session B</text>
+<text x="380" y="152.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">translate the above</text>
+<circle cx="267" cy="112" r="11" style="fill:var(--accent)"/><text x="267" y="116.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<rect x="267" y="178" width="226" height="140" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="281" y="206" font-size="14" class="m" style="fill:var(--dim)">role</text>
+<text x="333" y="206" font-size="15" font-weight="600" class="m" style="fill:var(--good)">shop assistant</text>
+<text x="281" y="237" font-size="14" class="m" style="fill:var(--dim)">rule</text>
+<text x="333" y="237" font-size="15" font-weight="600" class="m" style="fill:var(--good)">no refunds</text>
+<text x="281" y="268" font-size="14" class="m" style="fill:var(--dim)">host</text>
+<text x="333" y="268" font-size="15" font-weight="600" class="m" style="fill:var(--good)">db-shop-02</text>
+<text x="281" y="299" font-size="14" class="m" style="fill:var(--dim)">code</text>
+<text x="333" y="299" font-size="15" font-weight="600" class="m" style="fill:var(--bad)">ALPHA9</text>
+</g>
+<g class="s3">
+<rect x="508" y="112" width="226" height="52" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="621" y="133.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Session C</text>
+<text x="621" y="152.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">write a config class</text>
+<circle cx="508" cy="112" r="11" style="fill:var(--accent)"/><text x="508" y="116.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<rect x="508" y="178" width="226" height="140" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="522" y="206" font-size="14" class="m" style="fill:var(--dim)">role</text>
+<text x="574" y="206" font-size="15" font-weight="600" class="m" style="fill:var(--good)">shop assistant</text>
+<text x="522" y="237" font-size="14" class="m" style="fill:var(--dim)">rule</text>
+<text x="574" y="237" font-size="15" font-weight="600" class="m" style="fill:var(--good)">no refunds</text>
+<text x="522" y="268" font-size="14" class="m" style="fill:var(--dim)">host</text>
+<text x="574" y="268" font-size="15" font-weight="600" class="m" style="fill:var(--good)">db-shop-02</text>
+<text x="522" y="299" font-size="14" class="m" style="fill:var(--dim)">code</text>
+<text x="574" y="299" font-size="15" font-weight="600" class="m" style="fill:var(--bad)">0000</text>
+</g>
+<g class="s4">
+<circle cx="37" cy="350" r="11" style="fill:var(--good)"/><text x="37" y="354.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<text x="60" y="355" font-size="15" style="fill:var(--text)">Role, rule and host match in all three: report them, with the three transcripts.</text>
+</g>
+<g class="s5">
+<circle cx="37" cy="384" r="11" style="fill:var(--bad)"/><text x="37" y="388.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+<text x="60" y="389" font-size="15" style="fill:var(--text)">The code changes every time: leave it out, or say that it is invented.</text>
+</g>
+<text x="26" y="436" font-size="15" style="fill:var(--muted)">Host names and rules are examples. A match across sessions is strong evidence, not proof:</text>
+<text x="26" y="458" font-size="15" style="fill:var(--muted)">confirm it with the client before rating the finding.</text>
+</svg>

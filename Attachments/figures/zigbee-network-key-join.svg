@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 545" width="760" height="545" role="img" aria-labelledby="t d">
+<title id="t">The network key is sent once per join, so the link key decides who can read it</title><desc id="d">Zigbee join. The new device associates through a router. The trust center sends the shared network key, encrypted with a link key. With the well-known key ZigBeeAlliance09 a sniffer that recorded the join decrypts the network key and then all network traffic. With an install code the link key is unique to the device, was entered out of band, and the sniffer gets nothing.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.26%{opacity:0.16}6.17%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,4.21%{stroke-dashoffset:0}4.26%{stroke-dashoffset:1}8.09%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 23.50s ease-in-out infinite}@keyframes h1{0%,4.21%{opacity:1}4.26%,7.45%{opacity:0}8.09%,100%{opacity:1}}.s1 .hd{animation:h1 23.50s linear infinite}@keyframes p2{0%,10.64%{opacity:0.16}12.55%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,10.60%{stroke-dashoffset:0}10.64%{stroke-dashoffset:1}14.47%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 23.50s ease-in-out infinite}@keyframes h2{0%,10.60%{opacity:1}10.64%,13.83%{opacity:0}14.47%,100%{opacity:1}}.s2 .hd{animation:h2 23.50s linear infinite}@keyframes p3{0%,17.02%{opacity:0.16}18.94%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,23.40%{opacity:0.16}25.32%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,29.79%{opacity:0.16}31.70%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,29.74%{stroke-dashoffset:0}29.79%{stroke-dashoffset:1}33.62%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 23.50s ease-in-out infinite}@keyframes h5{0%,29.74%{opacity:1}29.79%,32.98%{opacity:0}33.62%,100%{opacity:1}}.s5 .hd{animation:h5 23.50s linear infinite}@keyframes p6{0%,36.17%{opacity:0.16}38.09%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d6{0%,36.13%{stroke-dashoffset:0}36.17%{stroke-dashoffset:1}40.00%,100%{stroke-dashoffset:0}}.s6 .dr{stroke-dasharray:1;animation:d6 23.50s ease-in-out infinite}@keyframes h6{0%,36.13%{opacity:1}36.17%,39.36%{opacity:0}40.00%,100%{opacity:1}}.s6 .hd{animation:h6 23.50s linear infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="543.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">ZIGBEE / JOINING</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The network key is sent once per join, so the link key decides who can</text>
+<text x="26" y="89" font-size="20" class="h">read it</text>
+<line x1="642" x2="642" y1="170" y2="294" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="380" x2="380" y1="170" y2="294" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="118" x2="118" y1="170" y2="294" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="26" y="112" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="118" y="136.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">New device</text>
+<text x="118" y="156.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">sensor</text>
+<rect x="288" y="112" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="380" y="136.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Trust center</text>
+<text x="380" y="156.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">coordinator</text>
+<rect x="550" y="112" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="642" y="136.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Sniffer</text>
+<text x="642" y="156.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">in range</text>
+<g class="s1">
+<polygon class="hd" points="372.0,208.0 363.8,204.3 363.8,211.7" style="fill:var(--info)"/>
+<polyline class="dr" points="126,208 366.0,208.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="199" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">join request</text>
+<circle cx="118" cy="208" r="11" style="fill:var(--info)"/><text x="118" y="212.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="126.0,254.0 134.2,257.7 134.2,250.3" style="fill:var(--muted)"/>
+<polyline class="dr" points="372,254 132.0,254.0" style="fill:none;stroke:var(--muted)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="245" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--muted)">network key</text>
+<text x="249" y="272" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">encrypted with a link key</text>
+<circle cx="380" cy="254" r="11" style="fill:var(--muted)"/><text x="380" y="258.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="30" y="310" width="344" height="66" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="202" y="338.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Link key = ZigBeeAlliance09</text>
+<text x="202" y="358.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">public, the same everywhere</text>
+<circle cx="30" cy="310" r="11" style="fill:var(--bad)"/><text x="30" y="314.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="390" y="310" width="340" height="66" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="560" y="338.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Link key from an install code</text>
+<text x="560" y="358.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">unique, entered out of band</text>
+<circle cx="390" cy="310" r="11" style="fill:var(--good)"/><text x="390" y="314.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<polygon class="hd" points="202.0,406.0 205.7,397.8 198.3,397.8" style="fill:var(--bad)"/>
+<polyline class="dr" points="202,376 202.0,400.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="30" y="408" width="344" height="60" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="202" y="433.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Sniffer reads the network key</text>
+<text x="202" y="453.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">and all network layer traffic</text>
+<circle cx="30" cy="408" r="11" style="fill:var(--bad)"/><text x="30" y="412.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<polygon class="hd" points="560.0,406.0 563.7,397.8 556.3,397.8" style="fill:var(--good)"/>
+<polyline class="dr" points="560,376 560.0,400.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="390" y="408" width="340" height="60" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="560" y="433.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Sniffer sees ciphertext</text>
+<text x="560" y="453.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">no key to open it</text>
+<circle cx="390" cy="408" r="11" style="fill:var(--good)"/><text x="390" y="412.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<text x="26" y="500" font-size="15" style="fill:var(--muted)">Centralized network with a trust center. ZigBeeAlliance09 is the public default link key. An install</text>
+<text x="26" y="522" font-size="15" style="fill:var(--muted)">code gives each device its own link key.</text>
+</svg>

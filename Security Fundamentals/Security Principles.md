@@ -1,31 +1,70 @@
 ---
 title: "Security Principles"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept]
 ---
 
-- **Confidentiality** ensures that only the intended persons or recipients can access the data.
-- **Integrity** aims to ensure that the data cannot be altered; moreover, we can detect any alteration if it occurs.
-- **Availability** aims to ensure that the system or service is available when needed.
-- **Authenticity**: Authentic means not fraudulent or counterfeit. Authenticity is about ensuring that the document/file/data is from the claimed source.
-- **Nonrepudiation**: Repudiate means refusing to recognize the validity of something. Nonrepudiation ensures that the original source cannot deny that they are the source of a particular document/file/data. This  characteristic is indispensable for various domains, such as shopping, patient diagnosis, and banking.
-- **Utility**: Utility focuses on the usefulness of the information. For instance, a user might have lost the decryption key to access a laptop with encrypted storage. Although the user still has the laptop with its disk(s) intact, they cannot access them. In other words, although still available, the information is in a form that is not useful, i.e., of no utility.
-- **Possession**: This security element requires that we protect the information from unauthorized taking, copying, or controlling. For instance, an adversary might take a backup drive, meaning we lose possession of the information as long as they have the drive. Alternatively, the adversary might succeed in encrypting our data using ransomware; this also leads to the loss of possession of the data.
-- **Disclosure** is the opposite of confidentiality. In other words, disclosure of confidential data would be an attack on confidentiality.
-- **Alteration** is the opposite of Integrity. For example, the integrity of a cheque is indispensable.
-- **Destruction/Denial** is the opposite of Availability.
-- **Vulnerability**: Vulnerable means susceptible to attack or damage. In information security, a vulnerability is a weakness.
-- **Threat**: A threat is a potential danger associated with this weakness or vulnerability.
-- **Risk**: The risk is concerned with the likelihood of a threat actor exploiting a vulnerability and the consequent impact on.
-# IAAA
+The properties that security protects, the ways each one gets attacked, and the steps a system takes to decide who may do what. Every finding in a report breaks at least one of these.
 
-In the IAAA Model, IAAA stands for Identification, Authentication, Authorization, and Accountability. The four stages of the IAAA model are:
+## The CIA Triad and Its Opposite
 
-1. **Identification** is the process of verifying who the user is. It starts with the user claiming a specific identity. The identity can be represented by a unique identifier such as an email address, a username, or an ID number. Any identifier unique in the respective environment is a valid option; hence, many websites would rely on an email address for identification instead of asking the user to create a unique username.
-2. **Authentication** is the process of ensuring that the user is who they claim to be. In other words, this step is about confirming the claimed identity. One way to authenticate would be by providing the correct password. Because of potential password weaknesses, many other methods, such as asking users to type the code sent to their email, are gaining popularity.
-3. **Authorisation** determines what the user is allowed to access. In other words, they will be authorised to carry out specific operations based on their account privileges. This process is typically done by assigning roles and permissions based on the user’s job function or level of clearance. The risk of unauthorised access or data breaches is reduced by restricting access to only the resources necessary for the user to perform their duties.
-4. **Accountability** tracks user activity to ensure they are responsible for their actions. After a user is granted access to a system, it is essential to have mechanisms that hold everyone accountable for their actions. This process is achieved by logging all user activity and storing it in a centralised location. In the event of a security incident, this information can be used to identify the source of the problem and take appropriate action.
+| Property | Means | Attack on it (DAD) | Example |
+|----------|-------|--------------------|---------|
+| **Confidentiality** | Only the intended people can read the data | **Disclosure** | IDOR that shows another patient's record |
+| **Integrity** | Data can't be changed without authorization, and a change can be detected | **Alteration** | Editing the price of an order in transit |
+| **Availability** | The system works when it is needed | **Destruction / Denial** | Ransomware, DDoS, a deleted backup |
 
+The three pull against each other. Locking everything down protects confidentiality and hurts availability. How much of each depends on what the system is for.
 
+## Beyond CIA
 
+- **Authenticity** — the data really comes from the source it claims. A valid signature shows this; a familiar sender name does not
+- **Nonrepudiation** — the source can't later deny the action. Needs signatures or logs that the user can't edit. Matters for orders, medical records and banking
+
+Donn Parker's **Parkerian Hexad** keeps CIA and authenticity and adds two more:
+
+- **Utility** — the data is still useful. An encrypted disk with a lost key is available, confidential and worthless
+- **Possession** — you still control the data. A stolen backup drive is a loss of possession even if nobody has read it yet
+
+## Vulnerability, Threat, Risk
+
+- **Vulnerability** — a weakness
+- **Threat** — something that could use that weakness
+- **Risk** — how likely that is, and how much it would cost
+
+Scoring and responses are in [[Risk Management]].
+
+## IAAA
+
+Four steps, in order. A failure in one can't be fixed by the next.
+
+| Step | Question | Typical control | Typical failure |
+|------|----------|-----------------|-----------------|
+| **Identification** | Who do you claim to be? | Username, email, ID number. Must be unique | User enumeration |
+| **Authentication** | Can you prove it? | Password, one-time code, passkey | Brute force, stolen credentials, no MFA |
+| **Authorization** | What may you do? | Roles and permissions, checked on the server for every request | IDOR, privilege escalation |
+| **Accountability** | What did you do? | Logs tied to one user, stored centrally | Shared accounts, editable logs |
+
+## Design Principles
+
+- **Defense in depth** — several layers, so one broken control doesn't mean a breach
+- **Least privilege** — each user, service and token gets only the access its job needs
+- **Attack surface reduction** — turn off what isn't used
+- **Trust but verify** — trust the user, and check the logs continuously
+- **Zero trust** — never trust because of location or network. Verify every request, and split the network into small zones (microsegmentation, see [[Security Models]])
+
+![A phishing attack passes the mail filter and the user, and ends at the passkey](../Attachments/figures/defense-in-depth-stolen-password.svg)
+
+## Related Notes
+
+- [[Security Models]] — formal rules built on these properties
+- [[Risk Management]]
+- [[Auditing]] — accountability on Linux
+- [[Authentication Bypass]]
+- [[IDOR]]
+
+## References
+- Based on: TryHackMe, [*Security Principles*](https://tryhackme.com/room/securityprinciples)
+- Related room: TryHackMe, [*Identity and Access Management*](https://tryhackme.com/room/iaaaidm) (IAAA model)

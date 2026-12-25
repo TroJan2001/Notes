@@ -1,140 +1,154 @@
 ---
 title: "SSH Tunnels"
 created: 2026-03-11
+updated: 2026-12-24
 type: technique
 tags: [linux, network, pivoting, technique]
 ---
 
-SSH port forwarding is a mechanism in SSH for tunneling application ports from the client machine to the server machine, or vice versa.
+SSH can carry other TCP connections inside its encrypted session. During a pentest this turns any host you can SSH to into a pivot for reaching networks you can't route to directly.
+
+| Type | Flag | Listener Opens On | Traffic Leaves From | Use It To |
+|------|------|-------------------|---------------------|-----------|
+| **Local** | `-L` | Your machine | SSH server | Reach one internal service |
+| **Remote** | `-R` | SSH server | Your machine | Expose a service on your side to the server's network |
+| **Dynamic** | `-D` | Your machine (SOCKS) | SSH server | Reach any host and port behind the server |
+| **Remote dynamic** | `-R port` | SSH server (SOCKS) | Your machine | Let the server's side browse your network |
+
+Useful flags for any of them:
+
+- `-N` — don't run a remote command, only forward.
+- `-f` — detach once you're logged in, so the terminal is free again. Use it with `-N`.
+- `-J user@jump` — reach the SSH server through a jump host.
+- `-o ExitOnForwardFailure=yes` — stop if the port can't be bound, instead of only printing a warning.
+
 # Local Port Forwarding
 
-![](../Attachments/Pasted%20image%2020250322162352.png)
-![](../Attachments/Pasted%20image%2020250322164020.png)
+![Local forwarding: your machine listens on port 8081, and the bastion connects to the internal wiki on port 80.](../Attachments/figures/ssh-local-forwarding.svg)
 
-Local port forwarding allows a client machine to forward a port to a server machine via SSH. The SSH client listens for incoming connections on a configured port and tunnels them to an SSH server, which then connects to a destination port, **potentially** on a different machine.
-
-Organizations often route all incoming SSH traffic through a jump server, which is a hardened system or commercial solution. These jump servers allow authenticated incoming port forwarding, providing users transparent access to internal resources like web servers, mail servers, file servers, printers, and version control repositories.
-### Example
-In OpenSSH, local port forwarding is set using the `-L` option:
+The client listens on a local port. Each connection goes through the tunnel, and the SSH server opens the connection to the destination. The destination name is resolved from the **server's** point of view, so `localhost` there means the server itself.
 
 ```bash
-ssh -L 80:intra.example.com:80 gw.example.com
+ssh -L [bind_address:]local_port:destination:destination_port user@server
 ```
 
-This forwards connections on port 80 of the local machine to port 80 on `intra.example.com` through `gw.example.com`. We can restrict this to local programs by specifying a bind address:
+Reach an internal web server through a gateway:
 
 ```bash
-ssh -L 127.0.0.1:80:intra.example.com:80 gw.example.com
+ssh -L 8081:wiki.corp.example:80 user@bastion.example.com
+curl http://127.0.0.1:8081/
 ```
 
-### Typical uses of local port forwarding include:
-- Tunneling sessions and file transfers through jump servers.
-- Accessing services on an internal network from outside.
-- Connecting to remote file shares over the internet.
+Reach a service that only listens on the server's loopback, such as a database:
+
+```bash
+ssh -N -L 3306:127.0.0.1:3306 user@target
+```
+
+Without a bind address the listener follows the client's `GatewayPorts` setting, which is loopback only by default. Use `0.0.0.0:` or `-g` to let other hosts use the tunnel. Local ports below 1024 need root.
+
 # Remote Port Forwarding
 
-![](../Attachments/Pasted%20image%2020250322163931.png)
-![](../Attachments/Pasted%20image%2020250322163936.png)
+![Remote forwarding: the server listens on port 9000, and connections come back through the tunnel to port 80 on the client.](../Attachments/figures/ssh-remote-forwarding.svg)
 
-Remote port forwarding allows a remote server to forward a port to a client machine via SSH. The SSH server listens for incoming connections on a specified port and tunnels them back to the SSH client, which then connects to a destination port on its local machine or another system.
-
-By default, OpenSSH restricts remote forwarded ports to connections from the server machine, but this can be configured using the `GatewayPorts` option in the `sshd_config` file. Organizations can choose to allow external access to forwarded ports or restrict access to specific IP addresses for greater security.
-
-### Example:
-Remote port forwarding in OpenSSH uses the `-R` option.
+The direction is reversed: the SSH **server** listens, and connections to that port come back through the tunnel and leave from the client. It works when the target can make outbound SSH connections but nothing can connect in to it.
 
 ```bash
-ssh -R 8080:localhost:80 public.example.com
+ssh -R [bind_address:]remote_port:destination:destination_port user@server
 ```
 
-This command allows anyone on the remote server to connect to port 8080, which is then tunneled back to the client. The client makes a TCP connection to port 80 on its local machine, but we can specify other hosts or IP addresses instead of `localhost`.
-
-This feature is useful for exposing internal services, like an internal web server, to the public internet. It can be used by employees working remotely or, potentially, by attackers.
-
-By default, OpenSSH restricts access to remote forwarded ports to the server host. However, the `GatewayPorts` option in the `sshd_config` file can control this:
-- `GatewayPorts no`: Blocks access from outside the server.
-- `GatewayPorts yes`: Allows access from anywhere on the internet.
-- `GatewayPorts clientspecified`: Permits the client to specify an IP address for allowed connections.
+Publish a web server running on your machine as port 9000 on the server:
 
 ```bash
-ssh -R 52.194.1.73:8080:localhost:80 host147.aws.example.com
+ssh -R 9000:localhost:80 user@vps.example.net
 ```
 
-This restricts access to port 8080 to only the IP address `52.194.1.73`.
+If you give port `0`, the server picks a free port and the client prints it. If you give only a port (`ssh -R 1080 user@server`), the server side becomes a SOCKS proxy into the client's network.
 
-OpenSSH also supports using `0` as the forwarded port, which prompts the server to dynamically allocate a port and report it back to the client.
+### The bind address and GatewayPorts
 
-### Typical uses of remote port forwarding include:
-- Exposing internal services like web servers to the public internet.
-- Giving external access to internal resources, such as a database or file server.
-- Allowing remote employees to access applications or services within a private network.
+The optional first field is the address the server **listens on**. It is not a list of clients that may connect:
+
+```bash
+ssh -R 198.51.100.73:9000:localhost:80 user@vps.example.net
+```
+
+This asks the server to open port 9000 on its own interface `198.51.100.73`. Anyone who can route to that address can connect. If the server doesn't own the address, the bind fails with `remote port forwarding failed for listen port 9000`. To limit who can connect, use a firewall rule.
+
+Whether the server honours the request depends on `GatewayPorts` in its `sshd_config`:
+
+| Value | Server Listens On |
+|-------|-------------------|
+| `no` (default) | Loopback only, whatever address the client asks for |
+| `yes` | All interfaces, whatever address the client asks for |
+| `clientspecified` | The address the client asks for, or loopback if it gives none |
+
+> Some tutorials, ssh.com's included, describe `clientspecified` as choosing which IP address may connect. The OpenSSH manual describes it as the bind address, and a test against a local `sshd` agrees: a port bound to `127.0.0.2` accepted a connection from `127.0.0.7`.
+
 # Dynamic Port Forwarding
 
-![](../Attachments/Pasted%20image%2020250322163820.png)
+![Dynamic forwarding: a SOCKS proxy on port 1080, and the bastion connects to each destination that a program asks for.](../Attachments/figures/ssh-dynamic-forwarding.svg)
 
-Dynamic port forwarding allows a client machine to create a SOCKS proxy through an SSH connection, enabling it to forward traffic to multiple destinations through the SSH server. Instead of forwarding a single port, the client sets up a dynamic tunnel where traffic from a local port is forwarded to the remote server, and the server decides the final destination.
-
-Typical uses of dynamic port forwarding include:
-- Routing all traffic through a secure SSH tunnel (SOCKS proxy).
-- Accessing internal resources on a private network from a remote location.
-- Bypassing geo-restrictions or firewalls by using the SSH server as a proxy.
-
-### Example
-To set up dynamic port forwarding in OpenSSH, use the `-D` option.
+The client opens a **SOCKS4/SOCKS5 proxy** on a local port. Each application names its own destination, and the SSH server makes the connection. One tunnel covers a whole subnet.
 
 ```bash
-ssh -D 1080 user@host147.aws.example.com
+ssh -D 1080 user@bastion.example.com
 ```
 
-This command creates a SOCKS proxy on port 1080 of the local machine, routing traffic through `host147.aws.example.com`.
-
-We can configure our browser or other applications to use the SOCKS proxy (using proxychains for example) on port 1080 to securely route all traffic through the SSH server.
-
-After we create the SSH tunnel with the `-D` option like in the previous command, we need to configure ProxyChains:
-
-we can install ProxyChains if it's not already installed:
+`curl` speaks SOCKS on its own. With `socks5h` the server also resolves the name, which matters for internal DNS and avoids DNS leaks:
 
 ```bash
-sudo apt-get install proxychains
+curl --proxy socks5h://127.0.0.1:1080 http://wiki.corp.example
 ```
 
-We edit the ProxyChains configuration file to specify the SOCKS proxy:
+For tools without SOCKS support, use ProxyChains:
 
 ```bash
-sudo nano /etc/proxychains.conf
+sudo apt install proxychains4
 ```
 
-In the configuration file, we find the section that specifies proxy types and add the following line at the end:
+Set the proxy at the end of `/etc/proxychains4.conf`, under `[ProxyList]`, and remove the default entry there:
 
 ```bash
 socks5 127.0.0.1 1080
 ```
 
-This tells ProxyChains to use the SOCKS proxy at `127.0.0.1` on port `1080`.
-
-No we can use ProxyChains to route applications' traffic through the SOCKS proxy. For example, to route `curl` through the proxy:
-
 ```bash
-proxychains [[curl]] http://example.com
+proxychains4 -q curl http://192.0.2.45/
+proxychains4 -q nmap -sT -Pn -p 22,80,445 192.0.2.45
 ```
 
-This will make `curl` send all its traffic through the SOCKS proxy on port `1080`, which tunnels the requests securely through `host147.aws.example.com`.
+ProxyChains hooks the libc network calls of a dynamically linked program and carries **TCP only**. ICMP, UDP, and raw-socket scans such as `nmap -sS` don't go through it, so use `-sT -Pn`.
 
-Note that `curl` can also be used without ProxyChains. as it internally supports socks5.
+# Hardening
 
-```bash
-curl --proxy socks5://127.0.0.1:1080 http://example.com
-```
+Settings in `sshd_config` that limit what a user can tunnel:
 
-We can use ProxyChains with other applications like browsers, `wget`, and more to route their traffic through the SSH tunnel.
-### Typical uses of dynamic port forwarding include:
-- Routing all traffic through a secure SSH tunnel (SOCKS proxy).
-- Accessing internal resources on a private network from a remote location.
-- Bypassing geo-restrictions or firewalls by using the SSH server as a proxy.
+- **`AllowTcpForwarding`** — `yes` (default), `no`, `local`, or `remote`.
+- **`PermitOpen`** — destinations that `-L` and `-D` may reach.
+- **`PermitListen`** — addresses and ports that `-R` may bind.
+- **`DisableForwarding yes`** — turns off TCP, X11, agent, and Unix socket forwarding together.
 
-For more on tunneling: chisel & logilo-ng.
-https://notes.benheater.com/books/network-pivoting/page/port-forwarding-with-chisel
-https://notes.benheater.com/books/network-pivoting/page/pivoting-with-ligolo-ng
-# Resources
-https://ittavern.com/visual-guide-to-ssh-tunneling-and-port-forwarding/
-https://www.youtube.com/watch?v=AtuAdk4MwWw
+The manual warns that disabling forwarding adds little while users still have a shell, since they can run their own forwarder.
+
+# Other Tunneling Tools
+
+When SSH isn't available on the pivot, look at chisel and ligolo-ng:
+
+- https://notes.benheater.com/books/network-pivoting/page/port-forwarding-with-chisel
+- https://notes.benheater.com/books/network-pivoting/page/pivoting-with-ligolo-ng
+
+## Related Notes
+
+- [[SSH Authentication]]
+- [[Shells and Listeners]]
+- [[Post-Shell Actions]]
+
+## References
+
+- [OpenBSD manual: ssh(1)](https://man.openbsd.org/ssh.1)
+- [OpenBSD manual: sshd_config(5)](https://man.openbsd.org/sshd_config.5)
+- [SSH Academy: SSH tunneling examples](https://www.ssh.com/ssh/tunneling/example)
+- [ITTAVERN: Visual guide to SSH tunneling and port forwarding](https://ittavern.com/visual-guide-to-ssh-tunneling-and-port-forwarding/) (diagrams)
+- [proxychains-ng: README](https://github.com/rofl0r/proxychains-ng)
+- [Video on SSH tunneling](https://www.youtube.com/watch?v=AtuAdk4MwWw)

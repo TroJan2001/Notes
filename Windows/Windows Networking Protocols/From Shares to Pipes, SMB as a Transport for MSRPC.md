@@ -1,6 +1,7 @@
 ---
 title: "From Shares to Pipes, SMB as a Transport for MSRPC"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, network, protocols, windows]
 ---
@@ -37,6 +38,8 @@ Example flow:
     
 4. Client sends MSRPC packets through this pipe → LSASS processes them → replies go back via SMB.
     
+
+![Layers of a call over a named pipe: TCP 445, SMB session, IPC$, the pipe lsarpc, MSRPC, and the function call](../../Attachments/figures/smb-pipe-layers.svg)
 
 👉 From SMB’s perspective, it’s just “reading/writing a file in IPC$.”  
 👉 From Windows’ perspective, it’s “calling an API in LSASS remotely.”
@@ -101,7 +104,7 @@ So when Wireshark or tools show “SMB → IPC$,” it looks like a **protocol**
 ---
 # 🔹 Default SMB Shares in Windows
 
-Windows automatically creates some hidden administrative shares. Hidden means they end with a `$` and don’t show up in Explorer, but they exist unless explicitly disabled.
+Windows automatically creates some administrative shares. Most are hidden, which means their name ends with a `$` and they don’t show up in Explorer. NETLOGON and SYSVOL aren’t hidden.
 
 |Share|Purpose|
 |---|---|
@@ -111,6 +114,8 @@ Windows automatically creates some hidden administrative shares. Hidden means th
 |**PRINT$**|Exposes printer driver files (for clients to download drivers)|
 |**NETLOGON**|(On Domain Controllers) Contains logon scripts and policies|
 |**SYSVOL**|(On Domain Controllers) Stores domain-wide public files, Group Policy, scripts|
+
+To stop Windows creating the drive and ADMIN$ shares on a server, set `AutoShareServer` to 0 under `HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters` and restart the Server service. IPC$ can’t be removed.
 
 ---
 
@@ -146,7 +151,7 @@ Windows automatically creates some hidden administrative shares. Hidden means th
 
 - **Default Access**:
     
-    - Any authenticated user can connect.
+    - Any authenticated user can connect. Each pipe then has its own ACL.
         
     - **Anonymous access** was allowed by default in very old Windows versions (→ Null Session vulnerabilities).
         
@@ -212,3 +217,19 @@ Windows automatically creates some hidden administrative shares. Hidden means th
 - **Abuse**:
     
     - Attackers harvest GPO scripts for creds, secrets.
+        
+    - Old **Group Policy Preferences** XML files can hold a `cpassword`. An attacker who can read the file can decrypt the password. MS14-025 stopped new ones from being created but doesn’t remove existing ones, so search for them.
+
+---
+
+## Related Notes
+
+- [[SMB Protocol]]
+- [[RPC]]
+- [[Transport]]
+- [[Enumeration & Reconnaissance]]
+
+## References
+
+- [Microsoft Learn: Remove administrative shares](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/remove-administrative-shares)
+- [Microsoft Security Bulletin MS14-025](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2014/ms14-025)

@@ -1,6 +1,7 @@
 ---
 title: "Continuous Authentication and Keystroke Dynamics"
 created: 2026-11-25
+updated: 2026-12-24
 type: concept
 tags: [ml-security, authentication, behavioral-biometrics, concept]
 credit: "CSCE 704 (Dr. Marcus Botacin, Texas A&M) — my synthesis"
@@ -27,6 +28,18 @@ Quietly re-verify from ongoing signals — mouse use, touch pressure, and especi
 - **Keystroke dynamics** — each person types with a characteristic timing between key presses. Hard to steal or mimic, unlike a password.
 - **Same mechanism, opposite intent:** a keylogger captures the *characters* (malicious); an authenticator needs only the *timing* (benign). Monitoring the keyboard is identical; the stored signal, purpose and threat model are opposite.
 
+![Two key presses give two hold times, the time from down to down and the gap between the keys](../../Attachments/figures/keystroke-hold-and-flight-times.svg)
+
+The usual features come from four timestamps per pair of keys: when each one goes down and when it comes up. They are read per key (hold time) and per pair (**digraph**).
+
+| Measure | Tells you |
+|---|---|
+| **FAR** (false accept rate) | How often an impostor passes. The security side |
+| **FRR** (false reject rate) | How often the real user is locked out. The usability side |
+| **EER** (equal error rate) | The threshold where both are equal. One number to compare systems, not the setting you deploy |
+
+A looser threshold lowers FRR and raises FAR, so choose it by what a mistake costs. For a continuous check a wrong rejection should ask for a second factor, not end the session.
+
 ## Offline vs online studies
 
 - **Offline** — analyse stored keystroke samples after the fact.
@@ -45,7 +58,10 @@ typing behaviour, the mirror image of defenders measuring it.
 - [[Malware Detection Approaches]] — same underlying task: pattern recognition under drift
 
 ## References
+- [Shadman et al.: Keystroke Dynamics, Concepts, Techniques, and Applications (arXiv)](https://arxiv.org/html/2303.04605v3)
 - CSCE 704 — Online Binary Models (Keylogging vs Keystroke Authentication); Passphrase and Keystroke Dynamics Authentication (Usable Security)
+- [Online Binary Models are Promising for Distinguishing Temporally Consistent Computer Usage Profiles (IEEE)](https://ieeexplore.ieee.org/document/9786768)
+- [Passphrase and Keystroke Dynamics Authentication: Usable Security (ScienceDirect)](https://www.sciencedirect.com/science/article/pii/S0167404820302017)
 
 ---
 *Based on my own notes from **CSCE 704 — Data Analytics for Cybersecurity** (Dr. Marcus Botacin, Texas A&M University). The synthesis and wording are mine; the paper selection and course framing are his.*

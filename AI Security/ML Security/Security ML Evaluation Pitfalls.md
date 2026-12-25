@@ -1,6 +1,7 @@
 ---
 title: "Security ML Evaluation Pitfalls"
 created: 2026-11-25
+updated: 2026-12-24
 type: concept
 tags: [ml-security, evaluation, methodology, concept]
 credit: "CSCE 704 (Dr. Marcus Botacin, Texas A&M) — my synthesis"
@@ -26,10 +27,12 @@ For a defender (and for a bug-bounty hunter triaging leads) **false positives ar
 ## Evaluation gaps that inflate results
 
 - **Random splits / k-fold cross-validation** leak "future" information into training. Use **time-aware splits**: train on earlier data, test on later, and watch for natural decay. See [[Concept Drift and Evolution]].
-- **Data snooping** — letting test/future data touch training, e.g. computing TF-IDF over the whole dataset.
-- **Biased parameter selection** — tuning thresholds on the test set.
+- **Data snooping** — anything learned from data the model shouldn't know yet. The hidden form is preprocessing: a vocabulary, a scaler or a feature selection fitted on all samples has already seen the test set.
+- **Biased parameter selection** — picking the cut-off that gives the best test score. Use a separate validation set, and open the test set once.
 - **No baseline** — always include a simple baseline (logistic regression) to show the complex model earns its keep.
-- **Label noise** — AV labels disagree across vendors and change over time; the benign/malicious boundary is itself fuzzy.
+- **Label noise** — two engines often name the same file differently, and today's "clean" can be next month's malware. Fix the labeling rule and its date in advance (for example, five engines agree, 30 days after first sight).
+
+![A random split trains on months that lie after the test months, a time split trains only on the past](../../Attachments/figures/random-split-vs-time-split.svg)
 
 ## Threat model must be explicit
 
@@ -44,6 +47,8 @@ rational and take the cheapest path, so a defense "works" when evasion becomes u
 
 ## References
 - CSCE 704 — "Machine Learning (In) Security: A Stream of Problems"; "Dos and Don'ts of ML in Computer Security"
+- [Machine Learning (In) Security: A Stream of Problems (arXiv)](https://arxiv.org/abs/2010.16045)
+- [Dos and Don'ts of Machine Learning in Computer Security (USENIX Security 2022)](https://www.usenix.org/system/files/sec22summer_arp.pdf)
 
 ---
 *Based on my own notes from **CSCE 704 — Data Analytics for Cybersecurity** (Dr. Marcus Botacin, Texas A&M University). The synthesis and wording are mine; the paper selection and course framing are his.*

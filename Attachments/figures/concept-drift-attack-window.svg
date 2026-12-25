@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 525" width="760" height="525" role="img" aria-labelledby="t d">
+<title id="t">Between the first miss and the new model, the stale boundary is open</title><desc id="d">Detection rate over time. The model is deployed and detects well. The malware changes and the rate falls. Drift is confirmed later, which is the detection delay. A retrained model goes live later still, which is the retraining delay. The time between the first change and the new model is the window for attackers.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.00%{opacity:0.16}5.80%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.00%{opacity:0.16}11.80%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,16.00%{opacity:0.16}17.80%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,22.00%{opacity:0.16}23.80%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,28.00%{opacity:0.16}29.80%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,34.00%{opacity:0.16}35.80%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,40.00%{opacity:0.16}41.80%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 25.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="523.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">CONCEPT DRIFT / THE WINDOW</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Between the first miss and the new model, the stale boundary is open</text>
+<polyline points="66,93 66,283 734,283" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="56" y="103" font-size="12.5" text-anchor="end" class="m" style="fill:var(--dim)">high</text>
+<text x="56" y="279" font-size="12.5" text-anchor="end" class="m" style="fill:var(--dim)">low</text>
+<g class="s1">
+<circle cx="86" cy="303" r="11" style="fill:var(--info)"/><text x="86" y="307.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="104" y="308" font-size="14" font-weight="600" style="fill:var(--text)">model goes live</text>
+<polyline points="86,119 256,123" style="fill:none;stroke:var(--good)" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<g class="s2">
+<circle cx="256" cy="303" r="11" style="fill:var(--bad)"/><text x="256" y="307.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="274" y="308" font-size="14" font-weight="600" style="fill:var(--text)">malware changes</text>
+<polyline points="256,123 326,155 396,215 446,241" style="fill:none;stroke:var(--bad)" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="256,93 256,283" style="fill:none;stroke:var(--edge)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 5"/>
+</g>
+<g class="s3">
+<circle cx="446" cy="303" r="11" style="fill:var(--accent)"/><text x="446" y="307.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="464" y="308" font-size="14" font-weight="600" style="fill:var(--text)">drift confirmed</text>
+<polyline points="446,241 626,259" style="fill:none;stroke:var(--bad)" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="446,93 446,283" style="fill:none;stroke:var(--edge)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 5"/>
+</g>
+<g class="s4">
+<circle cx="626" cy="303" r="11" style="fill:var(--good)"/><text x="626" y="307.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<text x="644" y="308" font-size="14" font-weight="600" style="fill:var(--text)">new model</text>
+<polyline points="626,259 626,123 728,127" style="fill:none;stroke:var(--good)" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="626,93 626,283" style="fill:none;stroke:var(--edge)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 5"/>
+</g>
+<g class="s5">
+<rect x="256" y="335" width="186" height="38" rx="6" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<rect x="256" y="335" width="186" height="38" rx="6" style="fill:var(--accent)" opacity=".12"/>
+<text x="351" y="359" font-size="14.5" text-anchor="middle" font-weight="600" style="fill:var(--accent)">detection delay</text>
+<circle cx="256" cy="354" r="11" style="fill:var(--accent)"/><text x="256" y="358.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="450" y="335" width="176" height="38" rx="6" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<rect x="450" y="335" width="176" height="38" rx="6" style="fill:var(--accent)" opacity=".12"/>
+<text x="542" y="359" font-size="14.5" text-anchor="middle" font-weight="600" style="fill:var(--accent)">retraining delay</text>
+<circle cx="450" cy="354" r="11" style="fill:var(--accent)"/><text x="450" y="358.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<rect x="26" y="389" width="708" height="59" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="413" font-size="15.5" font-weight="600" style="fill:var(--bad)">Window = both delays. More frequent checks and a spare model shrink it, neither</text>
+<text x="44" y="434" font-size="15.5" font-weight="600" style="fill:var(--bad)">closes it</text>
+</g>
+<text x="26" y="480" font-size="15" style="fill:var(--muted)">A sketch, not measured data. Rising rejections can shorten the first delay. The second is</text>
+<text x="26" y="502" font-size="15" style="fill:var(--muted)">retraining, testing and rollout.</text>
+</svg>

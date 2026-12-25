@@ -1,6 +1,7 @@
 ---
 title: "Cloud Service Models"
 created: 2026-11-17
+updated: 2026-12-24
 type: concept
 tags: [cloud, models, concept]
 ---
@@ -29,7 +30,7 @@ Rent a managed runtime. Provider handles OS, patching, scaling. You upload code/
 
 Rent a finished application. Provider runs everything. You log in and use it. Like a **hotel room**.
 
-- Examples: AWS WorkMail, Microsoft 365, Google Workspace
+- Examples: Microsoft 365, Google Workspace, Salesforce (Amazon WorkMail closes on March 31, 2027)
 - You manage: Data, identities, access policies (who sees what)
 
 ## Deployment Models
@@ -45,6 +46,8 @@ Rent a finished application. Provider runs everything. You log in and use it. Li
 
 Who's responsible for what — this is where misconfigurations cluster:
 
+![Grid of layers against IaaS, PaaS and SaaS. Data, identities and settings stay with the customer in all three, the rest moves to the provider step by step](../Attachments/figures/cloud-shared-responsibility.svg)
+
 | Layer | IaaS | PaaS | SaaS |
 |-------|------|------|------|
 | Physical datacenter | Provider | Provider | Provider |
@@ -52,11 +55,12 @@ Who's responsible for what — this is where misconfigurations cluster:
 | Network config | **Customer** | Shared | Provider |
 | Operating system | **Customer** | Provider | Provider |
 | Runtime & middleware | **Customer** | Provider | Provider |
-| Application code | **Customer** | **Customer** | Provider |
+| Application | **Customer** | Shared: your code, the provider's platform | Shared: the provider's code, your settings |
+| Configuration and settings | **Customer** | **Customer** | **Customer** |
 | Data | **Customer** | **Customer** | **Customer** |
 | Identities & access | **Customer** | **Customer** | **Customer** |
 
-**Key insight:** Data and identity are ALWAYS the customer's responsibility. Physical infra is always the provider's. As pentesters, we find mistakes in the customer's responsibilities — a VM with default creds, a public bucket, a wildcard IAM policy.
+**Key insight:** Data, accounts, access management and endpoints are ALWAYS the customer's responsibility. Physical infra is always the provider's. A pentest looks for mistakes on the customer's side: a VM with default creds, a public bucket, a wildcard IAM policy.
 
 ## Related Notes
 
@@ -64,3 +68,8 @@ Who's responsible for what — this is where misconfigurations cluster:
 - [[Cloud Storage Security]] — public buckets, enumeration
 - [[Cloud Networking]] — VPCs, security groups, lateral movement
 - [[Cloud Compute & Metadata]] — IMDS, SSRF-to-credentials chain
+
+## References
+
+- [Microsoft Learn: shared responsibility in the cloud](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility)
+- [AWS: Amazon WorkMail end of support notice](https://aws.amazon.com/workmail/)

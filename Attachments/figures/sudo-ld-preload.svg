@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 488" width="760" height="488" role="img" aria-labelledby="t d">
+<title id="t">One env_keep line decides whether your library is loaded as root</title><desc id="d">You run sudo LD_PRELOAD=/tmp/preload.so id. By default sudo refuses the variable. If sudoers contains env_keep += LD_PRELOAD, sudo passes it on, the dynamic loader maps your library into the root process first, and its _init function runs before the program itself.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.55%{opacity:0.16}6.59%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,11.36%{opacity:0.16}13.41%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,18.18%{opacity:0.16}20.23%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,25.00%{opacity:0.16}27.05%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,24.95%{stroke-dashoffset:0}25.00%{stroke-dashoffset:1}29.09%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 22.00s ease-in-out infinite}@keyframes h4{0%,24.95%{opacity:1}25.00%,28.41%{opacity:0}29.09%,100%{opacity:1}}.s4 .hd{animation:h4 22.00s linear infinite}@keyframes p5{0%,31.82%{opacity:0.16}33.86%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,31.77%{stroke-dashoffset:0}31.82%{stroke-dashoffset:1}35.91%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 22.00s ease-in-out infinite}@keyframes h5{0%,31.77%{opacity:1}31.82%,35.23%{opacity:0}35.91%,100%{opacity:1}}.s5 .hd{animation:h5 22.00s linear infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="486.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SUDO / LD_PRELOAD</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">One env_keep line decides whether your library is loaded as root</text>
+<g class="s1">
+<rect x="36" y="87" width="698" height="46" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="50" y="115.6" font-size="16" font-weight="600" class="m" style="fill:var(--text)">sudo LD_PRELOAD=/tmp/preload.so id</text>
+<circle cx="36" cy="87" r="11" style="fill:var(--accent)"/><text x="36" y="91.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<polyline points="208,133 208,159" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="566,133 566,159" style="fill:none;stroke:var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<g class="s2">
+<rect x="36" y="161" width="338" height="66" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="205" y="189.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Default: env_reset</text>
+<text x="205" y="209.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">not allowed to set the variable</text>
+<circle cx="36" cy="161" r="11" style="fill:var(--good)"/><text x="36" y="165.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="396" y="161" width="338" height="66" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="565" y="189.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">env_keep += LD_PRELOAD</text>
+<text x="565" y="209.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">sudo passes the variable on</text>
+<circle cx="396" cy="161" r="11" style="fill:var(--bad)"/><text x="396" y="165.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<polygon class="hd" points="565.0,251.0 568.7,242.8 561.3,242.8" style="fill:var(--bad)"/>
+<polyline class="dr" points="565,227 565.0,245.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="396" y="253" width="338" height="66" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="565" y="281.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">The loader maps preload.so first</text>
+<text x="565" y="301.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">before libc and the others</text>
+<circle cx="396" cy="253" r="11" style="fill:var(--bad)"/><text x="396" y="257.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<polygon class="hd" points="565.0,343.0 568.7,334.8 561.3,334.8" style="fill:var(--bad)"/>
+<polyline class="dr" points="565,319 565.0,337.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="396" y="345" width="338" height="66" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="565" y="373.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">_init() runs as UID 0</text>
+<text x="565" y="393.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">the program itself has not started</text>
+<circle cx="396" cy="345" r="11" style="fill:var(--bad)"/><text x="396" y="349.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+<text x="205" y="309" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--good)">id never starts</text>
+</g>
+<text x="26" y="443" font-size="15" style="fill:var(--muted)">env_reset is on by default. The path and the program id are examples. Any dynamically linked</text>
+<text x="26" y="465" font-size="15" style="fill:var(--muted)">program in the sudo rule will do.</text>
+</svg>

@@ -1,6 +1,7 @@
 ---
 title: "LLM Reconnaissance"
 created: 2026-11-17
+updated: 2026-12-24
 type: concept
 tags: [llm, reconnaissance, concept]
 ---
@@ -12,19 +13,19 @@ AI serving frameworks run on well-known default ports and are rarely moved. A ta
 | Service | Port(s) | Notes |
 |---------|---------|-------|
 | **Ollama** | 11434 | Local LLM runner, OpenAI-compatible API, **no auth by default** |
-| **TorchServe** | 8080, 8081, 8082 | Inference, management, metrics |
+| **TorchServe** | 8080, 8081, 8082 | Inference, management, metrics. No longer maintained, so no more security patches. Late releases enforce a token by default, older ones don't |
 | **Triton** (NVIDIA) | 8000, 8001, 8002 | HTTP, gRPC, metrics |
 | **TF Serving** | 8500, 8501 | TensorFlow gRPC + REST |
 | **MLflow** | 5000 | Model registry & experiment tracker |
-| **vLLM** | 8000 | High-throughput LLM serving |
+| **vLLM** | 8000 | High-throughput LLM serving. `/health` answers without a key even when `--api-key` is set |
 | **Jupyter** | 8888 | Often deployed unauthenticated alongside AI infra |
 
 Targeted scan:
 ```bash
-nmap -sV -p 5000,8000,8001,8002,8080,8081,8082,8888,11434 <TARGET>
+nmap -sV -p 5000,8000,8001,8002,8080,8081,8082,8500,8501,8888,11434 <TARGET>
 ```
 
-Nmap's signature database doesn't cover most AI frameworks — services show as `unknown`. Confirm with direct queries:
+Nmap's signature database doesn't cover most AI frameworks: Ollama shows as `unknown`, and MLflow as `upnp?` in Nmap 7.94 or `Uvicorn` with newer signatures. Confirm with direct queries:
 ```bash
 curl -s http://<TARGET>:11434/        # "Ollama is running"
 curl -si http://<TARGET>:5000/ | grep -i server  # "Server: uvicorn" (MLflow)
@@ -36,12 +37,12 @@ curl -si http://<TARGET>:5000/ | grep -i server  # "Server: uvicorn" (MLflow)
 |--------|-----------|
 | `Server: torchserve` | TorchServe |
 | `Server: uvicorn` | vLLM, MLflow, or custom-wrapped models |
-| `x-litellm-version` | LiteLLM proxy |
-| `x-request-id` (UUID format) | OpenAI-compatible endpoint |
+| `x-litellm-version` | LiteLLM proxy, with its exact version. `x-litellm-model-api-base` can also give away the backend URL |
+| `x-request-id` | Weak hint only. OpenAI's own API sends it, and vLLM adds it (random UUID in hex) only when started with `--enable-request-id-headers` |
 
 ## Model Listing Endpoints
 
-Most frameworks expose these **unauthenticated**:
+Many frameworks expose these **unauthenticated**:
 ```bash
 curl -s http://<TARGET>:11434/api/tags      # Ollama native
 curl -s http://<TARGET>:11434/v1/models     # OpenAI-compatible
@@ -65,8 +66,10 @@ Full API exposed with no auth by default:
 ```bash
 curl -s -X POST http://<TARGET>:11434/api/show \
   -H "Content-Type: application/json" \
-  -d '{"name": "llama3:8b"}'
+  -d '{"model": "llama3:8b"}'
 ```
+
+![Three requests to an open Ollama port lead from the banner to the model list to the system prompt](../../Attachments/figures/ollama-api-to-system-prompt.svg)
 
 The `system` field contains the infrastructure-level system prompt — hidden instructions without sending a single message.
 
@@ -76,30 +79,48 @@ No auth by default. Exposes the entire model development history:
 
 ```bash
 # List experiments
-curl -s http://<TARGET>:5000/api/2.0/mlflow/experiments/list
+curl -s -X POST http://<TARGET>:5000/api/2.0/mlflow/experiments/search \
+  -H "Content-Type: application/json" -d '{"max_results": 100}'
 
 # List registered models
-curl -s http://<TARGET>:5000/api/2.0/mlflow/registered-models/list
+curl -s http://<TARGET>:5000/api/2.0/mlflow/registered-models/search
 
 # Get model versions with filesystem paths
 curl -s http://<TARGET>:5000/api/2.0/mlflow/model-versions/search
 ```
 
+**Host header filter:** recent MLflow (tested on 3.19.0) answers only when the `Host` header is localhost or a private address. Anything else gets `403 Invalid Host header - possible DNS rebinding attack detected`. This is protection against DNS rebinding, not authentication, so set the header yourself:
+
+```bash
+curl -s -H "Host: localhost:5000" http://<TARGET>:5000/api/2.0/mlflow/registered-models/search
+```
+
 The `source` field reveals server filesystem paths — combined with path traversal CVEs:
-- **CVE-2023-6909** — path traversal in artifact retrieval → arbitrary file read
-- **CVE-2023-1177** — path traversal in tracking server → unauthenticated arbitrary file read
+- **CVE-2023-6909** — path traversal in artifact retrieval → arbitrary file read (before 2.9.2, CVSS v3 7.5)
+- **CVE-2023-1177** — path traversal in tracking server → unauthenticated arbitrary file read (before 2.2.1, CVSS v3 9.3)
 
 ## Shodan Dorks
 
 ```
 "ollama" port:11434
 http.title:"MLflow" port:5000
-"uvicorn" "/predict"
-"x-request-id" "/v1/chat/completions"
+"uvicorn" port:8000
 ```
+
+Plain words search only the banner (`data`), which for HTTP is the response header block, so URL paths such as `/v1/chat/completions` won't match there. Properties like the page title need a filter. `"uvicorn" port:8000` finds vLLM candidates and plenty of other Python apps, so confirm each one with a direct query, and only on hosts that are in scope.
 
 ## Related Notes
 
 - [[System Prompt Extraction]] — extracting hidden instructions
 - [[LLM Prompt Injection]] — exploiting the model
 - [[LLM Scanning Tools]] — automated vulnerability scanning
+
+## References
+
+- [Ollama API documentation](https://github.com/ollama/ollama/blob/main/docs/api.md)
+- [TorchServe: maintenance notice and token authorization](https://github.com/pytorch/serve)
+- [CVE-2023-6909 record](https://cveawg.mitre.org/api/cve/CVE-2023-6909)
+- [CVE-2023-1177 record](https://cveawg.mitre.org/api/cve/CVE-2023-1177)
+- [Red Hat AI Inference: vLLM server arguments (default port, request ID header)](https://docs.redhat.com/en/documentation/red_hat_ai_inference/3.4/html-single/vllm_server_arguments/index)
+- [Cisco: Detecting Exposed LLM Servers, a Shodan case study on Ollama](https://blogs.cisco.com/security/detecting-exposed-llm-servers-shodan-case-study-on-ollama)
+- [Shodan: Search Query Fundamentals](https://help.shodan.io/the-basics/search-query-fundamentals)

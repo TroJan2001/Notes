@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 523" width="760" height="523" role="img" aria-labelledby="t d">
+<title id="t">Both sides reach the same key, and the key never crosses the wire</title><desc id="d">Diffie-Hellman with public prime 467 and generator 2. Alice keeps 153 secret and sends 2^153 mod 467 = 224. Bob keeps 197 secret and sends 2^197 mod 467 = 87. Alice computes 87^153 mod 467 = 367, Bob computes 224^197 mod 467 = 367. An eavesdropper sees 467, 2, 224 and 87 but not 367.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.00%{opacity:0.16}5.80%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.00%{opacity:0.16}11.80%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,9.96%{stroke-dashoffset:0}10.00%{stroke-dashoffset:1}13.60%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 25.00s ease-in-out infinite}@keyframes h2{0%,9.96%{opacity:1}10.00%,13.00%{opacity:0}13.60%,100%{opacity:1}}.s2 .hd{animation:h2 25.00s linear infinite}@keyframes p3{0%,16.00%{opacity:0.16}17.80%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,22.00%{opacity:0.16}23.80%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,21.96%{stroke-dashoffset:0}22.00%{stroke-dashoffset:1}25.60%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 25.00s ease-in-out infinite}@keyframes h4{0%,21.96%{opacity:1}22.00%,25.00%{opacity:0}25.60%,100%{opacity:1}}.s4 .hd{animation:h4 25.00s linear infinite}@keyframes p5{0%,28.00%{opacity:0.16}29.80%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,34.00%{opacity:0.16}35.80%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,40.00%{opacity:0.16}41.80%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 25.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="521.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">DIFFIE-HELLMAN / KEY AGREEMENT</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Both sides reach the same key, and the key never crosses the wire</text>
+<line x1="629" x2="629" y1="145" y2="400" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="380" x2="380" y1="145" y2="400" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="131" x2="131" y1="145" y2="400" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="26" y="87" width="210" height="58" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="131" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Alice</text>
+<text x="131" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">secret a = 153</text>
+<rect x="275" y="87" width="210" height="58" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="380" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Network</text>
+<text x="380" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">public: q = 467, g = 2</text>
+<rect x="524" y="87" width="210" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="629" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Bob</text>
+<text x="629" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">secret b = 197</text>
+<g class="s1">
+<rect x="37" y="169" width="212" height="31" rx="6" style="fill:var(--panel);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="147" y="189" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--accent)">2^153 mod 467 = 224</text>
+<circle cx="37" cy="184.5" r="11" style="fill:var(--accent)"/><text x="37" y="188.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="621.0,234.0 612.8,230.3 612.8,237.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="139,234 615.0,234.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="225" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">A = 224</text>
+<circle cx="131" cy="234" r="11" style="fill:var(--accent)"/><text x="131" y="238.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="522" y="260" width="212" height="31" rx="6" style="fill:var(--panel);stroke:var(--info)" stroke-width="1.3"/>
+<text x="632" y="280" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--info)">2^197 mod 467 = 87</text>
+<circle cx="522" cy="275.5" r="11" style="fill:var(--info)"/><text x="522" y="279.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<polygon class="hd" points="139.0,325.0 147.2,328.7 147.2,321.3" style="fill:var(--info)"/>
+<polyline class="dr" points="621,325 145.0,325.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="316" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">B = 87</text>
+<circle cx="629" cy="325" r="11" style="fill:var(--info)"/><text x="629" y="329.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<rect x="37" y="351" width="212" height="31" rx="6" style="fill:var(--panel);stroke:var(--good)" stroke-width="1.3"/>
+<text x="147" y="371" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--good)">87^153 mod 467 = 367</text>
+<circle cx="37" cy="366.5" r="11" style="fill:var(--good)"/><text x="37" y="370.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="522" y="351" width="212" height="31" rx="6" style="fill:var(--panel);stroke:var(--good)" stroke-width="1.3"/>
+<text x="632" y="371" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--good)">224^197 mod 467 = 367</text>
+<circle cx="522" cy="366.5" r="11" style="fill:var(--good)"/><text x="522" y="370.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<rect x="26" y="408" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="432" font-size="15.5" font-weight="600" style="fill:var(--good)">Seen on the network: 467, 2, 224 and 87. The key 367 is never sent.</text>
+</g>
+<text x="26" y="478" font-size="15" style="fill:var(--muted)">Small example numbers with prime 467 and generator 2. Real groups use a prime of 2048 bits or</text>
+<text x="26" y="500" font-size="15" style="fill:var(--muted)">more, or an elliptic curve.</text>
+</svg>

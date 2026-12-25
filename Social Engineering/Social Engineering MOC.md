@@ -1,11 +1,12 @@
 ---
+updated: 2026-12-24
 tags: [moc, social-engineering]
 ---
 
 # Social Engineering
 
 ## Concepts
-- [[Social Engineering Principles]] — Psychology, six principles, cognitive biases
+- [[Social Engineering Principles]] — six levers, biases, engagement use, defenses
 
 ## Attacks
 - [[Phishing Attacks]] — Types, techniques, email spoofing, SPF/DKIM/DMARC, campaign lifecycle

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 524" width="760" height="524" role="img" aria-labelledby="t d">
+<title id="t">Collect first what disappears first</title><desc id="d">Evidence in the order of volatility. Registers and cache change with every instruction. Memory, process table, connections and ARP cache are lost at power off. Temporary files go at reboot or cleanup. The disk stays until it is overwritten. Remote logs stay until they rotate. Backups last longest.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.00%{opacity:0.16}5.80%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.00%{opacity:0.16}11.80%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,16.00%{opacity:0.16}17.80%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,22.00%{opacity:0.16}23.80%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,28.00%{opacity:0.16}29.80%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,34.00%{opacity:0.16}35.80%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,40.00%{opacity:0.16}41.80%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 25.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="522.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">INCIDENT RESPONSE / EVIDENCE</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Collect first what disappears first</text>
+<g class="s1">
+<rect x="26" y="87" width="708" height="46" rx="6" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.4"/>
+<rect x="26" y="87" width="708" height="46" rx="6" style="fill:var(--bad)" opacity=".12"/>
+<circle cx="26" cy="110" r="11" style="fill:var(--bad)"/><text x="26" y="114.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="48" y="107" font-size="15" font-weight="600" style="fill:var(--text)">Registers, CPU cache</text>
+<text x="48" y="125" font-size="13.5" style="fill:var(--muted)">gone in an instant, seldom captured</text>
+</g>
+<g class="s2">
+<rect x="26" y="140" width="630" height="46" rx="6" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.4"/>
+<rect x="26" y="140" width="630" height="46" rx="6" style="fill:var(--bad)" opacity=".12"/>
+<circle cx="26" cy="163" r="11" style="fill:var(--bad)"/><text x="26" y="167.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="48" y="160" font-size="15" font-weight="600" style="fill:var(--text)">Memory, processes, connections, ARP cache</text>
+<text x="48" y="178" font-size="13.5" style="fill:var(--muted)">gone at power off: dump it now</text>
+</g>
+<g class="s3">
+<rect x="26" y="193" width="552" height="46" rx="6" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.4"/>
+<rect x="26" y="193" width="552" height="46" rx="6" style="fill:var(--accent)" opacity=".12"/>
+<circle cx="26" cy="216" r="11" style="fill:var(--accent)"/><text x="26" y="220.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="48" y="213" font-size="15" font-weight="600" style="fill:var(--text)">Temporary files</text>
+<text x="48" y="231" font-size="13.5" style="fill:var(--muted)">gone at reboot or cleanup</text>
+</g>
+<g class="s4">
+<rect x="26" y="246" width="474" height="46" rx="6" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.4"/>
+<rect x="26" y="246" width="474" height="46" rx="6" style="fill:var(--accent)" opacity=".12"/>
+<circle cx="26" cy="269" r="11" style="fill:var(--accent)"/><text x="26" y="273.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<text x="48" y="266" font-size="15" font-weight="600" style="fill:var(--text)">Disk</text>
+<text x="48" y="284" font-size="13.5" style="fill:var(--muted)">stays until overwritten: image it</text>
+</g>
+<g class="s5">
+<rect x="26" y="299" width="396" height="46" rx="6" style="fill:var(--code);stroke:var(--info)" stroke-width="1.4"/>
+<rect x="26" y="299" width="396" height="46" rx="6" style="fill:var(--info)" opacity=".12"/>
+<circle cx="26" cy="322" r="11" style="fill:var(--info)"/><text x="26" y="326.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+<text x="48" y="319" font-size="15" font-weight="600" style="fill:var(--text)">Remote logs</text>
+<text x="48" y="337" font-size="13.5" style="fill:var(--muted)">stay until they rotate</text>
+</g>
+<g class="s6">
+<rect x="26" y="352" width="318" height="46" rx="6" style="fill:var(--code);stroke:var(--good)" stroke-width="1.4"/>
+<rect x="26" y="352" width="318" height="46" rx="6" style="fill:var(--good)" opacity=".12"/>
+<circle cx="26" cy="375" r="11" style="fill:var(--good)"/><text x="26" y="379.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+<text x="48" y="372" font-size="15" font-weight="600" style="fill:var(--text)">Backups, archives</text>
+<text x="48" y="390" font-size="13.5" style="fill:var(--muted)">last</text>
+</g>
+<g class="s7">
+<rect x="26" y="409" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="433" font-size="15.5" font-weight="600" style="fill:var(--bad)">Pulling the plug first destroys rows 1 and 2</text>
+</g>
+<text x="26" y="479" font-size="15" style="fill:var(--muted)">Order after RFC 3227, shortened. Write down every command you run, because collecting</text>
+<text x="26" y="501" font-size="15" style="fill:var(--muted)">changes the machine too.</text>
+</svg>

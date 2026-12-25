@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-24
 tags: [moc, security, fundamentals]
 ---
 
@@ -8,9 +9,9 @@ Core security concepts, principles, and governance.
 
 ## Concepts
 - [[Security Principles]] — CIA triad, defense in depth, least privilege
-- [[Security Models]] — Bell-LaPadula, Biba, Clark-Wilson
-- [[Risk Management]] — risk assessment, treatment, appetite
-- [[Auditing]] — audit types, compliance, evidence
+- [[Security Models]] — Bell-LaPadula, Biba, Clark-Wilson, microsegmentation
+- [[Risk Management]] — risk formula, context, management cycle, risk responses
+- [[Auditing]] — Linux audit log: rules, aureport and ausearch, a worked example from brute force to sudo rule
 - [[Incident Response]] — IR phases, containment, recovery
 
 ---

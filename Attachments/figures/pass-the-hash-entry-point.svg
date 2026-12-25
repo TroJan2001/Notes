@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" aria-labelledby="t d">
+<title id="t">The password is used once. Everything after that needs only the hash</title><desc id="d">The chain behind an NTLMv2 response. The password becomes the NT hash through MD4. The NT hash, the user name and the domain give the NTLMv2 key through HMAC-MD5. The key and the challenge give the response. Someone with a stolen NT hash starts at the second box and never needs the password.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.55%{opacity:0.16}6.59%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,4.50%{stroke-dashoffset:0}4.55%{stroke-dashoffset:1}8.64%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 22.00s ease-in-out infinite}@keyframes h1{0%,4.50%{opacity:1}4.55%,7.95%{opacity:0}8.64%,100%{opacity:1}}.s1 .hd{animation:h1 22.00s linear infinite}@keyframes p2{0%,11.36%{opacity:0.16}13.41%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,11.32%{stroke-dashoffset:0}11.36%{stroke-dashoffset:1}15.45%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 22.00s ease-in-out infinite}@keyframes h2{0%,11.32%{opacity:1}11.36%,14.77%{opacity:0}15.45%,100%{opacity:1}}.s2 .hd{animation:h2 22.00s linear infinite}@keyframes p3{0%,18.18%{opacity:0.16}20.23%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,18.14%{stroke-dashoffset:0}18.18%{stroke-dashoffset:1}22.27%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 22.00s ease-in-out infinite}@keyframes h3{0%,18.14%{opacity:1}18.18%,21.59%{opacity:0}22.27%,100%{opacity:1}}.s3 .hd{animation:h3 22.00s linear infinite}@keyframes p4{0%,25.00%{opacity:0.16}27.05%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,31.82%{opacity:0.16}33.86%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 22.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="558.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">NTLM / PASS-THE-HASH</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The password is used once. Everything after that needs only the hash</text>
+<g class="s1">
+<rect x="38" y="87" width="430" height="54" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="253" y="109.08" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Password</text>
+<text x="253" y="129.24" font-size="14" text-anchor="middle" class="m" style="fill:var(--muted)">Copper-Lantern-8</text>
+<circle cx="38" cy="87" r="11" style="fill:var(--dim)"/><text x="38" y="91.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<polygon class="hd" points="98.0,175.0 101.7,166.8 94.3,166.8" style="fill:var(--edge)"/>
+<polyline class="dr" points="98,143 98.0,169.0" style="fill:none;stroke:var(--edge)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="116" y="165" font-size="14" style="fill:var(--muted)">MD4 of the UTF-16LE text</text>
+</g>
+<g class="s2">
+<rect x="38" y="177" width="430" height="54" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="253" y="199.08" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">NT hash</text>
+<text x="253" y="219.24" font-size="14" text-anchor="middle" class="m" style="fill:var(--muted)">8258d94e2b51...b59b1aa0</text>
+<circle cx="38" cy="177" r="11" style="fill:var(--accent)"/><text x="38" y="181.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<rect x="520" y="177" width="214" height="54" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="627" y="200.1" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--accent)">Attacker starts here</text>
+<text x="627" y="220.26" font-size="12.5" text-anchor="middle" style="fill:var(--muted)">hash from SAM or LSASS</text>
+<polygon class="hd" points="472.0,204.0 480.2,207.7 480.2,200.3" style="fill:var(--accent)"/>
+<polyline class="dr" points="518,204 478.0,204.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<polygon class="hd" points="98.0,265.0 101.7,256.8 94.3,256.8" style="fill:var(--edge)"/>
+<polyline class="dr" points="98,233 98.0,259.0" style="fill:none;stroke:var(--edge)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="116" y="255" font-size="14" style="fill:var(--muted)">HMAC-MD5 with ANNA + CORP</text>
+</g>
+<g class="s3">
+<rect x="38" y="267" width="430" height="54" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="253" y="289.08" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">NTLMv2 key</text>
+<text x="253" y="309.24" font-size="14" text-anchor="middle" class="m" style="fill:var(--muted)">863c13a49148...0648ec2f</text>
+<circle cx="38" cy="267" r="11" style="fill:var(--dim)"/><text x="38" y="271.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<polygon class="hd" points="98.0,355.0 101.7,346.8 94.3,346.8" style="fill:var(--edge)"/>
+<polyline class="dr" points="98,323 98.0,349.0" style="fill:none;stroke:var(--edge)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="116" y="345" font-size="14" style="fill:var(--muted)">HMAC-MD5 with challenge + client data</text>
+</g>
+<g class="s4">
+<rect x="38" y="357" width="430" height="54" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="253" y="379.08" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Response</text>
+<text x="253" y="399.24" font-size="14" text-anchor="middle" class="m" style="fill:var(--muted)">416fb3f5902e...650e5d87</text>
+<circle cx="38" cy="357" r="11" style="fill:var(--info)"/><text x="38" y="361.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<rect x="26" y="423" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="447" font-size="15.5" font-weight="600" style="fill:var(--bad)">The hash is as good as the password for NTLM, so protect it like one</text>
+</g>
+<text x="26" y="493" font-size="15" style="fill:var(--muted)">Computed for the example user ANNA in domain CORP with the password Copper-Lantern-8 and</text>
+<text x="26" y="515" font-size="15" style="fill:var(--muted)">the server challenge 5fa1c37e90b2d846. Values are shortened. The client data holds a</text>
+<text x="26" y="537" font-size="15" style="fill:var(--muted)">timestamp, a client nonce and the target information.</text>
+</svg>

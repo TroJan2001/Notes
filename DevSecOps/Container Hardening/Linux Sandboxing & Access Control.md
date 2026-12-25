@@ -1,6 +1,7 @@
 ---
 title: "Linux Sandboxing & Access Control"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, containers, devsecops, hardening, linux]
 ---
@@ -19,7 +20,7 @@ tags: [concept, containers, devsecops, hardening, linux]
     
     `-rw-r--r--  alice file.txt`
     
-    - Owner `alice` allows read/write for herself, read for others
+    - Owner `alice` gives their own account read/write, and everyone else read
         
     - Kernel enforces these permissions
         
@@ -58,7 +59,7 @@ tags: [concept, containers, devsecops, hardening, linux]
 
 **Strengths:** Reduces accidental privilege escalation, process containment.
 
-**Limitation:** Root can **eventually bypass by editing policies or disabling enforcement**, unless combined with external enforcement (hypervisor, TPM).
+**Limitation:** An unconfined root can **eventually bypass by editing policies or disabling enforcement**. Kernel lockdown mode with Secure Boot narrows this by keeping even root from modifying the running kernel. Enforcement outside the guest, in a hypervisor, goes further.
 
 ---
 
@@ -66,7 +67,7 @@ tags: [concept, containers, devsecops, hardening, linux]
 
 - **Who sets rules:** Admin
     
-- **Who enforces rules:** System/kernel
+- **Who enforces rules:** The system that holds the resource: usually an application, database or cloud platform, sometimes the kernel (SELinux has roles too)
     
 - **Example RBAC:** Database roles
     
@@ -100,12 +101,14 @@ tags: [concept, containers, devsecops, hardening, linux]
 |---|---|---|---|
 |DAC|Resource owner|Kernel follows user rules|Full override|
 |MAC|Admin/root|Kernel mandatory enforcement|Can change policy, cannot bypass enforcement without modification|
-|RBAC/ABAC|Admin|System/kernel|Defines roles/attributes|
+|RBAC/ABAC|Admin|Application, platform or kernel|Defines roles/attributes|
 |LBAC|Admin|System/kernel|Defines security levels|
 
 ---
 
 ## 2️⃣ seccomp — Syscall Filtering Sandbox
+
+![A call to open passes seccomp first, then the owner and mode check with capabilities, then AppArmor or SELinux. Any of them can refuse it](../../Attachments/figures/syscall-check-order.svg)
 
 - **Definition:** Linux feature allowing userspace programs to define filters on allowed system calls
     
@@ -116,13 +119,21 @@ tags: [concept, containers, devsecops, hardening, linux]
 - **Who enforces rules:** Kernel enforces **per-process filters**
     
 
-**Key points (source: [StackExchange](https://security.stackexchange.com/questions/196881/docker-when-to-use-apparmor-vs-seccomp-vs-cap-drop?ref=conradk.com)):**
+**Key points:**
 
-> “Seccomp is a Linux feature that allows a userspace program to set up syscall filters. These filters specify which system calls are permitted, and what arguments they are permitted to have. It is a very low-level filter that reduces the attack surface area of the kernel. For example, a bug in `keyctl()` that allows simple calls to that syscall to elevate privileges would not necessarily be usable for privesc in a program which has restricted access to that call. Writing a good seccomp policy is more involved than using Docker. You must modify the source code of the program to get the most out of seccomp, otherwise the most you can do is restrict the obviously unsafe syscalls.”
-
-- **Example:** Docker uses default seccomp profiles to block dangerous syscalls like `mount` or `ptrace`.
+- **What it filters:** the number of the system call and its arguments. The filter can't follow a pointer, so it sees that a program calls `open`, but not which path it asks for.
     
-- **Limitation:** No file/path awareness; must modify program to create effective filters.
+- **What that buys you:** a process can only reach the kernel code it is allowed to call. If `keyctl` has a bug that raises privileges, a container whose filter blocks `keyctl` can't use it. Docker's default profile does block it.
+    
+- **What it costs:** a tight filter needs a list of the calls the program really makes. Block one too many and the program fails, so most people start from a default profile.
+    
+- **It is one layer.** The kernel documentation says that filtering system calls isn't a sandbox by itself, and expects it to be combined with other hardening, such as an LSM.
+    
+- **It is inherited:** child processes run under the same filter. To install one, a process needs `no_new_privs` or `CAP_SYS_ADMIN`.
+    
+- **Example:** Docker's default profile is an allowlist. It leaves out about 44 of the more than 300 system calls, among them `mount`, `unshare` and `kexec_load`. Some come back with a capability: a container started with `--cap-add SYS_ADMIN` may use `unshare`. `ptrace` is allowed again on kernels from 4.8, because before that it could be used to bypass seccomp.
+    
+- **Limitation:** No file/path awareness. The tightest filters are written into the program itself, but a filter can also be applied from outside without changing it: Docker (`--security-opt seccomp=profile.json`) and systemd (`SystemCallFilter=`) both do.
 
 ---
 
@@ -164,9 +175,14 @@ tags: [concept, containers, devsecops, hardening, linux]
 - **Limitation:** Limited number of capabilities; some are still effectively root-equivalent
     
 
-**Reference (StackExchange):**
+**In practice:**
 
-> “Capabilities and capability dropping is a general technique whereby a privileged process revokes a subset of the privileges it is endowed with. A root process can drop, for example, the capabilities required to create raw connections to the network, or the capabilities required to bypass standard UNIX file permissions (DAC), even though it remains root. This technique is not very fine-grained as there are only a limited number of capabilities that can be dropped, but it reduces the damage a program can do if it has been compromised nonetheless. Furthermore, some capabilities are root-equivalent in certain situations, meaning that they can be used to regain full root privileges.”
+- A process that runs as root but has dropped `CAP_NET_RAW` can't open raw sockets. Without `CAP_DAC_OVERRIDE` it has to pass the normal file permission checks like everybody else.
+    
+- The units are coarse. `CAP_SYS_ADMIN` alone covers mounting, swap, the host name and much more, and capabilities(7) says it could be called "the new root".
+    
+- So check **which** capabilities are left, not how many. `CAP_SYS_MODULE` loads kernel modules, and code in the kernel can do anything.
+    
 
 ---
 
@@ -180,7 +196,19 @@ tags: [concept, containers, devsecops, hardening, linux]
 
 ---
 
-## 6️⃣ Takeaways
+## 6️⃣ Check What Is Active
+
+```bash
+grep -E 'Seccomp|CapEff|NoNewPrivs' /proc/self/status   # Seccomp: 0 off, 1 strict, 2 filter
+cat /proc/self/attr/current                             # AppArmor profile or SELinux label
+sudo aa-status                                          # AppArmor profiles and their mode
+getenforce                                              # SELinux: Enforcing, Permissive, Disabled
+docker run --rm --security-opt seccomp=unconfined --security-opt apparmor=unconfined myimage   # testing only
+```
+
+---
+
+## 7️⃣ Takeaways
 
 1. **Root vs System Enforcement**
     
@@ -188,7 +216,7 @@ tags: [concept, containers, devsecops, hardening, linux]
         
     - In MAC/AppArmor/SELinux: root can define policy but kernel enforces it
         
-    - External enforcement (TPM, hypervisor) required to **fully restrict root**
+    - Enforcement outside root's reach (kernel lockdown, hypervisor) required to **fully restrict root**
         
 2. **Defense-in-depth:** Combine multiple layers
     
@@ -215,7 +243,18 @@ tags: [concept, containers, devsecops, hardening, linux]
 
 ---
 
-### **References**
+## Related Notes
+
+- [[Over-Privileged Containers]] — capabilities in practice
+- [[Container Capabilities]] — what goes wrong without these layers
+- [[Control Groups (cgroups)]] — resource limits
+
+## References
 
 - [StackExchange: Docker — When to use AppArmor vs seccomp vs cap-drop](https://security.stackexchange.com/questions/196881/docker-when-to-use-apparmor-vs-seccomp-vs-cap-drop?ref=conradk.com)
 - [Conradk.com — Process Security in Linux](https://www.conradk.com/process-security-linux/)
+- [Docker Docs: seccomp security profiles](https://docs.docker.com/engine/security/seccomp/)
+- [Docker Docs: AppArmor security profiles](https://docs.docker.com/engine/security/apparmor/)
+- [Linux kernel documentation: Seccomp BPF](https://docs.kernel.org/userspace-api/seccomp_filter.html)
+- [man7.org: capabilities(7)](https://man7.org/linux/man-pages/man7/capabilities.7.html)
+- [man7.org: kernel_lockdown(7)](https://man7.org/linux/man-pages/man7/kernel_lockdown.7.html)

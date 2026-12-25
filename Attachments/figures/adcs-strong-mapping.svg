@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 537" width="760" height="537" role="img" aria-labelledby="t d">
+<title id="t">An updated DC asks for the SID, a user name in the certificate is not enough</title><desc id="d">How an updated domain controller maps a certificate to an account. First it looks for a strong mapping in altSecurityIdentities: if there is one, the logon is allowed. If not, it looks for the SID extension in the certificate. If there is none, and no SID URL in the subject alternative name either, the logon is denied with event 39. If it is present, the SID is compared with the account: a match is allowed and a mismatch is denied with event 41.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.88%{opacity:0.16}7.07%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,4.83%{stroke-dashoffset:0}4.88%{stroke-dashoffset:1}9.27%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 20.50s ease-in-out infinite}@keyframes h1{0%,4.83%{opacity:1}4.88%,8.54%{opacity:0}9.27%,100%{opacity:1}}.s1 .hd{animation:h1 20.50s linear infinite}@keyframes p2{0%,12.20%{opacity:0.16}14.39%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,12.15%{stroke-dashoffset:0}12.20%{stroke-dashoffset:1}16.59%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 20.50s ease-in-out infinite}@keyframes h2{0%,12.15%{opacity:1}12.20%,15.85%{opacity:0}16.59%,100%{opacity:1}}.s2 .hd{animation:h2 20.50s linear infinite}@keyframes p3{0%,19.51%{opacity:0.16}21.71%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,19.46%{stroke-dashoffset:0}19.51%{stroke-dashoffset:1}23.90%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 20.50s ease-in-out infinite}@keyframes h3{0%,19.46%{opacity:1}19.51%,23.17%{opacity:0}23.90%,100%{opacity:1}}.s3 .hd{animation:h3 20.50s linear infinite}@keyframes p4{0%,26.83%{opacity:0.16}29.02%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 20.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="535.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">AD CS / CERTIFICATE MAPPING</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">An updated DC asks for the SID, a user name in the certificate is not</text>
+<text x="26" y="89" font-size="20" class="h">enough</text>
+<g class="s1">
+<rect x="38" y="112" width="420" height="64" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="248" y="139.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Strong mapping on the account?</text>
+<text x="248" y="159.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">issuer + serial, SKI or key hash in altSecurityIdentities</text>
+<circle cx="38" cy="112" r="11" style="fill:var(--info)"/><text x="38" y="116.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<rect x="520" y="116" width="214" height="56" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="627" y="149.6" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--good)">Allowed</text>
+<polygon class="hd" points="518.0,144.0 509.8,140.3 509.8,147.7" style="fill:var(--good)"/>
+<polyline class="dr" points="460,144 512.0,144.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="489" y="134" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--good)">yes</text>
+<polygon class="hd" points="98.0,210.0 101.7,201.8 94.3,201.8" style="fill:var(--edge)"/>
+<polyline class="dr" points="98,178 98.0,204.0" style="fill:none;stroke:var(--edge)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="112" y="200" font-size="14" font-weight="600" style="fill:var(--muted)">no</text>
+</g>
+<g class="s2">
+<rect x="38" y="212" width="420" height="64" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="248" y="239.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">SID in the certificate?</text>
+<text x="248" y="259.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">OID 1.3.6.1.4.1.311.25.2, or a SID URL in the SAN</text>
+<circle cx="38" cy="212" r="11" style="fill:var(--info)"/><text x="38" y="216.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<rect x="520" y="216" width="214" height="56" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="627" y="239.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--bad)">Denied</text>
+<text x="627" y="259.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">event 39</text>
+<polygon class="hd" points="518.0,244.0 509.8,240.3 509.8,247.7" style="fill:var(--bad)"/>
+<polyline class="dr" points="460,244 512.0,244.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="489" y="234" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">no</text>
+<polygon class="hd" points="98.0,310.0 101.7,301.8 94.3,301.8" style="fill:var(--edge)"/>
+<polyline class="dr" points="98,278 98.0,304.0" style="fill:none;stroke:var(--edge)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="112" y="300" font-size="14" font-weight="600" style="fill:var(--muted)">yes</text>
+</g>
+<g class="s3">
+<rect x="38" y="312" width="420" height="64" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="248" y="339.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Same SID as the account?</text>
+<text x="248" y="359.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">user@corp.example alone does not count</text>
+<circle cx="38" cy="312" r="11" style="fill:var(--info)"/><text x="38" y="316.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<rect x="520" y="316" width="214" height="56" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="627" y="349.6" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--good)">Allowed</text>
+<polygon class="hd" points="518.0,344.0 509.8,340.3 509.8,347.7" style="fill:var(--good)"/>
+<polyline class="dr" points="460,344 512.0,344.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="489" y="334" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--good)">match</text>
+<polygon class="hd" points="98.0,410.0 101.7,401.8 94.3,401.8" style="fill:var(--edge)"/>
+<polyline class="dr" points="98,378 98.0,404.0" style="fill:none;stroke:var(--edge)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="112" y="400" font-size="14" font-weight="600" style="fill:var(--muted)">no match</text>
+</g>
+<g class="s4">
+<rect x="38" y="412" width="420" height="48" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="248" y="441.6" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--bad)">Denied, event 41</text>
+<circle cx="38" cy="412" r="11" style="fill:var(--bad)"/><text x="38" y="416.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<text x="26" y="492" font-size="15" style="fill:var(--muted)">Kerberos sign-in with a certificate, on a DC with the September 2025 updates or later. Event</text>
+<text x="26" y="514" font-size="15" style="fill:var(--muted)">numbers are from the Kdcsvc source in the System log.</text>
+</svg>

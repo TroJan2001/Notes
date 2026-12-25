@@ -1,6 +1,7 @@
 ---
 title: "Transport"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, network, protocols, windows]
 ---
@@ -9,7 +10,7 @@ tags: [concept, network, protocols, windows]
 
 - **Legacy role**: Before SMB ran directly over TCP (445), it used the **NetBIOS API**.
     
-    - Applications called NetBIOS functions (e.g., `NetBIos()` API in Windows).
+    - Applications called NetBIOS functions (e.g., the `Netbios()` function in Windows).
         
     - These calls were transported via NetBIOS Session Service on TCP/139.
         
@@ -29,7 +30,7 @@ tags: [concept, network, protocols, windows]
     
     - Still present for backward compatibility (Win9x, NT, mixed networks).
         
-    - Disabled in modern hardened networks (SMB Direct on TCP/445 preferred).
+    - Disabled in modern hardened networks (SMB directly over TCP/445 preferred; “SMB Direct” is a different feature, SMB over RDMA).
         
 - **Example Wireshark view**:
     
@@ -41,6 +42,8 @@ tags: [concept, network, protocols, windows]
 ---
 
 ## 2. SMB over TCP (**445/tcp**)
+
+![SMB over the NetBIOS session service on TCP 139 next to SMB directly on TCP 445](../../Attachments/figures/smb-139-vs-445.svg)
 
 - **Modern standard**: Since Windows 2000, SMB can bypass NetBIOS entirely and bind directly to TCP/445.
     
@@ -54,7 +57,7 @@ tags: [concept, network, protocols, windows]
     
     - **SMBv1** (deprecated, vulnerable to EternalBlue).
         
-    - **SMBv2/v3** (current; supports encryption, signing, multichannel, compression).
+    - **SMBv2/v3** (current). Encryption and multichannel need SMB 3.0 or later, compression needs 3.1.1. See [[SMB Protocol]] for the versions.
         
 - **Usage**:
     
@@ -70,7 +73,7 @@ tags: [concept, network, protocols, windows]
         
     - Server → Client: `Negotiate Protocol Response` (chooses best dialect).
         
-    - Followed by `Session Setup AndX` (NTLM/Kerberos auth), then `Tree Connect AndX` (`IPC$`, `C$`, `Admin$`, or user share).
+    - Followed by `Session Setup` (NTLM/Kerberos auth), then `Tree Connect` (`IPC$`, `C$`, `ADMIN$`, or user share). In SMBv1 captures these are named `Session Setup AndX` and `Tree Connect AndX`.
         
 
 ---
@@ -120,3 +123,17 @@ tags: [concept, network, protocols, windows]
     - `MSRPC Bind: uuid=SAMR interface`
         
     - RPC queries/responses (user/group enumeration, etc.).
+
+---
+
+## Related Notes
+
+- [[NetBIOS]]
+- [[SMB Protocol]]
+- [[From Shares to Pipes, SMB as a Transport for MSRPC]]
+- [[RPC]]
+
+## References
+
+- [Microsoft Learn: Service overview and network port requirements for Windows](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements)
+- [Microsoft Learn: SMB feature descriptions](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-feature-descriptions)

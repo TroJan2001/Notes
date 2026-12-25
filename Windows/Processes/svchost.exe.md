@@ -1,51 +1,77 @@
 ---
 title: "svchost.exe"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, processes, windows]
 ---
 
+**svchost.exe**, the **Service Host**, runs Windows services that are implemented as DLLs. A DLL can't run by itself, so the [[services.exe|Service Control Manager]] starts svchost.exe and has it load the service's DLL.
+
 **([[wininit.exe]] > [[services.exe]] > svchost.exe)**
 
-The **Service Host** (Host Process for [[Windows Services]]), or **svchost.exe**, is responsible for hosting and managing Windows services.
+### Finding the real service
 
-The services running in this process are implemented as DLLs. The DLL to implement is stored in the registry for the service under the ==`Parameters`== subkey in ==`ServiceDLL`==. The full path is ==`HKLM\SYSTEM\CurrentControlSet\Services\SERVICE NAME\Parameters`==
+The DLL is named in the `ServiceDLL` value under the service's `Parameters` subkey:
 
-The example below is the ServiceDLL value for the Dcomlaunch service.
+```
+HKLM\SYSTEM\CurrentControlSet\Services\<service>\Parameters
+```
 
-![](../../Attachments/Pasted%20image%2020231105010139.png)
+For the service `DcomLaunch`, that value is `rpcss.dll`:
 
-Right-click the service and select Properties. Look at Service DLL.
+![From the command line svchost.exe -k DcomLaunch to the service key, its Parameters subkey, and the DLL named in ServiceDll.](../../Attachments/figures/svchost-service-dll.svg)
 
-![](../../Attachments/Pasted%20image%2020231105010148.png)
+Two ways to get there on a live system. In System Informer (formerly Process Hacker), right-click the process, open **Services**, and choose **Go to service**: the service's properties show the binary path and the service DLL. From PowerShell:
 
-From the above screenshot, the Binary Path is listed.
+```powershell
+Get-CimInstance Win32_Service | Where-Object ProcessId -eq <PID> | Select-Object Name, PathName
+Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\DcomLaunch\Parameters | Select-Object ServiceDll
+```
 
-Also, notice how it is structured. There is a key identifier in the binary path, and that identifier is ==`-k`== . This is how a legitimate svchost.exe process is called. 
+### The -k parameter
 
-The -k parameter is for grouping similar services to share the same process. This concept was based on the OS design and implemented to reduce resource consumption. Starting from **Windows 10 Version 1703,** services grouped into host processes changed. On machines running more than 3.5 GB of memory, each service will run its own process. You can read more about this process [here](https://en.wikipedia.org/wiki/Svchost.exe). 
+A real svchost.exe is always started with `-k <group>`. The group names a set of services that may share one process, which saves memory. Services in one group can share a process, and each still has its own DLL: `LSM`, in the same group as `DcomLaunch`, loads `lsm.dll`.
 
-Back to the key identifier (-k) from the binary path, in the above screen, the -k value is **Dcomlaunch**. Other services are running with the same binary path in the virtual machine attached to this room.
+![Up to 3.5 GB of memory several services share one svchost.exe. Above that, each gets its own.](../../Attachments/figures/svchost-shared-or-split.svg)
 
-![](../../Attachments/Pasted%20image%2020231105010157.png)
+Current clients rarely share. Since **Windows 10 1703**, a desktop edition splits the groups as soon as the machine has **over 3.5 GB of RAM**, and most services get a svchost.exe of their own. Expect roughly 67 to 74 instances then, against 17 to 21 when grouped. Some pairs stay together on purpose, for example the two that make up the firewall (Base Filtering Engine and Windows Firewall).
 
-Each will have a different value for ServiceDLL. Let's take LSM as an example and inspect the value for ServiceDLL.
+### Why attackers copy it
 
-![](../../Attachments/Pasted%20image%2020231105010205.png)
+Dozens of instances make one more easy to miss.
 
-Since svchost.exe will always have multiple running processes on any Windows system, this process has been a target for malicious use. Adversaries create malware to masquerade as this process and try to hide amongst the legitimate svchost.exe processes. They can name the malware svchost.exe or misspell it slightly, such as scvhost.exe. By doing so, the intention is to go under the radar. Another tactic is to install/call a malicious service (DLL).
-### Normal State:
+- **Masquerading** — malware named `svchost.exe` in another folder, or misspelled as `scvhost.exe` (ATT&CK T1036.005)
+- **Malicious service** — a new or changed service whose `ServiceDLL` points at the attacker's DLL. The process is then the genuine svchost.exe, so check the DLL path and signature, not only the EXE
 
-![](../../Attachments/Pasted%20image%2020231105010211.png)
+### Normal State
 
-**Image Path**: %SystemRoot%\System32\svchost.exe
-**Parent Process**: services.exe
-**Number of Instances**: Many
-**User Account**: Varies (SYSTEM, Network Service, Local Service) depending on the svchost.exe instance. In Windows 10, some instances run as the logged-in user.
-**Start Time**: Typically within seconds of boot time. Other instances of svchost.exe can be started after boot.
+| Field | Expected |
+| --- | --- |
+| **Image Path** | `%SystemRoot%\System32\svchost.exe` |
+| **Parent Process** | [[services.exe]] |
+| **Number of Instances** | Many |
+| **User Account** | SYSTEM, Network Service or Local Service; since Windows 10 some run as the logged-on user |
+| **Start Time** | Usually within seconds of boot; others start later, on demand |
+
+![svchost.exe in the start-up tree: many instances, all children of services.exe.](../../Attachments/figures/boot-tree-svchost.svg)
+
 ### What is unusual?
 
-- A parent process other than services.exe
-- Image file path other than C:\Windows\System32
-- Subtle misspellings to hide rogue processes in plain sight
-- The absence of the -k parameter
+- A parent other than services.exe
+- An image path outside `C:\Windows\System32`
+- A name that is almost right
+- No `-k` parameter
+- A `ServiceDLL` in a user-writable folder, or with no valid signature
+
+## Related Notes
+
+- [[services.exe]]
+- [[Windows Services]]
+
+## References
+
+- [Microsoft Learn: Changes to Service Host grouping in Windows 10](https://learn.microsoft.com/en-us/windows/application-management/svchost-service-refactoring)
+- [MITRE ATT&CK: T1036.005 Match Legitimate Resource Name or Location](https://attack.mitre.org/techniques/T1036/005/)
+- [SANS DFIR: Hunt Evil poster (Lee, Pilkington)](https://share.ialab.dsu.edu/CAE_Workshops/2019/Incident%20Response/Supplementary%20Material/SANS_Poster_2018_Hunt_Evil_FINAL.pdf)
+- Based on: TryHackMe, [*Core Windows Processes*](https://tryhackme.com/room/btwindowsinternals)

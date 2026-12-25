@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 635" width="760" height="635" role="img" aria-labelledby="t d">
+<title id="t">The name disappears between two requests, and the KDC picks the wrong account</title><desc id="d">noPac. You rename your computer account FAKEPC$ to DC01 and get a TGT for that name. You rename it back, so no account called DC01 exists. You use the TGT for S4U2self as administrator. The KDC does not find DC01, tries DC01$, and encrypts the ticket with the key of the real domain controller.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,3.77%{opacity:0.16}5.47%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,3.74%{stroke-dashoffset:0}3.77%{stroke-dashoffset:1}7.17%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 26.50s ease-in-out infinite}@keyframes h1{0%,3.74%{opacity:1}3.77%,6.60%{opacity:0}7.17%,100%{opacity:1}}.s1 .hd{animation:h1 26.50s linear infinite}@keyframes p2{0%,9.43%{opacity:0.16}11.13%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,9.40%{stroke-dashoffset:0}9.43%{stroke-dashoffset:1}12.83%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 26.50s ease-in-out infinite}@keyframes h2{0%,9.40%{opacity:1}9.43%,12.26%{opacity:0}12.83%,100%{opacity:1}}.s2 .hd{animation:h2 26.50s linear infinite}@keyframes p3{0%,15.09%{opacity:0.16}16.79%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,15.06%{stroke-dashoffset:0}15.09%{stroke-dashoffset:1}18.49%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 26.50s ease-in-out infinite}@keyframes h3{0%,15.06%{opacity:1}15.09%,17.92%{opacity:0}18.49%,100%{opacity:1}}.s3 .hd{animation:h3 26.50s linear infinite}@keyframes p4{0%,20.75%{opacity:0.16}22.45%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,20.72%{stroke-dashoffset:0}20.75%{stroke-dashoffset:1}24.15%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 26.50s ease-in-out infinite}@keyframes h4{0%,20.72%{opacity:1}20.75%,23.58%{opacity:0}24.15%,100%{opacity:1}}.s4 .hd{animation:h4 26.50s linear infinite}@keyframes p5{0%,26.42%{opacity:0.16}28.11%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,26.38%{stroke-dashoffset:0}26.42%{stroke-dashoffset:1}29.81%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 26.50s ease-in-out infinite}@keyframes h5{0%,26.38%{opacity:1}26.42%,29.25%{opacity:0}29.81%,100%{opacity:1}}.s5 .hd{animation:h5 26.50s linear infinite}@keyframes p6{0%,32.08%{opacity:0.16}33.77%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,37.74%{opacity:0.16}39.43%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d7{0%,37.70%{stroke-dashoffset:0}37.74%{stroke-dashoffset:1}41.13%,100%{stroke-dashoffset:0}}.s7 .dr{stroke-dasharray:1;animation:d7 26.50s ease-in-out infinite}@keyframes h7{0%,37.70%{opacity:1}37.74%,40.57%{opacity:0}41.13%,100%{opacity:1}}.s7 .hd{animation:h7 26.50s linear infinite}@keyframes p8{0%,43.40%{opacity:0.16}45.09%,98.5%{opacity:1}100%{opacity:0.16}}.s8{animation:p8 26.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="633.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">AD / NOPAC</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The name disappears between two requests, and the KDC picks the</text>
+<text x="26" y="89" font-size="20" class="h">wrong account</text>
+<line x1="619" x2="619" y1="170" y2="510" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="141" x2="141" y1="170" y2="510" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="26" y="112" width="230" height="58" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="141" y="136.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">You</text>
+<text x="141" y="156.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">control FAKEPC$</text>
+<rect x="504" y="112" width="230" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="619" y="136.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">dc01</text>
+<text x="619" y="156.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">LDAP and KDC</text>
+<g class="s1">
+<polygon class="hd" points="611.0,208.0 602.8,204.3 602.8,211.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="149,208 605.0,208.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="199" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">LDAP: rename FAKEPC$ to DC01</text>
+<circle cx="141" cy="208" r="11" style="fill:var(--accent)"/><text x="141" y="212.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="611.0,249.0 602.8,245.3 602.8,252.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="149,249 605.0,249.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="240" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">AS-REQ as DC01</text>
+<circle cx="141" cy="249" r="11" style="fill:var(--accent)"/><text x="141" y="253.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<polygon class="hd" points="149.0,290.0 157.2,293.7 157.2,286.3" style="fill:var(--info)"/>
+<polyline class="dr" points="611,290 155.0,290.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="281" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">TGT for DC01</text>
+<circle cx="619" cy="290" r="11" style="fill:var(--info)"/><text x="619" y="294.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<polygon class="hd" points="611.0,331.0 602.8,327.3 602.8,334.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="149,331 605.0,331.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="322" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">LDAP: rename it back to FAKEPC$</text>
+<circle cx="141" cy="331" r="11" style="fill:var(--accent)"/><text x="141" y="335.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<polygon class="hd" points="611.0,372.0 602.8,368.3 602.8,375.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="149,372 605.0,372.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="363" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">S4U2self with that TGT</text>
+<text x="380" y="390" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">ticket for administrator, to myself</text>
+<circle cx="141" cy="372" r="11" style="fill:var(--accent)"/><text x="141" y="376.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="504" y="407" width="230" height="49" rx="6" style="fill:var(--panel);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="623" y="427" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">no DC01 here, try DC01$:</text>
+<text x="623" y="445" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">found</text>
+<circle cx="504" cy="431.5" r="11" style="fill:var(--bad)"/><text x="504" y="435.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<polygon class="hd" points="149.0,491.0 157.2,494.7 157.2,487.3" style="fill:var(--bad)"/>
+<polyline class="dr" points="611,491 155.0,491.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="482" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">ticket sealed with the key of DC01$</text>
+<circle cx="619" cy="491" r="11" style="fill:var(--bad)"/><text x="619" y="495.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">7</text>
+</g>
+<g class="s8">
+<rect x="26" y="520" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="544" font-size="15.5" font-weight="600" style="fill:var(--bad)">The real DC opens the ticket and sees a domain administrator</text>
+</g>
+<text x="26" y="590" font-size="15" style="fill:var(--muted)">Works only on DCs without the November 2021 updates. FAKEPC$ is a computer account you</text>
+<text x="26" y="612" font-size="15" style="fill:var(--muted)">control.</text>
+</svg>

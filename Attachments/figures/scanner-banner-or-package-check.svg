@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 542" width="760" height="542" role="img" aria-labelledby="t d">
+<title id="t">The banner says vulnerable, the package list says fixed</title><desc id="d">The same Ubuntu 22.04 server is scanned twice. The remote scan reads the banner OpenSSH 8.9p1, compares it with the upstream range 8.5p1 to 9.7p1 and reports CVE-2024-6387. The authenticated scan reads the installed package 3ubuntu0.13, which is newer than the fixed 3ubuntu0.10, and reports nothing. The first result is a false positive caused by a backport.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,3.77%{opacity:0.16}5.47%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,9.43%{opacity:0.16}11.13%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,9.40%{stroke-dashoffset:0}9.43%{stroke-dashoffset:1}12.83%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 26.50s ease-in-out infinite}@keyframes h2{0%,9.40%{opacity:1}9.43%,12.26%{opacity:0}12.83%,100%{opacity:1}}.s2 .hd{animation:h2 26.50s linear infinite}@keyframes p3{0%,15.09%{opacity:0.16}16.79%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,15.06%{stroke-dashoffset:0}15.09%{stroke-dashoffset:1}18.49%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 26.50s ease-in-out infinite}@keyframes h3{0%,15.06%{opacity:1}15.09%,17.92%{opacity:0}18.49%,100%{opacity:1}}.s3 .hd{animation:h3 26.50s linear infinite}@keyframes p4{0%,20.75%{opacity:0.16}22.45%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,20.72%{stroke-dashoffset:0}20.75%{stroke-dashoffset:1}24.15%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 26.50s ease-in-out infinite}@keyframes h4{0%,20.72%{opacity:1}20.75%,23.58%{opacity:0}24.15%,100%{opacity:1}}.s4 .hd{animation:h4 26.50s linear infinite}@keyframes p5{0%,26.42%{opacity:0.16}28.11%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,26.38%{stroke-dashoffset:0}26.42%{stroke-dashoffset:1}29.81%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 26.50s ease-in-out infinite}@keyframes h5{0%,26.38%{opacity:1}26.42%,29.25%{opacity:0}29.81%,100%{opacity:1}}.s5 .hd{animation:h5 26.50s linear infinite}@keyframes p6{0%,32.08%{opacity:0.16}33.77%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d6{0%,32.04%{stroke-dashoffset:0}32.08%{stroke-dashoffset:1}35.47%,100%{stroke-dashoffset:0}}.s6 .dr{stroke-dasharray:1;animation:d6 26.50s ease-in-out infinite}@keyframes h6{0%,32.04%{opacity:1}32.08%,34.91%{opacity:0}35.47%,100%{opacity:1}}.s6 .hd{animation:h6 26.50s linear infinite}@keyframes p7{0%,37.74%{opacity:0.16}39.43%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d7{0%,37.70%{stroke-dashoffset:0}37.74%{stroke-dashoffset:1}41.13%,100%{stroke-dashoffset:0}}.s7 .dr{stroke-dasharray:1;animation:d7 26.50s ease-in-out infinite}@keyframes h7{0%,37.70%{opacity:1}37.74%,40.57%{opacity:0}41.13%,100%{opacity:1}}.s7 .hd{animation:h7 26.50s linear infinite}@keyframes p8{0%,43.40%{opacity:0.16}45.09%,98.5%{opacity:1}100%{opacity:0.16}}.s8{animation:p8 26.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="540.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">VULNERABILITY SCANNING / FALSE POSITIVE</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The banner says vulnerable, the package list says fixed</text>
+<g class="s1">
+<rect x="26" y="87" width="708" height="50" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="380" y="107.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Ubuntu 22.04 server, fully updated</text>
+<text x="380" y="126.775" font-size="13.5" text-anchor="middle" class="m" style="fill:var(--muted)">openssh-server 1:8.9p1-3ubuntu0.13</text>
+<circle cx="26" cy="87" r="11" style="fill:var(--dim)"/><text x="26" y="91.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="196.0,159.0 199.7,150.8 192.3,150.8" style="fill:var(--dim)"/>
+<polyline class="dr" points="196,139 196.0,153.0" style="fill:none;stroke:var(--dim)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="26" y="163" width="340" height="66" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="196" y="191.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Remote scan reads the banner</text>
+<text x="196" y="210.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">OpenSSH_8.9p1 Ubuntu-3ubuntu0.13</text>
+<circle cx="26" cy="163" r="11" style="fill:var(--dim)"/><text x="26" y="167.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<polygon class="hd" points="196.0,251.0 199.7,242.8 192.3,242.8" style="fill:var(--dim)"/>
+<polyline class="dr" points="196,231 196.0,245.0" style="fill:none;stroke:var(--dim)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="26" y="255" width="340" height="66" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="196" y="283.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Compares with the upstream range</text>
+<text x="196" y="302.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">affected: 8.5p1 to 9.7p1</text>
+<circle cx="26" cy="255" r="11" style="fill:var(--dim)"/><text x="26" y="259.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<polygon class="hd" points="196.0,343.0 199.7,334.8 192.3,334.8" style="fill:var(--dim)"/>
+<polyline class="dr" points="196,323 196.0,337.0" style="fill:none;stroke:var(--dim)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="26" y="347" width="340" height="66" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="196" y="375.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--bad)">Reports CVE-2024-6387</text>
+<text x="196" y="394.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">false positive</text>
+<circle cx="26" cy="347" r="11" style="fill:var(--bad)"/><text x="26" y="351.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<polygon class="hd" points="564.0,159.0 567.7,150.8 560.3,150.8" style="fill:var(--dim)"/>
+<polyline class="dr" points="564,139 564.0,153.0" style="fill:none;stroke:var(--dim)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="394" y="163" width="340" height="66" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="564" y="191.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Scan with login reads the package</text>
+<text x="564" y="210.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">dpkg: 1:8.9p1-3ubuntu0.13</text>
+<circle cx="394" cy="163" r="11" style="fill:var(--dim)"/><text x="394" y="167.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<polygon class="hd" points="564.0,251.0 567.7,242.8 560.3,242.8" style="fill:var(--dim)"/>
+<polyline class="dr" points="564,231 564.0,245.0" style="fill:none;stroke:var(--dim)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="394" y="255" width="340" height="66" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="564" y="283.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">Compares with the vendor fix</text>
+<text x="564" y="302.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">fixed in 1:8.9p1-3ubuntu0.10</text>
+<circle cx="394" cy="255" r="11" style="fill:var(--dim)"/><text x="394" y="259.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<polygon class="hd" points="564.0,343.0 567.7,334.8 560.3,334.8" style="fill:var(--dim)"/>
+<polyline class="dr" points="564,323 564.0,337.0" style="fill:none;stroke:var(--dim)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="394" y="347" width="340" height="66" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="564" y="375.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--good)">Reports nothing</text>
+<text x="564" y="394.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">the backport is installed</text>
+<circle cx="394" cy="347" r="11" style="fill:var(--good)"/><text x="394" y="351.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">7</text>
+</g>
+<g class="s8">
+<rect x="26" y="427" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="451" font-size="15.5" font-weight="600" style="fill:var(--good)">No login? Look up the package in the vendor tracker before you report the banner</text>
+</g>
+<text x="26" y="497" font-size="15" style="fill:var(--muted)">Real fix, example host. Ubuntu 22.04 fixed CVE-2024-6387 in openssh 1:8.9p1-3ubuntu0.10 and</text>
+<text x="26" y="519" font-size="15" style="fill:var(--muted)">kept the upstream number 8.9p1.</text>
+</svg>

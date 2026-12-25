@@ -1,6 +1,7 @@
 ---
 title: "Organizational Units & DACLs"
 created: 2026-11-12
+updated: 2026-12-24
 type: concept
 tags: [concept, active-directory, windows]
 ---
@@ -37,7 +38,7 @@ These are different things that beginners often confuse:
 
 - **OU** — a folder for organizing objects AND applying policies/permissions. You can apply Group Policy to an OU.
 - **Security Group** — a list of members. Used to grant access to resources (file shares, applications). You CANNOT apply Group Policy to a group.
-- **Container** — a default AD folder like `CN=Users` or `CN=Computers`. Unlike OUs, you cannot apply Group Policy to containers, and you can't create sub-containers. They exist because AD creates them by default.
+- **Container** — a default AD folder like `CN=Users` or `CN=Computers`. Unlike OUs, you cannot apply Group Policy to containers. AD creates them by default, and Microsoft recommends leaving their permissions alone and delegating on OUs instead.
 
 ---
 
@@ -59,16 +60,18 @@ Example ACEs on `OU=LabOU`:
 
 | Permission | What It Grants | Why It's Dangerous |
 |-----------|---------------|-------------------|
-| **CreateChild** | Create new objects inside the OU | Can create dMSA objects leading to [[BadSuccessor Attack]] |
+| **CreateChild** | Create new objects inside the OU | Can create dMSA objects leading to [[BadSuccessor Attack]] (DCs without the August 2025 patch) |
 | **GenericAll** | Full control — read, write, delete, create children, modify DACL | Complete ownership of the object |
 | **WriteDACL** | Modify the permission list itself | Self-escalating — can grant yourself any other permission |
-| **WriteOwner** | Change who owns the object | Owners implicitly have full control |
+| **WriteOwner** | Change who owns the object | The owner can always read and rewrite the DACL, so ownership is one step from full control |
 | **WriteProperty** | Modify specific attributes on the object | Impact depends on which attributes — some are harmless, others devastating |
 | **Self** | Add/remove yourself from a group | Can add yourself to Domain Admins if the group's DACL allows it |
 
 ### Permission Inheritance
 
-ACEs **inherit down the OU tree** unless explicitly blocked. An ACE on a parent OU flows to all child OUs and the objects inside them. This is how delegation works at scale — set permissions once on a top-level OU and they apply to everything underneath.
+Inheritance is set **per ACE**. An ACE flagged as inheritable on a parent OU flows down to child OUs and the objects inside them, and it can be limited to one object type (for example, only users). An ACE without that flag applies to the OU object alone. This is how delegation works at scale — set permissions once on a top-level OU and they apply to everything underneath.
+
+![An inheritable entry on OU=Staff flows through OU=Sales to the user objects, but not to a computer or to a user with inheritance switched off](../../../Attachments/figures/ou-acl-inheritance.svg)
 
 But it also means a single misconfigured ACE at a high-level OU can expose a large attack surface.
 
@@ -76,7 +79,7 @@ But it also means a single misconfigured ACE at a high-level OU can expose a lar
 
 Permissions like CreateChild seem harmless — "you can create objects, so what?" But:
 
-1. Different object **types** have wildly different security implications. Creating a user is relatively safe. Creating a `msDS-DelegatedManagedServiceAccount` (dMSA) can lead to full domain compromise — see [[BadSuccessor Attack]]
+1. Different object **types** have wildly different security implications. Creating a user is relatively safe. Creating a `msDS-DelegatedManagedServiceAccount` (dMSA) could lead to full domain compromise before the August 2025 patch — see [[BadSuccessor Attack]]
 2. **WriteDACL is self-escalating** — once you can change the permissions, you can give yourself any other permission, then remove your tracks
 3. The object types you can create aren't always obvious from the permission name. CreateChild on an OU covers ALL child object types unless restricted to specific ones
 
@@ -92,22 +95,25 @@ Permissions like CreateChild seem harmless — "you can create objects, so what?
     Where-Object { $_.ActiveDirectoryRights -match 'CreateChild|GenericAll|WriteDacl|WriteOwner' }
 
 # Dedicated scripts exist for finding BadSuccessor-exploitable permissions
-# e.g., Get-BadSuccessorOUPermissions.ps1
+# e.g., Akamai's Get-BadSuccessorOUPermissions.ps1, which needs only domain read access
+# and lists each non-admin identity with the OUs it can use. It doesn't expand group membership.
 ```
 
 ### From Linux
 
-**LDAP signing** is a common obstacle. Modern DCs (especially Server 2025) enforce LDAP signing — all LDAP requests must be cryptographically signed. Raw `ldapsearch` and some Impacket tools (like `impacket-dacledit`) fail with `strongerAuthRequired`. Tools like **nxc** and **bloodyAD** handle signing automatically.
+**LDAP signing** is a common obstacle. Windows Server 2025 requires it by default in new AD deployments, so the DC rejects unsigned SASL binds and simple binds over plain LDAP. A plain `ldapsearch -x` on port 389 then fails with `strongerAuthRequired`. Use LDAPS (`-H ldaps://`, or `-use-ldaps` in `dacledit.py`), or tools like **nxc** and **bloodyAD** that handle signing for you.
 
 **bloodyAD:**
+
 ```bash
 # Find all objects you can write to or create children in
 bloodyAD -d domain.local -u USER -p PASS --host DC-FQDN get writable --detail
 ```
 
-Look for `dSA: CREATE_CHILD` on an OU — that means you can create dMSA objects in that OU.
+Look for `msDS-DelegatedManagedServiceAccount: CREATE_CHILD` on an OU — that means you can create dMSA objects in that OU.
 
 **nxc (NetExec):**
+
 ```bash
 # Read DACLs on a specific OU
 nxc ldap DC_IP -u USER -p PASS -d domain.local \
@@ -122,6 +128,16 @@ See [[Enumeration & Reconnaissance]] for more AD enumeration tools.
 
 - [[BadSuccessor Attack]]
 - [[Managed Service Accounts]]
+- [[Windows LAPS]]
+- [[Windows Tokens]]
 - [[Windows AD Privilege Escalation]]
 - [[LDAP]]
 - [[Enumeration & Reconnaissance]]
+
+## References
+
+- [Microsoft: Delegating administration of default containers and OUs](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-of-default-containers-and-ous)
+- [Microsoft: Inheritance and delegation of administration](https://learn.microsoft.com/en-us/windows/win32/ad/inheritance-and-delegation-of-administration)
+- [Microsoft MS-ADTS: Checking simple access](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/c55e113e-25a2-45eb-abba-bf5a9e521a8f)
+- [Microsoft: LDAP signing for Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing)
+

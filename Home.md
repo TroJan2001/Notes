@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-24
 tags: [home, index]
 ---
 
@@ -29,17 +30,20 @@ tags: [home, index]
 ### Common Attacks
 - [[SQL Injection]] / [[Command Injection]] / [[XSS]]
 - [[LFI & RFI]] / [[Log Poisoning]]
-- [[Reverse shells]] / [[SSH Tunnels]]
+- [[JWT Attacks]] / [[NoSQL Injection]] / [[Prototype Pollution]]
+- [[NTLM Relay and Coercion]] / [[AD CS Attacks (ESC1 to ESC17)]]
+- [[LLM Prompt Injection]] / [[OWASP Top 10 for Agentic Applications]]
+- [[Shells and Listeners]] / [[SSH Tunnels]]
 
 ### Privilege Escalation Cheat Sheet
 - [[SUID & SGID Files]] / [[Exploiting Crontab]] / [[Exploiting PATH Variable]]
-- [[LinEnum]] / [[Basic Enumeration]]
+- [[Automated Enumeration Tools]] / [[Basic Enumeration]]
 
 ## Other Topics
 - [[Wireless Security MOC]] — Wi-Fi, Bluetooth, RFID/NFC, IoT protocols
 - [[Mobile Security MOC]] — App architecture, static/dynamic analysis, OWASP Mobile Top 10
 - [[Cloud Security MOC]] — Service models, IAM, storage, networking, IMDS & SSRF
-- [[AI Security MOC]] — AI security umbrella: ML security (adversarial ML, poisoning, drift, CSCE 704) + LLM security (prompt injection, jailbreaking)
+- [[AI Security MOC]] — AI security umbrella: ML security (adversarial ML, poisoning, drift, CSCE 704) + LLM security (prompt injection, jailbreaking, OWASP lists for LLMs and agents)
 - [[Pentesting Methodology MOC]] — PTES, Kill Chain, threat modeling (STRIDE/DREAD/PASTA/ATT&CK), frameworks
 - [[Security Fundamentals MOC]] — CIA triad, security models, risk management, auditing, IR
 - [[Blue Team MOC]] — SOC operations, SIEM/Splunk, Event IDs, IR lifecycle, MITRE ATT&CK, Pyramid of Pain

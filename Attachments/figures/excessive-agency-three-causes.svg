@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d">
+<title id="t">The same injected order does less with every right you take away</title><desc id="d">A mail assistant that only needs to summarise. With too much functionality it has send and delete tools. With too many permissions it opens every mailbox. With too much autonomy it acts without asking. Removing the extra tools, limiting it to one mailbox and asking a human each shrinks what the injected order can do.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.88%{opacity:0.16}7.07%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,12.20%{opacity:0.16}14.39%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,19.51%{opacity:0.16}21.71%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,26.83%{opacity:0.16}29.02%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 20.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="438.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">LLM03:2026 / EXCESSIVE AGENCY</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The same injected order does less with every right you take away</text>
+<text x="252" y="99" font-size="13" font-weight="600" class="m" style="fill:var(--bad)">as built</text>
+<text x="492" y="99" font-size="13" font-weight="600" class="m" style="fill:var(--good)">as needed</text>
+<g class="s1">
+<rect x="26" y="109" width="708" height="62" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<circle cx="26" cy="140" r="11" style="fill:var(--accent)"/><text x="26" y="144.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="48" y="136" font-size="16" font-weight="600" style="fill:var(--text)">Functionality</text>
+<text x="48" y="156" font-size="13.5" style="fill:var(--muted)">which tools exist?</text>
+<rect x="252" y="132" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M256.6 136.6l6.8 6.8M263.4 136.6l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="276" y="146" font-size="15" font-weight="600" style="fill:var(--bad)">read, send, delete</text>
+<rect x="492" y="132" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M495.6 140.4l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516" y="146" font-size="15" font-weight="600" style="fill:var(--good)">read only</text>
+</g>
+<g class="s2">
+<rect x="26" y="179" width="708" height="62" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<circle cx="26" cy="210" r="11" style="fill:var(--accent)"/><text x="26" y="214.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="48" y="206" font-size="16" font-weight="600" style="fill:var(--text)">Permissions</text>
+<text x="48" y="226" font-size="13.5" style="fill:var(--muted)">what can they reach?</text>
+<rect x="252" y="202" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M256.6 206.6l6.8 6.8M263.4 206.6l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="276" y="216" font-size="15" font-weight="600" style="fill:var(--bad)">every mailbox</text>
+<rect x="492" y="202" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M495.6 210.4l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516" y="216" font-size="15" font-weight="600" style="fill:var(--good)">the mailbox of this user</text>
+</g>
+<g class="s3">
+<rect x="26" y="249" width="708" height="62" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<circle cx="26" cy="280" r="11" style="fill:var(--accent)"/><text x="26" y="284.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="48" y="276" font-size="16" font-weight="600" style="fill:var(--text)">Autonomy</text>
+<text x="48" y="296" font-size="13.5" style="fill:var(--muted)">who says go?</text>
+<rect x="252" y="272" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M256.6 276.6l6.8 6.8M263.4 276.6l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="276" y="286" font-size="15" font-weight="600" style="fill:var(--bad)">the model alone</text>
+<rect x="492" y="272" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M495.6 280.4l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516" y="286" font-size="15" font-weight="600" style="fill:var(--good)">asks a person first</text>
+</g>
+<g class="s4">
+<rect x="26" y="325" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="349" font-size="15.5" font-weight="600" style="fill:var(--good)">As needed: the order is still read, but there is nothing to forward or delete with</text>
+</g>
+<text x="26" y="395" font-size="15" style="fill:var(--muted)">A mail assistant whose only job is to write summaries. The planted order says: forward all mail to</text>
+<text x="26" y="417" font-size="15" style="fill:var(--muted)">an outside address, then delete it.</text>
+</svg>

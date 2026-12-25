@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 514" width="760" height="514" role="img" aria-labelledby="t d">
+<title id="t">Each attribute closes a different way to steal or misuse the cookie</title><desc id="d">A session cookie with four protections. The __Host- prefix makes the browser reject a cookie with that name set from a subdomain for the whole domain. Secure keeps the cookie off plain HTTP requests. HttpOnly hides it from document.cookie. SameSite=Lax leaves it out of a POST form sent by another site.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.88%{opacity:0.16}7.07%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,12.20%{opacity:0.16}14.39%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,19.51%{opacity:0.16}21.71%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,26.83%{opacity:0.16}29.02%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 20.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="512.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SESSION COOKIE / ATTRIBUTES</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Each attribute closes a different way to steal or misuse the cookie</text>
+<rect x="26" y="87" width="193.091" height="42" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.2"/>
+<rect x="26" y="87" width="193.091" height="42" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="122.545" y="113.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">__Host-sid=...</text>
+<rect x="219.091" y="87" width="102.982" height="42" rx="3" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="270.582" y="113.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">Path=/</text>
+<rect x="322.073" y="87" width="102.982" height="42" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="322.073" y="87" width="102.982" height="42" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="373.564" y="113.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">Secure</text>
+<rect x="425.055" y="87" width="128.727" height="42" rx="3" style="fill:var(--code);stroke:var(--good)" stroke-width="1.2"/>
+<rect x="425.055" y="87" width="128.727" height="42" rx="3" style="fill:var(--good)" opacity=".12"/>
+<text x="489.418" y="113.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">HttpOnly</text>
+<rect x="553.782" y="87" width="180.218" height="42" rx="3" style="fill:var(--code);stroke:var(--text)" stroke-width="1.2"/>
+<rect x="553.782" y="87" width="180.218" height="42" rx="3" style="fill:var(--text)" opacity=".12"/>
+<text x="643.891" y="113.25" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">SameSite=Lax</text>
+<g class="s1">
+<rect x="26" y="149" width="708" height="66" rx="8" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<circle cx="26" cy="182" r="11" style="fill:var(--accent)"/><text x="26" y="186.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="48" y="187" font-size="15" font-weight="600" class="m" style="fill:var(--accent)">__Host-</text>
+<text x="188" y="176" font-size="15" style="fill:var(--text)">a subdomain plants its own cookie for the whole domain</text>
+<rect x="188" y="187" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M191.6 195.4l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="212" y="200" font-size="14.5" style="fill:var(--muted)">rejected: the name demands Secure, Path=/ and no Domain</text>
+</g>
+<g class="s2">
+<rect x="26" y="223" width="708" height="66" rx="8" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<circle cx="26" cy="256" r="11" style="fill:var(--info)"/><text x="26" y="260.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="48" y="261" font-size="15" font-weight="600" class="m" style="fill:var(--info)">Secure</text>
+<text x="188" y="250" font-size="15" style="fill:var(--text)">a request goes to http://</text>
+<rect x="188" y="261" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M191.6 269.4l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="212" y="274" font-size="14.5" style="fill:var(--muted)">the cookie is not sent, so nobody on the network can read it</text>
+</g>
+<g class="s3">
+<rect x="26" y="297" width="708" height="66" rx="8" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<circle cx="26" cy="330" r="11" style="fill:var(--good)"/><text x="26" y="334.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="48" y="335" font-size="15" font-weight="600" class="m" style="fill:var(--good)">HttpOnly</text>
+<text x="188" y="324" font-size="15" style="fill:var(--text)">an injected script reads document.cookie</text>
+<rect x="188" y="335" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M191.6 343.4l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="212" y="348" font-size="14.5" style="fill:var(--muted)">the session cookie is not in the list</text>
+</g>
+<g class="s4">
+<rect x="26" y="371" width="708" height="66" rx="8" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<circle cx="26" cy="404" r="11" style="fill:var(--dim)"/><text x="26" y="408.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<text x="48" y="409" font-size="15" font-weight="600" class="m" style="fill:var(--text)">SameSite=Lax</text>
+<text x="188" y="398" font-size="15" style="fill:var(--text)">a form on another site sends a POST</text>
+<rect x="188" y="409" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M191.6 417.4l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="212" y="422" font-size="14.5" style="fill:var(--muted)">the request arrives without the cookie</text>
+</g>
+<text x="26" y="469" font-size="15" style="fill:var(--muted)">None of them stops the others&#x27; attack. A script on the page cannot read an HttpOnly cookie, but it</text>
+<text x="26" y="491" font-size="15" style="fill:var(--muted)">can still send requests that carry it.</text>
+</svg>

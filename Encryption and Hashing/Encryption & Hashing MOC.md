@@ -15,8 +15,11 @@ tags: [moc, crypto, hashing]
 
 ## PKI & Certificates
 - [[PKI]]
+- [[TLS and SSL]]
+
+## Integrity & Disk Encryption
 - [[HMAC]]
-- [[LKUS]]
+- [[LUKS]] — Linux disk encryption
 
 ## Hashing & Cracking
 - [[Password Hashing]] — how passwords are stored, salting, algorithm comparison, identification

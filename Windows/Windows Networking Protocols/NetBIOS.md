@@ -1,13 +1,14 @@
 ---
 title: "NetBIOS"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, linux, network, protocols, windows]
 ---
 
 **NetBIOS** is a legacy API and protocol suite originally designed for small networks in the 1980s. It allows applications on separate computers to communicate over a LAN (Local Area Network). Microsoft later adapted it to work over TCP/IP, even though it was originally designed for non-routable protocols like NetBEUI.
 
-- **Not a protocol by itself** — it's an API used by programs, and protocols like **NetBIOS over TCP/IP (NBT)** implement the functionality.
+- **NetBIOS is not a protocol by itself** — it's an API used by programs, and protocols like **NetBIOS over TCP/IP (NBT)** implement the functionality.
     
 - Still present in many Windows systems for backward compatibility and legacy applications.
 
@@ -38,7 +39,7 @@ Where:
     
 - `<20>` = hex code for “File Server Service”
     
-- All machines respond if they match
+- Every host on the subnet hears the request. Only the one that owns the name should answer, but nothing checks who does
     
 
 > 🛡️ Vulnerability: This is what tools like **Responder** exploit. If the real HR-SERVER is offline or slow, an attacker can reply and receive sensitive authentication info.
@@ -78,7 +79,7 @@ No connection is required, just a message fired off to the local subnet.
 |**DOS-based chat tools**|Early tools that did chat/file transfer using `NetBIOSSend()`|
 |**MS NetDDE (Dynamic Data Exchange)**|Used NetBIOS to sync spreadsheet data over the LAN|
 |**LAN Manager**|Microsoft's pre-Windows NT network OS|
-|**Lotus Notes (early versions)**|Some deployments used NetBIOS
+|**Lotus Notes (early versions)**|Some deployments used NetBIOS|
 
 ---
 ## 🧠 NetBIOS Name Details
@@ -86,6 +87,8 @@ No connection is required, just a message fired off to the local subnet.
 - **Name length**: 16 bytes (15 characters + 1-byte suffix)
     
 - **Suffix** identifies service type (e.g., <20> = File Server)
+
+![A NetBIOS name is 16 bytes: up to 15 characters filled up with spaces, then one suffix byte that names the service](../../Attachments/figures/netbios-name-bytes.svg)
 
 Example Suffixes:
 
@@ -95,6 +98,8 @@ Example Suffixes:
 | 03           | Messenger Service         |
 | 20           | File Server Service (SMB) |
 | 1B           | Domain Master Browser     |
+| 1C           | Domain Controllers        |
+| 1D           | Master Browser            |
 
 > 📘 Tip: You can see suffixes using `nbtstat -A <IP>` or `nbtstat -n` in Windows.
 > Recon tools like **nbtscan** or `nmblookup` dump these suffixes and map out what role each machine plays in the network.
@@ -105,8 +110,15 @@ Example Suffixes:
 
 ### 🔹 Windows `nbtstat` Examples
 
-```bash
-nbtstat -n         # Show local NetBIOS names nbtstat -A 192.168.1.100  # Remote NetBIOS table by IP nbtstat -a HR-SERVER      # Remote NetBIOS table by name
+```cmd
+:: Local NetBIOS names
+nbtstat -n
+
+:: Remote name table, by IP address
+nbtstat -A 192.168.1.100
+
+:: Remote name table, by name
+nbtstat -a HR-SERVER
 ```
 
 ### 🔹 Linux/Responder Enumeration
@@ -125,7 +137,7 @@ python3 Responder.py -I eth0
 | Name Type       | 15-char NetBIOS names                             | FQDN (e.g., host.example.com) |
 | Port            | UDP 137                                           | UDP/TCP 53                    |
 | Discovery Style | Broadcast or WINS (Windows Internet Name Service) | Centralized or hierarchical   |
-| Routable?       | ❌ Local LAN only                                  | ✅ Yes                         |
+| Routable?       | ❌ Broadcasts stay on the local subnet; ✅ WINS lookups are unicast and cross subnets | ✅ Yes |
 
 ---
 
@@ -139,6 +151,10 @@ python3 Responder.py -I eth0
     
 - Modern systems prefer **DNS** + **SMB over TCP 445**
     
+- From **Windows 11 24H2** and **Server 2025**, creating an SMB share no longer opens the NetBIOS ports (137-139) in Windows Firewall
+    
+- The **Computer Browser** service, the main user of the browser suffixes above, is deprecated and is removed together with SMBv1
+    
 
 ---
 
@@ -150,3 +166,18 @@ python3 Responder.py -I eth0
 |Use DNS for all resolution|Modern and secure|
 |Monitor UDP 137/138 traffic|Detect unexpected NetBIOS use|
 |Use Responder in lab|Understand internal attack surface|
+
+---
+
+## Related Notes
+
+- [[Name Resolution]]
+- [[SMB Protocol]]
+- [[Transport]]
+- [[NTLM (NT LAN Manager)]]
+
+## References
+
+- [Microsoft Learn: NetBIOS names reference](https://learn.microsoft.com/en-gb/previous-versions/windows/it-pro/windows-server-2003/cc779578(v=ws.10))
+- [Microsoft Learn: SMB security hardening](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security-hardening)
+- [Microsoft Learn: SMBv1 is not installed by default](https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/smbv1-not-installed-by-default-in-windows)

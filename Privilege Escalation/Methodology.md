@@ -1,7 +1,7 @@
 ---
 title: "Methodology"
 created: 2026-11-16
-updated: 2026-11-16
+updated: 2026-12-24
 type: methodology
 tags: [methodology, privesc, enumeration]
 ---
@@ -62,6 +62,7 @@ Who can read, write, or execute what they shouldn't.
 - SGID binaries — runs with the file's group privileges
 - World-writable files/directories, especially those executed by root
 - Sensitive files readable by everyone (`/etc/shadow`, SSH private keys)
+- **File capabilities** — `getcap -r / 2>/dev/null`. A SUID search doesn't show them, see [[Capabilities]]
 
 **Windows:**
 - Weak ACLs on directories in the system PATH
@@ -81,7 +82,7 @@ Background processes and their privilege levels.
 Automated commands that run on a schedule.
 
 - Privileged cron job referencing a script you can modify → edit the script, wait for execution
-- **Wildcard injection** — a root cron running `tar cf /backup/archive.tar *` in a writable directory. Create files named `--checkpoint=1` and `--checkpoint-action=exec=sh shell.sh`. Tar interprets the filenames as arguments and executes your script as root
+- **Wildcard injection** — a root cron running `tar cf /backup/archive.tar *` in a writable directory. Create files named `--checkpoint=1` and `--checkpoint-action=exec=sh shell.sh`. Tar interprets the filenames as arguments and executes your script as root, see [[Exploiting Crontab]]
 - Task Scheduler entries on Windows with weak permissions on referenced binaries
 
 ### 5. Credential Storage
@@ -176,3 +177,7 @@ What defenders use to harden is exactly what you use to enumerate. The same chec
 - [[Exploiting Crontab]] — cron job exploitation
 - [[Windows Services]] — Windows service misconfigurations
 - [[Passwords Usual Spots]] — Windows credential locations
+
+## References
+
+- [MITRE ATT&CK: Privilege Escalation (TA0004)](https://attack.mitre.org/tactics/TA0004/)

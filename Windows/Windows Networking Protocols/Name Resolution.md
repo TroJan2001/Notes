@@ -1,13 +1,14 @@
 ---
 title: "Name Resolution"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, network, protocols, windows]
 ---
 
 # Windows Name Resolution Stack
 
-Before any remote protocol can communicate (like SMB, RPC, or LDAP), the system needs to **resolve the target hostname to an IP address**.
+SMB, RPC and LDAP all connect to an **IP address**. If you give Windows a name, it has to turn it into one first, and it has several ways to do that.
 
 Windows follows this approximate order:
 
@@ -16,10 +17,14 @@ Windows follows this approximate order:
 2. DNS
 3. mDNS (UDP 5353)
 4. LLMNR (UDP 5355)
-5. [[NetBIOS]] Name Service (NBT-NS, UDP 137)
+5. NetBIOS Name Service (NBT-NS, UDP 137)
 ```
 
-We’ll now go into each one.
+Microsoft documents the DNS client cache (preloaded with the HOSTS file) and then DNS for every host name. For **single-label names** such as `fileserver`, a failed DNS lookup is followed by LLMNR and then NetBIOS. Full names don't fall back that way. mDNS is newer than that documentation, which gives no place for it, so check the order in Wireshark on the build you are testing.
+
+The last three only ask the local network, and none of them can tell a real answer from a fake one. That makes them the usual starting point for **NTLM capture and relay**.
+
+![LLMNR poisoning: DNS does not know the name, the computer asks the subnet, and the attacker answers and receives the NTLM logon](../../Attachments/figures/name-resolution-poisoning.svg)
 
 ---
 
@@ -35,7 +40,10 @@ We’ll now go into each one.
     
 - Entries look like:
     
-    `192.168.1.44  internalapp.local 127.0.0.1     localhost`
+    ```text
+    192.168.1.44  internalapp.local
+    127.0.0.1     localhost
+    ```
     
 - Useful for hard-coded overrides or internal testing.
     
@@ -66,7 +74,7 @@ We’ll now go into each one.
 
 ### 🧩 How It Works
 
-- Windows sends a unicast DNS query to the configured server (e.g. `8.8.8.8`)
+- The question goes to one server, the one set on the network adapter (e.g. `8.8.8.8`)
     
 - Receives a response like:
     
@@ -107,7 +115,10 @@ We’ll now go into each one.
 
 ### 🧪 Example
 
-`mDNS query → 224.0.0.251:5353 → A? 3dprinter.local Response   ← 3dprinter.local = 192.168.1.77`
+```text
+mDNS query → 224.0.0.251:5353 → A? 3dprinter.local
+Response   ← 3dprinter.local = 192.168.1.77
+```
 
 ### 📸 Wireshark Filter
 
@@ -117,7 +128,7 @@ We’ll now go into each one.
 
 - Passive enumeration (device names/services)
     
-- Not as spoofable, but useful for recon
+- Spoofable the same way as LLMNR: **Responder** answers mDNS queries as well
     
 
 ---
@@ -126,7 +137,7 @@ We’ll now go into each one.
 
 **Port:** UDP 5355  
 **Scope:** Local subnet  
-**Purpose:** Resolve hostnames when DNS/mDNS fail
+**Purpose:** Resolve single-label hostnames when DNS fails
 
 ### 🧩 How It Works
 
@@ -139,7 +150,10 @@ We’ll now go into each one.
 
 ### 🧪 Example
 
-`LLMNR query → 224.0.0.252:5355 → Who has "devhost"? Response     ← devhost = 192.168.1.44`
+```text
+LLMNR query → 224.0.0.252:5355 → Who has "devhost"?
+Response    ← devhost = 192.168.1.44
+```
 
 ### 📸 Wireshark Filter
 
@@ -147,7 +161,7 @@ We’ll now go into each one.
 
 ### 🔐 Risks
 
-- Spoofable — commonly exploited with **Responder**
+- Spoofable — commonly exploited with **Responder**. The query is multicast, so an attacker on the same link sees its ID and can answer without guessing anything
     
 - Attackers can intercept SMB auth and capture NTLM hashes
     
@@ -173,7 +187,10 @@ We’ll now go into each one.
 
 ### 🧪 Example
 
-`Broadcast → 255.255.255.255:137 Response  ← PRINTSRV01 is at 192.168.1.50`
+```text
+Broadcast → 192.168.1.255:137 → Who has PRINTSRV01?
+Response  ← PRINTSRV01 is at 192.168.1.50
+```
 
 ### 📸 Wireshark Filter
 
@@ -196,7 +213,7 @@ We’ll now go into each one.
 |---|---|---|---|---|---|
 |**HOSTS**|—|Local|Static name-to-IP entries|✅|Malware abuse|
 |**DNS**|53/udp/tcp|Global|Authoritative FQDN resolution|✅|Spoofing|
-|**mDNS**|5353/udp|Local|`.local` resolution via multicast|✅ Win10+|Recon|
+|**mDNS**|5353/udp|Local|`.local` resolution via multicast|✅ Win10+|Recon, spoofable|
 |**LLMNR**|5355/udp|Local|Hostname fallback when DNS fails|✅ Vista+|Spoofable|
 |**NBT-NS**|137/udp|Broadcast|NetBIOS legacy fallback|❌ Legacy|Spoofable|
 
@@ -206,8 +223,23 @@ We’ll now go into each one.
 
 |Action|How to Implement|
 |---|---|
-|❌ Disable LLMNR|GPO → `Computer Configuration > Admin Templates > Network > DNS Client`|
+|❌ Disable LLMNR|GPO → `Computer Configuration > Admin Templates > Network > DNS Client` → **Turn off multicast name resolution** = **Enabled**|
 |❌ Disable NBT-NS|Adapter Settings → `Disable NetBIOS over TCP/IP`|
 |✅ Lock down HOSTS file|Use ACLs or AppLocker to restrict write access|
-|✅ Monitor mDNS/LLMNR|Wireshark: `udp.port == 5353|
-|✅ Enforce DNS-only|GPO + local policy + firewall restrictions on fallback protocols
+|✅ Monitor mDNS/LLMNR|Wireshark: `udp.port == 5353 or udp.port == 5355`|
+|✅ Enforce DNS-only|GPO + local policy + firewall restrictions on fallback protocols|
+
+## Related Notes
+
+- [[NetBIOS]]
+- [[NTLM (NT LAN Manager)]]
+- [[NTLM Relay and Coercion]]
+- [[SMB Protocol]]
+
+## References
+
+- [Responder: project repository](https://github.com/lgandx/Responder)
+- [RFC 6762: Multicast DNS](https://www.rfc-editor.org/rfc/rfc6762.html)
+- [RFC 4795: Link-Local Multicast Name Resolution](https://www.rfc-editor.org/rfc/rfc4795.html)
+- [Microsoft Learn: IPv4 Name Resolution](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/dd379505(v=ws.10)) (HOSTS, cache, DNS)
+- [Microsoft Learn: The Cable Guy, LLMNR](https://learn.microsoft.com/en-us/previous-versions//bb878128(v=technet.10)) (DNS, then LLMNR, then NetBIOS)

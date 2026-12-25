@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 432" width="760" height="432" role="img" aria-labelledby="t d">
+<title id="t">Every file names the next one, so no directory listing is needed</title><desc id="d">Requesting .git/HEAD gives refs/heads/main. That file gives commit 23e5. The object objects/23/e5 is a commit that names its parent 5ec1. The object objects/5e/c1 names tree 89b4. The object objects/89/b4 lists the file .env as blob 2fe0. The object objects/2f/e0 holds the database password that the newest commit had deleted.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.26%{opacity:0.16}6.17%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.64%{opacity:0.16}12.55%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,17.02%{opacity:0.16}18.94%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,23.40%{opacity:0.16}25.32%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,29.79%{opacity:0.16}31.70%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,36.17%{opacity:0.16}38.09%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 23.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="430.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">EXPOSED .GIT / REBUILDING</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Every file names the next one, so no directory listing is needed</text>
+<text x="48" y="103" font-size="12" class="m" style="fill:var(--dim)">REQUEST UNDER /.GIT/</text>
+<text x="274" y="103" font-size="12" class="m" style="fill:var(--dim)">WHAT IS INSIDE</text>
+<text x="528" y="103" font-size="12" class="m" style="fill:var(--dim)">POINTS TO</text>
+<g class="s1">
+<rect x="26" y="113" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="135" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">HEAD</text>
+<text x="274" y="135" font-size="14.5" style="fill:var(--text)">text</text>
+<text x="528" y="135" font-size="14" class="m" style="fill:var(--text)">refs/heads/main</text>
+<circle cx="26" cy="130.25" r="11" style="fill:var(--accent)"/><text x="26" y="134.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<rect x="26" y="154.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="176.5" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">refs/heads/main</text>
+<text x="274" y="176.5" font-size="14.5" style="fill:var(--text)">hash of the newest commit</text>
+<text x="528" y="176.5" font-size="14" class="m" style="fill:var(--text)">23e5...</text>
+<circle cx="26" cy="171.75" r="11" style="fill:var(--accent)"/><text x="26" y="176.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="26" y="196" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="218" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">objects/23/e5...</text>
+<text x="274" y="218" font-size="14.5" style="fill:var(--text)">commit &quot;remove .env&quot;</text>
+<text x="528" y="218" font-size="14" class="m" style="fill:var(--text)">parent 5ec1...</text>
+<circle cx="26" cy="213.25" r="11" style="fill:var(--accent)"/><text x="26" y="217.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="26" y="237.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="259.5" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">objects/5e/c1...</text>
+<text x="274" y="259.5" font-size="14.5" style="fill:var(--text)">commit &quot;first import&quot;</text>
+<text x="528" y="259.5" font-size="14" class="m" style="fill:var(--text)">tree 89b4...</text>
+<circle cx="26" cy="254.75" r="11" style="fill:var(--accent)"/><text x="26" y="259.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<rect x="26" y="279" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="301" font-size="14" font-weight="600" class="m" style="fill:var(--accent)">objects/89/b4...</text>
+<text x="274" y="301" font-size="14.5" style="fill:var(--text)">tree: .env, index.php</text>
+<text x="528" y="301" font-size="14" class="m" style="fill:var(--text)">blob 2fe0...</text>
+<circle cx="26" cy="296.25" r="11" style="fill:var(--accent)"/><text x="26" y="300.65" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="26" y="320.5" width="708" height="34.5" rx="6" style="fill:var(--code);stroke:var(--line)" stroke-width="1.2"/>
+<text x="48" y="342.5" font-size="14" font-weight="600" class="m" style="fill:var(--bad)">objects/2f/e0...</text>
+<text x="274" y="342.5" font-size="14" class="m" style="fill:var(--bad)">DB_PASS=winter-lamp-41</text>
+<text x="528" y="342.5" font-size="14.5" style="fill:var(--bad)">deleted file, recovered</text>
+<circle cx="26" cy="337.75" r="11" style="fill:var(--bad)"/><text x="26" y="342.15" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<text x="26" y="387" font-size="15" style="fill:var(--muted)">Hashes are shortened, from a test repository. The first two hex digits of an object name are its</text>
+<text x="26" y="409" font-size="15" style="fill:var(--muted)">folder. Objects are zlib-compressed. Packed repositories keep them in objects/pack instead.</text>
+</svg>

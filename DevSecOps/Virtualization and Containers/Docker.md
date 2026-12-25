@@ -1,39 +1,92 @@
 ---
 title: "Docker"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, containers, devsecops, linux]
 ---
 
-Docker is a container platform and engine that is used to run Docker "images" as containers.
+Docker builds, ships and runs applications as **containers**. An **image** is the read-only template. A **container** is a running instance of it.
 
-Each Docker image is built of a base image, such as Alpine or Ubuntu, that is specifically built for use in containers and is lightweight. To build a Docker image, a Dockerfile must be created, which defines the base image for a container and any commands to be run.
-# Useful Commands
+## Images
 
-Using Docker Hub, we can pull Docker images created by others or push our own.
+An image starts from a base image such as Alpine or Ubuntu and adds layers on top. The steps live in a `Dockerfile`:
 
-```bash
-docker pull <user>/<image>
+```dockerfile
+FROM python:3.13-alpine
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+USER 1000
+EXPOSE 5000
+CMD ["python", "app.py"]
 ```
 
-Alternatively, a container image can be automatically pulled when running the container for the first time. Once a container is pulled for the first time, it will be cached locally, and Docker will look for it locally before attempting to download it.
-
 ```bash
-docker run <user>/<image>
+docker build -t myapp:1.0 .
+docker pull <user>/<image>        # from Docker Hub
+docker images
+docker history --no-trunc myapp:1.0
 ```
 
-Once the image is started, we can verify that the Docker engine is running the container by listing the processes running in Docker using the below command, `you may notice that the container will be assigned a random identifier, IP address, and network interface`.
+Secrets copied into a layer stay in the image even if a later step deletes them. `docker history` and `docker save` bring them back, which makes public images worth checking on an engagement. To use a secret during the build without storing it, mount it for one step only:
 
-```bash
-docker ps
+```dockerfile
+RUN --mount=type=secret,id=deploykey cat /run/secrets/deploykey > /dev/null
 ```
 
-Example: to start the example Flask app in a Docker container, exposing the webserver to port 5000:
-
 ```bash
-docker run -p 5000:5000 -d cryillic/thm_example_app 
+docker build --secret id=deploykey,src=./deploy.key -t myapp:1.0 .
 ```
 
-- `-p 5000:5000`: This flag is used to map ports between the host system and the container. In this case, it maps port 5000 on the host to port 5000 in the container. This means that any traffic sent to port 5000 on the host will be forwarded to port 5000 inside the container. This is commonly used when you want to expose network services running in the container to the host or external network.
-- `-d`: This flag stands for "detached" mode. When you run a container in detached mode, it means the container runs in the background, and the terminal prompt becomes available for other commands without being attached to the container's standard input/output. This is useful for running containers as services or background processes.
--  `cryillic/thm_example_app`: This is the name of the Docker image from which you are creating the container. Docker images are essentially templates for containers, containing all the necessary files and configurations to run a specific application or service.
+![A key that is copied in one build step and deleted in the next is hidden in the running container but still stored in the layer below, where docker save brings it out](../../Attachments/figures/docker-layer-secret.svg)
+
+## Containers
+
+Docker looks for the image locally first and pulls it only when it is missing:
+
+```bash
+docker run -d --name web -p 5000:5000 <user>/<image>
+```
+
+| Option | Purpose |
+|--------|---------|
+| `-d` | Detached: run in the background |
+| `-p 5000:5000` | Publish container port 5000 on host port 5000 (`host:container`) |
+| `-it` | Interactive terminal |
+| `--rm` | Delete the container when it exits |
+| `-v /host:/container` | Mount a host path or volume |
+| `-e KEY=value` | Set an environment variable |
+
+`-p 5000:5000` listens on every host interface. Use `-p 127.0.0.1:5000:5000` to keep it local. On Docker older than 28.0.0, hosts on the same network segment could still reach a port published that way.
+
+```bash
+docker ps -a                      # running and stopped containers
+docker exec -it web sh            # shell inside
+docker logs web
+docker inspect web                # mounts, environment, network, privileges
+docker stop web && docker rm web
+```
+
+## Am I in a Container?
+
+```bash
+ls -la /.dockerenv
+cat /proc/1/cgroup
+grep CapEff /proc/self/status
+```
+
+## Related Notes
+
+- [[Containers]] / [[Hypervisors]] — containers against virtual machines
+- [[Docker Daemon]] — the service behind the client
+- [[Over-Privileged Containers]] — running containers safely
+- [[Exposed Docker Daemon]] / [[Container Capabilities]] / [[Abusing Namespaces]] — attacks
+- [[Kubernetes]] — many containers, many hosts
+
+## References
+
+- [Docker Docs: what is Docker?](https://docs.docker.com/get-started/docker-overview/)
+- [Docker Docs: port publishing](https://docs.docker.com/engine/network/port-publishing/)
+- Based on: TryHackMe, [*Virtualization and Containers*](https://tryhackme.com/room/virtualizationandcontainers)

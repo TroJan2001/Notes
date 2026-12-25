@@ -1,14 +1,18 @@
 ---
 title: "Passwords Usual Spots"
 created: 2026-03-11
+updated: 2026-12-24
 type: technique
 tags: [privesc, technique, windows]
 ---
 
-This module explores common locations and methods for storing passwords. Understanding where passwords are typically kept can help improve security practices and identify potential vulnerabilities.
-# Unattended Windows Installations
+Windows and the software on it leave credentials in predictable places. Check these first after landing on a host: reading a file is quieter and faster than any exploit, and one reused password can be enough to escalate.
 
-When we use "unattended windows installation" to install windows on a large scale (many hosts), such installations require the use of an administrator account to perform the initial setup, which might end up being stored in the machine in the following locations:
+---
+
+## Unattended Installations
+
+Windows can be deployed to many hosts with an **answer file**, which may hold the administrator password used during setup. If nobody cleaned up, it stays on disk:
 
 ```
 C:\Unattend.xml
@@ -18,61 +22,126 @@ C:\Windows\system32\sysprep.inf
 C:\Windows\system32\sysprep\sysprep.xml
 ```
 
-We might encounter a useful information such as credentials, for example:
+What you are looking for:
 
-```
+```xml
 <Credentials>
     <Username>Administrator</Username>
-    <Domain>thm.local</Domain>
-    <Password>MyPassword123</Password>
+    <Domain>corp.local</Domain>
+    <Password>Harbor-Slate-27</Password>
 </Credentials>
 ```
-# Powershell History
 
-We can check Powershell history using the following command:
+Setup removes sensitive values from its cached copy in `Panther` as it finishes each stage, so that copy is often already clean. Copies left elsewhere, such as in the root of `C:` or in `Sysprep`, aren't.
 
-```
+---
+
+## PowerShell History
+
+PSReadLine writes the commands typed in interactive sessions to a file. It skips lines containing `password`, `asplaintext`, `token`, `apikey` or `secret`, but a password passed any other way, as in `net user bob Summer2026! /add`, is saved. From cmd:
+
+```cmd
 type %userprofile%\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt
 ```
 
-From PowerShell, use `$Env:userprofile` instead of `%userprofile%`.
-# Saved Windows Credentials
+From PowerShell, which also finds a history file that was moved:
 
-Windows enables us to use and store other users' credentials on the system. To list these saved credentials, we can use the following command:
+```powershell
+Get-Content (Get-PSReadLineOption).HistorySavePath
+```
 
-```shell-session
+With admin rights, read every user's file, not only your own:
+
+```powershell
+Get-Content C:\Users\*\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt
+```
+
+---
+
+## Saved Windows Credentials
+
+Windows can store another user's credentials. List them:
+
+```cmd
 cmdkey /list
 ```
 
-Although we can't see the actual passwords, we can still utilize these credentials. If we find any credentials worth using, we can execute commands as that user with the `runas` command and the `/savecred` option:
+The password isn't shown, but you can use it. If an entry looks useful, run a command as that user:
 
-```shell-session
+```cmd
 runas /savecred /user:<username> cmd.exe
 ```
-# IIS Configuration (web.config)
 
-The `web.config` file can store database passwords and authentication mechanisms. Depending on your IIS version, you can find it at:
+---
+
+## IIS Configuration (web.config)
+
+`web.config` often holds database connection strings and other credentials. Common locations:
 
 ```
 C:\inetpub\wwwroot\web.config
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\web.config
 ```
 
-To quickly find database connection strings in the file, use:
+Pull out the connection strings:
 
-```shell-session
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\web.config | findstr connectionString
+```cmd
+type C:\inetpub\wwwroot\web.config | findstr /i connectionString
 ```
 
-# Retrieve Credentials from PuTTY
+Search every site at once:
 
-PuTTY is a commonly used SSH client on Windows that allows users to store session configurations, including IP addresses and usernames. While it doesn't save SSH passwords, it does store proxy configurations with cleartext authentication credentials.
-
-To retrieve stored proxy credentials, search the registry for `ProxyPassword` using the following command:
-
+```cmd
+findstr /si connectionString C:\inetpub\*.config
 ```
+
+---
+
+## PuTTY Proxy Credentials
+
+PuTTY doesn't save SSH passwords, but a saved session can hold **proxy** credentials in clear text:
+
+```cmd
 reg query HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\ /f "Proxy" /s
 ```
 
-**Note:** "Simon Tatham" refers to the creator of PuTTY, not the username.
-Similarly, other software that stores passwords—such as browsers, email clients, [[FTP]] clients, and VNC software—also has methods for recovering saved passwords.
+Look for `ProxyUsername` and `ProxyPassword`. Simon Tatham is PuTTY's author, so that part of the path is the same on every machine.
+
+Other software that stores passwords, such as browsers, email clients, [[FTP]] clients and VNC, has its own ways to recover them.
+
+---
+
+## Winlogon AutoLogon
+
+A host set to log on by itself keeps the password in the registry in clear text, in a key that any authenticated user can read. The exception is Sysinternals Autologon, which stores it as an LSA secret instead.
+
+```cmd
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultUserName
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultPassword
+```
+
+---
+
+## Mitigation
+
+- Delete answer files after deployment, as Microsoft's setup guide requires, and manage local administrator passwords with **Windows LAPS**, so a leaked one works on a single host only
+- Don't pass secrets on the command line. Use `Get-Credential` or a vault
+- Encrypt `connectionStrings` in `web.config`, or use a managed service account and drop the password altogether
+- Block `/savecred` with the policy *Network access: Do not allow storage of passwords and credentials for network authentication*
+
+---
+
+## Related Notes
+
+- [[Windows Automated Enumeration Tools]] — WinPEAS checks all of these
+- [[Abusing Windows Privileges]]
+- [[Credential Extraction & Abuse]]
+- [[Windows LAPS]] — one local administrator password per computer
+
+## References
+
+- [Microsoft Learn: Windows Setup Automation Overview](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-automation-overview)
+- [Microsoft Learn: about_PSReadLine](https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline)
+- [Microsoft Learn: Turn on automatic logon](https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/turn-on-automatic-logon)
+- [PuTTY User Manual: proxy username and password](https://documentation.help/PuTTY/config-proxy-auth.html)
+- Based on: TryHackMe, [*Windows Privilege Escalation*](https://tryhackme.com/room/windowsprivesc20)

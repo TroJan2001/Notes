@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 455" width="760" height="455" role="img" aria-labelledby="t d">
+<title id="t">strcpy stops at the first zero, and so does your payload</title><desc id="d">Eight payload bytes, 41 42 43 00 44 45 46 47, are copied with strcpy. The function treats 00 as the end of the string, so only 41 42 43 and the zero arrive and the last four bytes are lost. An encoder rewrites the payload without a zero and puts a decoder stub in front, and then every byte arrives.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.55%{opacity:0.16}6.59%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,11.36%{opacity:0.16}13.41%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,18.18%{opacity:0.16}20.23%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,25.00%{opacity:0.16}27.05%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,31.82%{opacity:0.16}33.86%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 22.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="453.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SHELLCODE / BAD CHARACTERS</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">strcpy stops at the first zero, and so does your payload</text>
+<g class="s1">
+<circle cx="37" cy="108" r="11" style="fill:var(--accent)"/><text x="37" y="112.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="58" y="113" font-size="15" font-weight="600" style="fill:var(--text)">you send</text>
+<rect x="186" y="87" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="215" y="114" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">41</text>
+<rect x="252" y="87" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="281" y="114" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">42</text>
+<rect x="318" y="87" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="347" y="114" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">43</text>
+<rect x="384" y="87" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="384" y="87" width="58" height="42" rx="5" style="fill:var(--bad)" opacity=".12"/>
+<text x="413" y="114" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">00</text>
+<rect x="450" y="87" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="479" y="114" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">44</text>
+<rect x="516" y="87" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="545" y="114" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">45</text>
+<rect x="582" y="87" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="611" y="114" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">46</text>
+<rect x="648" y="87" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="677" y="114" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">47</text>
+</g>
+<g class="s2">
+<circle cx="37" cy="163" r="11" style="fill:var(--bad)"/><text x="37" y="167.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="58" y="168" font-size="15" font-weight="600" style="fill:var(--bad)">strcpy reads 00 as &quot;end of string&quot; and stops copying</text>
+</g>
+<g class="s3">
+<circle cx="37" cy="212" r="11" style="fill:var(--bad)"/><text x="37" y="216.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="58" y="217" font-size="15" font-weight="600" style="fill:var(--text)">arrives</text>
+<rect x="186" y="191" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="215" y="218" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">41</text>
+<rect x="252" y="191" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="281" y="218" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">42</text>
+<rect x="318" y="191" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="347" y="218" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">43</text>
+<rect x="384" y="191" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="384" y="191" width="58" height="42" rx="5" style="fill:var(--bad)" opacity=".12"/>
+<text x="413" y="218" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">00</text>
+<rect x="450" y="191" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="479" y="218" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--dim)">..</text>
+<rect x="516" y="191" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="545" y="218" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--dim)">..</text>
+<rect x="582" y="191" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="611" y="218" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--dim)">..</text>
+<rect x="648" y="191" width="58" height="42" rx="5" style="fill:var(--code);stroke:var(--line)" stroke-width="1.3"/>
+<text x="677" y="218" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--dim)">..</text>
+</g>
+<g class="s4">
+<circle cx="37" cy="280" r="11" style="fill:var(--good)"/><text x="37" y="284.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<text x="58" y="285" font-size="15" font-weight="600" style="fill:var(--text)">encoded</text>
+<rect x="186" y="259" width="124" height="42" rx="5" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<rect x="186" y="259" width="124" height="42" rx="5" style="fill:var(--accent)" opacity=".12"/>
+<text x="248" y="286" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--accent)">decoder</text>
+<rect x="318" y="259" width="388" height="42" rx="5" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<rect x="318" y="259" width="388" height="42" rx="5" style="fill:var(--good)" opacity=".12"/>
+<text x="512" y="286" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--good)">the same payload, no 00 anywhere</text>
+</g>
+<g class="s5">
+<rect x="26" y="319" width="708" height="59" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="343" font-size="15.5" font-weight="600" style="fill:var(--good)">The decoder restores the original on the target. It avoids bytes, it does not hide from</text>
+<text x="44" y="364" font-size="15.5" font-weight="600" style="fill:var(--good)">antivirus.</text>
+</g>
+<text x="26" y="410" font-size="15" style="fill:var(--muted)">Example bytes, copied with strcpy in a C test program. They are placeholders, not real shellcode.</text>
+<text x="26" y="432" font-size="15" style="fill:var(--muted)">Other channels have other bad characters, such as a line break.</text>
+</svg>

@@ -1,6 +1,7 @@
 ---
 title: "Mobile Static Analysis"
 created: 2026-11-16
+updated: 2026-12-24
 type: technique
 tags: [mobile, static-analysis, technique]
 ---
@@ -10,8 +11,17 @@ Static analysis means pulling apart the app package and examining it **without r
 ## Step 1: Get the Package
 
 - Client provides it (grey/white-box engagement)
-- Pull from device: `adb pull /data/app/<package>/base.apk` (Android)
-- Download from app store
+- Pull from device (Android). The install path contains random parts on current versions, so ask for it first:
+
+```bash
+adb shell pm list packages | grep <name>
+adb shell pm path com.example.app
+adb pull /data/app/~~<random>/com.example.app-<random>/base.apk
+```
+
+`pm path` may print several files: a base APK plus split APKs, which is how the Play Store delivers App Bundles. Pull them all, the splits hold native libraries and resources.
+
+- Download from app store. App Store binaries on iOS are encrypted with **FairPlay**, so the code in the IPA is unreadable until it is dumped from memory on a jailbroken device. Ask the client for a build instead when you can
 
 ## Step 2: Unpack and Decompile
 
@@ -22,8 +32,8 @@ Static analysis means pulling apart the app package and examining it **without r
 
 **iOS (IPA):**
 - Rename to `.zip` and extract
-- Binary is a Mach-O file inside `Payload/<AppName>.app/`
-- `.plist` files are immediately readable
+- Binary is a Mach-O file inside `Payload/<AppName>.app/`. `otool -l <binary> | grep cryptid` prints `1` if it is still encrypted
+- `.plist` files may be binary: convert with `plutil -convert xml1 Info.plist`
 
 ## Step 3: Read the Manifest
 
@@ -32,9 +42,10 @@ Static analysis means pulling apart the app package and examining it **without r
 | What to check | Why it matters | OWASP |
 |---------------|---------------|-------|
 | Over-requested permissions | Camera, contacts, mic on a calculator app? More permissions = bigger blast radius if compromised | M8 |
-| `android:exported="true"` on components | Other apps can call them directly, bypassing authentication | M8 |
+| `android:exported="true"` on components | Other apps can call them directly, bypassing authentication. Apps targeting Android 12+ must state it on every component with an intent filter | M8 |
 | `android:debuggable="true"` | Attacker can attach debugger, dump memory, intercept calls | M8 |
-| `android:allowBackup="true"` | App data extractable via ADB backup | M8 |
+| `android:allowBackup="true"` | App data goes into backups. ADB extraction no longer works for apps targeting Android 12+ unless debuggable | M8 |
+| `android:networkSecurityConfig` | Read the XML it points to: cleartext allowed, user CAs trusted, pins | M5 |
 
 **iOS — `Info.plist`:**
 
@@ -55,7 +66,7 @@ Developers leave things behind. Search everywhere:
 
 Quick grep across unpacked directory:
 ```bash
-grep -ri "api_key\|password\|secret\|token\|private_key" .
+grep -rniE "api_?key|password|secret|token|private_key|BEGIN (RSA |EC )?PRIVATE|AKIA[0-9A-Z]{16}" .
 ```
 
 These are OWASP M1: Improper Credential Usage findings.
@@ -83,3 +94,8 @@ Use MobSF as a **first pass** — surfaces obvious issues fast. Then do manual r
 - [[Mobile App Architecture]] — what's inside the package
 - [[Mobile Dynamic Analysis]] — runtime testing
 - [[Common Mobile Vulnerabilities]] — OWASP categories
+
+## References
+
+- [OWASP MASTG: Mobile Application Security Testing Guide](https://mas.owasp.org/MASTG/)
+- [Android 12 behaviour changes](https://developer.android.com/about/versions/12/behavior-changes-12)

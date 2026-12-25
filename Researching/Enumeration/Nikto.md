@@ -1,67 +1,111 @@
 ---
 title: "Nikto"
 created: 2026-03-11
+updated: 2026-12-24
 type: tool
 tags: [enumeration, linux, recon, tool]
 ---
 
-Nikto is capable of performing an assessment on all types of webservers (and isn't application-specific such as [[WPScan]].). Nikto can be used to discover possible vulnerabilities including:
+Nikto is a web server scanner. It works on any web server, unlike application-specific tools such as [[WPScan]], and looks for:
 
-- Sensitive files
-- Outdated servers and programs (i.e. [vulnerable web server installs](https://httpd.apache.org/security/vulnerabilities_24.html))
-- Common server and software misconfigurations (Directory indexing, cgi scripts, x-ss protections)
-# Useful Commands:
+- Sensitive and default files
+- Outdated servers and programs (compare with the [Apache 2.4 vulnerability list](https://httpd.apache.org/security/vulnerabilities_24.html))
+- Server and software misconfigurations, such as directory indexing, CGI scripts and missing security headers
 
-To make a basic scan we can use:
+It is loud by design. A default scan sent over 6,000 requests to a local test server, with "Nikto" in the User-Agent.
 
-```bash
-nikto -h <ip address>
-#or use this for a webpage that requires login
-nikto -h <ip address> -id "user:pass"
-```
-
-To look for hosts across an entire network range:
+## Useful Commands
 
 ```bash
-nmap -p <port> <ip address> -oG - | nikto -h -
+nikto -h http://TARGET                       # basic scan
+nikto -h TARGET -p 80,8080,443               # several ports
+nikto -h http://TARGET -id "user:pass"       # HTTP Basic/Digest authentication
+nikto -h https://TARGET -ssl                 # force TLS
 ```
 
-We can use the `--list-plugins` flag with Nikto to list the plugins.
+`-id` covers HTTP authentication only. It doesn't fill in a login form.
 
-|Plugin Name|Description|
-|---|---|
-|apacheusers|Attempt to enumerate Apache HTTP Authentication Users|
-|cgi|Look for CGI scripts that we may be able to exploit|
-|robots|Analyse the [[robots.txt]] file which dictates what files/folders we are able to navigate to|
-|dir_traversal|Attempt to use a directory traversal attack (i.e. LFI) to look for system files such as /etc/passwd on Linux (http://ip_address/application.php?view=../../../../../../../etc/passwd)|
-
-To use a plugin we can simply use the `-Plugin` flag and then the Plugin Name, like so:
+Feed it web servers that Nmap found, across a network range:
 
 ```bash
-nikto -h <ip address> -Plugin apacheuser
+nmap -p80,8080 192.0.2.0/24 -oG - | nikto -h -
 ```
 
-We can increase the verbosity of our Nikto scan by providing the following arguments with the`-Display` flag.
+Nikto queues only open ports that Nmap names as HTTP, so a web server on an unusual port is skipped.
 
-|Argument|Description|Reasons for Use|
-|---|---|---|
-|1|Show any redirects that are given by the web server.|Web servers may want to relocate us to a specific file or directory, so we will need to adjust our scan accordingly for this.|
-|2|Show any cookies received|Applications often use cookies as a means of storing data. For example, web servers use sessions, where e-commerce sites may store products in your basket as these cookies. Credentials can also be stored in cookies.|
-|E|Output any errors|This will be useful for debugging if your scan is not returning the results that you expect!|
-
-We can use the `-Tuning` flag and set one of the following Vulnerability scans:
-
-|Category Name|Description|Tuning Option|
-|---|---|---|
-|File Upload|Search for anything on the web server that may permit us to upload a file. This could be used to upload a reverse shell for an application to execute.|0|
-|Misconfigurations / Default Files|Search for common files that are sensitive (and shouldn't be accessible such as configuration files) on the web server.|2|
-|Information Disclosure|Gather information about the web server or application (i.e. verison numbers, HTTP headers, or any information that may be useful to leverage in our attack later)|3|
-|Injection|Search for possible locations in which we can perform some kind of injection attack such as [[XSS]] or HTML|4|
-|Command Execution|Search for anything that permits us to execute OS commands (such as to spawn a shell)|8|
-|[[SQL Injection]]|Look for applications that have URL parameters that are vulnerable to SQL Injection|9|
-
-We can use the `-o` argument (short for `-Output`) and provide both a filename and compatible extension. We _can_ specify the format (`-f`) specifically, but Nikto is smart enough to use the extension we provide in the`-o` argument to adjust the output accordingly, like so:
+## Plugins
 
 ```bash
-nikto -h http://ip_address -o report.html
+nikto -list-plugins
+nikto -h http://TARGET -Plugins "apacheusers"
+nikto -h http://TARGET -Plugins "apacheusers(enumerate,dictionary:users.txt)"
 ```
+
+| Plugin Name | Description |
+| --- | --- |
+| `apacheusers` | Tries to enumerate system users through Apache (`/~user`) |
+| `cgi` | Looks for CGI directories |
+| `robots` | Reads [[robots.txt]] and passes the paths to other checks |
+| `headers` | Checks the response headers |
+| `outdated` | Compares the server version with the latest known one |
+
+Names and options differ between releases, so list them on the version you run.
+
+## Display
+
+Set with `-Display`:
+
+| Argument | Description | Use |
+| --- | --- | --- |
+| `1` | Show redirects | The server may send you to another path that you should scan instead |
+| `2` | Show cookies received | Session handling, and sometimes data that shouldn't be in a cookie |
+| `3` | Show all 200/OK responses | See everything that exists |
+| `E` | Show HTTP errors | Find out why a scan returns nothing |
+| `V` | Verbose | Follow the scan request by request |
+
+## Tuning
+
+`-Tuning` limits the scan to some categories. Combine them (`-Tuning 23`) or exclude with `x` (`-Tuning x6` is everything except denial of service).
+
+| Option | Category |
+| --- | --- |
+| `0` | Uploading files to the server |
+| `1` | Paths known from attack logs |
+| `2` | Default files and wrong settings |
+| `3` | Pages that give away internal information |
+| `4` | [[XSS]] and other injection into the page |
+| `5` | Reading files within the web root |
+| `6` | Tests that can crash the service. Leave them out on production |
+| `7` | Reading files anywhere on the server |
+| `8` | Running commands on the server |
+| `9` | [[SQL Injection]] |
+| `a` | Getting past a login |
+| `b` | Recognising the installed software |
+| `c` | Loading code from another server into a page |
+
+## Saving the Report
+
+Nikto takes the format from the file extension, or from `-Format`:
+
+```bash
+nikto -h http://TARGET -o report.html
+```
+
+## Versions
+
+Distribution packages can be far behind. Ubuntu 24.04 ships 2.1.5, while the project has released 2.6. Results differ a lot between them:
+
+- **2.5** replaced hundreds of OSVDB references and changed the JSON and XML output
+- **2.6** removed the OSVDB references as part of a cleanup, sends received cookies by default, and picks a random User-Agent for each request
+
+## Related Notes
+
+- [[Vulnerability Scanning]] — how to read Nikto findings
+- [[WPScan]]
+- [[ffuf]]
+
+## References
+
+- [CIRT.net: Nikto 2.6.0 release](https://cirt.net/blog/nikto-2-6-0/)
+- [CIRT.net: Nikto 2.5.0 release](https://cirt.net/blog/nikto-2-5-0-released/)
+- Based on: TryHackMe, [*Web Enumeration*](https://tryhackme.com/room/webenumerationv2)

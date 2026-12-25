@@ -1,6 +1,7 @@
 ---
 title: "User Namespaces"
 created: 2026-11-15
+updated: 2026-12-24
 type: concept
 tags: [linux, kernel, containers, namespaces, concept]
 ---
@@ -17,6 +18,8 @@ A **namespace** gives a process its own isolated view of a system resource. Linu
 | User | User/group IDs |
 | UTS | Hostname |
 | IPC | Inter-process communication |
+| Cgroup | Cgroup root directory |
+| Time | Boot and monotonic clocks |
 
 The important one for exploitation: **user namespaces**.
 
@@ -24,7 +27,7 @@ The important one for exploitation: **user namespaces**.
 
 ## How User Namespaces Work
 
-Any unprivileged user can create a user namespace. Inside it, they're mapped to **UID 0 (root)**. This "fake root" gets real kernel capabilities — but only within the namespace.
+Since Linux 3.8, any unprivileged user can create a user namespace, unless the distribution restricts it (see below). Inside it, they're mapped to **UID 0 (root)**. This "fake root" gets real kernel capabilities — but only within the namespace.
 
 ```bash
 # As regular user (uid=1000)
@@ -43,9 +46,11 @@ uid=0(root) gid=0(root)
 # This "root" CANNOT:
 #   - Read /root/ on the host
 #   - Kill host processes
-#   - Mount host filesystems
+#   - Mount host disks (with --mount it can mount tmpfs and other safe types)
 #   - Modify files owned by real root
 ```
+
+![The uid_map file translates UID 0 inside the namespace to UID 1000 outside. New files belong to UID 1000 on the host, and files of the real root appear as owner 65534](../../Attachments/figures/user-namespace-uid-map.svg)
 
 The capabilities are scoped to the namespace. The kernel tracks that this UID 0 maps to the host's UID 1000, and blocks any operation that would affect the real host.
 
@@ -89,12 +94,27 @@ This is why kernel privilege escalation CVEs that use namespaces are especially 
 Some hardened systems disable unprivileged user namespace creation:
 
 ```bash
-# Check if unprivileged namespaces are allowed
-sysctl kernel.unprivileged_userns_clone
-# 1 = allowed (default on most distros), 0 = blocked
+# Any distro (requires root)
+sudo sysctl -w user.max_user_namespaces=0
 
-# Disable (requires root)
+# Debian kernels only, deprecated in favour of the setting above
+sysctl kernel.unprivileged_userns_clone              # 1 = allowed, 0 = blocked
 sudo sysctl -w kernel.unprivileged_userns_clone=0
+
+# Ubuntu: AppArmor restriction
+sysctl kernel.apparmor_restrict_unprivileged_userns  # 1 = restricted, 0 = not restricted
+```
+
+| Setting | Where It Exists | Default |
+|---------|-----------------|---------|
+| `user.max_user_namespaces` | Mainline kernel. A per-user limit that also applies to root | Large number, so allowed |
+| `kernel.unprivileged_userns_clone` | Debian's own patch, not in mainline | Allowed since Debian 11 (kernel 5.10), blocked before |
+| `kernel.apparmor_restrict_unprivileged_userns` | Ubuntu with AppArmor | Added in 23.10 but off, on by default since 24.04 |
+
+**Ubuntu's version works differently.** An unconfined program can still create the namespace, but AppArmor denies it the capabilities inside. A program gets them only through a profile that allows `userns`. Ubuntu documents known bypasses, such as entering a permissive profile with `aa-exec`, so treat it as a smaller attack surface and not as a boundary. A quick check from a low-privileged shell:
+
+```bash
+unshare -Urn ip link set lo up && echo "namespace capabilities work"
 ```
 
 This breaks rootless containers and some sandboxing (Chromium, Firefox), so it's a tradeoff. But it blocks an entire class of kernel exploits that rely on namespace capabilities.
@@ -105,3 +125,12 @@ This breaks rootless containers and some sandboxing (Chromium, Firefox), so it's
 
 - [[Page Cache]]
 - [[Fragnesia Page Cache Corruption]]
+- [[Abusing Namespaces]] — escaping a container through shared namespaces
+- [[Kubernetes Pentesting]] — `hostUsers: false` for pods
+
+## References
+
+- [Linux manual: user_namespaces(7)](https://man7.org/linux/man-pages/man7/user_namespaces.7.html)
+- [Linux manual: namespaces(7), /proc/sys/user limits](https://man7.org/linux/man-pages/man7/namespaces.7.html)
+- [Debian 11 release notes: unprivileged user namespaces](https://www.debian.org/releases/bullseye/amd64/release-notes/ch-information)
+- [Ubuntu 24.04 release notes: user namespace restrictions](https://documentation.ubuntu.com/release-notes/24.04/)

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 404" width="760" height="404" role="img" aria-labelledby="t d">
+<title id="t">The first eight bytes say PNG, the rest can say anything</title><desc id="d">A file starts with the PNG signature 89 50 4E 47 0D 0A 1A 0A, followed by PHP code. A magic number check compares the first eight bytes, finds a PNG and accepts. If the server then runs the file as PHP, the code after the signature is executed.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.55%{opacity:0.16}6.59%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,4.50%{stroke-dashoffset:0}4.55%{stroke-dashoffset:1}8.64%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 22.00s ease-in-out infinite}@keyframes h1{0%,4.50%{opacity:1}4.55%,7.95%{opacity:0}8.64%,100%{opacity:1}}.s1 .hd{animation:h1 22.00s linear infinite}@keyframes p2{0%,11.36%{opacity:0.16}13.41%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,18.18%{opacity:0.16}20.23%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,25.00%{opacity:0.16}27.05%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d4{0%,24.95%{stroke-dashoffset:0}25.00%{stroke-dashoffset:1}29.09%,100%{stroke-dashoffset:0}}.s4 .dr{stroke-dasharray:1;animation:d4 22.00s ease-in-out infinite}@keyframes h4{0%,24.95%{opacity:1}25.00%,28.41%{opacity:0}29.09%,100%{opacity:1}}.s4 .hd{animation:h4 22.00s linear infinite}@keyframes p5{0%,31.82%{opacity:0.16}33.86%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 22.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="402.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">FILE UPLOAD / MAGIC NUMBER</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The first eight bytes say PNG, the rest can say anything</text>
+<text x="26" y="101" font-size="14.5" style="fill:var(--muted)">upload.php, byte by byte</text>
+<g class="s1">
+<rect x="40" y="113" width="42" height="56" rx="4" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="40" y="113" width="42" height="56" rx="4" style="fill:var(--info)" opacity=".12"/>
+<text x="61" y="138" font-size="15.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">89</text>
+<text x="61" y="158" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">.</text>
+<rect x="86" y="113" width="42" height="56" rx="4" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="86" y="113" width="42" height="56" rx="4" style="fill:var(--info)" opacity=".12"/>
+<text x="107" y="138" font-size="15.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">50</text>
+<text x="107" y="158" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">P</text>
+<rect x="132" y="113" width="42" height="56" rx="4" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="132" y="113" width="42" height="56" rx="4" style="fill:var(--info)" opacity=".12"/>
+<text x="153" y="138" font-size="15.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">4E</text>
+<text x="153" y="158" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">N</text>
+<rect x="178" y="113" width="42" height="56" rx="4" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="178" y="113" width="42" height="56" rx="4" style="fill:var(--info)" opacity=".12"/>
+<text x="199" y="138" font-size="15.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">47</text>
+<text x="199" y="158" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">G</text>
+<rect x="224" y="113" width="42" height="56" rx="4" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="224" y="113" width="42" height="56" rx="4" style="fill:var(--info)" opacity=".12"/>
+<text x="245" y="138" font-size="15.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">0D</text>
+<text x="245" y="158" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">\r</text>
+<rect x="270" y="113" width="42" height="56" rx="4" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="270" y="113" width="42" height="56" rx="4" style="fill:var(--info)" opacity=".12"/>
+<text x="291" y="138" font-size="15.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">0A</text>
+<text x="291" y="158" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">\n</text>
+<rect x="316" y="113" width="42" height="56" rx="4" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="316" y="113" width="42" height="56" rx="4" style="fill:var(--info)" opacity=".12"/>
+<text x="337" y="138" font-size="15.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">1A</text>
+<text x="337" y="158" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">^Z</text>
+<rect x="362" y="113" width="42" height="56" rx="4" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<rect x="362" y="113" width="42" height="56" rx="4" style="fill:var(--info)" opacity=".12"/>
+<text x="383" y="138" font-size="15.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">0A</text>
+<text x="383" y="158" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">\n</text>
+<circle cx="28" cy="141" r="11" style="fill:var(--info)"/><text x="28" y="145.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<polygon class="hd" points="222.0,207.0 225.7,198.8 218.3,198.8" style="fill:var(--info)"/>
+<polyline class="dr" points="222,171 222.0,201.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+</g>
+<g class="s2">
+<rect x="424" y="113" width="310" height="56" rx="4" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<rect x="424" y="113" width="310" height="56" rx="4" style="fill:var(--bad)" opacity=".12"/>
+<text x="438" y="147" font-size="15" font-weight="600" class="m" style="fill:var(--bad)">&lt;?php echo &quot;it runs&quot;; ?&gt;</text>
+<circle cx="424" cy="113" r="11" style="fill:var(--bad)"/><text x="424" y="117.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="34" y="209" width="342" height="64" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="205" y="236.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Magic number check</text>
+<text x="205" y="256.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">first 8 bytes match PNG: accepted</text>
+<circle cx="34" cy="209" r="11" style="fill:var(--info)"/><text x="34" y="213.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<polygon class="hd" points="579.0,207.0 582.7,198.8 575.3,198.8" style="fill:var(--bad)"/>
+<polyline class="dr" points="579,171 579.0,201.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="392" y="209" width="342" height="64" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="563" y="236.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">PHP reads the whole file</text>
+<text x="563" y="256.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">prints the signature, runs the code</text>
+<circle cx="392" cy="209" r="11" style="fill:var(--bad)"/><text x="392" y="213.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<rect x="26" y="289" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="44" y="313" font-size="15.5" font-weight="600" style="fill:var(--accent)">It takes two mistakes: a shallow check and an upload folder that runs scripts</text>
+</g>
+<text x="26" y="359" font-size="15" style="fill:var(--muted)">The signature is the real one for PNG. A check that decodes the image and saves it again is much</text>
+<text x="26" y="381" font-size="15" style="fill:var(--muted)">harder to fool than one that reads the first bytes.</text>
+</svg>

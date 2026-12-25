@@ -1,71 +1,112 @@
 ---
 title: "Gobuster"
 created: 2026-03-11
+updated: 2026-12-24
 type: tool
 tags: [enumeration, linux, recon, tool]
 ---
 
-### Find directories & hidden website pages
+Gobuster is a fast brute-forcer written in Go. It tries every word of a wordlist as a directory, file, DNS subdomain, virtual host, S3 or Google Cloud bucket name, or TFTP file.
 
-Gobuster is a tool used to brute-force: URIs (directories and files) in web sites, DNS subdomains (with wildcard support), Virtual Host names on target web servers, Open Amazon S3 buckets, Open Google Cloud buckets and TFTP servers.
-# Using "dir" Mode
+**Flags changed in version 3.7.** Distribution packages can be older (Ubuntu 24.04 ships 3.6), so check with `gobuster version` (up to 3.6) or `gobuster --version` (newer). The changes are listed under each mode.
 
-To use "dir" mode, you start by typing `gobuster dir`. After that, you will need to add the URL and wordlist using the `-u` and `-w` options -here is an example of a good dir wordlist in the following command-, respectively. Like so:
+## Modes
 
-```bash
-gobuster dir -u http://MACHINE-IP or http://hostname -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -t 64 -x .txt,.php 
-```
-## Basic Flags:
+| Mode | Finds |
+| --- | --- |
+| `dir` | Directories and files |
+| `dns` | Subdomains, by resolving names |
+| `vhost` | Virtual hosts, by changing the `Host` header |
+| `fuzz` | Anything: replaces the keyword `FUZZ` in the URL, headers or body |
+| `s3` / `gcs` | Open Amazon S3 / Google Cloud buckets |
+| `tftp` | Files on a TFTP server |
 
-|**Flag** | **Long Flag** | **Description** |
-| :-------:| :------:| :------:| 
-|-t|--threads|Number of concurrent threads (default 10)|
-|-v|--verbose|Verbose output|
-|-z|--no-progress|Don't display progressl|
-|-q|--quiet|Don't print the banner and other noise|
-|-o|--output|Output file to write results to|
-## More Flags:
+## Common Flags
 
-|**Flag** | **Long Flag** | **Description** |
-| :-------:| :------:| :------:| 
-|-c|--cookies|Cookies to use for requests|
-|-x|--extensions|File extension(s) to search for|
-|-H|--headers|Specify HTTP headers, -H 'Header1: val1' -H 'Header2: val2'|
-|-k|--no-tls-validation|Skip TLS certificate verification|
-|-n|--no-status|Don't print status codes|
-|-P|--password|Password for Basic Auth|
-|-s|--status-codes|Positive status codes|
-|-b|--status-codes-blacklist|Negative status codes|
-|-U|--username|Username for Basic Auth|
-# Using "dns" Mode
+| Flag | Long Flag | Description |
+| --- | --- | --- |
+| `-w` | `--wordlist` | Path to the wordlist, or `-` for stdin |
+| `-t` | `--threads` | Concurrent threads (default 10) |
+| `-o` | `--output` | Write results to a file |
+| `-q` | `--quiet` | No banner |
+| | `--no-progress` | No progress display. The short form `-z` is gone since 3.7 |
+| | `--delay` | Wait between requests per thread, e.g. `1500ms` |
+| | `--no-error` | Hide errors |
 
-To use "dns" mode, we start by typing `gobuster dns`. After that, we will need to add the domain and wordlist using the -d and -w options, respectively. Like so:
+`-v` / `--verbose` existed up to 3.6. Newer versions have `--debug` instead.
+
+## dir Mode
 
 ```bash
-gobuster dns -d mydomain.thm -w /usr/share/wordlists/SecLists/Discovery/DNS/subdomains-top1million-5000.txt
+gobuster dir -u http://TARGET -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -t 64 -x txt,php
 ```
-## More Flags for DNS Mode:
 
-|Flag|Long Flag|Description|
-|---|---|---|
-|-c|--show-cname|Show CNAME Records (cannot be used with '-i' option)|
-|-i|--show-ips|Show IP Addresses|
-|-r|--resolver|Use custom DNS server (format server.com or server.com:port)|
-# vhost Mode
+| Flag | Long Flag | Description |
+| --- | --- | --- |
+| `-x` | `--extensions` | File extensions to try with each word |
+| `-c` | `--cookies` | Cookies to send |
+| `-H` | `--headers` | Add a header, e.g. `-H 'Header1: val1' -H 'Header2: val2'` |
+| `-k` | `--no-tls-validation` | Skip TLS certificate verification |
+| `-n` | `--no-status` | Don't print status codes |
+| `-U` / `-P` | `--username` / `--password` | Basic Auth |
+| `-s` | `--status-codes` | Show only these status codes |
+| `-b` | `--status-codes-blacklist` | Hide these status codes (default 404). Because of that default, `-s` works only with `-b ""` next to it |
+| `-r` | `--follow-redirect` | Follow redirects |
+| | `--exclude-length` | Hide responses of this length. Use it when the site answers 200 for pages that don't exist |
 
-The last and final mode we'll focus on is the "vhost" mode. This allows Gobuster to brute-force virtual hosts. Virtual hosts are different websites on the same machine. In some instances, they can appear to look like sub-domains, but don't be deceived! Virtual Hosts are IP based and are running on the same server.
+![Gobuster requests one path per word and sorts answers by status code: 404 hidden, 301 a directory, 200 a file, 403 exists but closed.](../../Attachments/figures/directory-brute-force-loop.svg)
 
-## Using vhost Mode
+A run against a local test server:
 
-To use "vhost" mode, you start by typing `gobuster vhost`. After that, you will need to add the domain and wordlist using the `-u` and `-w` options, respectively. Like so:
+```text
+$ gobuster dir -u http://127.0.0.1:8099 -w dirs.txt --no-progress
+old-portal           (Status: 301) [Size: 0] [--> /old-portal/]
+team                 (Status: 301) [Size: 0] [--> /team/]
+docs                 (Status: 301) [Size: 0] [--> /docs/]
+robots.txt           (Status: 200) [Size: 119]
+```
+
+Gobuster doesn't recurse. Run it again on each directory it finds.
+
+## dns Mode
 
 ```bash
-gobuster vhost -u http://example.com -w /usr/share/wordlists/SecLists/Discovery/DNS/subdomains-top1million-5000.txt --append-domain
+gobuster dns --domain example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt
 ```
 
-This will tell Gobuster to do a virtual host scan [http://example.com](http://example.com/) using the selected wordlist.
+`--domain` works in every version. The short forms don't:
 
-**Important Note:** After much researching the vhost command won't work unless we add this tag `--append-domain` .
-## Other Useful Flags for vhost Mode:
+| Purpose | Up to 3.6 | 3.7 and later |
+| --- | --- | --- |
+| Domain | `-d` | `--do`, `-do` (`-d` is now `--delay`) |
+| Custom resolver | `-r`, `--resolver` | `--resolver` only |
+| Show IP addresses | `-i`, `--show-ips` | Always shown |
+| CNAME records | `-c`, `--show-cname` | `-c`, `--check-cname` |
 
-A lot of the same flags that are useful for "dir" mode actually still apply to virtual host mode. Please check out the "dir" mode section for these and take a look at the [official documentation](https://github.com/OJ/gobuster#vhost-mode-options) for the full list. There's really too many that are similar to put them back here.
+![DNS brute force: dev.example.com resolves, nosuch.example.com gives NXDOMAIN, and a random name that resolves reveals a wildcard record.](../../Attachments/figures/dns-brute-force-wildcard.svg)
+
+If the domain has a wildcard record every name resolves. Gobuster stops and tells you, and `--wildcard` forces it to go on.
+
+## vhost Mode
+
+Virtual hosts are different websites on one IP address, told apart by the `Host` header. They don't need a public DNS record, so `dns` mode can miss them.
+
+```bash
+gobuster vhost -u http://example.com -w WORDLIST --append-domain
+gobuster vhost -u http://192.0.2.10 --domain example.com -w WORDLIST --append-domain
+```
+
+**`--append-domain` is needed** when the wordlist holds only the first label (`admin`, `dev`). Without it Gobuster sends the bare word as the host name.
+
+Most `dir` flags work here too. Filter the default page with `--exclude-length`.
+
+## Related Notes
+
+- [[ffuf]] — more flexible fuzzing
+- [[dirb]] — older scanner that recurses
+- [[Custom Wordlists]]
+
+## References
+
+- [OJ/gobuster: README and mode options](https://github.com/OJ/gobuster)
+- Based on: TryHackMe, [*Web Enumeration*](https://tryhackme.com/room/webenumerationv2)

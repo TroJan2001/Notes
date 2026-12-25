@@ -1,13 +1,16 @@
 ---
 title: "John Basics"
 created: 2026-03-11
+updated: 2026-12-24
 type: tool
 tags: [tool, cracking, hashing]
 ---
 
 # John the Ripper
 
-Versatile CPU-based password cracker. Handles a wide range of hash formats, including many non-standard ones. Good auto-detection, excellent for Unix shadow files and quick attempts.
+Versatile password cracker, mostly run on the CPU. Handles a wide range of hash formats, including many non-standard ones. Good auto-detection, excellent for Unix shadow files and quick attempts.
+
+Two editions exist. **Jumbo** is the one these notes assume: it has the `raw-*` and `nt` formats, the `*2john` tools and GPU support for some formats. **Core** only knows a handful of Unix hashes, and it is what `apt install john` gives you on Ubuntu 24.04. If `--format=raw-md5` answers `Unknown ciphertext format name requested`, you have core.
 
 ---
 
@@ -25,7 +28,7 @@ john [options] <hash_file>
 john --format=raw-md5 --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt
 ```
 
-Always specify `--format=` when you know the hash type. Auto-detect can guess wrong — it once defaulted to LM for an MD5 hash and cracked nothing.
+Always specify `--format=` when you know the hash type. Auto-detect can guess wrong — an MD5 hash can be loaded as LM, and nothing cracks.
 
 ## Auto-Detect (when unsure)
 
@@ -43,7 +46,7 @@ john --format=raw-md5 --wordlist=/usr/share/wordlists/rockyou.txt --rules=wordli
 
 | Rule Set | Description |
 |----------|-------------|
-| `--rules=wordlist` | Default mutations (capitalize, append numbers, etc.) |
+| `--rules` or `--rules=wordlist` | Default mutations (capitalize, append numbers, etc.) |
 | `--rules=single` | Name/username-based mutations |
 
 ---
@@ -75,7 +78,7 @@ john --show --format=raw-md5 hashes.txt
 
 Always include `--format` with `--show` — otherwise John may not find the entries in the potfile.
 
-Potfile location: `/usr/local/john/run/john.pot`
+Potfile location: `~/.john/john.pot` for a packaged install, `run/john.pot` in a source build.
 
 ---
 
@@ -118,3 +121,8 @@ john --wordlist=/usr/share/wordlists/rockyou.txt ssh_hash.txt
 - [[Unshadowing]] — combining /etc/passwd and /etc/shadow
 - [[Single Crack Mode]] — username-based mutations
 - [[Custom Rules]] — writing custom John rules
+
+## References
+
+- [Openwall: John the Ripper documentation](https://www.openwall.com/john/doc/)
+- [John the Ripper jumbo: source and docs](https://github.com/openwall/john)

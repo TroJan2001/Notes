@@ -1,47 +1,77 @@
 ---
 title: "Docker Daemon"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, containers, devsecops, hardening, linux]
 ---
 
-Docker Daemon is a persistent background process that manages Docker images, containers, networks, and storage volumes. The Docker daemon constantly listens for Docker API requests and processes them.
-# Using SSH and docker context
+The Docker daemon (`dockerd`) is the background process that manages images, containers, networks and volumes. The `docker` client sends it requests over an API. Anyone who can reach that API has root on the host, so the point of this note is **how to reach it remotely without exposing it**. The attack side is in [[Exposed Docker Daemon]].
 
-Prerequisites: You must have SSH access to the remote device, and your user account on the remote device **must have permission to execute Docker commands**.
+By default the daemon listens only on a local Unix socket. For remote access there are two safe options.
 
-Instead of exposing docker daemon, we can use ssh to authenticate to our remote machine and then use docker commands on the remote machines as follows:
+![What each way to a remote Docker daemon asks from the caller. Plain TCP asks for nothing, TLS with tlsverify asks for a client certificate, and SSH asks for a login while the daemon opens no port](../../Attachments/figures/docker-remote-access.svg)
 
-```bash
-docker context create --docker host=ssh://myuser@remotehost --description="Development Environment" development-environment-host Successfully created context "development-environment-host"
+## Option 1: SSH and Docker Contexts
 
-# Then we simply use this command to switch to the context "profile" we created
-docker context use development-environment-host
-# we can simply use the folloing command to switch back to default mode
-docker context use default
-```
+The daemon stays on its Unix socket and the client tunnels through SSH. A **context** is a saved profile that tells the client which daemon to talk to.
 
-so like this we didn't expose our docker daemon, we need to authenticate using ssh to the server first, and we used docker context which we can think as profile, because we might also have docker on our machine so how it can know where to send docker commands, so when we create context we tell the docker to authenticate to ssh on this remote machine and then send docker commands to the docker commands after we authenticate.
-
-**Note that this is a powerful way to secure docker, unless the used ssh password is weak.**
-# TLS Encryption
-
-This is the second way of securing the communication with docker remotely, and it requires some certificates for mutual authentication process, check "https://docs.docker.com/engine/security/protect-access/", docker will use port 2376 instead of 2375 for remote access over TLS.
-
-Suppose we created those certificates for both client and server, we have to run the following commands
-
-on server:
+Prerequisites: SSH access to the remote host, and a remote account allowed to use Docker there.
 
 ```bash
-dockerd --tlsverify --tlscacert=myca.pem --tlscert=myserver-cert.pem --tlskey=myserver-key.pem -H=0.0.0.0:2376
+docker context create \
+  --docker host=ssh://deploy@build01.corp.example \
+  --description="Build server" \
+  build01
+
+docker context ls
+docker context use build01        # every docker command now runs on that host
+docker context use default         # back to the local daemon
+docker --context build01 ps       # or one command only
 ```
 
-on client:
+This is only as strong as the SSH login. Use keys, not passwords: a weak SSH password on an account with Docker access hands over the host.
+
+## Option 2: Mutual TLS
+
+The daemon listens on TCP port **2376** and accepts only clients whose certificate is signed by your CA. Create the CA, server and client certificates as described in the Docker documentation, then:
+
+Server:
 
 ```bash
-docker --tlsverify --tlscacert=myca.pem --tlscert=client-cert.pem --tlskey=client-key.pem -H=SERVERIP:2376 info
+dockerd --tlsverify --tlscacert=ca.pem --tlscert=server-cert.pem --tlskey=server-key.pem \
+  -H=0.0.0.0:2376
 ```
 
-Note: TLS its not completely secure, it has an attack vector if someone can verify his certificate, for example if we accept public CA to verify the certificate, not our own CA server.
+Client:
 
-Note: The following YouTube video "Docker Nuggets" has a very good explanation of docker remote access: https://www.youtube.com/watch?v=YX2BSioWyhI.
+```bash
+docker --tlsverify --tlscacert=ca.pem --tlscert=cert.pem --tlskey=key.pem -H=build01.corp.example:2376 info
+```
+
+- **Use your own CA for this alone.** With `--tlsverify`, any certificate the CA signed is let in. Point `--tlscacert` at a public or company-wide CA and every client certificate it ever issued becomes a root login
+- **`--tlsverify=false` lets anyone in.** With it, TLS only encrypts. Always write `--tlsverify` out: the documentation describes `--tls` alone as not checking clients, while Docker 29 did ask for a certificate in a test, so don't build on either
+- **Client keys are root passwords.** Store and rotate them the same way
+- Limit port 2376 with a firewall as well
+
+## Hardening the Daemon
+
+| Setting | Effect |
+|---------|--------|
+| Rootless mode | Daemon and containers run as an unprivileged user |
+| `"userns-remap": "default"` in `/etc/docker/daemon.json` | Root in a container maps to an unprivileged host user |
+| `"no-new-privileges": true` | Containers can't gain privileges through setuid binaries |
+| `"icc": false` | Containers on the default bridge can't talk to each other |
+
+## Related Notes
+
+- [[Exposed Docker Daemon]] — what happens when this goes wrong
+- [[SSH Authentication]] — key login
+- [[Over-Privileged Containers]] — hardening the containers themselves
+
+## References
+
+- [Docker Docs: protect the Docker daemon socket](https://docs.docker.com/engine/security/protect-access/)
+- [Docker Docs: configure remote access for the daemon](https://docs.docker.com/engine/daemon/remote-access/)
+- [Docker Nuggets: remote access walkthrough (video)](https://www.youtube.com/watch?v=YX2BSioWyhI)
+- Based on: TryHackMe, [*Container Hardening*](https://tryhackme.com/room/containerhardening)

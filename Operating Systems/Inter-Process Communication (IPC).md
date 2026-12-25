@@ -1,18 +1,21 @@
 ---
 title: "Inter-Process Communication (IPC)"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, fundamentals, linux, windows]
 ---
 
 
-It is important to understand IPC because **processes cannot directly access each other’s memory**.  
+IPC matters because **processes cannot normally access each other's memory** (debugging interfaces such as `ptrace` are the exception).  
 The operating system provides mechanisms to allow processes to **exchange data, coordinate actions, and share resources**.
 
 Two main categories:  
 
 - **Shared Memory** (fastest, requires synchronization)  
 - **Message Passing** (kernel-mediated, safer, includes pipes, message queues, sockets)  
+
+![A pipe passes data one way through a kernel buffer, a Unix socket passes it both ways, and shared memory maps the same page into both processes](../Attachments/figures/ipc-pipe-socket-shm.svg)
 
 Additional IPC forms: **signals, semaphores, memory-mapped files, and higher-level frameworks (COM, D-Bus).**
 
@@ -33,8 +36,7 @@ ipcs -m
 ```
 
 ```c
-# Program Example (C):
-# Copy code
+// Program example (C)
 int shmid = shmget(IPC_PRIVATE, 1024, IPC_CREAT | 0666);
 char *data = shmat(shmid, NULL, 0);
 strcpy(data, "hello from process A");
@@ -53,7 +55,7 @@ Asynchronous notifications used for control, not data transfer.
 kill -SIGUSR1 1234
 ```
 
-Used for: terminate (`SIGKILL`), pause/resume (`SIGSTOP`, `SIGCONT`), reload configs
+Used for: ask to exit (`SIGTERM`), force kill (`SIGKILL`), pause/resume (`SIGSTOP`, `SIGCONT`), reload configs (`SIGHUP`, by convention). `SIGKILL` and `SIGSTOP` can't be caught or ignored
 
 **Full Duplex:** ❌  
 **Bidirectional:** ❌
@@ -64,21 +66,22 @@ Counters used to coordinate access to resources (especially shared memory).
 **Commands:**
 
 ```bash
-# Create a semaphore 
-ipcmk -S 
-# List semaphores 
-ipcs -s`
+# Create a semaphore set with one semaphore
+ipcmk -S 1
+# List semaphores
+ipcs -s
 ```
 
 ```c
-# Program Example (C):
-sem_t sem; 
-sem_init(&sem, 0, 1);   
-// binary semaphore 
-sem_wait(&sem);         // lock 
-// critical section 
+// Program example (C)
+sem_t sem;
+sem_init(&sem, 0, 1);   // binary semaphore, shared between threads
+sem_wait(&sem);         // lock
+// critical section
 sem_post(&sem);         // unlock
 ```
+
+The second argument decides who shares it: `0` means threads of one process. Between processes, pass `1` and place the semaphore in shared memory, or use a named one with `sem_open()`.
 
 **Full Duplex:** ❌  
 **Bidirectional:** ❌
@@ -87,10 +90,11 @@ sem_post(&sem);         // unlock
 Allows multiple processes to share data through a file mapped into memory.
 
 ```c
-#Program Example:
+// Program example (C)
 int fd = open("sharedfile", O_RDWR | O_CREAT, 0666);
+ftruncate(fd, 4096);    // a new file is empty: touching the mapping without this raises SIGBUS
 char *addr = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); 
-strcpy(addr, "shared via file mapping");`
+strcpy(addr, "shared via file mapping");
 ```
 Use case: databases, large logs, shared caches.
 
@@ -155,13 +159,14 @@ ipcrm -q <id>
 ```
 
 ```c
-# Program Example (C):
-msgsnd(qid, "hello", ...);
-msgrcv(qid, buf, ...);
+// Program example (C)
+struct { long mtype; char text[32]; } msg = { 1, "hello" };
+msgsnd(qid, &msg, sizeof(msg.text), 0);
+msgrcv(qid, &msg, sizeof(msg.text), 1, 0);   // 1 = only messages of type 1
 ```
 
-**Full Duplex:** ❌  
-**Bidirectional:** ❌ (unless two queues are created)
+**Full Duplex:** ⚠️ Not a two-way channel by design  
+**Bidirectional:** ✅ Possible on one queue: give each direction its own `mtype`. Two queues are simpler
 
 ---
 ## 7. Sockets
@@ -174,7 +179,7 @@ Endpoints for communication. Work locally (UNIX sockets) or across networks (TCP
     
 - Datagram (SOCK_DGRAM) → connectionless (like UDP).
     
-- Raw (SOCK_RAW) → direct packets (root only).
+- Raw (SOCK_RAW) → direct packets (needs root or `CAP_NET_RAW`).
     
 - UNIX domain → local only, path-based (`/tmp/socket`).
     
@@ -186,8 +191,8 @@ Endpoints for communication. Work locally (UNIX sockets) or across networks (TCP
 nc -lvp 4444         # terminal 1 (server) 
 nc 127.0.0.1 4444    # terminal 2 (client)  
 # UNIX domain socket
-socat UNIX-LISTEN:/tmp/mysock,fork STDOUT
-socat UNIX-CONNECT:/tmp/mysock -
+socat UNIX-LISTEN:/tmp/mysock -        # terminal 1
+socat - UNIX-CONNECT:/tmp/mysock       # terminal 2
 ```
 
 **Full Duplex:** ✅ Yes  
@@ -210,3 +215,20 @@ socat UNIX-CONNECT:/tmp/mysock -
 - **D-Bus** → message bus (used by NetworkManager, systemd).
     
 - **TIPC** → cluster IPC, service discovery.
+
+## Security Relevance
+
+- **Permissions decide who can join in.** Check modes on sockets, FIFOs and shared memory: `ls -l /run /tmp`, `ss -xlp`, `ipcs -m`. A world-writable socket of a root service is an attack surface (see [[Exposed Docker Daemon]])
+- **Windows named pipes** can be reached over SMB as `\\host\pipe\name`. The default ACL gives read access to Everyone and the anonymous account, so a service that needs more should set its own
+- **D-Bus** services running as root answer unprivileged callers if their policy allows it: list them with `busctl list`
+- **Containers** started with `--ipc=host` see the host's shared memory
+
+## Related Notes
+
+- [[Sessions and Full-Duplex Communication]] — what full duplex means
+- [[Abusing Namespaces]] — IPC namespaces
+
+## References
+
+- [man7.org: sysvipc(7)](https://man7.org/linux/man-pages/man7/sysvipc.7.html)
+- [Microsoft Learn: Named Pipe Security and Access Rights](https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-security-and-access-rights)

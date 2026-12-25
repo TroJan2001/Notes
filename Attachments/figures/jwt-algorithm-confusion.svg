@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 701" width="760" height="701" role="img" aria-labelledby="t d">
+<title id="t">The public key becomes the secret if the token may choose the algorithm</title><desc id="d">You request the key set and receive the RSA public key. You write a token with alg HS256 and role admin and sign it with HMAC, using the public key as the secret. The server reads HS256 from the token header, computes the HMAC with its verification key, which is the same public key, and both signatures match. It answers 200 as admin.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,3.57%{opacity:0.16}5.18%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,3.54%{stroke-dashoffset:0}3.57%{stroke-dashoffset:1}6.79%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 28.00s ease-in-out infinite}@keyframes h1{0%,3.54%{opacity:1}3.57%,6.25%{opacity:0}6.79%,100%{opacity:1}}.s1 .hd{animation:h1 28.00s linear infinite}@keyframes p2{0%,8.93%{opacity:0.16}10.54%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,8.89%{stroke-dashoffset:0}8.93%{stroke-dashoffset:1}12.14%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 28.00s ease-in-out infinite}@keyframes h2{0%,8.89%{opacity:1}8.93%,11.61%{opacity:0}12.14%,100%{opacity:1}}.s2 .hd{animation:h2 28.00s linear infinite}@keyframes p3{0%,14.29%{opacity:0.16}15.89%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,19.64%{opacity:0.16}21.25%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,25.00%{opacity:0.16}26.61%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,24.96%{stroke-dashoffset:0}25.00%{stroke-dashoffset:1}28.21%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 28.00s ease-in-out infinite}@keyframes h5{0%,24.96%{opacity:1}25.00%,27.68%{opacity:0}28.21%,100%{opacity:1}}.s5 .hd{animation:h5 28.00s linear infinite}@keyframes p6{0%,30.36%{opacity:0.16}31.96%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,35.71%{opacity:0.16}37.32%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p8{0%,41.07%{opacity:0.16}42.68%,98.5%{opacity:1}100%{opacity:0.16}}.s8{animation:p8 28.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d8{0%,41.04%{stroke-dashoffset:0}41.07%{stroke-dashoffset:1}44.29%,100%{stroke-dashoffset:0}}.s8 .dr{stroke-dasharray:1;animation:d8 28.00s ease-in-out infinite}@keyframes h8{0%,41.04%{opacity:1}41.07%,43.75%{opacity:0}44.29%,100%{opacity:1}}.s8 .hd{animation:h8 28.00s linear infinite}@keyframes p9{0%,46.43%{opacity:0.16}48.04%,98.5%{opacity:1}100%{opacity:0.16}}.s9{animation:p9 28.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="699.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">JWT / ALGORITHM CONFUSION</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The public key becomes the secret if the token may choose the</text>
+<text x="26" y="89" font-size="20" class="h">algorithm</text>
+<line x1="609" x2="609" y1="170" y2="576" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="151" x2="151" y1="170" y2="576" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="26" y="112" width="250" height="58" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="151" y="136.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">You</text>
+<text x="151" y="156.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">attacker</text>
+<rect x="484" y="112" width="250" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="609" y="136.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Server</text>
+<text x="609" y="156.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">expects RS256</text>
+<g class="s1">
+<polygon class="hd" points="601.0,208.0 592.8,204.3 592.8,211.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="159,208 595.0,208.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="199" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">GET /.well-known/jwks.json</text>
+<circle cx="151" cy="208" r="11" style="fill:var(--accent)"/><text x="151" y="212.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="159.0,252.0 167.2,255.7 167.2,248.3" style="fill:var(--info)"/>
+<polyline class="dr" points="601,252 165.0,252.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="243" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">RSA public key</text>
+<circle cx="609" cy="252" r="11" style="fill:var(--info)"/><text x="609" y="256.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="37" y="272" width="250" height="31" rx="6" style="fill:var(--panel);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="166" y="292" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--accent)">writes alg HS256, role admin</text>
+<circle cx="37" cy="287.5" r="11" style="fill:var(--accent)"/><text x="37" y="291.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="37" y="313" width="250" height="49" rx="6" style="fill:var(--panel);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="166" y="333" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--accent)">signs: HMAC(public key,</text>
+<text x="166" y="351" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--accent)">token)</text>
+<circle cx="37" cy="337.5" r="11" style="fill:var(--accent)"/><text x="37" y="341.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<polygon class="hd" points="601.0,404.0 592.8,400.3 592.8,407.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="159,404 595.0,404.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="395" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">forged token</text>
+<circle cx="151" cy="404" r="11" style="fill:var(--accent)"/><text x="151" y="408.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="484" y="424" width="250" height="31" rx="6" style="fill:var(--panel);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="613" y="444" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">takes HS256 from the header</text>
+<circle cx="484" cy="439.5" r="11" style="fill:var(--bad)"/><text x="484" y="443.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<rect x="484" y="465" width="250" height="49" rx="6" style="fill:var(--panel);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="613" y="485" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">checks: HMAC(public key,</text>
+<text x="613" y="503" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--bad)">token)</text>
+<circle cx="484" cy="489.5" r="11" style="fill:var(--bad)"/><text x="484" y="493.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">7</text>
+</g>
+<g class="s8">
+<polygon class="hd" points="159.0,556.0 167.2,559.7 167.2,552.3" style="fill:var(--bad)"/>
+<polyline class="dr" points="601,556 165.0,556.0" style="fill:none;stroke:var(--bad)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="380" y="547" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">200, role admin</text>
+<circle cx="609" cy="556" r="11" style="fill:var(--bad)"/><text x="609" y="560.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">8</text>
+</g>
+<g class="s9">
+<rect x="26" y="586" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="610" font-size="15.5" font-weight="600" style="fill:var(--bad)">Both sides used the same bytes as the secret. Accepting RS256 only closes it.</text>
+</g>
+<text x="26" y="656" font-size="15" style="fill:var(--muted)">Works when the server accepts HS256 and RS256 in the same check and passes the same key</text>
+<text x="26" y="678" font-size="15" style="fill:var(--muted)">to both. Current jsonwebtoken and PyJWT versions refuse a public key as an HMAC secret.</text>
+</svg>

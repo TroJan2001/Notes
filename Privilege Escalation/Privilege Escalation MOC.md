@@ -70,7 +70,7 @@ tags: [moc, privesc]
 - [[Scheduled Tasks & Installer Abuse]] — writable task binaries, AlwaysInstallElevated
 
 ### Software
-- [[Abusing Vulnerable Software]] — finding and exploiting unpatched software
+- [[Abusing vulnerable software]] — finding and exploiting unpatched software
 
 ### Tools
 - [[Windows Automated Enumeration Tools]] — WinPEAS, PrivescCheck, WES-NG

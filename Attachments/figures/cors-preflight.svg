@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 681" width="760" height="681" role="img" aria-labelledby="t d">
+<title id="t">For a request no plain form can send, the browser asks the server first</title><desc id="d">CORS preflight. A script on app.example calls fetch with PUT and JSON for api.example. The browser first sends OPTIONS with the origin, the method and the header it wants to use. The API answers which origin, method and header it allows. Only then does the browser send the PUT, and the script may read the answer.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,3.77%{opacity:0.16}5.47%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,3.74%{stroke-dashoffset:0}3.77%{stroke-dashoffset:1}7.17%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 26.50s ease-in-out infinite}@keyframes h1{0%,3.74%{opacity:1}3.77%,6.60%{opacity:0}7.17%,100%{opacity:1}}.s1 .hd{animation:h1 26.50s linear infinite}@keyframes p2{0%,9.43%{opacity:0.16}11.13%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,9.40%{stroke-dashoffset:0}9.43%{stroke-dashoffset:1}12.83%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 26.50s ease-in-out infinite}@keyframes h2{0%,9.40%{opacity:1}9.43%,12.26%{opacity:0}12.83%,100%{opacity:1}}.s2 .hd{animation:h2 26.50s linear infinite}@keyframes p3{0%,15.09%{opacity:0.16}16.79%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,15.06%{stroke-dashoffset:0}15.09%{stroke-dashoffset:1}18.49%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 26.50s ease-in-out infinite}@keyframes h3{0%,15.06%{opacity:1}15.09%,17.92%{opacity:0}18.49%,100%{opacity:1}}.s3 .hd{animation:h3 26.50s linear infinite}@keyframes p4{0%,20.75%{opacity:0.16}22.45%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,26.42%{opacity:0.16}28.11%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d5{0%,26.38%{stroke-dashoffset:0}26.42%{stroke-dashoffset:1}29.81%,100%{stroke-dashoffset:0}}.s5 .dr{stroke-dasharray:1;animation:d5 26.50s ease-in-out infinite}@keyframes h5{0%,26.38%{opacity:1}26.42%,29.25%{opacity:0}29.81%,100%{opacity:1}}.s5 .hd{animation:h5 26.50s linear infinite}@keyframes p6{0%,32.08%{opacity:0.16}33.77%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d6{0%,32.04%{stroke-dashoffset:0}32.08%{stroke-dashoffset:1}35.47%,100%{stroke-dashoffset:0}}.s6 .dr{stroke-dasharray:1;animation:d6 26.50s ease-in-out infinite}@keyframes h6{0%,32.04%{opacity:1}32.08%,34.91%{opacity:0}35.47%,100%{opacity:1}}.s6 .hd{animation:h6 26.50s linear infinite}@keyframes p7{0%,37.74%{opacity:0.16}39.43%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 26.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d7{0%,37.70%{stroke-dashoffset:0}37.74%{stroke-dashoffset:1}41.13%,100%{stroke-dashoffset:0}}.s7 .dr{stroke-dasharray:1;animation:d7 26.50s ease-in-out infinite}@keyframes h7{0%,37.70%{opacity:1}37.74%,40.57%{opacity:0}41.13%,100%{opacity:1}}.s7 .hd{animation:h7 26.50s linear infinite}@keyframes p8{0%,43.40%{opacity:0.16}45.09%,98.5%{opacity:1}100%{opacity:0.16}}.s8{animation:p8 26.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="679.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">CORS / PREFLIGHT</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">For a request no plain form can send, the browser asks the server first</text>
+<line x1="642" x2="642" y1="145" y2="534" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="380" x2="380" y1="145" y2="534" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<line x1="118" x2="118" y1="145" y2="534" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="26" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="118" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Script</text>
+<text x="118" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">on app.example</text>
+<rect x="288" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="380" y="121.6" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Browser</text>
+<rect x="550" y="87" width="184" height="58" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="642" y="111.76" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">API</text>
+<text x="642" y="131.92" font-size="13" text-anchor="middle" class="m" style="fill:var(--muted)">api.example</text>
+<g class="s1">
+<polygon class="hd" points="372.0,180.0 363.8,176.3 363.8,183.7" style="fill:var(--text)"/>
+<polyline class="dr" points="126,180 366.0,180.0" style="fill:none;stroke:var(--text)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="171" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">fetch(..., PUT, JSON)</text>
+<circle cx="118" cy="180" r="11" style="fill:var(--text)"/><text x="118" y="184.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="634.0,217.0 625.8,213.3 625.8,220.7" style="fill:var(--info)"/>
+<polyline class="dr" points="388,217 628.0,217.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="208" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">OPTIONS</text>
+<text x="511" y="235" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">Origin, wanted method: PUT,</text>
+<text x="511" y="252" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">wanted header: content-type</text>
+<circle cx="380" cy="217" r="11" style="fill:var(--info)"/><text x="380" y="221.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<polygon class="hd" points="388.0,288.0 396.2,291.7 396.2,284.3" style="fill:var(--good)"/>
+<polyline class="dr" points="634,288 394.0,288.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="279" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">204 + Allow headers</text>
+<text x="511" y="306" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">Allow-Origin, Allow-Methods,</text>
+<text x="511" y="323" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">Allow-Headers</text>
+<circle cx="642" cy="288" r="11" style="fill:var(--good)"/><text x="642" y="292.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="275" y="341" width="210" height="49" rx="6" style="fill:var(--panel);stroke:var(--good)" stroke-width="1.3"/>
+<text x="384" y="361" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--good)">origin, method and</text>
+<text x="384" y="379" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--good)">header match</text>
+<circle cx="275" cy="365.5" r="11" style="fill:var(--good)"/><text x="275" y="369.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<polygon class="hd" points="634.0,423.0 625.8,419.3 625.8,426.7" style="fill:var(--info)"/>
+<polyline class="dr" points="388,423 628.0,423.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="414" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">PUT</text>
+<text x="511" y="441" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">now the real request</text>
+<circle cx="380" cy="423" r="11" style="fill:var(--info)"/><text x="380" y="427.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<polygon class="hd" points="388.0,477.0 396.2,480.7 396.2,473.3" style="fill:var(--good)"/>
+<polyline class="dr" points="634,477 394.0,477.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="511" y="468" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">200 + Allow-Origin</text>
+<circle cx="642" cy="477" r="11" style="fill:var(--good)"/><text x="642" y="481.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<polygon class="hd" points="126.0,514.0 134.2,517.7 134.2,510.3" style="fill:var(--good)"/>
+<polyline class="dr" points="372,514 132.0,514.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="249" y="505" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">answer is readable</text>
+<circle cx="380" cy="514" r="11" style="fill:var(--good)"/><text x="380" y="518.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">7</text>
+</g>
+<g class="s8">
+<rect x="26" y="544" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="44" y="568" font-size="15.5" font-weight="600" style="fill:var(--bad)">No matching answer in step 3: the PUT is never sent</text>
+</g>
+<text x="26" y="614" font-size="15" style="fill:var(--muted)">Checked in Chromium 158 with a JSON PUT. Allow-Origin is short for</text>
+<text x="26" y="636" font-size="15" style="fill:var(--muted)">Access-Control-Allow-Origin, the others likewise. A form style GET or POST gets no preflight and</text>
+<text x="26" y="658" font-size="15" style="fill:var(--muted)">reaches the server in any case, so CORS does not stop CSRF.</text>
+</svg>

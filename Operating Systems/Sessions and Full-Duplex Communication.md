@@ -1,6 +1,7 @@
 ---
 title: "Sessions and Full-Duplex Communication"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, fundamentals, windows]
 ---
@@ -37,10 +38,16 @@ A **session** is a logical, stateful connection between two endpoints (e.g., pro
 ---
 ### 🧪 TCP Full Duplex in Wireshark:
 
-| Packet Direction | SEQ  | ACK  | Meaning |
-|------------------|------|------|---------|
-| Client → Server  | 1001 | 2001 | Send data |
-| Server → Client  | 2001 | 1001 | Respond at the same time |
+| Packet Direction | SEQ  | ACK  | Length | Meaning |
+|------------------|------|------|--------|---------|
+| Client → Server  | 1001 | 2001 | 100 | Client sends 100 bytes |
+| Server → Client  | 2001 | 1001 | 50 | Server sends 50 bytes before the client's data reached it |
+| Client → Server  | 1101 | 2051 | 0 | Client acknowledges the server's 50 bytes |
+| Server → Client  | 2051 | 1101 | 0 | Server acknowledges the client's 100 bytes |
+
+![Client and server send at the same time and the segments cross. Each direction has its own sequence numbers, and both are acknowledged separately](../Attachments/figures/tcp-full-duplex-crossing.svg)
+
+The ACK number is the next byte expected, so an ACK of 1001 on the server's data shows the two streams crossed on the wire.
 
 ---
 ### 📦 IPC Mechanisms That Support Full Duplex
@@ -53,7 +60,7 @@ A **session** is a logical, stateful connection between two endpoints (e.g., pro
 | **Named Pipe (Unix)**    | ⚠️ Half-duplex | Traditionally one-way; duplex needs two FIFOs  |
 | **Anonymous Pipe**       | ⚠️ Half-duplex | Unidirectional; full duplex requires two pipes |
 | **Shared Memory**        | ✅ Yes          | Bidirectional but requires manual sync         |
-| **Message Queue**        | ❌ No           | One-way by nature (send or receive per queue)  |
+| **Message Queue**        | ⚠️ Not by design | Any process can send or receive; use one `mtype` or one queue per direction |
 
 ---
 
@@ -62,7 +69,7 @@ A **session** is a logical, stateful connection between two endpoints (e.g., pro
 WebSockets provide **full duplex communication at the application layer**, built on top of TCP:
 
 - Starts as an HTTP request
-- Then upgrades to WebSocket (via `Upgrade:` header)
+- Then upgrades to WebSocket (via `Upgrade:` header and a `101 Switching Protocols` reply)
 - Enables **both client and server** to send/receive at any time
 
 Useful for:
@@ -76,4 +83,16 @@ Useful for:
 ```js
 const ws = new WebSocket("wss://example.com/chat");
 ws.onmessage = msg => console.log("Message:", msg.data);
-ws.send("Hello from client!");
+ws.onopen = () => ws.send("Hello from client!");   // sending before open throws InvalidStateError
+```
+
+**Security note:** browsers don't apply the same-origin policy to WebSockets. A server that relies on cookies and doesn't check the `Origin` header can be used from another site (cross-site WebSocket hijacking).
+
+## Related Notes
+
+- [[Inter-Process Communication (IPC)]] — the mechanisms in detail
+
+## References
+
+- [RFC 9293: Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293)
+- [RFC 6455: The WebSocket Protocol](https://www.rfc-editor.org/rfc/rfc6455)

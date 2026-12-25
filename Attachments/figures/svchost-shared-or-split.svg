@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 514" width="760" height="514" role="img" aria-labelledby="t d">
+<title id="t">With more than 3.5 GB of memory, most services get their own process</title><desc id="d">Two hosts compared. With 3.5 GB of memory or less, services A, B and C share one svchost.exe, so a crash takes all three down. With more than 3.5 GB each of the three services runs in its own svchost.exe.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.55%{opacity:0.16}6.59%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,11.36%{opacity:0.16}13.41%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,18.18%{opacity:0.16}20.23%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,25.00%{opacity:0.16}27.05%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 22.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,31.82%{opacity:0.16}33.86%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 22.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="512.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SVCHOST.EXE / SHARED OR SPLIT</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">With more than 3.5 GB of memory, most services get their own</text>
+<text x="26" y="89" font-size="20" class="h">process</text>
+<text x="191" y="126" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">3.5 GB or less</text>
+<text x="569" y="126" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">more than 3.5 GB</text>
+<g class="s1">
+<rect x="34" y="142" width="322" height="44" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="195" y="169.6" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">one svchost.exe</text>
+<circle cx="34" cy="142" r="11" style="fill:var(--info)"/><text x="34" y="146.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<rect x="34" y="186" width="322" height="176" rx="8" style="fill:none;stroke:var(--info)" stroke-width="1.3"/>
+<rect x="60" y="202" width="270" height="40" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="195" y="227.25" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--text)">service A</text>
+<rect x="60" y="252" width="270" height="40" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="195" y="277.25" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--text)">service B</text>
+<rect x="60" y="302" width="270" height="40" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="195" y="327.25" font-size="15" text-anchor="middle" font-weight="600" style="fill:var(--text)">service C</text>
+</g>
+<g class="s2">
+<rect x="404" y="142" width="322" height="64" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="565" y="169.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">service A</text>
+<text x="565" y="189.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">its own svchost.exe</text>
+<circle cx="404" cy="142" r="11" style="fill:var(--good)"/><text x="404" y="146.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="404" y="218" width="322" height="64" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="565" y="245.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">service B</text>
+<text x="565" y="265.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">its own svchost.exe</text>
+<circle cx="404" cy="218" r="11" style="fill:var(--good)"/><text x="404" y="222.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="404" y="294" width="322" height="64" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="565" y="321.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">service C</text>
+<text x="565" y="341.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">its own svchost.exe</text>
+<circle cx="404" cy="294" r="11" style="fill:var(--good)"/><text x="404" y="298.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<rect x="26" y="378" width="708" height="59" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="44" y="402" font-size="15.5" font-weight="600" style="fill:var(--info)">Dozens of instances are normal on a modern client. Count is not a sign, the parent</text>
+<text x="44" y="423" font-size="15.5" font-weight="600" style="fill:var(--info)">and the DLL are.</text>
+</g>
+<text x="26" y="469" font-size="15" style="fill:var(--muted)">This holds for client editions of Windows since version 1703. A few pairs still share, for example</text>
+<text x="26" y="491" font-size="15" style="fill:var(--muted)">the RPC Endpoint Mapper with Remote Procedure Call.</text>
+</svg>

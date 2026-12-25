@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" width="760" height="550" role="img" aria-labelledby="t d">
+<title id="t">unshadow puts the hash back where John expects it</title><desc id="d">unshadow joins two files on the login name. The passwd line for nadia has x in the password field, plus the name Nadia Haddad and the home directory. The shadow line for nadia has the $6$ hash. The output is the passwd line with the hash in place of the x. John then takes candidate words from the login name, full name and home directory.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.00%{opacity:0.16}5.80%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.00%{opacity:0.16}11.80%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,16.00%{opacity:0.16}17.80%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,15.96%{stroke-dashoffset:0}16.00%{stroke-dashoffset:1}19.60%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 25.00s ease-in-out infinite}@keyframes h3{0%,15.96%{opacity:1}16.00%,19.00%{opacity:0}19.60%,100%{opacity:1}}.s3 .hd{animation:h3 25.00s linear infinite}@keyframes p4{0%,22.00%{opacity:0.16}23.80%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,28.00%{opacity:0.16}29.80%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,34.00%{opacity:0.16}35.80%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 25.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p7{0%,40.00%{opacity:0.16}41.80%,98.5%{opacity:1}100%{opacity:0.16}}.s7{animation:p7 25.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="548.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">JOHN / UNSHADOW</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">unshadow puts the hash back where John expects it</text>
+<text x="26" y="100" font-size="14.5" font-weight="600" class="m" style="fill:var(--info)">/etc/passwd</text>
+<text x="734" y="100" font-size="13.5" text-anchor="end" style="fill:var(--muted)">readable by everyone</text>
+<g class="s1">
+<rect x="30" y="117" width="84.8193" height="42" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="30" y="117" width="84.8193" height="42" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="72.4096" y="143.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">nadia</text>
+<rect x="114.819" y="117" width="50.8916" height="42" rx="3" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.2"/>
+<rect x="114.819" y="117" width="50.8916" height="42" rx="3" style="fill:var(--bad)" opacity=".12"/>
+<text x="140.265" y="143.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">x</text>
+<rect x="165.711" y="117" width="127.229" height="42" rx="3" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="229.325" y="143.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">1001:1001</text>
+<rect x="292.94" y="117" width="169.639" height="42" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="292.94" y="117" width="169.639" height="42" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="377.759" y="143.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">Nadia Haddad</text>
+<rect x="462.578" y="117" width="152.675" height="42" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="462.578" y="117" width="152.675" height="42" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="538.916" y="143.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">/home/nadia</text>
+<rect x="615.253" y="117" width="118.747" height="42" rx="3" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="674.627" y="143.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">/bin/bash</text>
+<circle cx="30" cy="117" r="11" style="fill:var(--info)"/><text x="30" y="121.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="26" y="192" font-size="14.5" font-weight="600" class="m" style="fill:var(--accent)">/etc/shadow</text>
+<text x="734" y="192" font-size="13.5" text-anchor="end" style="fill:var(--muted)">root only</text>
+</g>
+<g class="s2">
+<rect x="30" y="209" width="90.2564" height="42" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="30" y="209" width="90.2564" height="42" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="75.1282" y="235.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">nadia</text>
+<rect x="120.256" y="209" width="379.077" height="42" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.2"/>
+<rect x="120.256" y="209" width="379.077" height="42" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="309.795" y="235.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">$6$Jq2vLr8d$eOw..avK68...</text>
+<rect x="499.333" y="209" width="234.667" height="42" rx="3" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="616.667" y="235.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">20440:0:99999:7</text>
+<circle cx="30" cy="209" r="11" style="fill:var(--accent)"/><text x="30" y="213.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<polygon class="hd" points="380.0,289.0 383.7,280.8 376.3,280.8" style="fill:var(--good)"/>
+<polyline class="dr" points="380,251 380.0,283.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<circle cx="358" cy="270" r="11" style="fill:var(--good)"/><text x="358" y="274.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="394" y="275" font-size="14.5" font-weight="600" style="fill:var(--good)">unshadow: same login name, hash replaces x</text>
+</g>
+<g class="s4">
+<rect x="30" y="291" width="85.8537" height="44" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="30" y="291" width="85.8537" height="44" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="72.9268" y="317.9" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">nadia</text>
+<rect x="115.854" y="291" width="309.073" height="44" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.2"/>
+<rect x="115.854" y="291" width="309.073" height="44" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="270.39" y="317.9" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">$6$Jq2vLr8d$eOw..avK68...</text>
+<rect x="424.927" y="291" width="163.122" height="44" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="424.927" y="291" width="163.122" height="44" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="506.488" y="317.9" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">Nadia Haddad</text>
+<rect x="588.049" y="291" width="145.951" height="44" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.2"/>
+<rect x="588.049" y="291" width="145.951" height="44" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="661.024" y="317.9" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">/home/nadia</text>
+<circle cx="30" cy="291" r="11" style="fill:var(--good)"/><text x="30" y="295.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<rect x="30" y="357" width="344" height="60" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="202" y="382.42" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">john --single</text>
+<text x="202" y="402.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">words from the blue fields</text>
+<circle cx="30" cy="357" r="11" style="fill:var(--info)"/><text x="30" y="361.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="390" y="357" width="340" height="60" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="560" y="382.42" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">john --wordlist=...</text>
+<text x="560" y="402.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">words from a file</text>
+<circle cx="390" cy="357" r="11" style="fill:var(--dim)"/><text x="390" y="361.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<g class="s7">
+<rect x="26" y="435" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="459" font-size="15.5" font-weight="600" style="fill:var(--good)">In a local test, single mode found Haddad1 from the full name in seconds</text>
+</g>
+<text x="26" y="505" font-size="15" style="fill:var(--muted)">Example account. The login name, full name and home directory feed single crack mode. The</text>
+<text x="26" y="527" font-size="15" style="fill:var(--muted)">hash and the joined line are shortened.</text>
+</svg>

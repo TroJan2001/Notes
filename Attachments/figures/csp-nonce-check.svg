@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 527" width="760" height="527" role="img" aria-labelledby="t d">
+<title id="t">The browser runs only the scripts that carry the nonce of this response</title><desc id="d">Content Security Policy with a nonce. The response header allows script-src nonce-r7Kq. The site&#x27;s own script tag has nonce r7Kq and runs. An injected script tag without a nonce is blocked. An onerror event handler is blocked. A script tag with the nonce of an older response is blocked.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.88%{opacity:0.16}7.07%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,12.20%{opacity:0.16}14.39%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,19.51%{opacity:0.16}21.71%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,26.83%{opacity:0.16}29.02%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 20.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="525.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">CSP / NONCE</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The browser runs only the scripts that carry the nonce of this</text>
+<text x="26" y="89" font-size="20" class="h">response</text>
+<rect x="26" y="112" width="708" height="58" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="42" y="135" font-size="13.5" style="fill:var(--dim)">response header</text>
+<text x="42" y="157" font-size="16" font-weight="600" class="m" style="fill:var(--text)">Content-Security-Policy: script-src &#x27;nonce-r7Kq&#x27;</text>
+<g class="s1">
+<rect x="26" y="188" width="708" height="58" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<circle cx="26" cy="217" r="11" style="fill:var(--good)"/><text x="26" y="221.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="50" y="213" font-size="16" font-weight="600" class="m" style="fill:var(--text)">&lt;script nonce=&quot;r7Kq&quot;&gt;</text>
+<text x="50" y="234" font-size="14" style="fill:var(--muted)">written by the site</text>
+<rect x="610" y="209" width="16" height="16" rx="4" style="fill:none;stroke:var(--good)" stroke-width="1.4"/><path d="M613.6 217.4l3 3 5.8-6.4" style="fill:none;stroke:var(--good)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="634" y="223" font-size="16" font-weight="600" style="fill:var(--good)">runs</text>
+</g>
+<g class="s2">
+<rect x="26" y="256" width="708" height="58" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<circle cx="26" cy="285" r="11" style="fill:var(--bad)"/><text x="26" y="289.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="50" y="281" font-size="16" font-weight="600" class="m" style="fill:var(--text)">&lt;script&gt;</text>
+<text x="50" y="302" font-size="14" style="fill:var(--muted)">injected, no nonce</text>
+<rect x="610" y="277" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M614.6 281.6l6.8 6.8M621.4 281.6l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="634" y="291" font-size="16" font-weight="600" style="fill:var(--bad)">blocked</text>
+</g>
+<g class="s3">
+<rect x="26" y="324" width="708" height="58" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<circle cx="26" cy="353" r="11" style="fill:var(--bad)"/><text x="26" y="357.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="50" y="349" font-size="16" font-weight="600" class="m" style="fill:var(--text)">&lt;img src=x onerror=...&gt;</text>
+<text x="50" y="370" font-size="14" style="fill:var(--muted)">injected event handler</text>
+<rect x="610" y="345" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M614.6 349.6l6.8 6.8M621.4 349.6l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="634" y="359" font-size="16" font-weight="600" style="fill:var(--bad)">blocked</text>
+</g>
+<g class="s4">
+<rect x="26" y="392" width="708" height="58" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<circle cx="26" cy="421" r="11" style="fill:var(--bad)"/><text x="26" y="425.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+<text x="50" y="417" font-size="16" font-weight="600" class="m" style="fill:var(--text)">&lt;script nonce=&quot;old1&quot;&gt;</text>
+<text x="50" y="438" font-size="14" style="fill:var(--muted)">injected, nonce of an older page</text>
+<rect x="610" y="413" width="16" height="16" rx="4" style="fill:none;stroke:var(--bad)" stroke-width="1.4"/><path d="M614.6 417.6l6.8 6.8M621.4 417.6l-6.8 6.8" style="fill:none;stroke:var(--bad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="634" y="427" font-size="16" font-weight="600" style="fill:var(--bad)">blocked</text>
+</g>
+<text x="26" y="482" font-size="15" style="fill:var(--muted)">Checked in Chromium 158. The nonce must be random and new for each response. If it repeats,</text>
+<text x="26" y="504" font-size="15" style="fill:var(--muted)">an attacker can copy it from an earlier page.</text>
+</svg>

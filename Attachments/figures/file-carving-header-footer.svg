@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" width="760" height="456" role="img" aria-labelledby="t d">
+<title id="t">Carving reads from a header to a footer and ignores the file system</title><desc id="d">File carving. In the raw image a JPEG starts with ff d8 ff at offset 20480 and ends with ff d9 39252 bytes later: Foremost writes 00000040.jpg, identical to the original. A second copy of the JPEG was stored in two pieces with 20 sectors of other data between them. Foremost copies everything from header to footer, 49492 bytes, and the picture is damaged.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.26%{opacity:0.16}6.17%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p2{0%,10.64%{opacity:0.16}12.55%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,17.02%{opacity:0.16}18.94%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p4{0%,23.40%{opacity:0.16}25.32%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p5{0%,29.79%{opacity:0.16}31.70%,98.5%{opacity:1}100%{opacity:0.16}}.s5{animation:p5 23.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p6{0%,36.17%{opacity:0.16}38.09%,98.5%{opacity:1}100%{opacity:0.16}}.s6{animation:p6 23.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="454.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">FORENSICS / FILE CARVING</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Carving reads from a header to a footer and ignores the file system</text>
+<text x="26" y="100" font-size="14" style="fill:var(--muted)">raw disk image, no file names needed</text>
+<g class="s1">
+<rect x="30" y="113" width="119.138" height="46" rx="3" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="89.5692" y="141.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">other data</text>
+<rect x="149.138" y="113" width="97.4769" height="46" rx="3" style="fill:var(--code);stroke:var(--good)" stroke-width="1.2"/>
+<rect x="149.138" y="113" width="97.4769" height="46" rx="3" style="fill:var(--good)" opacity=".12"/>
+<text x="197.877" y="141.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">ff d8 ff</text>
+<rect x="246.615" y="113" width="281.6" height="46" rx="3" style="fill:var(--code);stroke:var(--good)" stroke-width="1.2"/>
+<rect x="246.615" y="113" width="281.6" height="46" rx="3" style="fill:var(--good)" opacity=".12"/>
+<text x="387.415" y="141.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">JPEG in one piece</text>
+<rect x="528.215" y="113" width="86.6462" height="46" rx="3" style="fill:var(--code);stroke:var(--good)" stroke-width="1.2"/>
+<rect x="528.215" y="113" width="86.6462" height="46" rx="3" style="fill:var(--good)" opacity=".12"/>
+<text x="571.538" y="141.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">ff d9</text>
+<rect x="614.862" y="113" width="119.138" height="46" rx="3" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.2"/>
+<text x="674.431" y="141.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">other data</text>
+<circle cx="30" cy="113" r="11" style="fill:var(--good)"/><text x="30" y="117.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+</g>
+<g class="s2">
+<rect x="30" y="173" width="344" height="60" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="202" y="198.42" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">00000040.jpg</text>
+<text x="202" y="218.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">offset 20480 / 512 = sector 40</text>
+<circle cx="30" cy="173" r="11" style="fill:var(--good)"/><text x="30" y="177.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+</g>
+<g class="s3">
+<rect x="390" y="173" width="340" height="60" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="560" y="198.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">39252 bytes</text>
+<text x="560" y="218.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">same checksum as the original</text>
+<circle cx="390" cy="173" r="11" style="fill:var(--good)"/><text x="390" y="177.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="30" y="259" width="96" height="46" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.2"/>
+<rect x="30" y="259" width="96" height="46" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="78" y="287.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">ff d8 ff</text>
+<rect x="126" y="259" width="170.667" height="46" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.2"/>
+<rect x="126" y="259" width="170.667" height="46" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="211.333" y="287.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">first half</text>
+<rect x="296.667" y="259" width="181.333" height="46" rx="3" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.2"/>
+<rect x="296.667" y="259" width="181.333" height="46" rx="3" style="fill:var(--bad)" opacity=".12"/>
+<text x="387.333" y="287.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">20 other sectors</text>
+<rect x="478" y="259" width="170.667" height="46" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.2"/>
+<rect x="478" y="259" width="170.667" height="46" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="563.333" y="287.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">second half</text>
+<rect x="648.667" y="259" width="85.3333" height="46" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.2"/>
+<rect x="648.667" y="259" width="85.3333" height="46" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="691.333" y="287.075" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">ff d9</text>
+<circle cx="30" cy="259" r="11" style="fill:var(--accent)"/><text x="30" y="263.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">4</text>
+</g>
+<g class="s5">
+<rect x="30" y="319" width="344" height="60" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="202" y="344.42" font-size="16" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">00000468.jpg</text>
+<text x="202" y="364.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">from header to footer, all of it</text>
+<circle cx="30" cy="319" r="11" style="fill:var(--bad)"/><text x="30" y="323.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
+</g>
+<g class="s6">
+<rect x="390" y="319" width="340" height="60" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
+<text x="560" y="344.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">49492 bytes</text>
+<text x="560" y="364.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">10240 too many: a damaged picture</text>
+<circle cx="390" cy="319" r="11" style="fill:var(--bad)"/><text x="390" y="323.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">6</text>
+</g>
+<text x="26" y="411" font-size="15" style="fill:var(--muted)">Offsets and sizes come from a test image carved with Foremost 1.5.7. A file stored in two pieces</text>
+<text x="26" y="433" font-size="15" style="fill:var(--muted)">comes back with foreign data inside.</text>
+</svg>

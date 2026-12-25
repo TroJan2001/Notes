@@ -1,12 +1,12 @@
 ---
 title: "Process Snooping"
 created: 2026-11-01
-updated: 2026-11-16
+updated: 2026-12-24
 type: technique
 tags: [technique, privesc, linux, enumeration]
 ---
 
-Observing running processes to discover hidden cron jobs, background scripts, and secrets passed as command-line arguments. Any user can see every process's full command line — even root processes.
+Observing running processes to discover hidden cron jobs, background scripts, and secrets passed as command-line arguments. On a default system any user can see every process's full command line, even root's, because `/proc/<pid>/cmdline` is world-readable.
 
 ---
 
@@ -36,15 +36,24 @@ watch -n 1 'ps aux'
 
 ## Event-Driven Approach: pspy
 
-pspy solves the polling problem. Instead of repeatedly scanning, it sets **inotify watches** on commonly accessed directories (`/etc`, `/tmp`, `/usr`, `/var`). When filesystem activity is detected, it immediately scans `/proc` to catch the new process before it exits.
+pspy solves the polling problem. Instead of repeatedly scanning, it sets **inotify watches** on commonly accessed directories (`/usr`, `/tmp`, `/etc`, `/home`, `/var`, `/opt`). When filesystem activity is detected, it immediately scans `/proc` to catch the new process before it exits. Starting a program almost always touches a library in `/usr`, which is what triggers the scan.
 
-This works because process metadata in `/proc` is briefly visible to all users during a process's lifetime — pspy doesn't bypass any permissions, it just reacts fast enough.
+![A root job of 40 milliseconds falls between two ps calls one second apart. pspy is triggered by the library access and reads /proc in time](../../Attachments/figures/process-snooping-timeline.svg)
+
+This works because process metadata in `/proc` is briefly visible to all users during a process's lifetime — pspy doesn't bypass any permissions, it just reacts fast enough. It can still miss a very short process, so let it run for several minutes.
 
 ```bash
 ./pspy64
 ```
 
-Output shows UID, PID, timestamp, and full command for every process that spawns:
+| Flag | Purpose |
+|------|---------|
+| `-p` | Print commands (on by default) |
+| `-f` | Print file system events as well |
+| `-i 1000` | Also scan `/proc` every 1000 ms |
+| `-r DIR` | Watch this directory and everything below it |
+
+Output shows UID, PID, timestamp, and full command for every process it catches:
 
 ```
 2026/11/16 01:06:11 CMD: UID=0  PID=1682 | /bin/bash /root/run-backup.sh
@@ -70,15 +79,15 @@ chmod +x pspy64
 ./pspy64
 ```
 
-Available in 32-bit (`pspy32`) and 64-bit (`pspy64`) variants.
+`pspy32` and `pspy64` are static builds of about 4 MB that run almost anywhere. `pspy32s` and `pspy64s` are about 1 MB, but need libc on the target.
 
 ---
 
 ## Defense
 
 - Never pass secrets as command-line arguments — they're visible to all users via `/proc`
-- Use environment variables, config files with `chmod 600`, or a secrets manager instead
-- Set `hidepid=2` on `/proc` mount to restrict process visibility between users
+- Use environment variables, config files with `chmod 600`, or a secrets manager instead. `/proc/<pid>/environ` is readable only by the process owner and root
+- Mount `/proc` with `hidepid=2` to hide other users' processes, for example `mount -o remount,hidepid=2 /proc`. pspy then only sees your own. Test it first, since some monitoring and session services expect to read `/proc`
 
 ---
 
@@ -87,3 +96,7 @@ Available in 32-bit (`pspy32`) and 64-bit (`pspy64`) variants.
 - [[Automated Enumeration Tools]] — LinPEAS, LinEnum, and other scanners
 - [[Exploiting Crontab]] — exploiting cron jobs once found
 - [[Methodology]] — where process snooping fits in enumeration
+
+## References
+
+- [pspy project page](https://github.com/DominicBreuker/pspy)

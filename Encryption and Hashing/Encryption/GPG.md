@@ -1,32 +1,94 @@
 ---
 title: "GPG"
 created: 2026-03-11
+updated: 2026-12-24
 type: concept
 tags: [concept, crypto, encryption, linux]
 ---
 
-GnuPG or GPG is an Open Source implementation of PGP from the GNU project. You may need to use GPG to decrypt files in CTFs. With PGP/GPG, private keys can be protected with passphrases in a similar way to SSH private keys. If the key is passphrase protected, you can attempt to crack this passphrase using John The Ripper and gpg2john.
-# Useful Commands:
+GnuPG (GPG) is the GNU project's free implementation of the OpenPGP standard. It encrypts and signs files and mail with public key pairs, and can also encrypt with only a passphrase (see [[Symmetric Encryption]]).
 
-To generate a key pair:
+Private keys are usually protected by a passphrase, like SSH private keys. If you find an exported key during an engagement or CTF, that passphrase can be attacked offline with [[GPG2John]] and John the Ripper.
+
+## Keys
+
+Generate a key pair (`--full-generate-key` asks for algorithm, size and expiry):
 
 ```bash
 gpg --gen-key
+gpg --full-generate-key
 ```
 
-To encrypt your email using command line:
+List, export and import:
 
 ```bash
-gpg --encrypt --sign --armor -r strategos@tryhackme.thm message.tx
+gpg --list-keys                                  # public keys
+gpg --list-secret-keys                           # private keys
+gpg --export --armor user@example.com > pub.asc
+gpg --export-secret-keys --armor user@example.com > priv.asc
+gpg --import pub.asc
+gpg --fingerprint user@example.com               # check this over another channel
 ```
 
-Notice the following options:
+## Encrypt and Sign
 
-1. `gpg`: This is the command to invoke GPG.
-2. `--encrypt`: This option tells GPG to perform encryption.
-3. `--sign`: This option tells GPG to sign the message. When you sign a message, you use your private key to create a digital signature that can be used to verify the authenticity of the message later.
-4. `--armor`: This option specifies that the output should be in ASCII format instead of binary. ASCII armor is a way to represent binary data (such as encrypted messages) in a human-readable format, which is useful for email and other text-based communication methods.
-5. `-r recipient@tryhackme.thm`: This option specifies the recipient's email address or key ID. GPG will use the recipient's public key associated with this email address to encrypt the message. This ensures that only the recipient, who possesses the corresponding private key, can decrypt and read the message.
-6. `message.txt`: This is the name of the file containing the message you want to encrypt and sign.
+```bash
+gpg --encrypt --sign --armor -r user@example.com message.txt
+```
 
-Note: GPG uses the `-r` option to specify the recipient's email address, but it doesn't directly use the email address to determine the recipient's key. Instead, GPG relies on its keyring, which is a collection of public keys associated with different email addresses or key IDs.
+| Option | Purpose |
+|--------|---------|
+| `--encrypt` | Encrypt to the recipient's public key |
+| `--sign` | Sign with your private key, so the recipient can check the sender |
+| `--armor` | ASCII output (`message.txt.asc`) instead of binary, safe to paste into mail |
+| `-r` | Recipient: email address, key ID or fingerprint |
+
+GPG looks the recipient up in the local keyring, so import their public key first. An email address is only a label anyone can put on a key. The fingerprint is what identifies it.
+
+### What Happens Inside
+
+Public key encryption is slow and only fits small data, so GPG combines two kinds. A random **session key** encrypts the file, and the public key encrypts only that session key:
+
+![GPG hybrid encryption: a random session key encrypts the compressed file, the recipient public key encrypts the session key, and both parts form the gpg file.](../../Attachments/figures/gpg-hybrid-encryption.svg)
+
+`gpg --list-packets` shows the two parts, and the key ID tells you which key you need:
+
+```text
+:pubkey enc packet: version 3, algo 18, keyid 251F331DD39C0ABC
+:aead encrypted packet: cipher=9 aead=2 cb=16
+```
+
+With `--sign`, the signature is made first and travels inside the encryption, so an outsider doesn't see who signed.
+
+## Decrypt and Verify
+
+```bash
+gpg --output message.txt --decrypt message.txt.asc
+gpg --verify file.sig file
+```
+
+`Good signature` means the signature matches the key. A warning that the key is not certified with a trusted signature means nothing links that key to the person yet.
+
+## Common Mistakes
+
+- **No encryption subkey.** `--quick-gen-key` with an explicit algorithm such as `rsa3072` makes a key that can only sign, and encrypting to it fails with `Unusable public key`. Leave the algorithm at `default` to get both
+- **Forgetting yourself.** After encrypting to somebody else you can't read the file either. Add a second `-r` with your own key
+- **The passphrase stays in memory.** `gpg-agent` keeps it for a while, so other processes of the same user can use the key in that time. `gpgconf --kill gpg-agent` clears it
+
+## Where to Look on a Host
+
+- `~/.gnupg/` — keyring, with private keys in `private-keys-v1.d/`
+- `*.asc`, `*.gpg`, `*.pgp`, `*.key` — exported keys and encrypted files
+- Keys with no passphrase decrypt straight away: import one and try
+
+## Related Notes
+
+- [[GPG2John]] — cracking the key passphrase
+- [[Symmetric Encryption]] — `gpg --symmetric`
+- [[RSA - Asymmetric Encryption]] — one of the algorithms underneath
+
+## References
+
+- [The GNU Privacy Guard: documentation](https://www.gnupg.org/documentation/)
+- [RFC 4880: OpenPGP Message Format, section 2](https://www.rfc-editor.org/rfc/rfc4880.txt)
+- Based on: TryHackMe, [*Encryption - Crypto 101*](https://tryhackme.com/room/encryptioncrypto101)
