@@ -1,0 +1,7 @@
+---
+const { items, now } = Astro.props;
+const label = (n) => (n.isMap ? 'Overview' : n.title);
+---
+{items.map((x) => x.note
+  ? <a href={x.note.url} aria-current={now === x.note ? 'page' : undefined}>{label(x.note)}</a>
+  : <div class="group"><div class="group-name">{x.name}</div><Astro.self items={x.items} now={now} /></div>)}

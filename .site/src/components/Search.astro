@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog class="search" aria-label="Search the notes">
+  <form method="dialog" class="search-top">
+    <Icon name="search" size={17} />
+    <input id="search-input" type="search" placeholder="Search notes, tools, commands" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search the notes" aria-controls="search-results" />
+    <button class="replay" value="close">Close</button>
+  </form>
+  <div class="search-list" id="search-results" role="listbox" aria-label="Results"></div>
+  <div class="search-foot" aria-live="polite" data-count></div>
+</dialog>

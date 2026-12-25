@@ -1,0 +1,40 @@
+---
+import Base from './Base.astro';
+import { areas } from '../lib/vault.mjs';
+import { site } from '../data/site';
+const { note } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const area = areas.find((a) => a.map.area === note.area);
+const up = !area || area.map === note ? { url: `${base}#areas`, name: 'All areas' } : { url: area.map.url, name: area.name };
+const from = [...note.from].sort((a, b) => a.title.localeCompare(b.title));
+const sections = note.headings.filter((h) => h.depth === 2);
+const facts = [
+  area && !note.isMap && ['AREA', [area.name, ...note.folders.slice(1)].join(' / ')],
+  note.front.type && !note.isMap && ['TYPE', note.front.type],
+  note.isMap && area?.map === note && ['NOTES', String(area.count)],
+  note.updated && ['UPDATED', note.updated],
+].filter(Boolean);
+const css = note.figures.length ? `${base}figures/${note.path.slice(0, -1).replaceAll('/', '--')}.css` : undefined;
+---
+<Base title={note.title} description={note.description} type="article" reading path={note.path} css={css}>
+  <div class="write-up">
+    <aside class="toc" aria-label="On this page">
+      {sections.length > 0 && <>
+        <div class="mono-label dim">ON THIS PAGE</div>
+        <nav>{sections.map((h) => <a href={`#${h.id}`}>{h.text}</a>)}</nav>
+      </>}
+    </aside>
+    <main id="main">
+      <article>
+        <a class="back" href={up.url}><span class="go-left" aria-hidden="true">←</span> {up.name}</a>
+        {note.tags.length > 0 && <div class="tags">{note.tags.map((t) => <span>{t}</span>)}</div>}
+        <h1>{note.title}</h1>
+        {note.summary && <p class="summary" set:html={note.summary} />}
+        <div class="byline">{site.author} ({site.alias}) · {note.minutes} min read</div>
+        <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <div class="body" set:html={note.html} />
+        {from.length > 0 && <div class="sources"><div>Linked from</div>{from.map((n) => <a href={n.url}>{n.title}</a>)}</div>}
+      </article>
+    </main>
+  </div>
+</Base>

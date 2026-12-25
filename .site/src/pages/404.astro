@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Page not found" index={false}>
+  <main id="main" class="lost">
+    <div class="term">
+      <div><span class="acc">$</span> cat this-note</div>
+      <div>cat: this-note: No such file or directory</div>
+    </div>
+    <h1>This note does not exist.</h1>
+    <p>The link may be old, or the note may have moved.</p>
+    <a class="button solid" href={base}>Go to the front page</a>
+  </main>
+</Base>

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { areas, numbers, quick } from '../lib/vault.mjs';
+import { site } from '../data/site';
+const status = [
+  ['notes', `${numbers.notes}, linked to each other`],
+  ['areas', String(numbers.areas)],
+  ['figures', `${numbers.figures}, animated`],
+  ['tools', String(numbers.tools)],
+  ['techniques', String(numbers.techniques)],
+  ['updated', numbers.updated],
+];
+---
+<Base>
+  <main id="main">
+    <section class="hero">
+      <div class="intro">
+        <div class="mono-label">{site.author.toUpperCase()} · AKA {site.alias.toUpperCase()}</div>
+        <h1>{site.tagline}.</h1>
+        <p class="lead">{site.lead}</p>
+        <div class="buttons">
+          <a class="button solid" href="#areas">Browse the areas</a>
+          <button type="button" class="button js-only" data-open-search><Icon name="search" size={16} />Search the notes</button>
+        </div>
+      </div>
+      <div class="term status" data-play>
+        <div class="line command"><span class="acc">$</span> <span class="typed">tree atlas</span><span class="cursor typing" aria-hidden="true"></span></div>
+        {status.map(([k, v]) => <div class="line"><span class="key wide">{k}</span><span>{v}</span></div>)}
+        <div class="line" aria-hidden="true"><span class="acc">$</span> <span class="cursor idle"></span></div>
+        <button type="button" class="again js-only" data-replay aria-label="Run it again" title="Run again"><Icon name="again" size={16} /></button>
+      </div>
+    </section>
+
+    <section id="areas" class="block">
+      <div class="label">01 / AREAS</div>
+      <h2>Areas</h2>
+      <p class="sub">Each area opens with an overview that links its techniques, tools and commands.</p>
+      <div class="cards areas">
+        {areas.map((a) => (
+          <a class="card mini area-card" href={a.map.url}>
+            <div class="kind">{a.count} NOTES</div>
+            <h3>{a.name}</h3>
+            <p>{a.about}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="quick" class="block">
+      <div class="label">02 / QUICK ACCESS</div>
+      <h2>Quick access</h2>
+      <p class="sub">The notes I open most often during a test.</p>
+      <div class="lists quick">
+        {quick.map((q) => <div><h3 class="mono-label small dim">{q.title.toUpperCase()}</h3><div class="chips">{q.notes.map((n) => <a href={n.url}>{n.title}</a>)}</div></div>)}
+      </div>
+      <div class="callout">
+        <div class="mono-label">BEFORE YOU USE THIS</div>
+        <p>{site.notice}</p>
+      </div>
+    </section>
+  </main>
+</Base>

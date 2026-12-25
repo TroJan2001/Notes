@@ -1,0 +1,7 @@
+---
+// Links to other sites open in a new tab and never get access to this one.
+interface Props { href: string; class?: string; [key: string]: unknown }
+const { href, ...rest } = Astro.props;
+const outside = href.startsWith('http');
+---
+<a href={href} {...outside ? { target: '_blank', rel: 'noopener noreferrer' } : {}} {...rest}><slot /></a>

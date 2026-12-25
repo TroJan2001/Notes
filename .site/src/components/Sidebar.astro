@@ -1,0 +1,21 @@
+---
+import { areas, notes } from '../lib/vault.mjs';
+import Tree from './Tree.astro';
+import { site } from '../data/site';
+const { path } = Astro.props;
+const now = notes.find((n) => n.path === path);
+const loose = notes.filter((n) => !n.area && n.path);
+---
+<aside class="notes" id="notes" aria-label="All notes">
+  <div class="notes-top"><span class="mono-label dim">ALL NOTES</span><button type="button" class="replay js-only" data-close-notes>Close</button></div>
+  <nav>
+    {areas.map((a) => (
+      <details open={now?.area === a.map.area}>
+        <summary><span>{a.name}</span><span class="count">{a.count}</span></summary>
+        <a href={a.map.url} aria-current={now === a.map ? 'page' : undefined}>Overview</a>
+        <Tree items={a.tree} now={now} />
+      </details>
+    ))}
+    {loose.map((n) => <a class="loose" href={n.url} aria-current={now === n ? 'page' : undefined}>{n.title}</a>)}
+  </nav>
+</aside>

@@ -1,0 +1,7 @@
+---
+import Note from '../layouts/Note.astro';
+import { pages } from '../lib/vault.mjs';
+export const getStaticPaths = () => pages.map((note) => ({ params: { path: note.path.slice(0, -1) }, props: { note } }));
+const { note } = Astro.props;
+---
+<Note note={note} />
