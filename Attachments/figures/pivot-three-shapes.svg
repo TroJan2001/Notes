@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 414" width="760" height="414" role="img" aria-labelledby="t d">
+<title id="t">Three ways in: one service, any service, or a whole network</title><desc id="d">Three shapes of a pivot. A port forward gives you one local port that leads to one service. A SOCKS proxy gives you one local port, and each program names its destination. A TUN interface gives you a network interface and a route, and every program can use the inner network.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,5.21%{stroke-dashoffset:0}5.26%{stroke-dashoffset:1}10.00%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 19.00s ease-in-out infinite}@keyframes h1{0%,5.21%{opacity:1}5.26%,9.21%{opacity:0}10.00%,100%{opacity:1}}.s1 .hd{animation:h1 19.00s linear infinite}@keyframes p2{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,13.11%{stroke-dashoffset:0}13.16%{stroke-dashoffset:1}17.89%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 19.00s ease-in-out infinite}@keyframes h2{0%,13.11%{opacity:1}13.16%,17.11%{opacity:0}17.89%,100%{opacity:1}}.s2 .hd{animation:h2 19.00s linear infinite}@keyframes p3{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,21.00%{stroke-dashoffset:0}21.05%{stroke-dashoffset:1}25.79%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 19.00s ease-in-out infinite}@keyframes h3{0%,21.00%{opacity:1}21.05%,25.00%{opacity:0}25.79%,100%{opacity:1}}.s3 .hd{animation:h3 19.00s linear infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="412.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">PIVOTING / SHAPES</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">Three ways in: one service, any service, or a whole network</text>
+<g class="s1">
+<rect x="26" y="87" width="708" height="84" rx="10" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.2"/>
+<text x="42" y="134" font-size="16" font-weight="600" style="fill:var(--info)">Port forward</text>
+<rect x="166" y="98" width="236" height="62" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="284" y="124.06" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">127.0.0.1:8081</text>
+<text x="284" y="141.7" font-size="13" text-anchor="middle" style="fill:var(--muted)">one local port</text>
+<polygon class="hd" points="464.0,129.0 455.8,125.3 455.8,132.7" style="fill:var(--info)"/>
+<polyline class="dr" points="406,129 458.0,129.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="470" y="98" width="250" height="62" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="595" y="124.235" font-size="14.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">10.20.30.15:80</text>
+<text x="595" y="142.505" font-size="13" text-anchor="middle" style="fill:var(--muted)">always this one service</text>
+</g>
+<g class="s2">
+<rect x="26" y="181" width="708" height="84" rx="10" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.2"/>
+<text x="42" y="228" font-size="16" font-weight="600" style="fill:var(--accent)">SOCKS proxy</text>
+<rect x="166" y="192" width="236" height="62" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="284" y="218.06" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">127.0.0.1:1080</text>
+<text x="284" y="235.7" font-size="13" text-anchor="middle" style="fill:var(--muted)">the program names the target</text>
+<polygon class="hd" points="464.0,223.0 455.8,219.3 455.8,226.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="406,223 458.0,223.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="470" y="192" width="250" height="62" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="595" y="218.235" font-size="14.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">any host, any TCP port</text>
+<text x="595" y="236.505" font-size="13" text-anchor="middle" style="fill:var(--muted)">if the program speaks SOCKS</text>
+</g>
+<g class="s3">
+<rect x="26" y="275" width="708" height="84" rx="10" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.2"/>
+<text x="42" y="322" font-size="16" font-weight="600" style="fill:var(--good)">TUN interface</text>
+<rect x="166" y="286" width="236" height="62" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="284" y="312.06" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">route 10.20.30.0/24</text>
+<text x="284" y="329.7" font-size="13" text-anchor="middle" style="fill:var(--muted)">your own interface</text>
+<polygon class="hd" points="464.0,317.0 455.8,313.3 455.8,320.7" style="fill:var(--good)"/>
+<polyline class="dr" points="406,317 458.0,317.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="470" y="286" width="250" height="62" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="595" y="312.235" font-size="14.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">any host, any port</text>
+<text x="595" y="330.505" font-size="13" text-anchor="middle" style="fill:var(--muted)">every program, unchanged</text>
+</g>
+<text x="26" y="391" font-size="15" style="fill:var(--muted)">The fourth shape, a relay port on the pivot, runs the other way and leads back to you.</text>
+</svg>

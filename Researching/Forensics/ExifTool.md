@@ -1,7 +1,7 @@
 ---
 title: "ExifTool"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [forensics, linux, recon, tool]
 ---
@@ -60,7 +60,7 @@ exiftool -all= -overwrite_original *.jpg       # without keeping backups
 
 ExifTool never rewrites a PDF. It appends the change, and everything that was there before stays in the file:
 
-![A PDF edited with ExifTool: the original part still holds the old author, the appended part holds the new one. Removing the appended part brings the old author back, a rebuild with qpdf drops it.](../Attachments/figures/pdf-incremental-update.svg)
+![A PDF edited with ExifTool: the original part still holds the old author, the appended part holds the new one. Removing the appended part brings the old author back, a rebuild with qpdf drops it.](../../Attachments/figures/pdf-incremental-update.svg)
 
 ```text
 $ exiftool -overwrite_original -all:all= report.pdf

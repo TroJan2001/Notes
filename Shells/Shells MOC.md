@@ -5,13 +5,16 @@ tags: [moc, shells]
 # Shells
 
 ## Core
-- [[Shells and Listeners]] — reverse/bind shells, netcat, socat, stabilisation, encryption, one-liners
+- [[Shells and Listeners]] — reverse/bind shells, netcat, socat, stabilisation, encryption, one-liners, what to do when nothing connects
+- [[Windows Shells]] — how a PowerShell shell works, ConPTY, what Windows records
+- [[Restricted Shells]] — recognizing rbash, the way out, better alternatives
 
 ## Web Shells
 - [[Web Shells]] — PHP, ASP, JSP webshells for HTTP-based access
 
 ## Post-Access
-- [[Post-Shell Actions]] — credential hunting, persistent accounts after landing a shell
+- [[File Transfers]] — tools in, results out, also without curl or any connection
+- [[Post-Shell Actions]] — first look, credentials, persistence, cleanup
 
 ---
 

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 406" width="760" height="406" role="img" aria-labelledby="t d">
+<title id="t">One ssh program, two roles: SOCKS server and SSH client</title><desc id="d">Who is who with ssh -D. On your machine the tool connects to port 1090. The ssh program there is a SOCKS server towards the tool and an SSH client towards the web server. On the web server sshd is the SSH server, and it makes the real connection to the file server.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.88%{opacity:0.16}7.07%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,4.83%{stroke-dashoffset:0}4.88%{stroke-dashoffset:1}9.27%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 20.50s ease-in-out infinite}@keyframes h1{0%,4.83%{opacity:1}4.88%,8.54%{opacity:0}9.27%,100%{opacity:1}}.s1 .hd{animation:h1 20.50s linear infinite}@keyframes p2{0%,12.20%{opacity:0.16}14.39%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,12.15%{stroke-dashoffset:0}12.20%{stroke-dashoffset:1}16.59%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 20.50s ease-in-out infinite}@keyframes h2{0%,12.15%{opacity:1}12.20%,15.85%{opacity:0}16.59%,100%{opacity:1}}.s2 .hd{animation:h2 20.50s linear infinite}@keyframes p3{0%,19.51%{opacity:0.16}21.71%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,19.46%{stroke-dashoffset:0}19.51%{stroke-dashoffset:1}23.90%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 20.50s ease-in-out infinite}@keyframes h3{0%,19.46%{opacity:1}19.51%,23.17%{opacity:0}23.90%,100%{opacity:1}}.s3 .hd{animation:h3 20.50s linear infinite}@keyframes p4{0%,26.83%{opacity:0.16}29.02%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 20.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="404.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SOCKS / WHO IS WHO</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">One ssh program, two roles: SOCKS server and SSH client</text>
+<rect x="26" y="87" width="392" height="212" rx="10" style="fill:var(--panel);stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="5 5"/>
+<text x="40" y="111" font-size="14.5" font-weight="600" style="fill:var(--muted)">your machine</text>
+<rect x="456" y="87" width="150" height="212" rx="10" style="fill:var(--panel);stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="5 5"/>
+<text x="468" y="111" font-size="14.5" font-weight="600" style="fill:var(--muted)">web server</text>
+<rect x="40" y="169" width="104" height="66" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="92" y="197.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Tool</text>
+<text x="92" y="217.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">curl</text>
+<rect x="232" y="129" width="172" height="146" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.6"/>
+<text x="318" y="151" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">ssh -D 1090</text>
+<rect x="242" y="163" width="152" height="46" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="318" y="181.575" font-size="14.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">SOCKS server</text>
+<text x="318" y="199.845" font-size="12.5" text-anchor="middle" style="fill:var(--muted)">to your tools</text>
+<rect x="242" y="217" width="152" height="46" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="318" y="235.575" font-size="14.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">SSH client</text>
+<text x="318" y="253.845" font-size="12.5" text-anchor="middle" style="fill:var(--muted)">to the web server</text>
+<rect x="466" y="209" width="130" height="62" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="531" y="235.07" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">sshd</text>
+<text x="531" y="253.97" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">SSH server</text>
+<rect x="638" y="209" width="96" height="62" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="686" y="235.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">files</text>
+<text x="686" y="255.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">port 80</text>
+<g class="s1">
+<polygon class="hd" points="238.0,189.0 229.8,185.3 229.8,192.7" style="fill:var(--info)"/>
+<polyline class="dr" points="146,189 232.0,189.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<circle cx="146" cy="189" r="11" style="fill:var(--info)"/><text x="146" y="193.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="192" y="179" font-size="13" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">SOCKS</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="463.0,240.0 454.8,236.3 454.8,243.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="394,240 457.0,240.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<circle cx="394" cy="240" r="11" style="fill:var(--accent)"/><text x="394" y="244.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="435" y="230" font-size="12.5" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">SSH</text>
+</g>
+<g class="s3">
+<polygon class="hd" points="635.0,240.0 626.8,236.3 626.8,243.7" style="fill:var(--good)"/>
+<polyline class="dr" points="596,240 629.0,240.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<circle cx="596" cy="240" r="11" style="fill:var(--good)"/><text x="596" y="244.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+</g>
+<g class="s4">
+<rect x="26" y="313" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--good)" stroke-width="1.3"/>
+<text x="44" y="337" font-size="15.5" font-weight="600" style="fill:var(--good)">The door is on your machine, the exit is on the web server</text>
+</g>
+<text x="26" y="383" font-size="15" style="fill:var(--muted)">Lab run of ssh -D 1090 op@web. No program on the web server speaks SOCKS.</text>
+</svg>

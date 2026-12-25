@@ -1,7 +1,7 @@
 ---
 title: "SUID & SGID Files"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [linux, privesc, suid, technique]
 ---
@@ -82,6 +82,7 @@ uid=1000(user) gid=1000(user) euid=0(root) egid=0(root) groups=0(root),1000(user
 
 ## Related Notes
 
+- [[Linux Permissions]] — how the kernel decides, directories, umask, ACLs
 - [[Capabilities]]
 - [[Systemctl]]
 - [[Exploiting PATH Variable]]

@@ -1,7 +1,7 @@
 ---
 title: "pdfinfo"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [forensics, linux, recon, tool]
 ---

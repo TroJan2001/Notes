@@ -1,7 +1,7 @@
 ---
 title: "Weak File Permissions"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [linux, privesc, technique]
 ---
@@ -127,6 +127,7 @@ In a test on Ubuntu 24.04 (OpenSSH 9.6), a world-writable key file was refused, 
 
 ## Related Notes
 
+- [[Linux Permissions]] — how the kernel decides, umask, ACLs
 - [[Unshadowing]] — combining passwd and shadow for John
 - [[Password Hashing]] — hash formats
 - [[SSH Authentication]] — how key login works

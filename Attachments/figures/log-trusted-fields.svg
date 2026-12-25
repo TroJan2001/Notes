@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" width="760" height="368" role="img" aria-labelledby="t d">
+<title id="t">The message can lie, the user ID cannot</title><desc id="d">A fake log line. olga runs logger with the name sshd and the text Accepted password for root. The line in auth.log or syslog shows only sshd and the text, so it looks real. The journal also stores _UID 1002 and _COMM logger, which come from the kernel and show who really sent it.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,5.21%{stroke-dashoffset:0}5.26%{stroke-dashoffset:1}10.00%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 19.00s ease-in-out infinite}@keyframes h1{0%,5.21%{opacity:1}5.26%,9.21%{opacity:0}10.00%,100%{opacity:1}}.s1 .hd{animation:h1 19.00s linear infinite}@keyframes p2{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes p3{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 19.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="366.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">LOGGING / TRUST</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The message can lie, the user ID cannot</text>
+<g class="s1">
+<rect x="26" y="87" width="708" height="56" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="380" y="110.07" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">logger -i -p auth.info -t sshd &quot;Accepted ...&quot;</text>
+<text x="380" y="128.97" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">typed by olga, a normal user</text>
+<circle cx="26" cy="87" r="11" style="fill:var(--accent)"/><text x="26" y="91.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<polygon class="hd" points="196.0,170.0 199.7,161.8 192.3,161.8" style="fill:var(--accent)"/>
+<polyline class="dr" points="196,146 196.0,164.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<polygon class="hd" points="564.0,170.0 567.7,161.8 560.3,161.8" style="fill:var(--info)"/>
+<polyline class="dr" points="564,146 564.0,164.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+</g>
+<g class="s2">
+<rect x="26" y="173" width="340" height="118" rx="9" style="fill:var(--panel);stroke:var(--bad)" stroke-width="1.4"/>
+<circle cx="26" cy="173" r="11" style="fill:var(--bad)"/><text x="26" y="177.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="46" y="201" font-size="15.5" font-weight="600" style="fill:var(--text)">Text file</text>
+<text x="46" y="229" font-size="14" class="m" style="fill:var(--text)">sshd[1959]: Accepted</text>
+<text x="46" y="249" font-size="14" class="m" style="fill:var(--text)">password for root ...</text>
+<text x="46" y="275" font-size="14" font-weight="600" style="fill:var(--bad)">looks real</text>
+</g>
+<g class="s3">
+<rect x="394" y="173" width="340" height="118" rx="9" style="fill:var(--panel);stroke:var(--good)" stroke-width="1.4"/>
+<circle cx="394" cy="173" r="11" style="fill:var(--good)"/><text x="394" y="177.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="414" y="201" font-size="15.5" font-weight="600" style="fill:var(--text)">Journal: the same, and</text>
+<text x="414" y="229" font-size="14" font-weight="600" class="m" style="fill:var(--good)">_UID=1002</text>
+<text x="414" y="249" font-size="14" font-weight="600" class="m" style="fill:var(--text)">_COMM=logger</text>
+<text x="414" y="275" font-size="14" style="fill:var(--muted)">from the kernel, not from olga</text>
+</g>
+<text x="26" y="323" font-size="15" style="fill:var(--muted)">Lab run with logger as a normal user. The kernel tells journald who is on the other end of the</text>
+<text x="26" y="345" font-size="15" style="fill:var(--muted)">socket.</text>
+</svg>

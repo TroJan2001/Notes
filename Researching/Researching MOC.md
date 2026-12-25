@@ -30,8 +30,10 @@ tags: [moc, recon, osint]
 - [[Auditing]]
 
 ## Forensics
-- [[Foremost]]
-- [[Steganography]]
+- [[ExifTool]] — read, change and remove metadata in pictures and documents
+- [[pdfinfo]] — who made a PDF, when and with what
+- [[Foremost]] — recover files from a disk or image
+- [[Steganography]] — data hidden in pictures and sound
 
 ---
 

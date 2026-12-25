@@ -1,7 +1,7 @@
 ---
 title: "Auditing"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, linux, recon]
 ---
@@ -105,6 +105,7 @@ The **audit user ID** is the point of the exercise. It is set at login and stays
 
 ## Related Notes
 
+- [[Linux Logging]] — journald, rsyslog and log servers
 - [[Logs]]
 - [[Incident Response]]
 - [[Security Principles]] — accountability, the A this note is about

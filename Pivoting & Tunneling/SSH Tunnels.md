@@ -1,7 +1,7 @@
 ---
 title: "SSH Tunnels"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [linux, network, pivoting, technique]
 ---
@@ -89,7 +89,7 @@ Whether the server honours the request depends on `GatewayPorts` in its `sshd_co
 
 ![Dynamic forwarding: a SOCKS proxy on port 1080, and the bastion connects to each destination that a program asks for.](../Attachments/figures/ssh-dynamic-forwarding.svg)
 
-The client opens a **SOCKS4/SOCKS5 proxy** on a local port. Each application names its own destination, and the SSH server makes the connection. One tunnel covers a whole subnet.
+The client opens a **SOCKS4/SOCKS5 proxy** on a local port. Each application names its own destination, and the SSH server makes the connection. One tunnel covers a whole subnet. Your `ssh` program plays two roles here: SOCKS server for your tools, SSH client for the bastion. [[SOCKS Proxies]] takes that apart step by step.
 
 ```bash
 ssh -D 1080 user@bastion.example.com
@@ -101,24 +101,14 @@ ssh -D 1080 user@bastion.example.com
 curl --proxy socks5h://127.0.0.1:1080 http://wiki.corp.example
 ```
 
-For tools without SOCKS support, use ProxyChains:
-
-```bash
-sudo apt install proxychains4
-```
-
-Set the proxy at the end of `/etc/proxychains4.conf`, under `[ProxyList]`, and remove the default entry there:
-
-```bash
-socks5 127.0.0.1 1080
-```
+For tools without SOCKS support, put [[Proxychains]] in front of them. It takes the line `socks5 127.0.0.1 1080` in its configuration:
 
 ```bash
 proxychains4 -q curl http://192.0.2.45/
 proxychains4 -q nmap -sT -Pn -p 22,80,445 192.0.2.45
 ```
 
-ProxyChains hooks the libc network calls of a dynamically linked program and carries **TCP only**. ICMP, UDP, and raw-socket scans such as `nmap -sS` don't go through it, so use `-sT -Pn`.
+It carries **TCP only**, so no ping, no UDP and no SYN scan. The note explains why, and why `closed` in such a scan doesn't mean much.
 
 # Hardening
 
@@ -131,15 +121,17 @@ Settings in `sshd_config` that limit what a user can tunnel:
 
 The manual warns that disabling forwarding adds little while users still have a shell, since they can run their own forwarder.
 
-# Other Tunneling Tools
+# When SSH Isn't Available
 
-When SSH isn't available on the pivot, look at chisel and ligolo-ng:
-
-- https://notes.benheater.com/books/network-pivoting/page/port-forwarding-with-chisel
-- https://notes.benheater.com/books/network-pivoting/page/pivoting-with-ligolo-ng
+- **No SSH login, but the host may open web connections:** [[Chisel]] offers the same forwards and a SOCKS proxy over HTTP.
+- **You want to scan a whole network or use tools that know no proxy:** [[Ligolo-ng]] gives you a route instead.
+- **Not sure which one fits:** [[Pivoting Basics]] compares them.
 
 ## Related Notes
 
+- [[SOCKS Proxies]] — what `-D` opens on your machine
+- [[Pivoting Basics]] — when to use which kind of tunnel
+- [[Proxychains]]
 - [[SSH Authentication]]
 - [[Shells and Listeners]]
 - [[Post-Shell Actions]]
@@ -150,5 +142,4 @@ When SSH isn't available on the pivot, look at chisel and ligolo-ng:
 - [OpenBSD manual: sshd_config(5)](https://man.openbsd.org/sshd_config.5)
 - [SSH Academy: SSH tunneling examples](https://www.ssh.com/ssh/tunneling/example)
 - [ITTAVERN: Visual guide to SSH tunneling and port forwarding](https://ittavern.com/visual-guide-to-ssh-tunneling-and-port-forwarding/) (diagrams)
-- [proxychains-ng: README](https://github.com/rofl0r/proxychains-ng)
 - [Video on SSH tunneling](https://www.youtube.com/watch?v=AtuAdk4MwWw)

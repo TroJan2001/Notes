@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 324" width="760" height="324" role="img" aria-labelledby="t d">
+<title id="t">The payload carries its own code and an address that points to it</title><desc id="d">Layout of a payload with shellcode. 56 bytes of filler reach the return address. The new return address points to the bytes right behind it. There 16 NOP instructions lead into the shellcode. ret jumps to the address, the CPU slides over the NOPs and runs the code.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,5.26%{opacity:0.16}7.63%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,5.21%{stroke-dashoffset:0}5.26%{stroke-dashoffset:1}10.00%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 19.00s ease-in-out infinite}@keyframes h1{0%,5.21%{opacity:1}5.26%,9.21%{opacity:0}10.00%,100%{opacity:1}}.s1 .hd{animation:h1 19.00s linear infinite}@keyframes p2{0%,13.16%{opacity:0.16}15.53%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 19.00s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,13.11%{stroke-dashoffset:0}13.16%{stroke-dashoffset:1}17.89%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 19.00s ease-in-out infinite}@keyframes h2{0%,13.11%{opacity:1}13.16%,17.11%{opacity:0}17.89%,100%{opacity:1}}.s2 .hd{animation:h2 19.00s linear infinite}@keyframes p3{0%,21.05%{opacity:0.16}23.42%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 19.00s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="322.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">STACK / SHELLCODE</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">The payload carries its own code and an address that points to it</text>
+<rect x="26" y="95" width="190" height="60" rx="3" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.4"/>
+<text x="121" y="122" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--text)">A x 56</text>
+<text x="121" y="141" font-size="12.5" text-anchor="middle" style="fill:var(--muted)">filler</text>
+<rect x="216" y="95" width="178" height="60" rx="3" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.4"/>
+<rect x="216" y="95" width="178" height="60" rx="3" style="fill:var(--accent)" opacity=".12"/>
+<text x="305" y="122" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--accent)">address</text>
+<text x="305" y="141" font-size="12.5" text-anchor="middle" style="fill:var(--muted)">new return address</text>
+<rect x="394" y="95" width="120" height="60" rx="3" style="fill:var(--code);stroke:var(--info)" stroke-width="1.4"/>
+<rect x="394" y="95" width="120" height="60" rx="3" style="fill:var(--info)" opacity=".12"/>
+<text x="454" y="122" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">90 90 ...</text>
+<text x="454" y="141" font-size="12.5" text-anchor="middle" style="fill:var(--muted)">16 NOPs</text>
+<rect x="514" y="95" width="220" height="60" rx="3" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.4"/>
+<rect x="514" y="95" width="220" height="60" rx="3" style="fill:var(--bad)" opacity=".12"/>
+<text x="624" y="122" font-size="14" text-anchor="middle" font-weight="600" class="m" style="fill:var(--bad)">shellcode</text>
+<text x="624" y="141" font-size="12.5" text-anchor="middle" style="fill:var(--muted)">48 bytes, opens a shell</text>
+<g class="s1">
+<polygon class="hd" points="424.0,159.0 420.3,167.2 427.7,167.2" style="fill:var(--accent)"/>
+<polyline class="dr" points="305,158 305,185 424,185 424.0,165.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<circle cx="305" cy="185" r="11" style="fill:var(--accent)"/><text x="305" y="189.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<text x="288" y="190" font-size="14" text-anchor="end" font-weight="600" style="fill:var(--accent)">ret jumps here</text>
+</g>
+<g class="s2">
+<polygon class="hd" points="554.0,171.0 545.8,167.3 545.8,174.7" style="fill:var(--info)"/>
+<polyline class="dr" points="438,171 548.0,171.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<circle cx="452" cy="197" r="11" style="fill:var(--info)"/><text x="452" y="201.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<text x="472" y="202" font-size="14" font-weight="600" style="fill:var(--info)">slides over the NOPs</text>
+</g>
+<g class="s3">
+<circle cx="614" cy="231" r="11" style="fill:var(--bad)"/><text x="614" y="235.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<text x="632" y="236" font-size="14" font-weight="600" style="fill:var(--bad)">code runs</text>
+</g>
+<text x="26" y="279" font-size="15" style="fill:var(--muted)">Only works with an executable stack and a known address. The program was built that way on</text>
+<text x="26" y="301" font-size="15" style="fill:var(--muted)">purpose.</text>
+</svg>

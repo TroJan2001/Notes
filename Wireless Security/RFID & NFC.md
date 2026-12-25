@@ -1,7 +1,7 @@
 ---
 title: "RFID & NFC"
 created: 2026-11-16
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [wireless, rfid, nfc, concept]
 ---
@@ -86,6 +86,7 @@ This extends NFC's few centimetres across any distance, and works even when the 
 
 ## Related Notes
 
+- [[Physical Social Engineering]] — where copied cards are used
 - [[Bluetooth Fundamentals]] — another short-range wireless technology
 - [[Wi-Fi Fundamentals]] — wireless networking
 

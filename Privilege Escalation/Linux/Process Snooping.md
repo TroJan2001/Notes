@@ -1,7 +1,7 @@
 ---
 title: "Process Snooping"
 created: 2026-11-01
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [technique, privesc, linux, enumeration]
 ---
@@ -93,6 +93,7 @@ chmod +x pspy64
 
 ## Related Notes
 
+- [[Linux Processes]] — what `/proc` shows, and to whom
 - [[Automated Enumeration Tools]] — LinPEAS, LinEnum, and other scanners
 - [[Exploiting Crontab]] — exploiting cron jobs once found
 - [[Methodology]] — where process snooping fits in enumeration

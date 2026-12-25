@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [home, index]
 ---
 
@@ -10,13 +10,15 @@ tags: [home, index]
 - [[Network Exploitation MOC]] — Nmap, services, Metasploit, firewalls
 - [[Web Pentesting MOC]] — XSS, SQLi, LFI, command injection, recon tools
 - [[Privilege Escalation MOC]] — Linux & Windows privesc techniques
-- [[Shells MOC]] — Reverse shells, web shells, stabilisation
+- [[Shells MOC]] — Reverse shells, Windows shells, web shells, file transfers
+- [[Pivoting & Tunneling MOC]] — SOCKS, SSH tunnels, Chisel, Ligolo-ng, Proxychains
 - [[Encryption & Hashing MOC]] — Crypto, John the Ripper, hashing
 - [[Windows MOC]] — Processes, AD, Kerberos, networking protocols
-- [[Binary Exploitation MOC]] — Heap overflows, memory corruption, RCE
-- [[Social Engineering MOC]] — Phishing, psychology, credential harvesting
+- [[Binary Exploitation MOC]] — Stack and heap overflows, ROP, format strings, protections
+- [[Operating Systems MOC]] — Linux processes, permissions, systemd, logging
+- [[Social Engineering MOC]] — Phishing, vishing, payment fraud, device codes, physical tests
 - [[DevSecOps MOC]] — Docker, Kubernetes, container security
-- [[Researching MOC]] — OSINT, vulnerability research, file discovery
+- [[Researching MOC]] — OSINT, vulnerability research, file discovery, forensics
 
 ## Quick Access
 
@@ -48,7 +50,6 @@ tags: [home, index]
 - [[Security Fundamentals MOC]] — CIA triad, security models, risk management, auditing, IR
 - [[Blue Team MOC]] — SOC operations, SIEM/Splunk, Event IDs, IR lifecycle, MITRE ATT&CK, Pyramid of Pain
 - [[Python Scripting MOC]] — Pentest scripts, network tools, exploitation patterns, library reference
-- [[Inter-Process Communication (IPC)]] / [[Sessions and Full-Duplex Communication]] — OS fundamentals
 
 ## Resources
 - [[Resources]] — External links, cheatsheets, references

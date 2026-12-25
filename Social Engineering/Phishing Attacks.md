@@ -1,7 +1,7 @@
 ---
 title: "Phishing Attacks"
 created: 2026-11-15
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [social-engineering, phishing, technique]
 ---
@@ -20,7 +20,8 @@ Phishing uses social engineering to trick people into revealing sensitive inform
 | **Spear Phishing** | Specific person | Targeted — researched and customized | Foothold into the organization |
 | **Whaling** | C-level executives (CEO, CFO) | Targeted | Money transfers, regulated data, override controls |
 | **Smishing** | Anyone | Mass or targeted via **SMS** | Credential theft, malware install |
-| **Vishing** | Anyone | Targeted via **voice calls** | Credential theft, social engineering |
+| **Vishing** | Anyone, often the help desk | Targeted via **voice calls** | Credential theft, a reset password. See [[Vishing and Help Desk Attacks]] |
+| **Quishing** | Anyone | Mass or targeted via **QR codes** | The same as phishing, but on the phone |
 
 ---
 
@@ -32,6 +33,16 @@ Phishing uses social engineering to trick people into revealing sensitive inform
 | **Homograph Attacks** | Use visually similar characters (Cyrillic, zero vs O) | `go0gle.com` looks like `google.com` |
 | **Typosquatting** | Register domains with common typos | `exmaple.com` instead of `example.com` |
 | **URL Shorteners** | Hide the real destination behind a short link | `bit.ly/x3kf9` → malicious site |
+
+### QR Codes
+
+A QR code is a link that nobody can read before opening it. For the attacker it has two advantages: many filters check text and links but not pictures, and the victim moves from the managed work computer to a **private phone**, where the company sees nothing.
+
+Microsoft counted 18.7 million such mails in March 2026, up from 7.6 million in January. Most codes were inside a PDF attachment.
+
+- **As a reader:** look at the address the phone shows before you open it. Log in to work accounts only through the app or a bookmark, never through a scanned code.
+- **As a defender:** use a filter that reads codes in pictures and PDF files, and require a managed device for company logins. Then the stolen password is of no use on the attacker's machine.
+- **In public places** a sticker over the real code is the usual trick, for example on parking meters. According to the NCSC, most fraud with QR codes happens in open spaces such as stations and car parks, but it is small compared with other online fraud. It also sees more and more codes in phishing mails.
 
 ---
 
@@ -120,6 +131,27 @@ Where the default block does **not** apply, so check what the client runs:
 
 **Fix to recommend:** the policy "Block macros from running in Office files from the Internet", which covers the versions the default misses.
 
+### ClickFix: The Victim Runs It
+
+Since attachments are blocked so well, attackers let the victim do the work. A web page claims that something has to be repaired or that you have to prove you are human. It gives instructions, and the "solution" is a command:
+
+![A page shows a fake check and puts a command into the clipboard. The user opens the Run dialog, pastes and presses Enter, and Windows starts PowerShell for the user.](../Attachments/figures/clickfix-flow.svg)
+
+No file is attached and no weakness is used. For Windows it looks as if the user typed a command, because that is what happened. The clipboard is filled by the page, and the visible part of the line often ends with a harmless comment such as "verification ID".
+
+| | |
+|--|--|
+| **Rule for users** | No CAPTCHA, error message or meeting page needs `Win+R` or a terminal. If one asks for it, close it |
+| **Trace** | The Run dialog keeps its history in the registry: `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU` |
+| **Process** | `explorer.exe` starts `powershell.exe`, `mshta.exe` or `curl.exe` with a long command line |
+| **Block** | Remove the Run dialog by policy for people who don't need it, an allow list for programs, and the logging from [[Windows Shells]] |
+
+```powershell
+Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU'
+```
+
+ATT&CK: **T1204.004**, Malicious Copy and Paste. Variants use the terminal on macOS or the address bar of the file explorer.
+
 ---
 
 ## Phishing Campaign Lifecycle
@@ -180,6 +212,9 @@ The benchmark column holds vendor averages from simulated campaigns, not pass ma
 ## Related Notes
 
 - [[Social Engineering Principles]]
+- [[Vishing and Help Desk Attacks]] — the same goal by telephone, MFA fatigue
+- [[Device Code and Consent Phishing]] — when the login page is real
+- [[Business Email Compromise]] — when the goal is a payment
 - [[Credential Harvesting with SET]]
 - [[Authentication Bypass]]
 - [[Session Management]]
@@ -192,6 +227,10 @@ The benchmark column holds vendor averages from simulated campaigns, not pass ma
 - [NIST SP 800-63B-4: Authentication and Authenticator Management](https://pages.nist.gov/800-63-4/sp800-63b.html)
 - [W3C: Web Authentication Level 3, relying party identifier](https://www.w3.org/TR/webauthn-3/)
 - [KnowBe4: 2026 Phishing by Industry Benchmarking Report](https://blog.knowbe4.com/2026-phishing-industry-benchmarking-report)
+- [Microsoft: Analyzing the ClickFix social engineering technique](https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/)
+- [Microsoft: Email threat landscape, Q1 2026](https://www.microsoft.com/en-us/security/blog/2026/04/30/email-threat-landscape-q1-2026-trends-and-insights/) — QR code numbers
+- [NCSC: QR codes, what's the real risk?](https://www.ncsc.gov.uk/blog-post/qr-codes-whats-real-risk)
+- [MITRE ATT&CK: T1204.004 Malicious Copy and Paste](https://attack.mitre.org/techniques/T1204/004/)
 - Based on: TryHackMe, [*Phishing Basics*](https://tryhackme.com/room/phishingbasics)
 - [CISA: Implementing Phishing-Resistant MFA](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf)
 - [Fortra: 2025 Phishing Simulation Benchmark Report](https://static.fortra.com/corporate/pdfs/other/fta-phishing-simulation-benchmark-report.pdf)

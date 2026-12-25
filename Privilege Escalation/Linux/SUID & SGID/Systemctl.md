@@ -1,7 +1,7 @@
 ---
 title: "Systemctl"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, linux, privesc, suid]
 ---
@@ -64,6 +64,7 @@ find /etc/systemd /lib/systemd -name '*.service' -writable 2>/dev/null
 
 ## Related Notes
 
+- [[systemd]] — units, timers and hardening behind it
 - [[SUID & SGID Files]]
 - [[Sudo Exploitation]]
 

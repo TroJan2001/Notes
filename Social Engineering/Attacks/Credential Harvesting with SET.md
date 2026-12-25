@@ -1,7 +1,7 @@
 ---
 title: "Credential Harvesting with SET"
 created: 2026-11-15
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [social-engineering, phishing, tool, technique]
 ---
@@ -91,6 +91,22 @@ The target sees a login page again, this time the real one. They try again, it w
 - A harvester only gets the password. If the client uses MFA, a proxy such as Evilginx, which also takes the session cookie, is the realistic test. The fix to recommend is phishing-resistant MFA (FIDO/WebAuthn). See [[Phishing Attacks]]
 - Combine with email spoofing (display name + lookalike domain) for maximum effectiveness
 - Always have legal authorization before running credential harvesting
+
+---
+
+## What the Defender Can See
+
+A cloned page is a copy, and copies leave traces. Tell the client which of these their monitoring noticed:
+
+| Trace | Where |
+|-------|-------|
+| The copied page still loads pictures or styles from the real site. The real server sees requests with a foreign `Referer` | Web server log of the client |
+| A login after which the user comes from an outside page to the real login page | The same |
+| A new certificate for a similar name | Certificate Transparency logs, for example on `crt.sh` |
+| A young domain that resembles your own | DNS and proxy logs, mail gateway |
+| The first employee who reports it | The report button. Usually the fastest source |
+
+After a hit: block the address, search the proxy log for everyone who opened it, end their sessions, and reset their passwords. Someone who only opened the page and entered nothing needs no reset, only a friendly word.
 
 ---
 

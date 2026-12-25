@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" width="760" height="456" role="img" aria-labelledby="t d">
+<title id="t">One set of three bits counts, and only one</title><desc id="d">How the kernel chooses the permission bits. Question one: is the process the owner? If yes, only the owner bits count. If not, question two: is the process in the group of the file? If yes, only the group bits count. If not, the bits for others count.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+@media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.h{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:no-preference){@keyframes p1{0%,4.88%{opacity:0.16}7.07%,98.5%{opacity:1}100%{opacity:0.16}}.s1{animation:p1 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d1{0%,4.83%{stroke-dashoffset:0}4.88%{stroke-dashoffset:1}9.27%,100%{stroke-dashoffset:0}}.s1 .dr{stroke-dasharray:1;animation:d1 20.50s ease-in-out infinite}@keyframes h1{0%,4.83%{opacity:1}4.88%,8.54%{opacity:0}9.27%,100%{opacity:1}}.s1 .hd{animation:h1 20.50s linear infinite}@keyframes p2{0%,12.20%{opacity:0.16}14.39%,98.5%{opacity:1}100%{opacity:0.16}}.s2{animation:p2 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d2{0%,12.15%{stroke-dashoffset:0}12.20%{stroke-dashoffset:1}16.59%,100%{stroke-dashoffset:0}}.s2 .dr{stroke-dasharray:1;animation:d2 20.50s ease-in-out infinite}@keyframes h2{0%,12.15%{opacity:1}12.20%,15.85%{opacity:0}16.59%,100%{opacity:1}}.s2 .hd{animation:h2 20.50s linear infinite}@keyframes p3{0%,19.51%{opacity:0.16}21.71%,98.5%{opacity:1}100%{opacity:0.16}}.s3{animation:p3 20.50s cubic-bezier(.2,.8,.2,1) infinite}@keyframes d3{0%,19.46%{stroke-dashoffset:0}19.51%{stroke-dashoffset:1}23.90%,100%{stroke-dashoffset:0}}.s3 .dr{stroke-dasharray:1;animation:d3 20.50s ease-in-out infinite}@keyframes h3{0%,19.46%{opacity:1}19.51%,23.17%{opacity:0}23.90%,100%{opacity:1}}.s3 .hd{animation:h3 20.50s linear infinite}@keyframes p4{0%,26.83%{opacity:0.16}29.02%,98.5%{opacity:1}100%{opacity:0.16}}.s4{animation:p4 20.50s cubic-bezier(.2,.8,.2,1) infinite}}</style>
+<rect x=".75" y=".75" width="758.5" height="454.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
+<text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">PERMISSIONS / DECISION</text>
+<text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
+<text x="26" y="64" font-size="20" class="h">One set of three bits counts, and only one</text>
+<g class="s1">
+<rect x="26" y="87" width="340" height="60" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="196" y="122.6" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Same UID as the owner?</text>
+<circle cx="26" cy="87" r="11" style="fill:var(--accent)"/><text x="26" y="91.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">1</text>
+<polygon class="hd" points="470.0,117.0 461.8,113.3 461.8,120.7" style="fill:var(--accent)"/>
+<polyline class="dr" points="370,117 464.0,117.0" style="fill:none;stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="420" y="109" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--accent)">yes</text>
+<rect x="476" y="87" width="258" height="60" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="605" y="112.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">only the owner bits</text>
+<text x="605" y="131.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">nothing else is checked</text>
+<polygon class="hd" points="196.0,184.0 199.7,175.8 192.3,175.8" style="fill:var(--dim)"/>
+<polyline class="dr" points="196,150 196.0,178.0" style="fill:none;stroke:var(--dim)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="208" y="172" font-size="14" font-weight="600" style="fill:var(--muted)">no</text>
+</g>
+<g class="s2">
+<rect x="26" y="187" width="340" height="60" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="196" y="212.42" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">In the group of the file?</text>
+<text x="196" y="232.58" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">main group or any other of the process</text>
+<circle cx="26" cy="187" r="11" style="fill:var(--info)"/><text x="26" y="191.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
+<polygon class="hd" points="470.0,217.0 461.8,213.3 461.8,220.7" style="fill:var(--info)"/>
+<polyline class="dr" points="370,217 464.0,217.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="420" y="209" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--info)">yes</text>
+<rect x="476" y="187" width="258" height="60" rx="8" style="fill:var(--code);stroke:var(--info)" stroke-width="1.3"/>
+<text x="605" y="212.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">only the group bits</text>
+<text x="605" y="231.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">nothing else is checked</text>
+<polygon class="hd" points="196.0,284.0 199.7,275.8 192.3,275.8" style="fill:var(--dim)"/>
+<polyline class="dr" points="196,250 196.0,278.0" style="fill:none;stroke:var(--dim)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<text x="208" y="272" font-size="14" font-weight="600" style="fill:var(--muted)">no</text>
+</g>
+<g class="s3">
+<rect x="26" y="287" width="340" height="60" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="196" y="322.6" font-size="16" text-anchor="middle" font-weight="600" style="fill:var(--text)">Everyone else</text>
+<circle cx="26" cy="287" r="11" style="fill:var(--dim)"/><text x="26" y="291.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
+<polygon class="hd" points="470.0,317.0 461.8,313.3 461.8,320.7" style="fill:var(--dim)"/>
+<polyline class="dr" points="370,317 464.0,317.0" style="fill:none;stroke:var(--dim)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
+<rect x="476" y="287" width="258" height="60" rx="8" style="fill:var(--code);stroke:var(--edge)" stroke-width="1.3"/>
+<text x="605" y="312.245" font-size="15.5" text-anchor="middle" font-weight="600" style="fill:var(--text)">only the other bits</text>
+<text x="605" y="331.775" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">nothing else is checked</text>
+</g>
+<g class="s4">
+<rect x="26" y="363" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
+<text x="44" y="387" font-size="15.5" font-weight="600" style="fill:var(--accent)">An owner without r is refused, even if everyone else may read</text>
+</g>
+<text x="26" y="433" font-size="15" style="fill:var(--muted)">For normal files. An access control list adds more questions between 1 and 3.</text>
+</svg>

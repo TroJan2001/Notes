@@ -1,7 +1,7 @@
 ---
 title: "Web Shells"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [technique, exploitation, shells, web]
 ---
@@ -131,6 +131,21 @@ Upload through `/manager/html`, then browse to `http://target:8080/shell/` to tr
 
 ---
 
+## When It Doesn't Work
+
+Tested with Apache 2.4 and PHP 8.3 on Ubuntu 24.04:
+
+| What you see | Reason |
+|--------------|--------|
+| The page shows the source code | The server doesn't run this file. With the default settings `.php`, `.phtml` and `.phar` run, `.php5`, `.php.jpg` and `.txt` don't |
+| `403` | A rule blocks the file or the directory. The upload worked, the place is wrong |
+| `404` | The file was renamed or stored somewhere else |
+| `500` | An error in the script. In PHP 8, a function from `disable_functions` ends it: `Call to undefined function shell_exec()` |
+| An empty page | The command failed. Add `2>&1` to see its message |
+| `cd /tmp` has no effect | Every request starts a new shell. Write `cd /tmp && ls` in one request |
+
+---
+
 ## Upgrading to a Full Shell
 
 A web shell is limited — no interactivity, one command at a time, output only through HTTP. Upgrade to a reverse shell as soon as possible:
@@ -177,16 +192,52 @@ Key files:
 - Look for new or recently changed scripts, and for code that runs commands:
 
 ```bash
-find /var/www -name '*.php' -mtime -7 -ls
-grep -rnE '(shell_exec|passthru|system|proc_open|popen)\s*\(|eval\s*\(' /var/www --include='*.php'
+find /var/www -name '*.ph*' -ctime -7 -ls
+grep -rnE '(shell_exec|passthru|system|proc_open|popen)\s*\(|eval\s*\(' /var/www --include='*.ph*'
 ```
 
+- Switch off scripts in the upload directory. This Apache rule refused `.php`, `.phtml` and `.php.jpg` and still served pictures and text:
+
+```apache
+<Directory /var/www/html/uploads>
+    AllowOverride None
+    <FilesMatch "(?i)\.(php\d*|phtml|phar|pht)">
+        Require all denied
+    </FilesMatch>
+</Directory>
+```
+
+`AllowOverride None` matters. Otherwise an uploaded `.htaccess` can switch the rule off again. Turning only PHP off isn't enough either: the server then hands out the source code.
+
 - Alert when the web server user starts a shell. This is technique **T1505.003** (Server Software Component: Web Shell) in MITRE ATT&CK.
+
+### Found One: What Next?
+
+The access log shows who used it. A web shell sent with `GET` leaves every command there:
+
+```text
+192.0.2.10 - - [25/Dec/2026:09:44:12 +0000] "GET /uploads/logo.php?cmd=pwd HTTP/1.1" 200 181
+192.0.2.10 - - [25/Dec/2026:09:44:12 +0000] "POST /uploads/logo.php HTTP/1.1" 200 168
+```
+
+With `POST` only the request itself is visible, not the command. Then the pattern helps: a script that nobody linked, called by one or two addresses.
+
+```bash
+# Scripts and how many different addresses called them, rarest first
+awk '$7 ~ /\.(php|phtml|phar)/ {split($7,p,"?"); if (!s[p[1] $1]++) n[p[1]]++}
+     END {for (k in n) print n[k], k}' /var/log/apache2/access.log | sort -n | head
+```
+
+1. **Copy the file, the logs and the times first.** `stat` shows when it was created. Don't open it in the browser.
+2. **Search the log around that time** for the request that put it there. That is the hole you have to close.
+3. **Look for more.** Search by content, not by name, and check new accounts, jobs and [[systemd|services]]. A second way in is common.
+4. **Restore from a known good state** and change every password the web server could read, such as the one of the database.
 
 ---
 
 ## Related Notes
 
+- [[Linux Logging]] — how far the logs can be trusted
 - [[Shells and Listeners]] — catching reverse shells, stabilisation
 - [[Msfvenom]] — generating web payloads (PHP, ASPX, WAR)
 - [[Chankro]] — bypassing `disable_functions`

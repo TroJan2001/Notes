@@ -1,7 +1,7 @@
 ---
 title: "Inter-Process Communication (IPC)"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, fundamentals, linux, windows]
 ---
@@ -225,6 +225,7 @@ socat - UNIX-CONNECT:/tmp/mysock       # terminal 2
 
 ## Related Notes
 
+- [[Linux Processes]] — the processes that talk to each other
 - [[Sessions and Full-Duplex Communication]] — what full duplex means
 - [[Abusing Namespaces]] — IPC namespaces
 

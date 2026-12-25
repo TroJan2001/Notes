@@ -1,7 +1,7 @@
 ---
 title: "Post-Shell Actions"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [technique, exploitation, shells, post-exploitation]
 ---
@@ -153,13 +153,48 @@ Everything on this page falls under *Unsecured Credentials* (T1552) and *Create 
 |---------------|-----------|
 | Web shell (www-data) | Reverse shell → find privesc vector |
 | Low-privilege shell | Hunt credentials, check sudo -l, SUID binaries |
-| Local admin / root | Dump hashes, create accounts, pivot to other hosts |
+| Local admin / root | Dump hashes, create accounts, [[Pivoting Basics\|pivot]] to other hosts |
 | SSH keys found | Direct SSH login — more stable than a reverse shell |
+
+---
+
+## Clean Up and Hand Over
+
+The engagement isn't finished with the last shell. The client has to get the machine back as it was, with a list of everything that changed. That is easy if you prepare it at the start:
+
+```bash
+touch /dev/shm/.start          # first command after landing: a time mark
+```
+
+At the end, everything you created or changed since then:
+
+```bash
+find / /tmp /dev/shm /home -xdev -cnewer /dev/shm/.start -type f 2>/dev/null
+```
+
+`-cnewer` matters. `wget` gives a file the date it had on the server, so `-newer` overlooks your own tool. `/tmp` and `/dev/shm` are often file systems of their own, so they are named separately. On a busy machine, filter with `-user` for each account you used, and delete `.start` last.
+
+Check each of these, on every machine you were on:
+
+| What | Look with |
+|------|-----------|
+| Files and tools you uploaded | The `find` above, your own list |
+| Accounts and group memberships | `getent passwd`, `net user`, `net localgroup administrators` |
+| SSH keys | `authorized_keys` of every account you used |
+| Jobs and services | `crontab -l`, `systemctl list-timers`, `schtasks /query` |
+| Running shells and tunnels | `ss -tnp`, `netstat -ano` |
+| Settings you changed | Your notes. Put the old value back, not the usual one |
+
+- **Don't delete logs or history.** The client needs them to check its detection. Clearing them is an attack technique of its own (T1685.005 on Windows, T1685.006 on Linux).
+- **What you can't remove goes into the report**, with path and checksum, so that nobody finds it a year later and starts an investigation.
+- **Passwords and hashes you found** are client data. Store them encrypted, shorten them in the report and delete them at the agreed time.
 
 ---
 
 ## Related Notes
 
+- [[File Transfers]] — bringing tools in and results out
+- [[Pivoting Basics]] — using this host to reach the next network
 - [[Shells and Listeners]] — getting and stabilising a shell
 - [[Web Shells]] — upgrading web shell to reverse shell
 - [[Meterpreter]] — automated credential harvesting (hashdump, kiwi)
@@ -170,3 +205,4 @@ Everything on this page falls under *Unsecured Credentials* (T1552) and *Create 
 
 - [MITRE ATT&CK: Unsecured Credentials (T1552)](https://attack.mitre.org/techniques/T1552/)
 - [MITRE ATT&CK: Create Account (T1136)](https://attack.mitre.org/techniques/T1136/)
+- [MITRE ATT&CK: Clear Linux or Mac System Logs (T1685.006)](https://attack.mitre.org/techniques/T1685/006/)

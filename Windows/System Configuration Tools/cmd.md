@@ -1,7 +1,7 @@
 ---
 title: "cmd"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, sysadmin, windows]
 ---
@@ -81,6 +81,7 @@ reg query "HKCU\Software\Microsoft\Command Processor" /v AutoRun
 
 ## Related Notes
 
+- [[Windows Shells]] — cmd and PowerShell as remote shells
 - [[Local User and Group Management]]
 - [[resmon]]
 - [[Windows Tokens]]
