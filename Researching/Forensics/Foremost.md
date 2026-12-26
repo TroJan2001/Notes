@@ -6,7 +6,7 @@ type: tool
 tags: [enumeration, linux, recon, tool]
 ---
 
-Foremost recovers files from inside another file or a disk image. It searches for the headers, footers and internal structures of known file types, a method called **file carving**, and doesn't need the names or dates a filesystem would give.
+Foremost recovers files from a disk image, a storage device or any other file that contains them. It ignores the filesystem and identifies each file by its content, that is, by the byte sequences typical of its format. This technique is called **file carving**. It works even when the filesystem is damaged or the directory entry was deleted.
 
 ## How Carving Works
 
@@ -48,7 +48,7 @@ Num	 Name (bs=512)	       Size	 File Offset	 Comment
 4:	00000147.pdf 	       1 KB 	      75264
 ```
 
-The number in the name is the 512-byte sector: 20480 / 512 = 40. With it you can go back to the image and read what lies around the find.
+The number in the name is the 512-byte sector: 20480 / 512 = 40. Use it to return to that position in the image and examine the surrounding data.
 
 ## Your Own File Types
 
@@ -71,7 +71,7 @@ foremost -c my.conf -i memory.bin -o out
 - If the filesystem is still intact, recover through it first (The Sleuth Kit, `extundelete`), because that keeps names and dates
 - Work on a copy of the evidence, never on the original disk, and write the output to another disk
 
-For data stuck to the end of an image or inside a firmware file, `binwalk FILE` gives a quicker overview, though it also lists many false hits.
+For data appended to an image file or embedded in firmware, `binwalk FILE` gives a quicker overview, although it also reports many false positives.
 
 ## Related Notes
 

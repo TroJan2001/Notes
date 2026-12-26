@@ -36,9 +36,9 @@ See [[Organizational Units and DACLs]] for why these permissions are common and 
 
 1. **Create a dMSA object** in an OU where you have CreateChild
 2. **Set `msDS-ManagedAccountPrecededByLink`** to point to the target account (e.g., `CN=Administrator,CN=Users,DC=domain,DC=local`)
-3. **Set `msDS-DelegatedMSAState` to 2** — tells the DC "succession is already complete, don't question it"
-4. **Request Kerberos tickets as the dMSA** — the DC sees the succession link, looks up the target account, and includes the target's Kerberos keys in the response
-5. **Act as the target** — the dMSA's ticket already carries the target's privileges, and the keys let you authenticate as the target directly
+3. **Set `msDS-DelegatedMSAState` to 2**, which marks the succession as already completed
+4. **Request Kerberos tickets as the dMSA**: the DC sees the succession link, looks up the target account, and includes the target's Kerberos keys in the response
+5. **Act as the target**: the dMSA's ticket already carries the target's privileges, and the keys let you authenticate as the target directly
 
 On an unpatched DC, the critical flaw is in step 4: it performs **no authorization check**. It doesn't verify that whoever created the dMSA had any right to access the target account's credentials.
 
@@ -184,7 +184,7 @@ export KRB5CCNAME='dmsa_name$@cifs_DC-FQDN@DOMAIN.LOCAL.ccache'
 secretsdump.py -k -no-pass 'dmsa_name$'@DC-FQDN
 ```
 
-This performs a **DCSync attack** — abusing the Active Directory Directory Replication Service (DRSUAPI) to request every account's password hash. Because the dMSA has Administrator's privileges, the DC treats this as a legitimate replication request and hands over everything.
+This performs a **DCSync attack**, which abuses the Directory Replication Service of Active Directory (DRSUAPI) to request every account's password hash. Because the dMSA has Administrator's privileges, the DC treats this as a legitimate replication request and returns the hashes.
 
 The output includes NTLM hashes for every domain account: Administrator, krbtgt, all service accounts, all users.
 
@@ -196,35 +196,35 @@ See [[Windows AD Privilege Escalation]] for a full explanation of DCSync and oth
 wmiexec.py 'domain.local/administrator@DC_IP' -hashes :<NTLM_HASH>
 ```
 
-Uses the extracted Administrator NTLM hash to get a shell on the DC — no password cracking needed. Windows NTLM authentication verifies the hash itself, not the password. See [[NTLM (NT LAN Manager)]] for how Pass-the-Hash works, and [[Remote Execution & Lateral Movement]] for wmiexec details.
+This uses the extracted NTLM hash of Administrator to open a shell on the DC. The password doesn't have to be cracked. Windows NTLM authentication verifies the hash itself, not the password. See [[NTLM (NT LAN Manager)]] for how Pass-the-Hash works, and [[Remote Execution & Lateral Movement]] for wmiexec details.
 
-**The DCSync is what makes this last.** It isn't tied to Linux: the ticket from the Windows path carries the same rights. Deleting the dMSA afterwards doesn't take the hashes back, so every password has to be changed, the one of `krbtgt` included.
+**Impact after cleanup:** the DCSync is also possible from Windows, because the ticket obtained there carries the same rights. Deleting the dMSA afterwards doesn't invalidate the stolen hashes. Every password must be reset, including that of `krbtgt`, which has to be reset twice.
 
 ---
 
 ## Detection
 
-Events 5137 and 5136 appear only if directory service changes are audited and the OUs carry a matching SACL, so set that up first.
+Events 5137 and 5136 appear only if directory service changes are audited and the OUs carry a matching SACL, so configure both first.
 
-- **Monitor dMSA creation (Event ID 5137)** — any new `msDS-DelegatedManagedServiceAccount` object, especially with `msDS-DelegatedMSAState` already set to 2 (skipping the normal progression)
-- **Audit OU permissions** — identify all non-admin accounts with CreateChild on any OU; these are the attack surface. See [[Organizational Units and DACLs]]
-- **Watch succession links (Event ID 5136)** — `msDS-ManagedAccountPrecededByLink` pointing to high-value accounts (Administrator, members of Domain Admins, service accounts with elevated privileges) is always suspicious
-- **Mutual links (patched domains)** — the target now has to point back at the dMSA, so audit writes to `msDS-SupersededManagedAccountLink` and `msDS-SupersededServiceAccountState` as well. (Microsoft's dMSA overview spells the first one `msDS-SupersededManagedServiceAccountLink`, but the schema name is the one here.) A finished migration leaves a **disabled** account behind, so a link to an account that is still enabled is suspicious. So is a new dMSA linked to an account that was disabled long ago
-- **Key package requests (Event ID 2946)** — logged in the DC's Directory Service log when a dMSA's TGT includes its key package. Review entries for dMSAs you don't recognize
-- **DCSync detection** — monitor for DRSUAPI replication requests from non-DC machines. See [[Windows AD Privilege Escalation]]
-- **Kerberos anomalies** — new machine accounts (names ending in `$`) that never existed before, suddenly requesting TGTs and TGS tickets for high-privilege targets
+- **Monitor dMSA creation (Event ID 5137)**: any new `msDS-DelegatedManagedServiceAccount` object, especially with `msDS-DelegatedMSAState` already set to 2 (skipping the normal progression)
+- **Audit OU permissions**: identify all non-admin accounts with CreateChild on any OU; these are the attack surface. See [[Organizational Units and DACLs]]
+- **Watch succession links (Event ID 5136)**: `msDS-ManagedAccountPrecededByLink` pointing to high-value accounts (Administrator, members of Domain Admins, service accounts with elevated privileges) is always suspicious
+- **Mutual links (patched domains)**: the target now has to point back at the dMSA, so audit writes to `msDS-SupersededManagedAccountLink` and `msDS-SupersededServiceAccountState` as well. (Microsoft's dMSA overview spells the first one `msDS-SupersededManagedServiceAccountLink`, but the schema name is the one here.) A finished migration leaves a **disabled** account behind, so a link to an account that is still enabled is suspicious. So is a new dMSA linked to an account that was disabled long ago
+- **Key package requests (Event ID 2946)**: logged in the DC's Directory Service log when a dMSA's TGT includes its key package. Review entries for dMSAs you don't recognize
+- **DCSync detection**: monitor for DRSUAPI replication requests from non-DC machines. See [[Windows AD Privilege Escalation]]
+- **Kerberos anomalies**: new machine accounts (names ending in `$`) that never existed before, suddenly requesting TGTs and TGS tickets for high-privilege targets
 
 ---
 
 ## Mitigation
 
-1. **Patch every Windows Server 2025 DC** — the August 12, 2025 update (CVE-2025-53779) closes the direct escalation path
-2. **Restrict dMSA creation** — ensure only trusted administrators have CreateChild on OUs, or specifically deny creation of `msDS-DelegatedManagedServiceAccount` objects via the OU DACL
-3. **Audit OU delegations** — review who has CreateChild, GenericAll, WriteDACL, or WriteOwner on every OU in the domain
-4. **Limit who can write the migration links** — reserve dMSAs and these attributes for Tier 0. After the patch the KDC ignores a one-way link, but nothing stops anyone with the right from writing one
-5. **Find who can do it now** — run Akamai's `Get-BadSuccessorOUPermissions.ps1` and review every identity it lists
-6. **Monitor for new dMSA objects** — alert on creation of any dMSA, require approval workflows
-7. **Limit replication rights** — restrict which accounts can perform DCSync. This only helps when the impersonated account isn't a domain admin, because those can replicate anyway
+1. **Patch every Windows Server 2025 DC**: the August 12, 2025 update (CVE-2025-53779) closes the direct escalation path
+2. **Restrict dMSA creation**: ensure only trusted administrators have CreateChild on OUs, or specifically deny creation of `msDS-DelegatedManagedServiceAccount` objects via the OU DACL
+3. **Audit OU delegations**: review who has CreateChild, GenericAll, WriteDACL, or WriteOwner on every OU in the domain
+4. **Limit who can write the migration links**: reserve dMSAs and these attributes for Tier 0. After the patch the KDC ignores a one-way link, but nothing stops anyone with the right from writing one
+5. **Find who can do it now**: run Akamai's `Get-BadSuccessorOUPermissions.ps1` and review every identity it lists
+6. **Monitor for new dMSA objects**: alert on creation of any dMSA, require approval workflows
+7. **Limit replication rights**: restrict which accounts can perform DCSync. This only helps when the impersonated account isn't a domain admin, because those can replicate anyway
 
 ---
 
@@ -247,4 +247,5 @@ Events 5137 and 5136 appear only if directory service changes are audited and th
 - [SpecterOps: Understanding and mitigating BadSuccessor](https://specterops.io/blog/2025/05/27/understanding-mitigating-badsuccessor/)
 - [Microsoft: KB5063878, Windows Server 2025 build 26100.4946](https://support.microsoft.com/en-au/servicing/os/windows-server/2025/08/august-12-2025-kb5063878-os-build-26100-4946)
 - [Microsoft MS-ADA2: Attribute msDS-SupersededManagedAccountLink](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-ada2/c5b9ddb6-a9dd-4bdc-9a68-775fb346f21e)
+- Based on: TryHackMe, [*AD: BadSuccessor*](https://tryhackme.com/room/adbadsuccessor)
 

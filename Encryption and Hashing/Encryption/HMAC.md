@@ -1,7 +1,7 @@
 ---
 title: "HMAC"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, crypto, encryption, linux]
 ---
@@ -20,7 +20,7 @@ HMAC(K, m) = H( (K' XOR opad) || H( (K' XOR ipad) || m ) )
 |------|---------|
 | `H` | Hash function (SHA-256, SHA-512, ...) |
 | `B` | Block size of `H` in bytes: 64 for SHA-256, 128 for SHA-512 |
-| `K'` | Key filled up with zero bytes to length `B`. If the key is longer than that, its hash takes its place |
+| `K'` | Key padded with zero bytes to length `B`. A key longer than `B` is replaced by its hash first |
 | `ipad` | Inner constant: `B` bytes of `0x36` |
 | `opad` | Outer constant: `B` bytes of `0x5C` |
 
@@ -85,4 +85,4 @@ Put the key in single quotes: an interactive bash expands `!` otherwise. A key o
 ## References
 
 - [RFC 2104: HMAC, Keyed-Hashing for Message Authentication](https://www.rfc-editor.org/rfc/rfc2104)
-- Based on: TryHackMe
+- Based on: TryHackMe, [*Introduction to Cryptography*](https://tryhackme.com/room/cryptographyintro)

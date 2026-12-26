@@ -1,7 +1,7 @@
 ---
 title: "SSH Authentication"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, crypto, encryption, linux]
 ---
@@ -26,7 +26,7 @@ ssh-keygen -t rsa -b 4096          # for old servers without Ed25519
 | `~/.ssh/authorized_keys` | On the server: public keys allowed to log in as this user |
 | `~/.ssh/known_hosts` | On the client: host keys already seen |
 
-Protect the private key with a passphrase. Anyone who copies the file then has an encrypted key and must crack the passphrase first, for example with [[SSH2John]].
+Set a passphrase when `ssh-keygen` asks for one. It encrypts the private key, so a stolen copy can't be used until the passphrase is cracked (see [[SSH2John]]).
 
 ## Set Up Key Login
 
@@ -66,9 +66,9 @@ Distributions change these. `sudo sshd -T` prints what is really in effect.
 
 ## Using Keys on an Engagement
 
-- **Better shell** — if the user you landed as can log in, add your public key to their `authorized_keys` and reconnect over SSH. You get a full TTY, with working Ctrl+C and tab completion. Service accounts such as `www-data` usually have no login shell
-- **Persistence** — the same line survives a password change. Remove it and report it at the end of the test
-- **Lateral movement** — look for private keys in `~/.ssh`, backups, repositories and world-readable home directories, then check `known_hosts` and shell history for where they work
+- **Stable shell access**: if you have a shell as a user, or a flaw that writes to their home directory, add your public key to `authorized_keys` and connect over SSH. The session has a full terminal, so `sudo`, editors, Ctrl+C and tab completion work. Check the account's shell in `/etc/passwd` first: a login with `/usr/sbin/nologin`, the usual setting for `www-data`, is closed immediately
+- **Persistence**: an added key keeps working after a password change, so attackers use it as a backdoor. If you add one during a test, record it, remove it at the end and mention it in the report
+- **Lateral movement**: look for private keys in `~/.ssh`, backups, repositories and world-readable home directories, then check `known_hosts` and shell history for where they work
 
 ## Hardening
 

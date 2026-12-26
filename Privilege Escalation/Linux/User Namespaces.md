@@ -1,7 +1,7 @@
 ---
 title: "User Namespaces"
 created: 2026-11-15
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [linux, kernel, containers, namespaces, concept]
 ---
@@ -58,34 +58,26 @@ The capabilities are scoped to the namespace. The kernel tracks that this UID 0 
 
 ## Why Attackers Use Them
 
-Many kernel subsystems require capabilities like `CAP_NET_ADMIN` to configure. Without user namespaces, only real root can do this — making exploitation pointless (you're already root).
+Some kernel subsystems, such as IPsec and the firewall, can be configured only with a capability like `CAP_NET_ADMIN`. Without user namespaces, only root can reach that code, so a vulnerability in it has little value for privilege escalation. A user namespace makes the same code reachable for every local user.
 
-User namespaces break that chicken-and-egg problem:
+The effect isn't limited to the namespace. Namespaces isolate selected resources, while kernel memory and the **[[Page Cache|page cache]]** are shared by the whole system. An exploit typically has two phases:
 
-```
-Without namespaces:
-  Need root to set up exploit → but exploit gives root → useless
-
-With namespaces:
-  Create namespace as regular user → get CAP_NET_ADMIN →
-  set up the exploit → corrupt something global (like page cache) →
-  exit namespace → trigger corruption on the host → real root
-```
-
-The key insight: some resources like the **page cache** are **global** — shared across all namespaces. A process inside a namespace can corrupt them, exit the namespace, and the corruption is still there on the host.
+1. **Inside the namespace:** use the capability to reach the vulnerable code and modify a shared resource, such as the cached copy of a SUID program.
+2. **Outside the namespace:** use the modified resource as the ordinary user, for example by running that program, and obtain root on the host.
 
 ---
 
 ## Container Implications
 
-Containers use namespaces for isolation. **Rootless** container runtimes (rootless Docker, Podman) let unprivileged users run containers by creating user namespaces. This means:
+Containers share the kernel of the host, so a kernel vulnerability can affect the host and all other containers. Exposure depends on whether a process can create a user namespace and obtain the capability:
 
-- A process inside a rootless container has all the capabilities needed for namespace-based kernel exploits
-- The page cache is shared between the container and the host
-- No special container privileges (like `--privileged`) are needed
-- Multi-tenant Kubernetes clusters, shared CI runners, and any host running rootless containers are exposed
+| Setup | Who can get `CAP_NET_ADMIN` in a namespace |
+|-------|------------------------------|
+| Docker with default settings | No process in the container. The default seccomp profile blocks `unshare` and `clone` with a new user namespace |
+| Pod without a seccomp profile (`Unconfined`, the Kubernetes default) | Processes in the container, if the node allows user namespaces. The pod doesn't have to be privileged |
+| Host for **rootless** containers (Podman, rootless Docker) | Usually every user of the host, because these runtimes require unprivileged user namespaces. Ubuntu can restrict this to specific programs with AppArmor |
 
-This is why kernel privilege escalation CVEs that use namespaces are especially dangerous in container environments.
+The risk is highest where untrusted workloads share a kernel, such as build servers that run code from pull requests and Kubernetes clusters used by several customers. Apply the `RuntimeDefault` seccomp profile to such workloads, or run them on separate machines.
 
 ---
 
@@ -117,7 +109,7 @@ sysctl kernel.apparmor_restrict_unprivileged_userns  # 1 = restricted, 0 = not r
 unshare -Urn ip link set lo up && echo "namespace capabilities work"
 ```
 
-This breaks rootless containers and some sandboxing (Chromium, Firefox), so it's a tradeoff. But it blocks an entire class of kernel exploits that rely on namespace capabilities.
+Disabling user namespaces breaks rootless containers and weakens the sandbox of Chromium and Firefox. On a server that needs neither, it prevents the class of kernel exploits that depend on namespace capabilities.
 
 ---
 
@@ -134,3 +126,6 @@ This breaks rootless containers and some sandboxing (Chromium, Firefox), so it's
 - [Linux manual: namespaces(7), /proc/sys/user limits](https://man7.org/linux/man-pages/man7/namespaces.7.html)
 - [Debian 11 release notes: unprivileged user namespaces](https://www.debian.org/releases/bullseye/amd64/release-notes/ch-information)
 - [Ubuntu 24.04 release notes: user namespace restrictions](https://documentation.ubuntu.com/release-notes/24.04/)
+- [Docker Docs: Seccomp security profiles](https://docs.docker.com/engine/security/seccomp/)
+- [Kubernetes: Seccomp and Kubernetes](https://www.kubernetes.io/docs/reference/node/seccomp/)
+- Based on: TryHackMe, [*CVE-2026-46300: Fragnesia*](https://tryhackme.com/room/cve202646300)

@@ -1,28 +1,28 @@
 ---
 title: "RDP"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, network, protocols, windows]
 ---
 
-**Remote Desktop Protocol** (RDP) gives a user a full Windows desktop over the network, on port **3389** (TCP and UDP). It grew out of the T.120 family of conferencing standards and extends the core T.Share protocol.
+**Remote Desktop Protocol** (RDP) gives a user a full Windows desktop over the network, on port **3389** (TCP and UDP). Microsoft developed it from T.Share, an application sharing protocol of the ITU's T.120 conferencing standards.
 
-For an attacker it is a comfortable way to move between machines. For the user it is a risk of its own, because a normal connection **hands the password to the remote host**.
+RDP is a common lateral movement path. It also exposes the credentials of its users, because a normal connection **sends the password to the remote host**.
 
 ## How It Works
 
-Client and server first agree on a security protocol, then open separate **virtual channels** for screen output, keyboard and mouse, licensing, and redirected devices such as drives and the clipboard.
+Client and server first agree on a security protocol. The connection then carries several **virtual channels** in parallel: screen output, keyboard and mouse input, licensing data, and optional features such as the clipboard and redirected drives. Each optional feature uses its own channel and can be disabled separately.
 
 ![RDP with NLA: the two sides agree on CredSSP, set up TLS, authenticate with Kerberos or NTLM, and only then send the credentials and start the session](../../Attachments/figures/rdp-nla-connection.svg)
 
 | Security | Server proves its identity | User is checked |
 | --- | --- | --- |
-| **Standard RDP Security** (oldest) | No, so a man in the middle goes unnoticed | Only after the session has started |
+| **Standard RDP Security** (oldest) | No, so a man-in-the-middle attack isn't detected | Only after the session has started |
 | **TLS** | By certificate | Only after the session has started |
 | **CredSSP**, also called **NLA** | By certificate, and by Kerberos when it is used | **Before** a session exists |
 
-The certificate is self-signed by default, which is why the client shows a warning. Clicking it away removes the protection.
+The certificate is self-signed by default, which is why the client shows a warning. Accepting the warning without checking the certificate removes the protection.
 
 Members of **Administrators** and **Remote Desktop Users** may connect. Windows Home can't act as a host.
 
@@ -30,11 +30,11 @@ Members of **Administrators** and **Remote Desktop Users** may connect. Windows 
 
 | Mode | Sent to the host | On the host, an attacker with admin rights can | Who may connect |
 | --- | --- | --- | --- |
-| **Normal** | User name and password | Steal and reuse them, also after you disconnect | Remote Desktop Users |
-| **Remote Credential Guard** (`mstsc /remoteGuard`) | No password or hash. Your own computer fetches the tickets the session needs | Borrow your identity until you disconnect | Remote Desktop Users. Kerberos only, and no gateway or connection broker |
-| **Restricted Admin** (`mstsc /restrictedAdmin`) | No password or hash | Get nothing of yours: on the network the session is the host's machine account | Administrators |
+| **Normal** | User name and password | Steal them, and reuse them even after you disconnect | Remote Desktop Users |
+| **Remote Credential Guard** (`mstsc /remoteGuard`) | No password or hash. Your own computer fetches the tickets the session needs | Use your identity until you disconnect | Remote Desktop Users. Kerberos only, and no gateway or connection broker |
+| **Restricted Admin** (`mstsc /restrictedAdmin`) | No password or hash | Obtain no credentials of yours. On the network, the session uses the machine account of the host | Administrators |
 
-For support work on a machine that may be compromised, Microsoft advises Restricted Admin plus [[Windows LAPS]]. Its cost: because the host no longer needs a password, **a stolen NT hash is enough to log on**.
+For support work on a machine that may be compromised, Microsoft advises Restricted Admin with [[Windows LAPS]]. The disadvantage of Restricted Admin is that the host needs no password, so **a stolen NT hash is enough to log on**.
 
 ---
 
@@ -58,7 +58,7 @@ nmap -p3389 --script rdp-enum-encryption,rdp-ntlm-info <target>
 
 `rdp-ntlm-info` returns the host name, domain and Windows build without logging in. `rdp-enum-encryption` lists the accepted security layers: if anything besides CredSSP is offered, NLA isn't enforced.
 
-Test a credential, or use a hash:
+Test a credential, or log on with a hash:
 
 ```bash
 rdp_check.py corp.example/anna:'PASS'@192.0.2.40          # does the logon work?
@@ -69,10 +69,10 @@ Restricted Admin is controlled on the host by `DisableRestrictedAdmin` under `HK
 
 ## Attacks
 
-- **Password guessing** — NLA doesn't stop it, it only moves it to an earlier step. Lockout, MFA and not exposing 3389 to the internet do
-- **Session hijacking** (T1563.002) — an attacker with **SYSTEM** on a host can attach to another user's session, connected or disconnected, with `tscon <session ID>` and no password. A forgotten session of a domain admin is enough
-- **Rogue `.rdp` files** — a file sent by mail connects the victim to the attacker's server and shares drives and clipboard with it. Since the **April 14, 2026** updates (CVE-2026-26151) Windows shows what a file asks for and leaves every redirection off until the user allows it
-- **Service bugs** — **BlueKeep** (CVE-2019-0708) was code execution without any logon on Windows 7, Server 2008 and 2008 R2, and on XP and Server 2003, which were already out of support. NLA helps only in part: an attacker with valid credentials can still use it
+- **Password guessing**: NLA doesn't prevent it, because it only moves the check to an earlier step. Use account lockout and MFA, and don't expose 3389 to the internet
+- **Session hijacking** (T1563.002): an attacker with **SYSTEM** on a host can attach to another user's session, connected or disconnected, with `tscon <session ID>` and no password. The disconnected session of a domain admin is therefore a valuable target
+- **Rogue `.rdp` files**: a file sent by mail connects the victim to the attacker's server and shares drives and clipboard with it. Since the **April 14, 2026** updates (CVE-2026-26151) Windows shows what a file asks for and leaves every redirection off until the user allows it
+- **Service bugs**: **BlueKeep** (CVE-2019-0708) was code execution without any logon on Windows 7, Server 2008 and 2008 R2, and on XP and Server 2003, which were already out of support. NLA helps only in part: an attacker with valid credentials can still use it
 
 ## Detection
 
@@ -82,16 +82,16 @@ A direct connection with NLA leaves this trail on the host:
 | --- | --- | --- | --- |
 | 1 | RdpCoreTS | **131** | TCP connection accepted, with the client's address |
 | 2 | Security | **4624**, type **3** | NLA check succeeded |
-| 3 | RemoteConnectionManager | **1149** | The text says "User authentication succeeded". Take the proof from 4624, not from here |
+| 3 | RemoteConnectionManager | **1149** | The text says "User authentication succeeded", but only 4624 proves a successful logon |
 | 4 | Security | **4624**, type **10** | Desktop session logon |
 | 5 | LocalSessionManager | **21** | Session logon succeeded |
 | later | LocalSessionManager | **24** / **23** | Disconnected / logged off |
 
-With NLA, a wrong password fails in the second step. A search for type 10 alone misses it. Going back to a session that was only disconnected shows **4624** type **7** and LocalSessionManager **25** instead of type 10 and 21. Also watch for `tscon.exe` started by a service or as SYSTEM.
+With NLA, a wrong password fails in the second step. A search for type 10 alone doesn't find it. Reconnecting to a disconnected session shows **4624** type **7** and LocalSessionManager **25** instead of type 10 and 21. Also watch for `tscon.exe` started by a service or as SYSTEM.
 
 ## Hardening
 
-- **Require NLA**, and use certificates from your own CA so that a warning means something
+- **Require NLA**, and use certificates from your own CA so that a certificate warning is meaningful
 - **Never expose 3389** to the internet. Put a gateway or VPN with MFA in front of it
 - **Allow RDP only from admin workstations**, and take the local Administrators group out of the right to log on through Remote Desktop where nobody needs it
 - **End disconnected sessions** with a time limit, which removes the target for `tscon`

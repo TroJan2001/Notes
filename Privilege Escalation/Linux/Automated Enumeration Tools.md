@@ -1,12 +1,12 @@
 ---
 title: "Automated Enumeration Tools"
 created: 2026-11-16
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [enumeration, linux, privesc, tool]
 ---
 
-Automated tools speed up Phase 2 enumeration but don't replace understanding. They surface findings — you interpret them, spot false positives, and fill gaps manually. No single tool catches everything, so know several.
+Enumeration scripts run hundreds of checks in minutes and list possible privilege escalation vectors. They can't assess context: a highlighted finding may be harmless on a given host, and a vulnerable custom script may not be reported at all. Treat the output as a list of leads to verify, and combine tools that use different methods.
 
 ---
 
@@ -14,18 +14,18 @@ Automated tools speed up Phase 2 enumeration but don't replace understanding. Th
 
 | Tool | Language | What It Does | Best For |
 |------|----------|-------------|----------|
-| **LinPEAS** | POSIX `sh` | Comprehensive enumeration with color-coded output — misconfigs, weak permissions, credentials, CVEs | First tool to run; broadest coverage |
-| **LinEnum** | Bash | Dumps system info, users, cron, SUID binaries in a readable report | Lightweight alternative when LinPEAS is too noisy |
-| **LES** (Linux Exploit Suggester) | Bash | Matches kernel version against known CVEs, suggests applicable exploits | Finding kernel/software exploits after identifying versions |
-| **Linux Smart Enumeration** | Mostly POSIX `sh` | Adjustable verbosity levels (0-2) — starts quiet, reveals more detail as level increases | Quick triage at level 0, deep dive at level 2 |
-| **Linux Priv Checker** | Python | Enumerates system info and flags common privesc opportunities inline | When Python is available and you want inline annotations |
-| **pspy** | Go (binary) | Event-driven process monitoring via inotify — catches short-lived root processes | Finding hidden cron jobs and background scripts that static tools miss |
+| **LinPEAS** | POSIX `sh` | Misconfigurations, weak permissions, credentials, and known CVEs, color-coded by severity | First tool to run; broadest coverage |
+| **Linux Smart Enumeration** | Mostly POSIX `sh` | Prints only the important findings at level 0 and more at levels 1 and 2 | Quick triage at level 0 |
+| **LinEnum** | Bash | Plain report of system, users, cron jobs, and SUID files, without a rating | When LinPEAS is too noisy |
+| **pspy** | Go (binary) | Shows processes as they start, without root | Scheduled root jobs you can't read the configuration of, see [[Process Snooping]] |
+| **LES** (Linux Exploit Suggester) | Bash | Compares kernel and package versions with a list of public exploits | Unpatched systems |
+| **Linux Priv Checker** | Python | System information with common escalation vectors flagged | Hosts that have Python |
 
 ---
 
 ## Getting Tools on Target
 
-Download releases only from the project's own page, and read what you run. The target environment dictates what you can use. No Python? Skip Python-based tools. No wget? Try curl or base64 transfer.
+Download releases only from the project's own page, and read what you run. The choice depends on the interpreters on the target (`command -v bash python3`) and on the available transfer methods (`command -v wget curl base64`). LinPEAS needs only a POSIX shell, and pspy is a static binary without dependencies. [[File Transfers]] lists more methods.
 
 **HTTP server method (most common):**
 
@@ -88,38 +88,49 @@ less -R /tmp/linpeas_output.txt          # -R keeps the colors
 | `-r` | Regex search for API keys. Can take hours |
 | `-o` | Only the check categories you name |
 
-Pipe to `tee` so you can review output later. Also checks for known CVEs in installed software — not just misconfigurations.
+The output is long, so save it with `tee` and review it section by section. Besides misconfigurations, LinPEAS lists CVEs that may apply to the kernel and installed software.
 
 ---
 
 ## Linux Exploit Suggester (LES)
 
-Focuses specifically on software vulnerabilities rather than misconfigurations:
+LES checks for known software vulnerabilities by version. It doesn't look for misconfigurations:
 
 ```bash
 ./linux-exploit-suggester.sh
 ./linux-exploit-suggester.sh --checksec     # kernel hardening settings
 ```
 
-Output lists CVEs with:
-- **Exposure** — how likely the exploit works on this specific system: `highly probable`, `probable`, or `less probable`
-- **Tags** — which distro/kernel versions are confirmed vulnerable
-- **Download URL** — link to the public exploit code
+The main fields of each result:
+
+| Field | Meaning |
+|-------|---------|
+| **Exposure** | How well the exploit matches this host: `highly probable`, `probable`, or `less probable` |
+| **Tags** | Distributions and kernel versions on which the exploit was tested. Prefer exploits with a tag that matches the target |
+| **Download URL** | Address of the exploit source code |
 
 **Its list isn't complete.** The project's own backlog showed Copy Fail and Dirty Frag as not yet added when checked in late 2026. A clean result doesn't cover recent kernel bugs, so check those by hand, see [[Page Cache]].
 
-Always read the exploit code before running it. Check requirements (needs gcc? specific kernel config?), understand what it does, and verify it matches your target.
+Read the exploit source before running it, and check:
+
+- requirements, such as a compiler or a kernel option
+- hard-coded offsets and the versions they apply to
+- changes it makes to the system, and the risk of a crash
 
 ---
 
 ## Workflow
 
-1. **Run LinPEAS first** — broadest coverage, highlights the obvious vectors
-2. **Run LES** — catches kernel/software CVEs that LinPEAS might flag differently
-3. **Run pspy** — reveals hidden scheduled tasks and background processes
-4. **Manual verification** — confirm findings, check permissions, test exploitability
+1. Start **pspy** in one shell and leave it running in the background.
+2. Run **LinPEAS** in another shell and review the red-on-yellow findings first.
+3. Verify each finding manually: who owns the file, which account runs it, and whether you can write to it.
+4. Run **LES** last. Exploiting a misconfiguration carries less risk of a crash than a kernel exploit.
 
-Don't rely on a single tool. Each has blind spots — LinPEAS might miss a custom cron wrapper, LES won't find misconfigurations, and pspy only sees what runs during your observation window.
+| Tool | Blind spot |
+|------|----------------|
+| LinPEAS | Flaws in the logic of custom scripts and wrappers |
+| LES | All misconfigurations, and CVEs newer than its list |
+| pspy | Processes that don't run during the observation period |
 
 ---
 

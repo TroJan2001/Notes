@@ -1,12 +1,12 @@
 ---
 title: "Security Principles"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept]
 ---
 
-The properties that security protects, the ways each one gets attacked, and the steps a system takes to decide who may do what. Every finding in a report breaks at least one of these.
+This note covers the properties that information security protects, the attacks against each of them, the four steps of access control, and the design principles that apply them. Every finding in a report affects at least one of these properties.
 
 ## The CIA Triad and Its Opposite
 
@@ -16,44 +16,47 @@ The properties that security protects, the ways each one gets attacked, and the 
 | **Integrity** | Data can't be changed without authorization, and a change can be detected | **Alteration** | Editing the price of an order in transit |
 | **Availability** | The system works when it is needed | **Destruction / Denial** | Ransomware, DDoS, a deleted backup |
 
-The three pull against each other. Locking everything down protects confidentiality and hurts availability. How much of each depends on what the system is for.
+The three properties can conflict: strict access controls protect confidentiality but can reduce availability. The right balance depends on the purpose of the system.
 
 ## Beyond CIA
 
-- **Authenticity** — the data really comes from the source it claims. A valid signature shows this; a familiar sender name does not
-- **Nonrepudiation** — the source can't later deny the action. Needs signatures or logs that the user can't edit. Matters for orders, medical records and banking
+Four more properties cover cases that the triad doesn't:
 
-Donn Parker's **Parkerian Hexad** keeps CIA and authenticity and adds two more:
+| Property | Definition | Example |
+|----------|------------|---------|
+| **Authenticity** | The data comes from the claimed source | A valid signature proves the origin of a purchase order. A familiar name in the From line doesn't |
+| **Nonrepudiation** | The source can't later deny an action | A digital signature, or a log that the customer can't edit, proves that the order was placed |
+| **Utility** | The data is in a usable form | An old export in a format that no current program reads is intact and confidential but has no utility |
+| **Possession** (control) | The owner controls the data and its copies | An encrypted tape lost by a courier: confidentiality may hold, but the organization has lost control of the data |
 
-- **Utility** — the data is still useful. An encrypted disk with a lost key is available, confidential and worthless
-- **Possession** — you still control the data. A stolen backup drive is a loss of possession even if nobody has read it yet
+The **Parkerian Hexad** by Donn Parker consists of the CIA triad plus authenticity, utility and possession.
 
 ## Vulnerability, Threat, Risk
 
-- **Vulnerability** — a weakness
-- **Threat** — something that could use that weakness
-- **Risk** — how likely that is, and how much it would cost
+- **Vulnerability:** a weakness in a system, process or control
+- **Threat:** an actor or event that could exploit it or cause harm
+- **Risk:** the likelihood of that event combined with its impact
 
-Scoring and responses are in [[Risk Management]].
+[[Risk Management]] covers the assessment and the four possible responses.
 
 ## IAAA
 
-Four steps, in order. A failure in one can't be fixed by the next.
+IAAA describes access control as four consecutive steps. Each step relies on the one before it: authorization and logs are meaningless if the authentication is wrong.
 
-| Step | Question | Typical control | Typical failure |
-|------|----------|-----------------|-----------------|
-| **Identification** | Who do you claim to be? | Username, email, ID number. Must be unique | User enumeration |
-| **Authentication** | Can you prove it? | Password, one-time code, passkey | Brute force, stolen credentials, no MFA |
-| **Authorization** | What may you do? | Roles and permissions, checked on the server for every request | IDOR, privilege escalation |
-| **Accountability** | What did you do? | Logs tied to one user, stored centrally | Shared accounts, editable logs |
+| Step | Purpose | Typical controls | Typical weaknesses |
+|------|---------|------------------|--------------------|
+| **Identification** | The user claims an identity | Unique username, email address or ID per person | User enumeration on the login page |
+| **Authentication** | The system verifies the claim | Password, one-time code, passkey | Guessed or stolen passwords, missing MFA |
+| **Authorization** | The system decides which actions and objects are allowed | Roles and permissions, checked on the server for every request | [[IDOR]], privilege escalation |
+| **Accountability** | Actions are traceable to one user | Individual accounts, logs stored on a separate host | Shared accounts, logs that the user can edit |
 
 ## Design Principles
 
 - **Defense in depth** — several layers, so one broken control doesn't mean a breach
 - **Least privilege** — each user, service and token gets only the access its job needs
 - **Attack surface reduction** — turn off what isn't used
-- **Trust but verify** — trust the user, and check the logs continuously
-- **Zero trust** — never trust because of location or network. Verify every request, and split the network into small zones (microsegmentation, see [[Security Models]])
+- **Trust but verify** — authenticated users are trusted, and their activity is logged and reviewed. This requires regular log analysis, normally automated
+- **Zero trust** — the network location grants no trust. Every request is authenticated and authorized by user and device, and microsegmentation limits what a stolen credential can reach (see [[Security Models]])
 
 ![A phishing attack passes the mail filter and the user, and ends at the passkey](../Attachments/figures/defense-in-depth-stolen-password.svg)
 

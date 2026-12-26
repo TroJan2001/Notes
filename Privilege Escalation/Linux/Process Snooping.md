@@ -12,15 +12,13 @@ Observing running processes to discover hidden cron jobs, background scripts, an
 
 ## Why It Matters
 
-Automated enumeration tools take a snapshot — they show what's configured *right now*. But short-lived processes (cron jobs, backup scripts, periodic tasks) start and exit in milliseconds. If you only check `/etc/crontab` and `/etc/cron.d/`, you miss anything launched by root's personal crontab, systemd timers, or wrapper scripts in `/root/`.
-
-Process snooping fills that gap by watching what actually executes over time.
+Other users can't read root's personal crontab or the scripts in `/root/`, so a search through configuration files doesn't reveal them. The processes they start are visible to every user, but often for less than a second. Finding such a job requires monitoring the process list while it runs.
 
 ---
 
 ## Polling Approach
 
-The simplest method — repeatedly run `ps` and look for interesting processes:
+Running `ps` repeatedly works on every system without uploading a tool:
 
 ```bash
 ps aux
@@ -30,17 +28,17 @@ ps aux | grep -i token
 watch -n 1 'ps aux'
 ```
 
-**Limitation:** polling has gaps. A process that starts and exits between your checks is invisible. The faster it runs, the more likely you miss it.
+This shows services and long-running jobs. A script that finishes in 40 milliseconds almost always falls between two calls.
 
 ---
 
 ## Event-Driven Approach: pspy
 
-pspy solves the polling problem. Instead of repeatedly scanning, it sets **inotify watches** on commonly accessed directories (`/usr`, `/tmp`, `/etc`, `/home`, `/var`, `/opt`). When filesystem activity is detected, it immediately scans `/proc` to catch the new process before it exits. Starting a program almost always touches a library in `/usr`, which is what triggers the scan.
+pspy uses file system events to detect new processes. Almost every program opens a library under `/usr` when it starts, and the kernel reports such accesses through **inotify**. pspy watches `/usr`, `/tmp`, `/etc`, `/home`, `/var`, and `/opt` by default. Each event triggers a scan of `/proc`, usually while the new process is still running.
 
 ![A root job of 40 milliseconds falls between two ps calls one second apart. pspy is triggered by the library access and reads /proc in time](../../Attachments/figures/process-snooping-timeline.svg)
 
-This works because process metadata in `/proc` is briefly visible to all users during a process's lifetime — pspy doesn't bypass any permissions, it just reacts fast enough. It can still miss a very short process, so let it run for several minutes.
+pspy doesn't need root and doesn't bypass any permission, because it reads only files in `/proc` that every user can read. A very short process can still end between the event and the scan. Run pspy for several minutes, and longer than the interval of the job you expect.
 
 ```bash
 ./pspy64
@@ -53,7 +51,7 @@ This works because process metadata in `/proc` is briefly visible to all users d
 | `-i 1000` | Also scan `/proc` every 1000 ms |
 | `-r DIR` | Watch this directory and everything below it |
 
-Output shows UID, PID, timestamp, and full command for every process it catches:
+Each line shows the time, UID, PID, and full command line:
 
 ```
 2026/11/16 01:06:11 CMD: UID=0  PID=1682 | /bin/bash /root/run-backup.sh
@@ -62,10 +60,9 @@ Output shows UID, PID, timestamp, and full command for every process it catches:
 
 ### What to Look For
 
-- **UID=0 processes** calling scripts outside `/root/` — if the script is world-writable, that's a direct privesc
-- **Credentials in arguments** — database passwords, API keys, tokens visible in the command line
-- **Patterns** — processes that repeat on a schedule reveal hidden cron jobs or loops
-- **Scripts calling other scripts** — the parent may be locked down but the child might be writable
+1. **Recurring root processes.** Lines with `UID=0` that repeat at a fixed interval belong to a scheduled job.
+2. **Writable files in the chain.** Check every path in the command lines, including scripts and programs started by the first script, with `ls -l` on the file and `ls -ld` on its directory. Write access to one of them is enough.
+3. **Credentials in arguments.** Passwords and tokens for databases and backup tools appear in clear text.
 
 ### Getting pspy on Target
 
@@ -85,7 +82,7 @@ chmod +x pspy64
 
 ## Defense
 
-- Never pass secrets as command-line arguments — they're visible to all users via `/proc`
+- Never pass secrets as command-line arguments. They're visible to all users via `/proc`
 - Use environment variables, config files with `chmod 600`, or a secrets manager instead. `/proc/<pid>/environ` is readable only by the process owner and root
 - Mount `/proc` with `hidepid=2` to hide other users' processes, for example `mount -o remount,hidepid=2 /proc`. pspy then only sees your own. Test it first, since some monitoring and session services expect to read `/proc`
 

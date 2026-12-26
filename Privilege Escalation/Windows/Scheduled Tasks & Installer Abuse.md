@@ -1,7 +1,7 @@
 ---
 title: "Scheduled Tasks & Installer Abuse"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [privesc, technique, windows]
 ---
@@ -10,7 +10,7 @@ Two quick checks for Windows privilege escalation: scheduled tasks that run a fi
 
 ## Scheduled Tasks
 
-Windows Task Scheduler can run programs or scripts at specified times or on events. If a scheduled task runs as a privileged user and references a binary you can modify or replace, that's a direct privesc vector.
+A scheduled task consists of a definition (trigger, action and account) and the file that it runs, and the two have separate permissions. If a standard user can write to the file, the task runs that user's code under its configured account, often SYSTEM.
 
 ![Scheduled task hijack: the task's definition is protected, but the script it runs isn't. You change the script, the scheduler starts it on time, and it runs with the task's account](../../Attachments/figures/scheduled-task-script-hijack.svg)
 
@@ -29,8 +29,12 @@ schtasks /query /tn <taskname> /fo list /v
 ```
 
 Key fields to check:
-- **Task To Run** — the executable or script path
-- **Run As User** — whose privileges it executes with
+
+| Field | Meaning |
+|-------|---------|
+| **Run As User** | Account of the task. Look for SYSTEM or an administrator |
+| **Task To Run** | Program or script to check for write access |
+| **Next Run Time** | Time until the next run, unless you can start the task yourself |
 
 ### Exploitation
 
@@ -57,13 +61,13 @@ schtasks /run /tn <taskname>
 
 ## AlwaysInstallElevated
 
-When both of these registry values are set to `1`, any user can run `.msi` installer files with SYSTEM privileges — even unprivileged accounts.
+An MSI package started by a standard user normally installs with that user's rights. The policy `AlwaysInstallElevated` makes Windows Installer run packages with SYSTEM privileges for every user. It takes effect only if the registry value is `1` in both the machine hive (HKLM) and the user hive (HKCU).
 
 ![AlwaysInstallElevated: Windows Installer checks the machine value and the user value, and only if both are 1 does a user's MSI run as SYSTEM](../../Attachments/figures/always-install-elevated.svg)
 
 ### Check
 
-Both must be set for exploitation to work, but only the machine value (HKLM) is out of your control:
+Query both values. A standard user can't change the machine value:
 
 ```
 reg query HKCU\SOFTWARE\Policies\Microsoft\Windows\Installer

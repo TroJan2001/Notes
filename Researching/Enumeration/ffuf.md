@@ -1,7 +1,7 @@
 ---
 title: "ffuf"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [tool, enumeration, recon, fuzzing]
 ---
@@ -17,20 +17,20 @@ Fast web fuzzer written in Go. Replaces `FUZZ` in any part of a request with eac
 ## Directory Discovery
 
 ```bash
-ffuf -w /usr/share/wordlists/dirb/common.txt -u http://target.com/FUZZ
+ffuf -w /usr/share/wordlists/dirb/common.txt -u http://example.com/FUZZ
 ```
 
 With extensions:
 
 ```bash
-ffuf -w wordlist.txt -u http://target.com/FUZZ -e .php,.html,/ -mc 200,301,302
+ffuf -w wordlist.txt -u http://example.com/FUZZ -e .php,.html,/ -mc 200,301,302
 ```
 
 ## Subdomain Discovery
 
 ```bash
 ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt \
-     -H "Host: FUZZ.target.com" -u http://target.com -fs 0
+     -H "Host: FUZZ.example.com" -u http://example.com -fs 0
 ```
 
 `-fs 0` filters out empty responses. If subdomains return varied content, use the two-pass technique: run once without `-fs`, note the response size that most results share (the "default" page), then re-run with `-fs {size}` to filter those out and surface real subdomains. `-ac` does that calibration for you.
@@ -40,14 +40,14 @@ ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt \
 GET parameters:
 
 ```bash
-ffuf -w wordlist.txt -u http://target.com/page?FUZZ=value
+ffuf -w wordlist.txt -u http://example.com/page?FUZZ=value
 ```
 
 POST parameters:
 
 ```bash
 ffuf -w wordlist.txt -X POST -d "FUZZ=value" \
-     -H "Content-Type: application/x-www-form-urlencoded" -u http://target.com/login
+     -H "Content-Type: application/x-www-form-urlencoded" -u http://example.com/login
 ```
 
 ## Username Enumeration
@@ -56,7 +56,7 @@ ffuf -w wordlist.txt -X POST -d "FUZZ=value" \
 ffuf -w names.txt -X POST \
      -d "login=FUZZ&mail=a%40example.com&pass1=zq7&pass2=zq7" \
      -H "Content-Type: application/x-www-form-urlencoded" \
-     -u http://target.com/register -mr "name is taken"
+     -u http://example.com/register -mr "name is taken"
 ```
 
 ## Multi-Wordlist (Login Brute-Force)
@@ -67,7 +67,7 @@ Give each wordlist its own keyword after a colon, here `USER` and `PASS`:
 ffuf -w users.txt:USER,passwords.txt:PASS -X POST \
      -d "username=USER&password=PASS" \
      -H "Content-Type: application/x-www-form-urlencoded" \
-     -u http://target.com/login -fc 200
+     -u http://example.com/login -fc 200
 ```
 
 ffuf tries every combination by default (`-mode clusterbomb`). Use `-mode pitchfork` to pair line 1 with line 1, for example with leaked username and password pairs. `-fc 200` assumes that a failed login returns 200 and a successful one redirects, so check that first.
@@ -111,3 +111,4 @@ ffuf tries every combination by default (`-mode clusterbomb`). Use `-mode pitchf
 ## References
 
 - [ffuf/ffuf: README and usage](https://github.com/ffuf/ffuf)
+- Based on: TryHackMe, [*Authentication Bypass*](https://tryhackme.com/room/authenticationbypass)

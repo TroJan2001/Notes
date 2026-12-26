@@ -1,51 +1,44 @@
 ---
 title: "explorer.exe"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, processes, windows]
 ---
 
-**explorer.exe**, **Windows Explorer**, is the shell a user works in. It draws the desktop and the taskbar, opens the Start menu and is the file manager at the same time.
+**explorer.exe**, **Windows Explorer**, is the graphical shell of Windows. It provides the desktop, the taskbar, the Start menu and the file manager.
 
-It starts at logon. [[winlogon.exe]] runs userinit.exe, userinit.exe launches the program in `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\Shell`, which is explorer.exe by default, and then userinit.exe exits. That is why explorer.exe normally shows no parent.
+It is the last step of the logon sequence described in [[winlogon.exe]]. userinit.exe reads the `Shell` value under `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon`, starts the program named there (explorer.exe by default) and exits. Process tools therefore show no parent.
 
-Most programs the user opens become children of explorer.exe, so a long list below it is normal.
+Most desktop programs opened from the desktop or the Start menu become children of explorer.exe, so many child processes are normal. UWP apps are an exception: Windows activates them through COM, and they appear below a [[svchost.exe]] instead.
 
-### Token and children
+### Baseline and Anomalies
 
-- **Token** — explorer.exe holds the user's standard token, and whatever it starts inherits that token. For an administrator with UAC on, this is the filtered token at medium integrity, so a normal double-click never gives an administrator process. A child at high integrity was elevated on the way
-- **Second instance** — a folder option opens windows in separate processes, so two copies under one user isn't proof of anything
-
-How the chain below explorer.exe usually reads:
-
-| Chain | Reading |
-| --- | --- |
-| `explorer.exe` > `winword.exe` | The user opened a document |
-| `winword.exe` > `powershell.exe` | Office started a shell. Hard to explain in normal office work, so it's a standard alert |
-| `explorer.exe` > `powershell.exe` | The user opened a shell, or pasted a command into the Run box because a fake error page told them to (ATT&CK **T1204.004**, "ClickFix"). Read the command line |
-
-A parent can also be forged. `CreateProcess` lets the caller name another process as parent (**T1134.004**), and explorer.exe is a popular choice because nothing looks odd below it. Compare the parent with the logon session and the time, not only the name.
-
-### Normal State
-
-| Field | Expected |
-| --- | --- |
-| **Image Path** | `%SystemRoot%\explorer.exe` (not `System32`) |
-| **Parent Process** | None shown. It was userinit.exe, which ends right after starting the shell |
-| **Number of Instances** | At least one for each user at a desktop, RDP included |
-| **User Account** | The logged-on user |
-| **Start Time** | At the user's logon to a desktop |
+| Attribute | Expected | Investigate if |
+| --- | --- | --- |
+| **Parent** | None shown, because userinit.exe has exited | A running parent is listed |
+| **Image path** | `%SystemRoot%\explorer.exe`, not `System32` | Any other folder, or a look-alike name |
+| **Account** | The user logged on to that session | The account has no active logon, or isn't a known user |
+| **Session and instances** | At least one for each user at a desktop, RDP included | It runs in a session that has no desktop user |
+| **Start time** | At the user's logon to the desktop | No logon matches the time |
+| **Network** | Few connections of its own | A TCP connection to an external address, which can indicate injected code |
 
 ![explorer.exe in the start-up tree: started by userinit.exe, which has exited, in the user session.](../../Attachments/figures/boot-tree-explorer.svg)
 
-### What is unusual?
+### Token and Child Processes
 
-- A parent process that is still running
-- An image path other than `C:\Windows\explorer.exe`, `System32` included
-- An account you don't recognize
-- A name that is almost right
-- Outbound TCP/IP connections
+- **Token**: explorer.exe holds the user's standard token, and whatever it starts inherits that token. For an administrator with UAC on, this is the filtered token at medium integrity, so a program started by double-click doesn't run with administrator rights. A child at high integrity was elevated when it started
+- **Second instance**: a folder option opens windows in separate processes, so two instances for one user are not suspicious by themselves
+
+Common process chains and what they indicate:
+
+| Chain | Interpretation |
+| --- | --- |
+| `explorer.exe` > `winword.exe` | The user opened a document |
+| `winword.exe` > `powershell.exe` | Office started a shell. This is rare in normal office work and a standard detection rule |
+| `explorer.exe` > `powershell.exe` | The user opened a shell, or pasted a command into the Run box as instructed by a fake error page (ATT&CK **T1204.004**, "ClickFix"). Check the command line |
+
+A parent can also be forged. `CreateProcess` lets the caller name another process as parent (**T1134.004**), and explorer.exe is a common choice because almost any program is plausible below it. Compare the logon session and the start time as well as the parent's name.
 
 ## Related Notes
 

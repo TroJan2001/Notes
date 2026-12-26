@@ -1,50 +1,43 @@
 ---
 title: "Cloud Service Models"
 created: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [cloud, models, concept]
 ---
 
-Cloud = rented infrastructure. A company pays a provider (AWS, Azure, GCP) for compute, storage, and networking delivered through an API instead of buying and racking their own servers.
+Cloud computing provides servers, storage, networks and applications on demand, usually billed by use, from a provider such as AWS, Azure or Google Cloud. The service model defines **which layers the provider operates and which the customer has to secure**. A security assessment concentrates on the customer's layers.
 
 ## Service Models
 
-How much you rent vs. manage yourself — from most responsibility to least:
+From the most customer responsibility to the least:
 
-### IaaS (Infrastructure as a Service)
+| Model | Provided | Customer responsibility | Examples |
+|---|--------------|---------------------|----------|
+| **IaaS**, Infrastructure as a Service | Virtual machines, disks and networks | Operating system and its patches, firewall rules, runtime, application, data, access | AWS EC2, Azure VMs, Google Compute Engine |
+| **PaaS**, Platform as a Service | A managed runtime or database. The provider handles servers, patching and scaling | Application code, data, access and network rules | AWS RDS and Elastic Beanstalk, Azure SQL and App Service, Google Cloud SQL and App Engine |
+| **SaaS**, Software as a Service | A complete application, operated by the provider | Accounts and permissions, sharing settings, data | Microsoft 365, Google Workspace, Salesforce (Amazon WorkMail closes on March 31, 2027) |
 
-Rent raw compute: VM, virtual disk, virtual network. You install and run everything on top. Like renting an **empty apartment** — walls and plumbing exist, you furnish it.
+The model determines the focus of a test:
 
-- Examples: AWS EC2, Azure VMs, Google Compute Engine
-- You manage: OS, patches, firewall rules, runtime, app code, data, access
-
-### PaaS (Platform as a Service)
-
-Rent a managed runtime. Provider handles OS, patching, scaling. You upload code/data. Like a **semi-furnished apartment**.
-
-- Examples: AWS RDS / Elastic Beanstalk, Azure SQL / App Service, Google Cloud SQL / App Engine
-- You manage: App code, data, access policies
-
-### SaaS (Software as a Service)
-
-Rent a finished application. Provider runs everything. You log in and use it. Like a **hotel room**.
-
-- Examples: Microsoft 365, Google Workspace, Salesforce (Amazon WorkMail closes on March 31, 2027)
-- You manage: Data, identities, access policies (who sees what)
+- **IaaS:** the full stack, including missing operating system patches, exposed services and default credentials
+- **PaaS:** application vulnerabilities, database access rules, exposed secrets in the configuration
+- **SaaS:** accounts without MFA, files shared with anyone who has the link, third-party apps with broad permissions
 
 ## Deployment Models
 
-| Model | Description |
-|-------|-------------|
-| **Public cloud** | Shared infra, workloads run alongside other customers (separated by hypervisor/network) |
-| **Private cloud** | Dedicated to one org — on-prem or hosted privately |
-| **Hybrid cloud** | Mix of public + on-prem, connected by VPN or private link |
-| **Community cloud** | Shared between orgs with common requirements (government, healthcare) |
+The deployment model describes who shares the infrastructure. It is independent of the service model:
+
+| Model | Used by | Relevance for a test |
+|-------|-------------|--------------------------|
+| **Public** | Many customers, separated by the hypervisor and virtual networks | The provider's penetration testing policy applies |
+| **Private** | One organisation, on its own premises or hosted | The hypervisor and the management interface can be in scope |
+| **Community** | Several organisations with the same requirements, for example public authorities or hospitals | Authorization from more than one owner may be required |
+| **Hybrid** | One organisation that combines a public cloud with its own network, connected by VPN or a private link | The connection allows lateral movement in both directions |
 
 ## The Shared Responsibility Model
 
-Who's responsible for what — this is where misconfigurations cluster:
+The **shared responsibility model** assigns each layer to the provider, the customer or both:
 
 ![Grid of layers against IaaS, PaaS and SaaS. Data, identities and settings stay with the customer in all three, the rest moves to the provider step by step](../Attachments/figures/cloud-shared-responsibility.svg)
 
@@ -60,7 +53,10 @@ Who's responsible for what — this is where misconfigurations cluster:
 | Data | **Customer** | **Customer** | **Customer** |
 | Identities & access | **Customer** | **Customer** | **Customer** |
 
-**Key insight:** Data, accounts, access management and endpoints are ALWAYS the customer's responsibility. Physical infra is always the provider's. A pentest looks for mistakes on the customer's side: a VM with default creds, a public bucket, a wildcard IAM policy.
+- **Always the customer's:** data, identities and access, configuration, and the endpoints that connect to the service
+- **Always the provider's:** buildings, hardware and hypervisor
+
+A managed service therefore doesn't remove the most common sources of findings: a publicly readable bucket, an over-permissive IAM policy, or an account without MFA is a customer configuration error in every model.
 
 ## Related Notes
 
@@ -73,3 +69,4 @@ Who's responsible for what — this is where misconfigurations cluster:
 
 - [Microsoft Learn: shared responsibility in the cloud](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility)
 - [AWS: Amazon WorkMail end of support notice](https://aws.amazon.com/workmail/)
+- Based on: TryHackMe, [*Cloud Security Fundamentals*](https://tryhackme.com/room/cloudsecurityfundamentals)

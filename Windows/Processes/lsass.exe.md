@@ -1,24 +1,39 @@
 ---
 title: "lsass.exe"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, processes, windows]
 ---
 
-**lsass.exe**, the **Local Security Authority Subsystem Service**, enforces security policy on a Windows host. It verifies logons, handles password changes, creates [[Windows Tokens|access tokens]] and writes to the Security event log.
+**lsass.exe**, the **Local Security Authority Subsystem Service**, is the user-mode process of the Local Security Authority (LSA). It authenticates every logon to the host and issues the [[Windows Tokens|access token]] on which later permission checks rely. It also manages the local security policy, such as password rules and user rights, and generates the audit events of the Security log.
 
-It works through authentication packages (NTLM, Kerberos and others) configured under `HKLM\System\CurrentControlSet\Control\Lsa`:
+The credential check is performed by authentication packages, DLLs that implement NTLM, Kerberos and other protocols. They are registered under `HKLM\System\CurrentControlSet\Control\Lsa`:
 
 ![lsass.exe checks a local account with NTLM against the SAM and a domain account with Kerberos against a domain controller, then creates the access token.](../../Attachments/figures/lsass-logon-check.svg)
 
-### Why attackers want it
+### Baseline and Anomalies
 
-Credentials of logged-on users stay in lsass.exe memory. With administrator or SYSTEM rights, an attacker can read them and move to other hosts. This is ATT&CK **T1003.001**.
+| Attribute | Expected | Investigate if |
+| --- | --- | --- |
+| **Parent** | [[wininit.exe]] | Any other parent |
+| **Image path** | `%SystemRoot%\System32\lsass.exe` | Another folder, or a look-alike name such as `lsasss.exe` |
+| **Account** | Local System | Any other account |
+| **Session and instances** | One, in Session 0 | There is a second instance |
+| **Start time** | Within seconds of boot | It started later |
+| **Children** | Normally none | It has a child process |
 
-- **Dumping tools** — mimikatz, ProcDump, Task Manager, or the built-in `comsvcs.dll` called through `rundll32.exe`
-- **Malicious packages** — a DLL added to `Lsa\Security Packages` is loaded into lsass.exe at boot and sees credentials as they are used
-- **Masquerading** — malware named `lsass.exe` in another folder, or with a near-identical name
+Credential dumping doesn't change any of these values. Its signs are another process that opens a handle to lsass.exe with the right to read its memory (Sysmon event **10**), and a new dump file.
+
+![lsass.exe in the start-up tree: child of wininit.exe in session 0, with no children.](../../Attachments/figures/boot-tree-lsass.svg)
+
+### Attacks on lsass.exe
+
+lsass.exe keeps credentials of logged-on users in memory. An attacker with administrator or SYSTEM rights can read them and use them on other hosts (ATT&CK **T1003.001**).
+
+- **Dumping tools**: mimikatz, ProcDump, Task Manager, or the built-in `comsvcs.dll` called through `rundll32.exe`
+- **Malicious packages**: a DLL added to `Lsa\Security Packages` is loaded into lsass.exe at boot and sees credentials as they are used
+- **Masquerading**: malware that uses this name from another folder, or a similar name, to blend in with system processes (ATT&CK **T1036.005**)
 
 ### Protections
 
@@ -28,28 +43,6 @@ Credentials of logged-on users stay in lsass.exe memory. With administrator or S
 | **Credential Guard** | Moves NTLM hashes and Kerberos TGTs into the isolated lsaiso.exe | Domain-joined Windows 11 22H2 and later (Enterprise, Education) and Windows Server 2025, except DCs |
 
 Confirm LSA protection from the System log: Wininit event **12** is written when lsass.exe starts protected, and it names the protection level (4). In the CodeIntegrity log, events **3033** and **3063** show plug-ins that were refused.
-
-### Normal State
-
-| Field | Expected |
-| --- | --- |
-| **Image Path** | `%SystemRoot%\System32\lsass.exe` |
-| **Parent Process** | [[wininit.exe]] |
-| **Number of Instances** | One |
-| **User Account** | Local System |
-| **Start Time** | Within seconds of boot |
-
-![lsass.exe in the start-up tree: child of wininit.exe in session 0, with no children.](../../Attachments/figures/boot-tree-lsass.svg)
-
-### What is unusual?
-
-- A parent other than wininit.exe
-- An image path outside `C:\Windows\System32`
-- A name that is almost right
-- More than one instance
-- An account other than SYSTEM
-- Child processes
-- Another process opening a full-access handle to it, followed by a new dump file
 
 ## Related Notes
 

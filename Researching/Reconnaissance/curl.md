@@ -1,21 +1,21 @@
 ---
 title: "curl"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [tool, recon, http]
 ---
 
 # curl
 
-Command-line tool to transfer data to or from a server. Supports HTTP, HTTPS, FTP, SFTP, SCP, SMTP, and many more protocols. Essential for manual web testing — send custom requests, inspect headers, follow redirects, and handle cookies.
+curl is a command-line client that sends a single request and prints the response. In web testing it gives full control over the method, headers, cookies and body, without the changes a browser makes. Besides HTTP and HTTPS it supports FTP, SFTP, SCP, SMTP and many other protocols.
 
 ---
 
 ## Basic Usage
 
 ```bash
-curl http://target.com
+curl http://example.com
 ```
 
 ## Flags
@@ -51,43 +51,43 @@ curl http://target.com
 ### GET with custom header
 
 ```bash
-curl -H "Authorization: Bearer <token>" http://target.com/api/users
+curl -H "Authorization: Bearer <token>" http://example.com/api/users
 ```
 
 ### POST with form data
 
 ```bash
-curl -X POST -d "username=admin&password=test" http://target.com/login
+curl -X POST -d "username=admin&password=test" http://example.com/login
 ```
 
 ### POST with JSON
 
 ```bash
-curl -X POST -H "Content-Type: application/json" -d '{"user":"admin"}' http://target.com/api
+curl -X POST -H "Content-Type: application/json" -d '{"user":"admin"}' http://example.com/api
 ```
 
 ### Send cookies
 
 ```bash
-curl -b "session=abc123; admin=true" http://target.com/dashboard
+curl -b "session=abc123; admin=true" http://example.com/dashboard
 ```
 
 ### View response headers only
 
 ```bash
-curl -I http://target.com
+curl -I http://example.com
 ```
 
 ### Follow redirects and save output
 
 ```bash
-curl -L -o page.html http://target.com/redirect
+curl -L -o page.html http://example.com/redirect
 ```
 
 ### Path traversal
 
 ```bash
-curl --path-as-is "http://target.com/static/../../../../etc/passwd"
+curl --path-as-is "http://example.com/static/../../../../etc/passwd"
 ```
 
 Without the flag curl turns that into `/etc/passwd` before it sends the request.
@@ -95,7 +95,7 @@ Without the flag curl turns that into `/etc/passwd` before it sends the request.
 ### Proxy through Burp Suite
 
 ```bash
-curl -x http://127.0.0.1:8080 -k http://target.com
+curl -x http://127.0.0.1:8080 -k http://example.com
 ```
 
 ---

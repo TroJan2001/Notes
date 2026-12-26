@@ -1,20 +1,24 @@
 ---
 title: "Cloud Networking"
 created: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [cloud, networking, concept]
 ---
 
-Two pentest questions: **what's exposed to the internet?** and **what can we reach once inside?**
+Cloud networks are defined in software: routes, firewall rules and public addresses determine which systems can be reached, and each of them can be changed by an API call. An assessment covers two questions: which services are exposed to the internet, and which systems can be reached from a compromised instance.
 
 ## Building Blocks
 
-**Virtual Network (VPC)** — customer's private network inside the provider. Own IP range, isolated from other customers.
+A **virtual network** (VPC in AWS) is an isolated network with a private address range that belongs to one customer. It is divided into **subnets**. The routing table of a subnet determines its type:
 
-**Subnets:**
-- **Public** — has a route to the internet via an Internet Gateway (IGW). Resources can be reached from outside.
-- **Private** — no direct route to an IGW. Nothing outside can start a connection in, but instances can still go out through a NAT device. A subnet with no route out of the VPC at all is an **isolated** subnet.
+| Subnet | Route to the internet | Inbound connections from the internet |
+|--------|-----------------------|---------------------------------------|
+| **Public** | Through an Internet Gateway (IGW) | Possible, if the instance has a public address and the firewall rules allow it |
+| **Private** | Outbound only, through a NAT device | Not possible |
+| **Isolated** | None | Not possible |
+
+A private subnet with a NAT device doesn't prevent a compromised instance from opening a connection to an attacker.
 
 ## Two Firewall Layers
 
@@ -31,24 +35,30 @@ Two pentest questions: **what's exposed to the internet?** and **what can we rea
 - **A NACL needs a rule for the answers.** Clients use ephemeral ports, so an outbound rule for `1024-65535` is common.
 - **A NACL can't block everything.** Traffic to the instance metadata service and to the VPC's DNS isn't filtered. To protect metadata, change the instance's metadata options, see [[Cloud Compute & Metadata]].
 
-## Exposed Ports — Most Common Misconfiguration
+## Exposed Ports
 
-Security group rule allowing `0.0.0.0/0` (entire internet) on a port that should be restricted:
+A security group rule with the source `0.0.0.0/0` (`::/0` for IPv6) allows connections from the entire internet. This is intended for a public web server on port 443, but rarely for these services:
 
-| Service | Port | Risk |
-|---------|------|------|
-| SSH | 22 | Should only accept specific IPs |
-| MySQL | 3306 | Database internet-facing |
-| PostgreSQL | 5432 | Database internet-facing |
-| MongoDB | 27017 | Historically no-auth defaults + public = mass breaches |
-| RDP | 3389 | Added during migration, never removed |
-| Admin panels | 8080/9000 | Internal tools reachable without VPN |
+| Port | Service | Risk |
+|------|---------|------|
+| 22 | SSH | Password guessing and exploitation of the service. Restrict it to known addresses or a VPN |
+| 3389 | RDP | Same as SSH. Often opened temporarily and never closed |
+| 3306, 5432 | MySQL, PostgreSQL | Direct access to the login of a database that only the application should reach |
+| 27017 | MongoDB | Older versions accepted remote connections without authentication, which exposed thousands of databases |
+| 8080, 9000 | Admin panels, build servers | Internal tools, often with weak or default credentials |
 
-Found with ordinary `nmap` scans. The cloud doesn't change the tooling — it changes how easy it is to introduce the mistake.
+An external `nmap` scan finds these ports. With read access to the account, query the rules directly. This also shows open rules that an external scan misses, for example because the instance is stopped:
+
+```bash
+aws ec2 describe-security-groups --filters Name=ip-permission.cidr,Values=0.0.0.0/0 \
+  --query "SecurityGroups[].[GroupId,GroupName,IpPermissions[?contains(IpRanges[].CidrIp,'0.0.0.0/0')].[IpProtocol,FromPort,ToPort]]"
+```
+
+The `--query` expression reduces the output to the rules that are open to everyone. For IPv6, filter on `ip-permission.ipv6-cidr` with `::/0` and check `Ipv6Ranges[].CidrIpv6`.
 
 ## Lateral Movement
 
-Once inside a VPC, how flat the network is depends on the provider's defaults and what the team left open:
+The systems that a compromised instance can reach depend on the provider's defaults and on the customer's own rules:
 
 | Provider | Default inside the network |
 |----------|----------------------------|
@@ -56,15 +66,15 @@ Once inside a VPC, how flat the network is depends on the provider's defaults an
 | Azure | Every NSG carries `AllowVNetInBound`: all ports open inside the virtual network until a higher priority rule denies it |
 | Google Cloud | The `default` network ships with `default-allow-internal`; a network you create has no such rule unless you add it |
 
-In practice teams reuse one security group or allow the whole VPC range, so the result is often close to flat.
+In practice, the network is often flat even where the default is strict, because one security group is used for all servers or a rule allows the whole VPC range.
 
-A compromised front-end web server often reaches:
-- Internal databases and caches
-- Other application servers
-- Internal admin panels
-- Instance Metadata Service
+From a compromised web server, enumerate in this order:
 
-Post-foothold: **"what else in this VPC can I reach?"** — check security group membership and rules first, then scan.
+1. **Local information:** application configuration, environment variables and current connections (`ss -tnp`) show databases and internal services without any scan traffic
+2. **Metadata service:** credentials of the instance role, see [[Cloud Compute & Metadata]]
+3. **Security groups:** membership and rules, if the role may read them
+4. **Internal services:** databases, caches such as Redis, other application servers, and admin panels without a public address
+5. **Port scan** of the remaining ranges
 
 ## Provider Mapping
 
@@ -88,3 +98,4 @@ Post-foothold: **"what else in this VPC can I reach?"** — check security group
 - [Amazon VPC User Guide: subnet types](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html)
 - [Microsoft Learn: network security groups and default rules](https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview)
 - [Google Cloud: VPC firewall rules](https://docs.cloud.google.com/firewall/docs/firewalls)
+- Based on: TryHackMe, [*Cloud Security Fundamentals*](https://tryhackme.com/room/cloudsecurityfundamentals)

@@ -1,7 +1,7 @@
 ---
 title: "Docker"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, containers, devsecops, linux]
 ---
@@ -10,7 +10,7 @@ Docker builds, ships and runs applications as **containers**. An **image** is th
 
 ## Images
 
-An image starts from a base image such as Alpine or Ubuntu and adds layers on top. The steps live in a `Dockerfile`:
+A `Dockerfile` defines how an image is built. `FROM` sets the base image, and each instruction that changes files adds a **layer** that contains only those changes:
 
 ```dockerfile
 FROM python:3.13-alpine
@@ -19,7 +19,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 USER 1000
-EXPOSE 5000
+EXPOSE 8000
 CMD ["python", "app.py"]
 ```
 
@@ -30,7 +30,7 @@ docker images
 docker history --no-trunc myapp:1.0
 ```
 
-Secrets copied into a layer stay in the image even if a later step deletes them. `docker history` and `docker save` bring them back, which makes public images worth checking on an engagement. To use a secret during the build without storing it, mount it for one step only:
+Secrets copied into a layer stay in the image even if a later step deletes them. `docker save` exports every layer, and `docker history` shows the command behind each one, so public images are worth checking on an engagement. To use a secret during the build without storing it, mount it for one step only:
 
 ```dockerfile
 RUN --mount=type=secret,id=deploykey cat /run/secrets/deploykey > /dev/null
@@ -44,22 +44,22 @@ docker build --secret id=deploykey,src=./deploy.key -t myapp:1.0 .
 
 ## Containers
 
-Docker looks for the image locally first and pulls it only when it is missing:
+`docker run` creates a container from an image and starts it. Docker downloads the image only if the host has no copy. An existing copy is used even when the registry holds a newer image under the same tag, unless you add `--pull always`:
 
 ```bash
-docker run -d --name web -p 5000:5000 <user>/<image>
+docker run -d --name web -p 8080:8000 <user>/<image>
 ```
 
 | Option | Purpose |
 |--------|---------|
 | `-d` | Detached: run in the background |
-| `-p 5000:5000` | Publish container port 5000 on host port 5000 (`host:container`) |
+| `-p 8080:8000` | Publish container port 8000 on host port 8080 (`host:container`) |
 | `-it` | Interactive terminal |
 | `--rm` | Delete the container when it exits |
 | `-v /host:/container` | Mount a host path or volume |
 | `-e KEY=value` | Set an environment variable |
 
-`-p 5000:5000` listens on every host interface. Use `-p 127.0.0.1:5000:5000` to keep it local. On Docker older than 28.0.0, hosts on the same network segment could still reach a port published that way.
+`-p 8080:8000` listens on every host interface. Use `-p 127.0.0.1:8080:8000` to keep it local. On Docker older than 28.0.0, hosts on the same network segment could still reach a port published that way.
 
 ```bash
 docker ps -a                      # running and stopped containers

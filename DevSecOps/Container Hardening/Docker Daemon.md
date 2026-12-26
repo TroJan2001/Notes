@@ -1,12 +1,12 @@
 ---
 title: "Docker Daemon"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, containers, devsecops, hardening, linux]
 ---
 
-The Docker daemon (`dockerd`) is the background process that manages images, containers, networks and volumes. The `docker` client sends it requests over an API. Anyone who can reach that API has root on the host, so the point of this note is **how to reach it remotely without exposing it**. The attack side is in [[Exposed Docker Daemon]].
+The Docker daemon (`dockerd`) is the background process that manages images, containers, networks and volumes. The `docker` client sends it requests over an API. Anyone who can reach that API has root on the host, so this note covers **remote access that doesn't expose the API**. The attack side is in [[Exposed Docker Daemon]].
 
 By default the daemon listens only on a local Unix socket. For remote access there are two safe options.
 
@@ -16,7 +16,7 @@ By default the daemon listens only on a local Unix socket. For remote access the
 
 The daemon stays on its Unix socket and the client tunnels through SSH. A **context** is a saved profile that tells the client which daemon to talk to.
 
-Prerequisites: SSH access to the remote host, and a remote account allowed to use Docker there.
+**Requirements:** an SSH login on the remote host, with an account that is permitted to use Docker: root, a member of the `docker` group, or the user who runs a rootless daemon.
 
 ```bash
 docker context create \
@@ -49,9 +49,9 @@ Client:
 docker --tlsverify --tlscacert=ca.pem --tlscert=cert.pem --tlskey=key.pem -H=build01.corp.example:2376 info
 ```
 
-- **Use your own CA for this alone.** With `--tlsverify`, any certificate the CA signed is let in. Point `--tlscacert` at a public or company-wide CA and every client certificate it ever issued becomes a root login
-- **`--tlsverify=false` lets anyone in.** With it, TLS only encrypts. Always write `--tlsverify` out: the documentation describes `--tls` alone as not checking clients, while Docker 29 did ask for a certificate in a test, so don't build on either
-- **Client keys are root passwords.** Store and rotate them the same way
+- **Use your own CA for this alone.** With `--tlsverify`, the daemon accepts every client certificate signed by the CA. Point `--tlscacert` at a public or company-wide CA and every client certificate that CA issues grants root access
+- **`--tlsverify=false` disables client authentication.** TLS then only encrypts the connection. Always specify `--tlsverify` explicitly: the documentation describes `--tls` alone as not checking clients, while Docker 29 did ask for a certificate in a test, so don't build on either
+- **A client key grants root access to the host.** Protect and rotate it accordingly
 - Limit port 2376 with a firewall as well
 
 ## Hardening the Daemon

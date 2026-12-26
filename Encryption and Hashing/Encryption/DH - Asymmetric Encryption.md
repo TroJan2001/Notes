@@ -1,7 +1,7 @@
 ---
 title: "DH - Asymmetric Encryption"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, crypto, encryption, linux]
 ---
@@ -75,4 +75,4 @@ openssl pkeyutl -derive -inkey a.pem -peerkey b.pub -hexdump
 
 - [Weak Diffie-Hellman and the Logjam Attack](https://weakdh.org/)
 - [RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3](https://www.rfc-editor.org/rfc/rfc8446)
-- Based on: TryHackMe
+- Based on: TryHackMe, [*Introduction to Cryptography*](https://tryhackme.com/room/cryptographyintro)

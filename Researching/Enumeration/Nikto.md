@@ -1,18 +1,17 @@
 ---
 title: "Nikto"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [enumeration, linux, recon, tool]
 ---
 
-Nikto is a web server scanner. It works on any web server, unlike application-specific tools such as [[WPScan]], and looks for:
+Nikto is an open source web server scanner. It works against any web server, regardless of the application on it, whereas a tool such as [[WPScan]] covers one application in depth. Its checks fall into two groups:
 
-- Sensitive and default files
-- Outdated servers and programs (compare with the [Apache 2.4 vulnerability list](https://httpd.apache.org/security/vulnerabilities_24.html))
-- Server and software misconfigurations, such as directory indexing, CGI scripts and missing security headers
+- **Requests for known paths:** default and installation files, CGI scripts, backups and other files that shouldn't be reachable
+- **Analysis of the responses:** missing security headers, directory indexing and outdated server versions. Compare an Apache version with the [Apache 2.4 vulnerability list](https://httpd.apache.org/security/vulnerabilities_24.html)
 
-It is loud by design. A default scan sent over 6,000 requests to a local test server, with "Nikto" in the User-Agent.
+Nikto makes no attempt to avoid detection. In a local test, a default scan sent over 6,000 requests with "Nikto" in the User-Agent.
 
 ## Useful Commands
 
@@ -25,7 +24,7 @@ nikto -h https://TARGET -ssl                 # force TLS
 
 `-id` covers HTTP authentication only. It doesn't fill in a login form.
 
-Feed it web servers that Nmap found, across a network range:
+Scan the web servers that Nmap finds in a network range:
 
 ```bash
 nmap -p80,8080 192.0.2.0/24 -oG - | nikto -h -
@@ -37,31 +36,33 @@ Nikto queues only open ports that Nmap names as HTTP, so a web server on an unus
 
 ```bash
 nikto -list-plugins
-nikto -h http://TARGET -Plugins "apacheusers"
+nikto -h http://TARGET -Plugins "headers"
 nikto -h http://TARGET -Plugins "apacheusers(enumerate,dictionary:users.txt)"
 ```
 
-| Plugin Name | Description |
+| Plugin | Purpose |
 | --- | --- |
-| `apacheusers` | Tries to enumerate system users through Apache (`/~user`) |
-| `cgi` | Looks for CGI directories |
-| `robots` | Reads [[robots.txt]] and passes the paths to other checks |
-| `headers` | Checks the response headers |
-| `outdated` | Compares the server version with the latest known one |
+| `headers` | Checks the response headers, for example for information disclosure |
+| `outdated` | Checks whether the detected server and module versions are outdated |
+| `robots` | Parses [[robots.txt]] and adds its paths to the other checks |
+| `cgi` | Finds the CGI directories that later tests use |
+| `apacheusers` | Requests `/~user` paths, which reveal system accounts on some Apache servers. Does nothing without the `enumerate` option |
 
-Names and options differ between releases, so list them on the version you run.
+Plugin names and options differ between releases, so list them on the installed version.
 
 ## Display
 
-Set with `-Display`:
+`-Display` adds information to the output. Values can be combined, for example `-Display 1E`:
 
-| Argument | Description | Use |
+| Value | Shows | Use |
 | --- | --- | --- |
-| `1` | Show redirects | The server may send you to another path that you should scan instead |
-| `2` | Show cookies received | Session handling, and sometimes data that shouldn't be in a cookie |
-| `3` | Show all 200/OK responses | See everything that exists |
-| `E` | Show HTTP errors | Find out why a scan returns nothing |
-| `V` | Verbose | Follow the scan request by request |
+| `V` | Verbose output | Follow the scan, or see where it stalls |
+| `P` | Scan progress | Estimate the remaining time |
+| `E` | All HTTP errors | Diagnose an empty report, for example a blocked scan or a wrong address |
+| `1` | Redirects | Identify another host name or path that should be scanned as well |
+| `2` | Cookies received | Check the cookie flags, and whether a value contains readable data |
+| `3` | All `200` responses | List every path that exists, not only those reported as findings |
+| `4` | URLs that require authentication | Find protected areas |
 
 ## Tuning
 
@@ -69,19 +70,20 @@ Set with `-Display`:
 
 | Option | Category |
 | --- | --- |
-| `0` | Uploading files to the server |
-| `1` | Paths known from attack logs |
-| `2` | Default files and wrong settings |
-| `3` | Pages that give away internal information |
-| `4` | [[XSS]] and other injection into the page |
-| `5` | Reading files within the web root |
-| `6` | Tests that can crash the service. Leave them out on production |
-| `7` | Reading files anywhere on the server |
-| `8` | Running commands on the server |
+| `0` | File upload |
+| `1` | Interesting files, seen in logs |
+| `2` | Misconfigurations and default files |
+| `3` | Information disclosure |
+| `4` | Injection ([[XSS]], script, HTML) |
+| `5` | Remote file retrieval, inside the web root |
+| `6` | Denial of service. Exclude it on production systems |
+| `7` | Remote file retrieval, server-wide |
+| `8` | Command execution or remote shell |
 | `9` | [[SQL Injection]] |
-| `a` | Getting past a login |
-| `b` | Recognising the installed software |
-| `c` | Loading code from another server into a page |
+| `a` | Authentication bypass |
+| `b` | Software identification |
+| `c` | Remote source inclusion |
+| `d` | Web services (not in older releases) |
 
 ## Saving the Report
 

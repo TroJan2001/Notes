@@ -6,11 +6,11 @@ type: technique
 tags: [cloud, ssrf, imds, technique]
 ---
 
-The Instance Metadata Service (IMDS) turns a common web vulnerability (SSRF) into a full cloud compromise. This is the most important cloud-specific attack pattern.
+Cloud instances obtain configuration and temporary credentials from an internal metadata service. If an attacker can make an application on the instance send requests, through SSRF for example, the same service returns those credentials to the attacker. This note covers the metadata service, the attack chain, and the defences.
 
 ## Instance Metadata Service (IMDS)
 
-Every cloud VM has a small internal HTTP endpoint for self-discovery — reachable only from inside the instance at a link-local address:
+The Instance Metadata Service is an HTTP endpoint that gives a virtual machine information about itself, such as instance ID, region and startup script. It is reachable only from the instance, at a link-local address:
 
 | Provider | Endpoint | Protection |
 |----------|----------|-----------|
@@ -18,7 +18,7 @@ Every cloud VM has a small internal HTTP endpoint for self-discovery — reachab
 | Azure | `http://169.254.169.254/metadata/instance?api-version=...` | `Metadata: true` header required, `X-Forwarded-For` rejected |
 | GCP | `http://metadata.google.internal/computeMetadata/v1/` | `Metadata-Flavor: Google` header required |
 
-**What it serves:** Instance ID, region, startup scripts, and **temporary credentials for the VM's attached role**.
+If a role or other cloud identity is attached to the instance, the service also returns **temporary credentials for that identity**. Applications can use them without a secret stored on disk, but so can anyone who can send requests from the instance.
 
 ## IMDSv1 vs IMDSv2
 
@@ -32,7 +32,7 @@ Every cloud VM has a small internal HTTP endpoint for self-discovery — reachab
 
 ![Version 2: the same GET carries no token and is refused.](../Attachments/figures/imds-v2-ssrf.svg)
 
-IMDSv1 is the easy one — no auth, no headers, GET returns credentials. IMDSv2 is not guaranteed on a given instance: the value is resolved at launch from the instance settings, then the account default for that Region, then the AMI, and falls back to token optional when none of them sets it.
+Don't assume that a new instance requires IMDSv2. AWS resolves the setting at launch in this order: launch parameters, account default for the Region, AMI. If none of them specifies a value, IMDSv1 remains allowed.
 
 IMDSv2 flow, for when you control the request:
 
@@ -41,29 +41,40 @@ TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-m
 curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/iam/security-credentials/
 ```
 
-## The SSRF-to-Credentials Attack Chain
+## SSRF-to-Credentials Attack Chain
 
-1. **Find an SSRF** — image importer, webhook tester, "preview link" feature, PDF generator — anything that fetches a URL server-side
-2. **Discover the role name:**
+On an instance that accepts IMDSv1, two GET requests are enough:
+
+1. **Find an SSRF.** Test features that make the server request a URL: image or file import by URL, HTML-to-PDF conversion, feed readers, link previews, webhooks. [[SSRF]] covers detection and filter bypasses.
+2. **Request the role name:**
+
    ```
    http://169.254.169.254/latest/meta-data/iam/security-credentials/
    ```
-3. **Steal credentials:**
+3. **Request the credentials of that role:**
+
    ```
    http://169.254.169.254/latest/meta-data/iam/security-credentials/<role-name>
    ```
-   Returns JSON: `AccessKeyId`, `SecretAccessKey`, `Token`, expiration
-4. **You are now that role** — with every permission its policy grants, from outside
 
-The [**Capital One breach (2019)**](https://krebsonsecurity.com/2019/08/what-we-can-learn-from-the-capital-one-hack/) was exactly this: misconfigured WAF → SSRF to IMDS → role creds → 100M+ customer records from S3.
+   The response is JSON with `AccessKeyId`, `SecretAccessKey`, `Token` and `Expiration`.
+4. **Use the credentials from your own machine.** All three values are required, because AWS rejects temporary keys without the session token:
 
-SSRF on cloud is far more dangerous than on-prem. On-prem SSRF scans internal networks. On cloud, SSRF gives you **identity** — and identity is access to everything.
+   ```bash
+   export AWS_ACCESS_KEY_ID=... AWS_SECRET_ACCESS_KEY=... AWS_SESSION_TOKEN=...
+   aws sts get-caller-identity
+   ```
+5. **Determine the impact.** The permissions of the role decide the severity, see [[Cloud IAM]]. The output of `get-caller-identity` is sufficient proof that the credentials work.
+
+**Detection:** Amazon GuardDuty reports instance credentials that are used from an address outside AWS or from another AWS account, so expect an alert where it is enabled.
+
+**Example:** in the [**Capital One breach (2019)**](https://krebsonsecurity.com/2019/08/what-we-can-learn-from-the-capital-one-hack/), a misconfigured web application firewall could be used to send requests to the metadata service. The role of the instance was allowed to list and read S3 buckets, and the data of more than 100 million people was copied. The breach required both weaknesses, the SSRF and the over-permissive role.
 
 ## Other Compute Forms
 
-| Form | Identity story |
+| Form | Identity and exposure |
 |------|---------------|
-| **Disk snapshots** | Point-in-time disk copies. Sometimes shared publicly — an open hard drive |
+| **Disk snapshots** | No identity of their own, but a copy of the whole disk, including any keys stored on it. A snapshot can be shared publicly by mistake |
 | **Serverless** (Lambda, Azure Functions, Cloud Run functions) | Each function has its own identity. Lambda puts the execution role's keys in environment variables (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`), so the target is file read or code execution (`/proc/self/environ`), not `169.254.169.254` |
 | **Containers** (ECS/EKS, ACI/AKS, Cloud Run/GKE) | Workloads can have their own identity. ECS tasks fetch role credentials from `169.254.170.2`, a different address from the instance IMDS |
 
@@ -96,3 +107,4 @@ SSRF on cloud is far more dangerous than on-prem. On-prem SSRF scans internal ne
 - [AWS Security Blog: IMDSv2 defences against open firewalls, reverse proxies and SSRF](https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service/)
 - [AWS News Blog: IMDSv2 by default](https://aws.amazon.com/blogs/aws/amazon-ec2-instance-metadata-service-imdsv2-by-default/)
 - [Microsoft Learn: Azure Instance Metadata Service](https://learn.microsoft.com/en-us/azure/virtual-machines/instance-metadata-service)
+- Based on: TryHackMe, [*Cloud Security Fundamentals*](https://tryhackme.com/room/cloudsecurityfundamentals)

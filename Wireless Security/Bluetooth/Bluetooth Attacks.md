@@ -1,36 +1,24 @@
 ---
 title: "Bluetooth Attacks"
 created: 2026-11-16
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [wireless, bluetooth, technique]
 ---
 
-Bluetooth attacks require the attacker to be within range of the target device (typically 10-100m). Common locations: offices, conferences, airports.
+Bluetooth attacks require the attacker to be within radio range of the target, typically 10 to 100 m depending on the transmit power of the device. Public places such as conference halls and airports put many devices in range at once.
 
 ## The Three "Blue" Attacks
 
-Listed in escalating severity:
+The three attacks differ in impact: unwanted messages, data theft, and control of the phone.
 
-### Bluejacking — Spam
+| Attack | How it works | Impact |
+|--------|--------------|--------|
+| **Bluejacking** | Sends a contact card whose name field holds the attacker's text, and the phone shows it | **Low.** Unwanted messages. No data is stolen, but the text can be used for phishing |
+| **Bluesnarfing** | Asks the phone's object exchange service (OBEX) for files such as the phone book, which faulty firmware hands out without authentication | **High.** Contacts and calendar entries are copied, on some phones also messages and mail, without any sign to the owner |
+| **Bluebugging** | Sends AT commands to a hidden service on the phone | **Critical.** Control of phone functions: place calls, send and read texts, set call forwarding, listen in through a call |
 
-Sending unsolicited messages to a Bluetooth-enabled device. The attacker abuses the Bluetooth name/contact sharing feature to push messages to nearby devices.
-
-**Impact:** Annoying but mostly harmless. Like someone AirDropping memes on the train.
-
-### Bluesnarfing — Steal
-
-Exploiting a Bluetooth vulnerability to **access and steal data** (contacts, messages, emails, calendar) from a device without the owner knowing.
-
-**Impact:** Data theft. The victim has no indication it's happening.
-
-### Bluebugging — Control
-
-Exploiting a Bluetooth vulnerability to **take control of device functions**. The attacker can make calls, send texts, eavesdrop on conversations — basically remote-control the phone.
-
-**Impact:** Full device compromise. The worst of the three.
-
-The last two are historic: NIST ties bluesnarfing and bluebugging to firmware flaws in phones from around 2003 and 2004. They stay useful as names for impact.
+Bluesnarfing and bluebugging are historic: NIST ties them to firmware flaws in phones from around 2003 and 2004. The names are still used to describe impact.
 
 ## Protocol Attacks
 
@@ -48,17 +36,17 @@ KNOB works because the two devices agree on the key length before encryption sta
 
 All need an attacker within radio range, and fixes come as firmware and operating system updates that enforce a minimum key length. The Bluetooth SIG recommends at least 7 bytes, and 16 where both devices support Secure Connections.
 
-## Security Considerations
+## Hardening
 
-| Measure | Classic | BLE |
-|---------|---------|-----|
-| Disable Bluetooth when not in use | Yes | Yes |
-| Turn off discoverable mode | Yes | Yes |
-| Reject unknown pairing requests | Yes | Yes |
-| Use SSP (2.1+) with Secure Connections (4.1+) | Yes | — |
-| Use LE Secure Connections (4.2+) | — | Yes |
-| Keep firmware updated | Yes | Yes |
-| Avoid "Just Works" pairing for sensitive devices | Yes | Yes |
+| Measure | Classic | BLE | Reduces |
+|---------|---------|-----|---------|
+| Enforce a minimum encryption key length in the firmware | Yes | n/a | KNOB, BLUFFS |
+| Require Secure Connections pairing | SSP (2.1+) with Secure Connections (4.1+) | LE Secure Connections (4.2+) | Key recovery from recorded pairings |
+| Refuse unauthenticated and legacy pairing on sensitive devices | PIN, Just Works | LE Legacy Pairing, Just Works | Man-in-the-middle attacks during pairing |
+| Install firmware updates, and replace devices that no longer get them | Yes | Yes | All known protocol and firmware flaws |
+| Make the device discoverable only while pairing | Yes | Yes | Discovery and unsolicited contact |
+| Decline pairing requests that you didn't start | Yes | Yes | Unauthorized pairing |
+| Disable Bluetooth while it isn't used | Yes | Yes | All attacks |
 
 ## Related Notes
 
@@ -66,6 +54,9 @@ All need an attacker within radio range, and fixes come as firmware and operatin
 
 ## References
 
+- Based on: TryHackMe, [*Wireless Security*](https://tryhackme.com/room/wirelesssecurity)
+- [trifinite.org: BlueSnarf](https://trifinite.org/stuff/bluesnarf/)
+- [Black Hat Europe 2005, trifinite: BlueSnarf and BlueBug (PDF)](https://www.blackhat.com/presentations/bh-europe-05/bh-eu-05-trifinite-up.pdf)
 - [NIST SP 800-121 Rev. 2: Guide to Bluetooth Security](https://csrc.nist.gov/pubs/sp/800/121/r2/upd1/final)
 - [Bluetooth SIG: statement on the BLUFFS vulnerability](https://www.bluetooth.com/learn-about-bluetooth/key-attributes/bluetooth-security/bluffs-vulnerability/)
 - [CERT/CC VU#918987: KNOB](https://kb.cert.org/vuls/id/918987)

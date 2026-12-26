@@ -1,19 +1,17 @@
 ---
 title: "WPScan"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [enumeration, linux, recon, tool]
 ---
 
-WPScan is a scanner for WordPress sites. It identifies the version, plugins, themes and users, and matches them against a database of known vulnerabilities.
+WPScan is a security scanner for WordPress sites. It covers:
 
-It looks for:
-
-- Vulnerable versions of WordPress, plugins and themes
-- Exposed files: `wp-config.php` backups, database exports, debug logs, backup folders
-- Usernames, and weak passwords through a password attack
-- Leftovers and risky features: `readme.html`, open registration, directory listing, XML-RPC
+- **Components:** the versions of the core, plugins and themes, compared with the WPScan vulnerability database. Most WordPress vulnerabilities are in plugins and themes, not in the core
+- **Exposed files:** copies of `wp-config.php`, database exports, debug logs, `readme.html`, open directory listings
+- **Risky features:** XML-RPC and open user registration
+- **Accounts:** username enumeration, followed by a password attack against the accounts found
 
 ## Useful Commands
 
@@ -26,7 +24,7 @@ wpscan --url http://TARGET --stealthy                       # passive, random Us
 
 ### The API Token
 
-**Without an API token WPScan shows no vulnerability data.** You still get versions, but nothing tells you which are vulnerable. A free account gives 25 API requests per day, and a scan uses one for WordPress plus one for each plugin and theme found.
+**Without an API token WPScan shows no vulnerability data.** It still reports versions, but not which of them are vulnerable. A free account gives 25 API requests per day, and a scan uses one for WordPress plus one for each plugin and theme found.
 
 ```bash
 wpscan --url http://TARGET --enumerate vp --api-token TOKEN

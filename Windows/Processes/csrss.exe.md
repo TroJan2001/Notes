@@ -1,44 +1,38 @@
 ---
 title: "csrss.exe"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, processes, windows]
 ---
 
 **csrss.exe**, the **Client Server Runtime Process**, is the part of the Windows subsystem that runs in user mode. Its kernel-mode half is `win32k.sys`, which csrss.exe loads when it initializes. One instance runs in every session, and Windows cannot run without it: ending it stops the machine with bug check `0xEF` (CRITICAL_PROCESS_DIED).
 
-What it handles:
+### Baseline and Anomalies
 
-- **Processes and threads** — the subsystem's bookkeeping when they are created and end
-- **Windows API support** — makes parts of the API available to other processes
-- **Drive letters** — `DefineDosDevice`, the API that defines a drive letter, is carried out by an RPC call to the csrss.exe of the session
-- **Shutdown** — `ExitWindowsEx` sends its request to csrss.exe, which passes it to [[winlogon.exe]] and then goes through the processes of the session
-
-The code for this sits in three DLLs that csrss.exe loads: `basesrv.dll` tracks processes and threads, `winsrv.dll` serves windows and consoles, and `csrsrv.dll` holds the common parts.
-
-### Why conhost.exe exists
-
-Until Windows Vista, csrss.exe also handled the messages of every console window. A process running as SYSTEM was therefore reading input from ordinary users' programs, which invited **shatter attacks**: window messages crafted to run code in the more privileged process. Windows 7 and Server 2008 R2 moved the job to `conhost.exe`, which runs with the rights of the console program it serves. So a `conhost.exe` next to each `cmd.exe` is normal, and it should run as the same user.
-
-### Normal State
-
-| Field | Expected |
-| --- | --- |
-| **Image Path** | `%SystemRoot%\System32\csrss.exe` |
-| **Parent Process** | None shown. The [[smss.exe]] copy that started it is gone by then |
-| **Number of Instances** | Two or more, one per session |
-| **User Account** | Local System |
-| **Start Time** | Within seconds of boot for Sessions 0 and 1; later for new sessions |
+| Attribute | Expected | Investigate if |
+| --- | --- | --- |
+| **Parent** | None shown. The [[smss.exe]] copy that started it has exited | A running parent is listed |
+| **Image path** | `%SystemRoot%\System32\csrss.exe` | Another folder, or a look-alike name such as `cssrs.exe` or `csrsss.exe` |
+| **Account** | Local System | Any other account |
+| **Session and instances** | One per session, so at least two (Sessions 0 and 1) | There are more instances than sessions |
+| **Start time** | Within seconds of boot for Sessions 0 and 1, at session creation for later ones | No session was created at that time |
 
 ![csrss.exe in the start-up tree: one in session 0 and one in session 1, each started by a copy of smss.exe that has exited.](../../Attachments/figures/boot-tree-csrss.svg)
 
-### What is unusual?
+### Responsibilities
 
-- A parent process that is still running
-- An image path outside `C:\Windows\System32`
-- A name that is almost right (`cssrs.exe`, `csrsss.exe`)
-- An account other than SYSTEM
+Programs reach csrss.exe indirectly, through ordinary Windows API calls. Its code is split across three DLLs:
+
+| DLL | Responsible for | Example of a call that ends here |
+| --- | --- | --- |
+| `winsrv.dll` | Windows, consoles, and logoff or shutdown | `ExitWindowsEx`: csrss.exe passes the request to [[winlogon.exe]], then asks the processes of the session to end, one after another |
+| `basesrv.dll` | Records of processes and threads as they start and end, and drive letters | `DefineDosDevice`: an RPC call to the csrss.exe of the session defines the drive letter |
+| `csrsrv.dll` | Functions shared by the other two | None (internal) |
+
+### Console Windows and conhost.exe
+
+Until Windows Vista, csrss.exe also handled the messages of every console window. A process running as SYSTEM therefore handled input from the programs of ordinary users, which made **shatter attacks** possible: window messages crafted to run code in the more privileged process. Windows 7 and Server 2008 R2 moved the job to `conhost.exe`, which runs with the rights of the console program it serves. So a `conhost.exe` next to each `cmd.exe` is normal, and it should run as the same user.
 
 ## Related Notes
 

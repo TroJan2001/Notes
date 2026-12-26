@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 690" width="760" height="690" role="img" aria-labelledby="t d">
-<title id="t">Get SYSTEM to log on to you, then borrow its identity</title><desc id="d">You run as a service account that holds SeImpersonatePrivilege. You listen on port 5985 where WinRM would be. You start the BITS service, which any user may do. BITS runs as SYSTEM, connects to port 5985 and authenticates with NTLM. You now hold a token for SYSTEM. SeImpersonatePrivilege allows you to use it, and you start a program with it.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+<title id="t">Make SYSTEM authenticate to you, then impersonate it</title><desc id="d">You run as a service account that holds SeImpersonatePrivilege. You listen on port 5985 where WinRM would be. You start the BITS service, which any user may do. BITS runs as SYSTEM, connects to port 5985 and authenticates with NTLM. You now hold a token for SYSTEM. SeImpersonatePrivilege allows you to use it, and you start a program with it.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
 @media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
 text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
 .m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
@@ -8,7 +8,7 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 <rect x=".75" y=".75" width="758.5" height="688.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
 <text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">SEIMPERSONATEPRIVILEGE / ROGUEWINRM</text>
 <text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
-<text x="26" y="64" font-size="20" class="h">Get SYSTEM to log on to you, then borrow its identity</text>
+<text x="26" y="64" font-size="20" class="h">Make SYSTEM authenticate to you, then impersonate it</text>
 <line x1="609" x2="609" y1="145" y2="565" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
 <line x1="151" x2="151" y1="145" y2="565" style="stroke:var(--edge)" stroke-width="1.3" stroke-dasharray="3 5"/>
 <rect x="26" y="87" width="250" height="58" rx="8" style="fill:var(--code);stroke:var(--accent)" stroke-width="1.3"/>
@@ -61,7 +61,7 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 </g>
 <g class="s8">
 <rect x="26" y="575" width="708" height="38" rx="8" style="fill:var(--code);stroke:var(--bad)" stroke-width="1.3"/>
-<text x="44" y="599" font-size="15.5" font-weight="600" style="fill:var(--bad)">The privilege does the work. The tool only makes SYSTEM knock on your door.</text>
+<text x="44" y="599" font-size="15.5" font-weight="600" style="fill:var(--bad)">The privilege does the work. The tool makes SYSTEM authenticate to you.</text>
 </g>
 <text x="26" y="645" font-size="15" style="fill:var(--muted)">Works while the real WinRM service is off and port 5985 is free. Other tools of this family change</text>
 <text x="26" y="667" font-size="15" style="fill:var(--muted)">only the way SYSTEM is made to connect.</text>

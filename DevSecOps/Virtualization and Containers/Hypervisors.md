@@ -1,7 +1,7 @@
 ---
 title: "Hypervisors"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, containers, devsecops]
 ---
@@ -10,19 +10,19 @@ A hypervisor runs virtual machines. It splits one physical machine's CPU, memory
 
 ![Type 1 runs directly on the hardware. Type 2 is an application on a normal operating system. KVM is a kernel module, so a full Linux system is the hypervisor](../../Attachments/figures/hypervisor-types.svg)
 
-## Type 1 (Bare Metal)
+## Type 1 and Type 2
 
-Runs directly on the hardware, with no general-purpose operating system underneath. Built for servers and many VMs at once, and usually managed remotely.
+| | Type 1 (bare metal) | Type 2 (hosted) |
+|---|---------------------|-----------------|
+| Runs on | The hardware, without a general-purpose operating system underneath | An ordinary Windows, macOS or Linux system, as an application |
+| Typical use | Servers and data centers with many VMs | Desktops, development and test labs |
+| Management | Remote, through a web console, client or API | Local, in the application's window |
+| Who controls the guests | Whoever controls the hypervisor or its management system | Whoever controls the host operating system |
+| Products | Xen, Microsoft Hyper-V, VMware ESXi | Oracle VirtualBox, Parallels Desktop, VMware Workstation and Fusion |
 
-Examples: **VMware ESXi**, **Microsoft Hyper-V**, **Xen**.
+Hyper-V and Xen run a privileged management system next to the guests (the root partition or `dom0`). It needs the same protection as the hypervisor itself.
 
 **KVM** doesn't fit the split neatly. It is a Linux kernel feature, so guests run at the hardware level while the host is still a full Linux system. Proxmox VE and most Linux-based virtualization build on it.
-
-## Type 2 (Hosted)
-
-Runs as an application on top of an existing operating system. Built for desktops, labs and development.
-
-Examples: **VMware Workstation**, **VMware Fusion**, **Oracle VirtualBox**, **Parallels Desktop**.
 
 ## How a Guest Is Kept Inside
 

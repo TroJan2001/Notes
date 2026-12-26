@@ -1,38 +1,41 @@
 ---
 title: "resmon"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, sysadmin, windows]
 ---
 
-**Resource Monitor** (`resmon`) shows live CPU, memory, disk and network use, per process. It goes deeper than Task Manager: you can see which files, handles, modules and connections a process is using.
+**Resource Monitor** (`resmon`) traces activity to its source. For each running process it lists the files being read and written, the loaded modules, and the network connections, all updated live. Task Manager shows mainly the totals.
 
 ```cmd
 resmon
 ```
 
-**Overview** summarizes the four areas, and each has its own tab:
+The **Overview** tab is a summary. The other tabs hold the details:
 
-| Tab | What it answers |
+| Tab | Shows |
 | --- | --- |
-| **CPU** | Which processes and services are busy, and which handles and modules they hold |
-| **Memory** | How much each process commits, and how physical memory is divided |
-| **Disk** | Which process is reading or writing which file |
-| **Network** | Which process owns each connection and listening port |
+| **CPU** | Processor use by process and service, with the handles and modules of the selected process |
+| **Memory** | Memory committed by each process, and the use of physical memory |
+| **Disk** | Files being read and written, by process |
+| **Network** | Connections and listening ports, by process |
 
-Useful things it can do:
+Useful functions:
 
-- **Filter** — tick a process and the other sections show only its activity
-- **Find a lock** — search the open handles for a file name to see which process holds it
-- **Act on a process** — end or suspend it, or start and stop a service
+| Task | How |
+| --- | --- |
+| Find the process that locks a file | **CPU** tab: enter part of the file name in the **Search Handles** box |
+| Follow one process on all tabs | Select its check box. The filter stays active when you change tabs |
+| Suspend or end a process | Right-click the process |
+| Start, stop or restart a service | Right-click the service on the **CPU** tab |
 
 ## Triage Example
 
-An alert says a workstation keeps connecting to `203.0.113.40` on port 443. From the graphical side:
+An alert says a workstation keeps connecting to `203.0.113.40` on port 443. In Resource Monitor:
 
 1. **Network** tab, **TCP Connections**: sort by remote address and read the process name and PID
-2. Tick that process. The **CPU** tab now shows its modules, which is where a DLL loaded from `AppData` or `Temp` stands out
+2. Tick that process. The **CPU** tab now shows its modules. Look for a DLL loaded from `AppData` or `Temp`
 3. **Disk** tab: see which files it writes while you watch
 
 ![From an alert about an address to the owning process on the Network tab, then its modules and files on the CPU and Disk tabs.](../../Attachments/figures/resmon-connection-triage.svg)
@@ -45,11 +48,11 @@ Get-NetTCPConnection -RemoteAddress 203.0.113.40 |
         @{n='Process';e={(Get-Process -Id $_.OwningProcess).Path}}
 ```
 
-## Limits
+## Limitations
 
-- **No history** — it shows the present moment. A process that ended a second ago is gone. For the past you need logged events, such as 4688 or Sysmon 1 and 3. See [[Windows Event IDs & Attack Patterns]]
-- **No signatures or hashes** — it won't tell you if a file is signed. `Get-AuthenticodeSignature <path>` does
-- **Trends** — for a value over hours, use Performance Monitor (`perfmon`) and a data collector set
+- **No history**: it shows only current activity, and a process that has ended disappears. For past activity use logged events, such as 4688 or Sysmon 1 and 3. See [[Windows Event IDs & Attack Patterns]]
+- **No signatures or hashes**: it doesn't show whether a file is signed. Use `Get-AuthenticodeSignature <path>`
+- **Trends**: for a value over hours, use Performance Monitor (`perfmon`) and a data collector set
 
 ## Related Notes
 

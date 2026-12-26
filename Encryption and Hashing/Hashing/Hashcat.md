@@ -1,14 +1,14 @@
 ---
 title: "Hashcat"
 created: 2026-11-15
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [tool, cracking, hashing]
 ---
 
 # Hashcat
 
-GPU-accelerated password cracker. Significantly faster than CPU cracking with [[John Basics|John the Ripper]] on fast hashes — billions of MD5 or NTLM candidates per second on a modern GPU. Slow hashes such as bcrypt and Argon2 are built to shrink that gap.
+Password cracker that uses the GPU. The gain is largest with fast hashes: one modern GPU tests billions of MD5 or NTLM candidates per second, far more than [[John Basics|John the Ripper]] on a CPU. Slow hashes such as bcrypt and Argon2 are designed to reduce that advantage.
 
 Current release: **8.1.0** (November 2026). Distributions often lag, and some names changed on the way: `best64.rule` became `best66.rule` in 7.0.0. Check with `hashcat --version`.
 
@@ -75,14 +75,14 @@ hashcat -m 0 -a 0 hashes.txt /usr/share/wordlists/rockyou.txt -r /usr/share/hash
 | `dive.rule` | About 99,000 rules |
 | `OneRuleToRuleThemAll.rule` | Popular community compilation. Not shipped with Hashcat, download it separately |
 
-Rules apply common mutations: capitalize first letter, append numbers/symbols, leetspeak substitutions. [[Custom Rules]] shows one rule step by step. `hashcat --stdout -r my.rule words.txt` prints the candidates without cracking anything, so check a new rule that way first.
+A rule modifies each word before it is tested: it changes case, appends or inserts characters, or replaces letters (`harbour` → `Harbour1!`, `h4rbour`). Users often meet a password policy with exactly these changes, so rules reach many real passwords without a larger wordlist.
 
-This approach exploits the predictable behavior password policies create.
+[[Custom Rules]] shows one rule step by step. `hashcat --stdout -r my.rule words.txt` prints the candidates without cracking anything, so check a new rule that way first.
 
 ## Mask Attack
 
 ```bash
-hashcat -m 0 -a 3 hashes.txt '?u?l?l?l?l?l?d?d?d?d?s'
+hashcat -m 0 -a 3 hashes.txt '?u?l?l?l?l?l?l?d?d'
 ```
 
 | Placeholder | Character Set |
@@ -94,7 +94,7 @@ hashcat -m 0 -a 3 hashes.txt '?u?l?l?l?l?l?d?d?d?d?s'
 | `?a` | All printable ASCII (`?l?u?d?s`) |
 | `?b` | Every byte, 0x00–0xff |
 
-Use when you know the password pattern — far fewer candidates than full brute force.
+A mask defines the characters allowed at each position, so it suits a known password pattern. The example covers one uppercase letter, six lowercase letters and two digits: about 803 billion candidates, or 13 minutes at a billion guesses per second. Nine positions of `?a` would take about 20 years at the same speed.
 
 ---
 
@@ -106,7 +106,7 @@ Use when you know the password pattern — far fewer candidates than full brute 
 | `-a <mode>` | Attack mode |
 | `-r <file>` | Rule file |
 | `-o <file>` | Save cracked results to file |
-| `--show` | Display previously cracked hashes from potfile |
+| `--show` | Show the cracked passwords that the potfile holds for these hashes |
 | `--identify` | Identify hash type (no cracking) |
 | `--session=<name>` | Name a session for resuming |
 | `--restore` | Resume a named session |
@@ -119,9 +119,7 @@ Use when you know the password pattern — far fewer candidates than full brute 
 
 ## Potfile
 
-Results are stored in `hashcat.potfile`, under `~/.local/share/hashcat/` for an installed package or in the program folder for the portable release. `--potfile-path` overrides it. Hashcat skips already-cracked hashes automatically — no wasted time on re-runs.
-
-View previous results:
+Results are stored in `hashcat.potfile`, under `~/.local/share/hashcat/` for an installed package or in the program folder for the portable release. `--potfile-path` overrides it. Hashcat skips hashes that are already in it, so a repeated run may stop immediately with `All hashes found as potfile and/or empty entries!`. Print the cracked passwords with `--show`:
 
 ```bash
 hashcat -m 0 hashes.txt --show
@@ -129,12 +127,25 @@ hashcat -m 0 hashes.txt --show
 
 ---
 
-## Decision Flow
+## Choosing an Attack
 
-1. **Dictionary** (`-a 0` + rockyou.txt) — always start here
-2. **Dictionary + rules** (`-a 0 -r best64.rule`, or `best66.rule` on 7+) — if dictionary fails
-3. **Mask** (`-a 3`) — when you know the pattern
-4. **Brute force** (`-a 3` with broad mask) — only for short passwords
+Work from the cheapest attack to the most expensive one:
+
+1. **Dictionary**: `-a 0` with `rockyou.txt`, or first a short list made for the target ([[Custom Wordlists]])
+2. **Dictionary with rules**: add `-r best64.rule` (`best66.rule` since 7.0.0)
+3. **Mask**: `-a 3`, once the policy or the passwords cracked so far show a pattern
+4. **Full brute force**: `-a 3` with `?a` in every position, only for short passwords and fast hashes
+
+The number of candidates and the speed of the hash decide how far you get. `hashcat -b -m <mode>` measures the speed on your machine.
+
+| Attack | Candidates | Fast hash (MD5, NTLM) on a GPU | bcrypt, cost 10, on a fast GPU |
+|--------|------------|--------------------------------|--------------------------------|
+| `rockyou.txt` | 14 million | Seconds | Under an hour per hash |
+| `rockyou.txt` with `best64.rule` | About 1 billion | Seconds | Days per hash |
+| Mask | Product of the character sets | Minutes to days | Only very short masks |
+| Full brute force | 95 times more for each added character | Up to about 8 characters | Not practical |
+
+Each step of the bcrypt cost doubles the time.
 
 ---
 
@@ -149,3 +160,4 @@ hashcat -m 0 hashes.txt --show
 
 - [hashcat: official site and downloads](https://hashcat.net/hashcat/)
 - [hashcat changelog](https://github.com/hashcat/hashcat/blob/master/docs/changes.txt)
+- Based on: TryHackMe, [*Password Cracking*](https://tryhackme.com/room/passwordcracking)

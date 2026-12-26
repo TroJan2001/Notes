@@ -1,7 +1,7 @@
 ---
 title: "PKI"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, crypto, encryption, linux]
 ---
@@ -32,20 +32,28 @@ Generate a private key and a certificate signing request:
 openssl req -new -newkey rsa:4096 -noenc -keyout key.pem -out cert.csr
 ```
 
-| Option | Purpose |
-|--------|---------|
-| `req -new` | Create a new certificate signing request |
-| `-newkey rsa:4096` | Generate a 4096-bit RSA key with it |
-| `-noenc` | Leave the private key without a passphrase. `-nodes` is the older name, deprecated in OpenSSL 3 |
-| `-keyout` | Where to write the private key |
-| `-out` | Where to write the request |
+`cert.csr` goes to the CA. `key.pem` stays on the server.
 
-Generate a self-signed certificate. With `-x509` the request step is skipped and OpenSSL signs the key itself. `-days` sets the lifetime. Add the SAN, because modern clients no longer look at the common name:
+Generate a self-signed certificate for a lab. Set the SAN, because modern clients ignore the common name:
 
 ```bash
 openssl req -x509 -newkey rsa:4096 -noenc -keyout key.pem -out cert.pem -sha256 -days 365 \
   -subj "/CN=lab.local" -addext "subjectAltName=DNS:lab.local"
 ```
+
+Options of `openssl req` used here:
+
+| Option | Applies to | Effect |
+|--------|------------|--------|
+| `-newkey rsa:4096` | Key | Creates a new 4096-bit RSA key instead of using an existing one (`-key`) |
+| `-keyout key.pem` | Key | File for the private key |
+| `-noenc` | Key | Saves the key without a passphrase, so a service can start unattended. OpenSSL before 3.0 only knows the older name `-nodes` |
+| `-new` | Request | Writes a CSR for the key |
+| `-x509` | Certificate | Writes a self-signed certificate instead of a CSR |
+| `-days 365` | Certificate | Validity period, only used with `-x509`. The default is 30 days |
+| `-subj "/CN=..."` | Both | Sets the subject and skips the interactive questions |
+| `-addext "subjectAltName=..."` | Both | Adds an extension, here the host names |
+| `-out` | Both | File for the request or the certificate |
 
 Read a certificate, a request, or the one a server presents:
 
@@ -81,3 +89,4 @@ openssl pkey -in key.pem -pubout | sha256sum
 - [RFC 5280: X.509 Certificate and CRL Profile](https://www.rfc-editor.org/rfc/rfc5280)
 - [Mozilla bug 399324: fetching missing intermediates](https://bugzilla.mozilla.org/show_bug.cgi?id=399324)
 - [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525)
+- Based on: TryHackMe, [*Introduction to Cryptography*](https://tryhackme.com/room/cryptographyintro)

@@ -1,12 +1,12 @@
 ---
 title: "Windows Event IDs & Attack Patterns"
 created: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 type: reference
 tags: [blueteam, windows, detection, reference]
 ---
 
-The specific Event IDs and log patterns that separate normal operations from active compromise: what each event means, which setting turns it on, which field decides, and what it looks like on a quiet day.
+This reference lists the Windows events that matter most for detection. For each event it gives the meaning, the audit setting that enables it, the fields that decide, and normal and suspicious patterns. An event ID alone rarely proves an attack: event 4624 records a legitimate logon and a logon with a stolen password in the same way.
 
 ## Where the Events Come From
 
@@ -84,7 +84,7 @@ Both policies are needed, and the first one alone leaves the `Process Command Li
 1. Advanced Audit Policy → Detailed Tracking → **Audit Process Creation**
 2. Administrative Templates → System → Audit Process Creation → **Include command line in process creation events**
 
-Command lines are stored in clear text, so passwords passed as arguments end up in the Security log. Anyone who can read that log can read them: a finding for a pentester, a reason to restrict access for a defender. The parent process name (`Creator_Process_Name`) was added with Windows 10. Older hosts don't log it, and the parent-child query below returns that column empty.
+Command lines are stored in clear text, so passwords passed as arguments end up in the Security log. Anyone who can read that log can read them: a finding for a pentester, a reason to restrict access for a defender. The parent process name (`Creator_Process_Name`) was added with Windows 10. Older hosts don't log it, and the parent-child search below returns nothing for them, because `stats ... BY` skips events in which the field is missing.
 
 ### Sysmon counterparts
 
@@ -102,7 +102,7 @@ Sysmon adds what the built-in events leave out: hashes, network connections per 
 
 ---
 
-## Fields That Decide
+## Key Fields
 
 ### Logon Type (4624 and 4625)
 
@@ -133,7 +133,7 @@ The last column is why administrators should reach servers with type 3 tools: an
 
 ### Logon ID
 
-One logon gets one Logon ID, and 4624, 4672, 4688 and most Security events repeat it. Filtering on it turns single events into a story: who logged on from where, with which rights, and what they started. The ID is only valid on that host and until the next reboot.
+One logon gets one Logon ID, and 4624, 4672, 4688 and most Security events repeat it. Filtering on it connects single events into a sequence: who logged on from where, with which rights, and what they started. The ID is only valid on that host and until the next reboot.
 
 ### Token Elevation Type (4688)
 
@@ -145,9 +145,9 @@ One logon gets one Logon ID, and 4624, 4672, 4688 and most Security events repea
 
 ---
 
-## One Domain Logon, Two Machines
+## Domain Logon Across Two Machines
 
-An investigator who looks at one log sees half of the picture. For a user who opens a share with Kerberos:
+A domain logon is recorded on more than one machine, so a single log is incomplete. For a user who opens a share with Kerberos:
 
 ![Which machine logs what when a user opens a file share with Kerberos: 4768 and 4769 on the domain controller, 4624 with type 3 and 5140 on the file server](../Attachments/figures/kerberos-logon-event-trail.svg)
 
@@ -155,7 +155,7 @@ Collect from all domain controllers, because any of them may have answered. With
 
 ---
 
-## Pattern 1: Brute Force That Worked
+## Pattern 1: Successful Brute Force
 
 ![A brute force in the Security log: a series of 4625 events with wrong passwords from one address, then a 4624 from the same address, then a 4672 with the same Logon ID](../Attachments/figures/brute-force-then-logon.svg)
 
@@ -169,11 +169,11 @@ index=<index> (EventCode=4625 OR EventCode=4624) Logon_Type IN (3,10)
 
 Choose the 20 from your own baseline. In password spraying each account fails only once or twice, so count accounts per source and not failures per account.
 
-## Pattern 2: A Process Chain That Doesn't Fit
+## Pattern 2: Suspicious Process Chain
 
 ![Process chain from 4688 events: explorer.exe starts winword.exe, which starts powershell.exe, which starts whoami.exe. Each event's Creator Process ID is the New Process ID of the event before](../Attachments/figures/process-chain-4688.svg)
 
-Every link here is a signed Microsoft program, so a file reputation check finds nothing. The order is what gives it away. Rebuild a chain by matching the **Creator Process ID** of one event to the **New Process ID** of an earlier one on the same host. IDs are reused, so take the latest match before the event, and use Sysmon's `ProcessGUID` where you have it.
+Every link here is a signed Microsoft program, so a file reputation check finds nothing. The parent-child relationship is the suspicious part. Rebuild a chain by matching the **Creator Process ID** of one event to the **New Process ID** of an earlier one on the same host. IDs are reused, so take the latest match before the event, and use Sysmon's `ProcessGUID` where you have it.
 
 ---
 
@@ -181,41 +181,62 @@ Every link here is a signed Microsoft program, so a file reputation check finds 
 
 | Event ID | Normal | Suspicious |
 |----------|--------|-----------|
-| **4625** | Single-digit/day, scattered users/IPs, mistyped passwords | Hundreds from one IP in minutes, targeting one account, followed by 4624 |
-| **4672** | Known admin accounts, expected machines, business hours. SYSTEM logs it all the time | Non-admin accounts, unusual hours, unexpected machines |
+| **4625** | A few per day, from mistyped passwords, spread over users and hosts | Hundreds from one source within minutes, or one or two each on many accounts. A 4624 from the same source afterwards suggests a successful guess |
+| **4672** | Known administrators on their usual machines during working hours. SYSTEM logs it constantly | An account without a known administrative role, or an administrator on an unusual machine or at an unusual time |
 | **4688** | The same programs from the same parents, day after day | An Office program, `w3wp.exe` or `services.exe` starting a shell |
 | **4698** | Software installers and updaters, tasks in vendor folders | A task directly in the root of the task library, or one that runs from `\Users\Public\`, `\ProgramData\` or `\Temp\` |
 | **4720** / **4732** | Created by the provisioning account, with a ticket | By any other account, a new user added to Administrators within minutes, deleted soon after |
 | **4769** | AES tickets (`0x11`, `0x12`), a few services per user | One user asking for many services in a short time, or for RC4 (`0x17`). See [[Kerberos Authentication Attacks in Active Directory]] |
-| **7045** | Sporadic, correlates with maintenance windows | Outside maintenance, randomized names, image path in `\Temp\` or `\ADMIN$\`, or a service command with `-nop`, `-w hidden` or a PowerShell download |
-| **1102** | Extremely rare, OS reinstalls or documented maintenance only | Any occurrence during investigation or outside maintenance. Rule out log agent rollouts and golden image builds first |
-| **HTTP 404** | Occasional, scattered URIs and IPs | Thousands from one IP, sequential URI patterns, scanner User-Agents |
+| **7045** | Follows software updates and rollouts, often on many machines at once | On a single machine outside a change window, a random name, image path in `\Temp\` or `\ADMIN$\`, or a service command with `-nop`, `-w hidden` or a PowerShell download |
+| **1102** | Very rare: documented maintenance, reinstallation, log agent rollouts, golden image builds | Any occurrence that none of these explains |
+| **HTTP 404** (web server log, not a Windows event) | Occasional, from outdated links and missing icons | Thousands of different paths from one client, often with a scanner's User-Agent |
 
 ## Attack Detection SPL Queries
 
-````spl
-```Brute-force via IPS```
+IPS alerts on a FortiGate firewall: sources by number of alerts and distinct signatures:
+
+```spl
 index=<index> sourcetype=fgt_utm subtype=ips
-| stats count by srcip | sort -count | head 1
+| stats count dc(attack) AS signatures values(dstip) AS targets BY srcip | sort -count
+```
 
-```Web directory enumeration (404 flood)```
+Web directory enumeration on IIS: distinct missing pages per client:
+
+```spl
 index=<index> sourcetype=iis sc_status=404
-| stats count by c_ip | where count > 100 | sort -count
+| stats count dc(cs_uri_stem) AS pages BY c_ip | where pages > 100 | sort -pages
+```
 
-```Service installations```
+Service installations in chronological order:
+
+```spl
 index=<index> sourcetype=WinEventLog:System EventCode=7045
-| table _time, Service_Name, Service_File_Name
+| table _time, host, Service_Name, Service_File_Name | sort _time
+```
 
-```Log clearing```
+Rare services: programs installed on the fewest hosts first:
+
+```spl
+index=<index> sourcetype=WinEventLog:System EventCode=7045
+| stats dc(host) AS host_count values(host) AS hosts min(_time) AS first BY Service_File_Name, Service_Name
+| sort host_count | convert ctime(first)
+```
+
+Cleared logs: 1102 for the Security log, 104 for the others:
+
+```spl
 (index=<index> sourcetype=WinEventLog:Security EventCode=1102)
 OR (index=<index> sourcetype=WinEventLog:System EventCode=104)
+```
 
-```Unusual process creation (parent-child analysis)```
+Rare parent-child process pairs:
+
+```spl
 index=<index> sourcetype=WinEventLog:Security EventCode=4688
-| table _time, New_Process_Name, Creator_Process_Name | head 20
-````
+| stats count values(host) AS hosts BY Creator_Process_Name, New_Process_Name | where count < 5 | sort count
+```
 
-Local logs can be cleared, so forward them to a central server with as little delay as possible (MITRE mitigation M1029, Remote Data Storage). Then 1102 is an alert, not a loss: the events before it are already somewhere else.
+Local logs can be cleared, so forward them to a central server with as little delay as possible (MITRE mitigation M1029, Remote Data Storage). The events from before a 1102 are then still available on the central server.
 
 ## Common Mistakes
 
@@ -226,9 +247,9 @@ Local logs can be cleared, so forward them to a central server with as little de
 
 ## Related Notes
 
-- [[SIEM & Splunk]] — the platform where these queries run
-- [[SOC Operations]] — the analysts interpreting these patterns
-- [[Threat Intelligence Frameworks]] — mapping patterns to ATT&CK techniques
+- [[SIEM & Splunk]] — Splunk basics and detection thresholds
+- [[SOC Operations]] — how alerts are triaged and escalated
+- [[Threat Intelligence Frameworks]] — ATT&CK mapping and the value of indicators
 - [[EDR]] — the telemetry beyond the Windows logs
 - [[Windows Tokens]] — what 4672 and the elevation types describe
 - [[Kerberos Authentication Flow]]
@@ -244,6 +265,7 @@ Local logs can be cleared, so forward them to a central server with as little de
 - [Microsoft Learn: about_Logging, script block logging](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging?view=powershell-5.1)
 - [TechNet Wiki: RDP with NLA, session host event logs](https://learn.microsoft.com/en-us/archive/technet-wiki/37854.rdp-direct-connection-with-nla-rds-session-host-event-logs)
 - [MITRE ATT&CK: T1685.005 Clear Windows Event Logs](https://attack.mitre.org/techniques/T1685/005/)
+- Based on: TryHackMe, [*The Blue Team Perspective*](https://tryhackme.com/room/theblueteamperspective)
 - [Sigma: Pass the Hash Activity 2](https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/account_management/win_security_pass_the_hash_2.yml)
 - [Sigma: Eventlog Cleared (Event ID 104)](https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/system/microsoft_windows_eventlog/win_system_eventlog_cleared.yml)
 - [Sigma: Suspicious Service Installation (Event ID 7045)](https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/system/service_control_manager/win_system_service_install_susp.yml)

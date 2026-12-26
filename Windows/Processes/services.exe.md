@@ -1,14 +1,12 @@
 ---
 title: "services.exe"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, processes, windows]
 ---
 
 **services.exe** is the **Service Control Manager** (SCM). It starts auto-start services and drivers at boot, starts the rest on demand, tracks their state, and passes control requests (stop, pause) to them.
-
-**([[wininit.exe]] > services.exe)**
 
 The SCM keeps its database in the registry, one subkey per service or driver, under `HKLM\SYSTEM\CurrentControlSet\Services`. Query it with `sc.exe`:
 
@@ -19,15 +17,28 @@ sc qc <service>
 
 ![The registry key of a service: Start, ImagePath and ObjectName tell services.exe what to run, when, and under which account.](../../Attachments/figures/service-registry-key.svg)
 
+### Baseline and Anomalies
+
+| Attribute | Expected | Investigate if |
+| --- | --- | --- |
+| **Parent** | [[wininit.exe]] | Any other parent |
+| **Image path** | `%SystemRoot%\System32\services.exe` | Another folder, or a look-alike name |
+| **Account** | Local System | Any other account |
+| **Session and instances** | One, in Session 0 | There is a second instance |
+| **Start time** | Within seconds of boot | It started later |
+| **Children** | Service processes, mostly [[svchost.exe]] | A shell, or an executable with a random name |
+
+![services.exe in the start-up tree: child of wininit.exe, parent of svchost.exe.](../../Attachments/figures/boot-tree-services.svg)
+
 ### Last Known Good
 
 Windows treats a boot as successful once the first user has logged on. At that point it saves a copy of the control set and stores its number in `HKLM\SYSTEM\Select\LastKnownGood`. If a critical auto-start service later fails to start, the SCM reboots with that copy.
 
-**The feature is off by default since Windows 8**, so on a current machine don't count on a second control set, in recovery or as evidence. It comes back with `Enabled = 1` under `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Configuration Manager\LastKnownGood` and a `BackupCount` value in the key above it.
+**The feature is off by default since Windows 8**, so a current machine may have no second control set, either for recovery or as evidence. To enable it, set `Enabled = 1` under `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Configuration Manager\LastKnownGood` and add a `BackupCount` value in the key above it.
 
 ![With the feature on, Windows saves a copy of the service configuration after a good boot. If a critical service later fails to start, services.exe restarts with that copy.](../../Attachments/figures/last-known-good.svg)
 
-### Start types
+### Start Types
 
 | Type | Started by | When |
 | --- | --- | --- |
@@ -35,38 +46,28 @@ Windows treats a boot as successful once the first user has logged on. At that p
 | **auto** | SCM | At every boot, with or without a logon |
 | **delayed-auto** | SCM | Shortly after the other automatic services |
 | **demand** | SCM | When a user, a program or another service asks for it |
-| **disabled** | Nobody | Has to be changed to another type first |
+| **disabled** | Not started | Only after the start type is changed |
 
-### Remote control, and what it leaves behind
+### Remote Service Control
 
-The SCM is also an RPC server, so services on another machine can be managed with the same commands: `sc \\<host> query`. That is what makes it a lateral movement tool. PsExec and its relatives copy a program to the target, register it as a service, start it and remove it again (ATT&CK **T1569.002**). Look for:
+The SCM is also an RPC server, so services on another machine can be managed with the same commands: `sc \\<host> query`. Attackers use this for lateral movement. PsExec and similar tools copy a program to the target, register it as a service, start it and remove it afterwards (ATT&CK **T1569.002**). Look for:
 
 - **7045** in the System log, or **4697** in the Security log: a new service, with its file path and account
 - A shell, or an executable with a random name, as a direct child of services.exe
 
-### Common children
+### Common Child Processes
 
-services.exe is the parent of every service process, including [[svchost.exe]], `spoolsv.exe` ([[Windows Print Spooler Service|Print Spooler]]), `msmpeng.exe` (Microsoft Defender Antivirus) and `dllhost.exe`.
+Every service process is a child of services.exe. A service implemented as a DLL runs inside [[svchost.exe]], the most common child. A service with its own program appears under the name of that program:
 
-### Normal State
+| Child | Service | Image path |
+| --- | --- | --- |
+| `spoolsv.exe` | [[Windows Print Spooler Service\|Print Spooler]] | `%SystemRoot%\System32` |
+| `SearchIndexer.exe` | Windows Search | `%SystemRoot%\System32` |
+| `TrustedInstaller.exe` | Windows Modules Installer | `%SystemRoot%\servicing` |
+| `MsMpEng.exe` | Microsoft Defender Antivirus | A version folder under `%ProgramData%\Microsoft\Windows Defender\Platform` |
+| `dllhost.exe` | COM+ System Application | `%SystemRoot%\System32` |
 
-| Field | Expected |
-| --- | --- |
-| **Image Path** | `%SystemRoot%\System32\services.exe` |
-| **Parent Process** | [[wininit.exe]] |
-| **Number of Instances** | One |
-| **User Account** | Local System |
-| **Start Time** | Within seconds of boot |
-
-![services.exe in the start-up tree: child of wininit.exe, parent of svchost.exe.](../../Attachments/figures/boot-tree-services.svg)
-
-### What is unusual?
-
-- A parent other than wininit.exe
-- An image path outside `C:\Windows\System32`
-- A name that is almost right
-- More than one instance
-- An account other than SYSTEM
+Other `dllhost.exe` processes are normally COM surrogates. They are started by the svchost.exe of the `DcomLaunch` group, not by services.exe.
 
 ## Related Notes
 

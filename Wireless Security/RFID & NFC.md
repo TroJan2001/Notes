@@ -6,19 +6,20 @@ type: concept
 tags: [wireless, rfid, nfc, concept]
 ---
 
-RFID and NFC are short-range wireless technologies used for identification, access control, and contactless transactions. NFC is a specific subset of RFID.
+RFID identifies a tag by radio, without contact and often without a battery in the tag. NFC is a subset of RFID with a range of a few centimetres and two-way communication. Security tests encounter both mainly in access badges and payment cards.
 
 ## RFID (Radio-Frequency Identification)
 
-Uses electromagnetic fields to identify and track tags. A system has two components:
+A **reader** (also called an interrogator) generates a radio field, and a **tag** inside that field responds with its data. Tags differ mainly in their power source:
 
-**Reader (Interrogator):** Emits radio waves. When a tag enters its field, the tag responds with stored data.
+| | Passive tag | Active tag |
+|---|---|---|
+| **Power** | The reader's field | Its own battery |
+| **Range** | Centimetres to a few metres, depending on the band | Longer than with passive tags |
+| **Cost and size** | Cheap, and small enough for a sticker or a card | Larger, more expensive, limited battery life |
+| **Used for** | Door badges, library books, goods in a warehouse | Containers, vehicles in a yard |
 
-**Tags:**
-- **Passive** — no battery. Harvests energy from the reader's electromagnetic field (like wireless charging). Cheap, small, limited range. Used in: office badges, library books, warehouse inventory.
-- **Active** — has its own battery. Reaches much farther than a passive tag. Larger, more expensive, and the battery runs out. Used for: shipping containers, vehicle tracking.
-
-**How passive tags work:** The reader's radio waves hit the tag's antenna coil, inducing a small electrical current (electromagnetic induction). That current powers the microchip for a fraction of a second — long enough to modulate the field with its stored data. The reader detects those changes.
+A passive LF or HF tag is a coil with a chip. The reader's field induces a current in the coil, which powers the chip while the tag is in the field. The tag has no transmitter of its own. It varies its load on the field (**load modulation**), and the reader detects its data in these variations.
 
 **Frequency bands:**
 
@@ -33,19 +34,17 @@ LF badges are the easiest target: they usually just broadcast a fixed number, wi
 
 ## NFC (Near-Field Communication)
 
-A specific type of RFID that operates at **13.56 MHz** with a range of **a few centimetres**.
+NFC operates at **13.56 MHz** over **a few centimetres**. Unlike a simple tag, it supports communication in **both directions**. A phone can act as a reader, as a card, or exchange data with another device.
 
-The key difference from RFID: NFC supports **two-way communication**. Both devices can send and receive — that's why it works for contactless payments (phone and terminal actively negotiate the transaction).
-
-Used in: contactless payments, transit cards, device pairing (tap to pair), hotel key cards.
+This makes contactless payment possible: the terminal sends new data to the card or phone for each transaction, and the response is computed from it. Other uses are hotel keys, transit cards and Bluetooth pairing.
 
 ## Attacks
 
 ### Eavesdropping
-Intercepting the signal between a card and reader as someone scans their badge.
+The attacker records the exchange between the card and a legitimate reader with an antenna nearby. For an unencrypted badge, the recording contains the number that opens the door.
 
 ### Cloning
-Copying data from one card to a blank card. Tools like the **Proxmark3** can clone unencrypted badges in seconds. The attacker gets a working copy that opens the same doors.
+A badge that only sends a fixed number can be written to a rewritable card, and the reader can't distinguish the copy from the original. With a **Proxmark3** this takes seconds.
 
 ![A badge that sends a fixed number is copied after one read. A card that answers a random challenge with a secret key can not be copied that way.](../Attachments/figures/badge-fixed-id-vs-challenge.svg)
 
@@ -60,29 +59,30 @@ In the Proxmark3 client, `lf search` and `hf search` identify the card first. Fo
 "Encrypted" isn't enough by itself. **MIFARE Classic** uses the proprietary Crypto1 cipher, which has been broken since 2008, and its keys can be recovered with a reader. Cards built on a standard cipher such as AES are the replacement.
 
 ### Skimming (Unauthorized Scanning)
-Secretly reading a card without the owner knowing — attacker walks past with a concealed reader.
+The attacker reads the card with a concealed reader, for example in a bag, while passing the owner. Unlike eavesdropping, this doesn't require the owner to use the card. The short range is the main limitation.
 
 ### Relay Attack
-The clever one. Two attackers, two relay devices:
-1. Attacker A stands near the victim (picks up the card's NFC signal from their pocket)
-2. Attacker B stands at a payment terminal in a shop
-3. The two devices relay the communication in real-time over the internet
-4. The terminal thinks the card is physically present and processes the payment
+A relay attack extends the range of the victim's card instead of copying it. It needs two devices with a network link between them:
+
+1. One device is held at the reader and acts as the card. It receives the reader's challenge.
+2. It forwards the challenge to the second device, which is held close to the victim's card and acts as a reader.
+3. The card computes a valid response, and the second device sends it back over the same link.
+4. The first device passes the response to the reader, which accepts the payment or opens the door.
 
 ![NFC relay: phone 1 at the reader and phone 2 at the victim card forward challenge and answer, so the reader accepts a card that is far away.](../Attachments/figures/nfc-relay-attack.svg)
 
-This extends NFC's few centimetres across any distance, and works even when the card's cryptography is sound, because nothing is decrypted.
+Strong cryptography on the card doesn't prevent this, because the attackers only forward the messages and never decrypt them.
 
 ## Protections
 
-- Use cards with standard mutual authentication (AES), not LF badges or MIFARE Classic
-- Don't trust the card's serial number (UID) alone: it can be copied
-- Use distance bounding or transaction limits against relays
-- Limit sensitive data stored on cards (use tokenisation)
-- Immediately deactivate lost or stolen cards
-- Use **Faraday pouches/sleeves** to block unauthorized scanning
-- Implement secondary biometric authentication where possible
-- Update access controls regularly
+| Threat | Measure |
+|--------|---------|
+| Cloning | Use cards with standard mutual authentication (AES) instead of LF badges or MIFARE Classic. Don't identify a card by its serial number (UID) alone, because it can be copied |
+| Relay | Use distance bounding, which measures the response time, or limits on contactless transactions |
+| Skimming | Keep the card in a shielded sleeve (**Faraday pouch**) |
+| A lost or stolen card | Block it in the access system as soon as the loss is reported, and require a second factor such as a PIN or fingerprint at sensitive doors |
+| Data read from the card | Store only a random reference on the card (tokenisation), and keep personal data on the server |
+| Outdated access rights | Review access rights regularly and remove those that are no longer needed. This also limits what a cloned card can open |
 
 ## Related Notes
 
@@ -92,6 +92,7 @@ This extends NFC's few centimetres across any distance, and works even when the 
 
 ## References
 
+- Based on: TryHackMe, [*Wireless Security*](https://tryhackme.com/room/wirelesssecurity)
 - [NIST SP 800-98: Guidelines for Securing RFID Systems](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-98.pdf)
 - [NFC Forum: NFC technology](https://nfc-forum.org/learn/nfc-technology)
 - [Francis, Hancke, Mayes and Markantonakis: practical relay attack with NFC phones](https://eprint.iacr.org/2011/618)

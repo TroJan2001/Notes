@@ -1,12 +1,12 @@
 ---
 title: "LLM Reconnaissance"
 created: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [llm, reconnaissance, concept]
 ---
 
-AI serving frameworks run on well-known default ports and are rarely moved. A targeted scan reveals services that standard web scans miss entirely.
+LLM reconnaissance identifies the model servers, proxies and registries behind an application. AI serving frameworks listen on well-known default ports that are rarely changed, so a targeted scan finds services that a scan of the usual web ports misses.
 
 ## Default Ports
 
@@ -55,7 +55,7 @@ POST /v1/chat/completions
 
 ## Ollama Unauthenticated API
 
-Full API exposed with no auth by default:
+Ollama exposes its full API without authentication by default:
 
 | Endpoint | Method | Reveals |
 |----------|--------|---------|
@@ -71,11 +71,11 @@ curl -s -X POST http://<TARGET>:11434/api/show \
 
 ![Three requests to an open Ollama port lead from the banner to the model list to the system prompt](../../Attachments/figures/ollama-api-to-system-prompt.svg)
 
-The `system` field contains the infrastructure-level system prompt — hidden instructions without sending a single message.
+The `system` field contains the system prompt stored with the model, so the hidden instructions can be read without sending a chat message.
 
 ## MLflow Unauthenticated API
 
-No auth by default. Exposes the entire model development history:
+MLflow has no authentication by default and exposes the history of experiments and models:
 
 ```bash
 # List experiments
@@ -95,7 +95,7 @@ curl -s http://<TARGET>:5000/api/2.0/mlflow/model-versions/search
 curl -s -H "Host: localhost:5000" http://<TARGET>:5000/api/2.0/mlflow/registered-models/search
 ```
 
-The `source` field reveals server filesystem paths — combined with path traversal CVEs:
+The `source` field reveals file system paths on the server, which are useful together with path traversal vulnerabilities in older versions:
 - **CVE-2023-6909** — path traversal in artifact retrieval → arbitrary file read (before 2.9.2, CVSS v3 7.5)
 - **CVE-2023-1177** — path traversal in tracking server → unauthenticated arbitrary file read (before 2.2.1, CVSS v3 9.3)
 
@@ -117,6 +117,7 @@ Plain words search only the banner (`data`), which for HTTP is the response head
 
 ## References
 
+- Based on: TryHackMe, [*LLM Pentesting*](https://tryhackme.com/room/llmpentesting)
 - [Ollama API documentation](https://github.com/ollama/ollama/blob/main/docs/api.md)
 - [TorchServe: maintenance notice and token authorization](https://github.com/pytorch/serve)
 - [CVE-2023-6909 record](https://cveawg.mitre.org/api/cve/CVE-2023-6909)

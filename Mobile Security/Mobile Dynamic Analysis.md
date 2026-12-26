@@ -6,11 +6,11 @@ type: technique
 tags: [mobile, dynamic-analysis, technique]
 ---
 
-Dynamic analysis means running the app and observing what it **actually does** — network traffic, data storage, log output, runtime behavior. Catches vulnerabilities invisible to static analysis.
+Dynamic analysis means running the app and observing its actual behavior: network traffic, data storage, log output and runtime state. It finds vulnerabilities that static analysis can't show.
 
 ## Traffic Interception
 
-Same concept as Burp Suite on web apps — route the device's traffic through a proxy.
+As in a web test, route the device's traffic through an intercepting proxy such as [[Burp Suite]].
 
 **Setup:** Configure device Wi-Fi proxy to Burp's IP/port, install Burp's CA cert on the device.
 
@@ -25,7 +25,7 @@ On iOS, installing the profile isn't enough. Turn the CA on under Settings > Gen
 Apps that ignore the system proxy (Flutter, some native code) need traffic redirected at network level, or a hook in their own TLS library.
 
 **What to look for:**
-- Data sent over HTTP instead of HTTPS (instant M5 finding)
+- Data sent over HTTP instead of HTTPS (an M5 finding)
 - Sensitive data in request/response bodies (passwords, PII, tokens)
 - Auth tokens transmitted insecurely
 - Calls to unexpected third-party services
@@ -33,7 +33,7 @@ Apps that ignore the system proxy (Flutter, some native code) need traffic redir
 
 ## SSL Pinning and Bypassing It
 
-Some apps hardcode which certificate(s) they trust — not any CA-signed cert, only a specific one. When Burp presents its own cert, the app refuses to communicate.
+An app with SSL pinning accepts only specific certificates or public keys, not every certificate signed by a trusted CA. When Burp presents its own certificate, the app closes the connection.
 
 Android's own way is a pin set in the network security config: a list of SHA-256 hashes of public keys that must appear in the server's chain. Apps can also pin in code, for example with OkHttp, and Flutter or native code brings its own TLS library that a hook for the Java classes doesn't reach.
 
@@ -41,7 +41,7 @@ Android's own way is a pin set in the network security config: a list of SHA-256
 
 ![With a pin: the key hash of the proxy is not among the pins, and the app closes the connection.](../Attachments/figures/pinning-with-pin.svg)
 
-SSL pinning is a **security control**, not a vulnerability. But pentesters need to bypass it. A bypass on your own rooted device isn't a finding either: say in the report that pinning was present and had to be disabled for the test.
+SSL pinning is a **security control**, not a vulnerability, and it has to be bypassed to inspect the traffic. A bypass on your own rooted device isn't a finding either: say in the report that pinning was present and had to be disabled for the test.
 
 ![With a pin and a hook: the check is replaced and always succeeds, so the traffic is readable again.](../Attachments/figures/pinning-hooked.svg)
 
@@ -74,11 +74,11 @@ frida-ps -Uai                          # installed apps on the USB device
 frida -U -f com.example.app -l hook.js # start the app with a script
 ```
 
-Objection provides convenient pre-built Frida commands. When those aren't enough, write custom Frida scripts.
+Objection provides ready-made commands for common tasks. Write a custom Frida script for anything else.
 
 ## Insecure Logging
 
-Developers forget to strip debug logging before release. Monitor device logs while exercising the app:
+Release builds often still contain debug logging. Monitor the device logs while exercising the app:
 
 ```bash
 adb logcat | grep -i "password\|token\|key\|secret"
@@ -88,9 +88,9 @@ Sensitive data in logs (usernames, tokens, API responses, passwords) is an M9: I
 
 ## Biometric Bypass
 
-Bad implementation: app asks the OS "did fingerprint check pass?" and trusts the boolean. Frida hooks that function and returns `true`.
+**Weak implementation**: the app asks the OS whether the fingerprint check succeeded and trusts the boolean answer. A Frida hook on that function returns `true`.
 
-Good implementation: biometric unlocks a **cryptographic key** in hardware (Android Keystore / iOS Secure Enclave). The key is required for the server request — can't be faked.
+**Strong implementation**: the biometric check unlocks a **cryptographic key** in hardware (Android Keystore, iOS Secure Enclave), and the login needs that key. A faked callback doesn't unlock it.
 
 ![Left: the app trusts a callback that a hook can call. Right: the fingerprint unlocks a Keystore key, so a faked callback leaves the login token encrypted.](../Attachments/figures/biometric-boolean-vs-key.svg)
 
@@ -109,3 +109,4 @@ In the decompiled code, look at the call to `BiometricPrompt.authenticate()`. Wi
 - [OWASP MASTG: certificate pinning on Android](https://mas.owasp.org/MASTG/knowledge/android/MASVS-NETWORK/MASTG-KNOW-0015/)
 - [OWASP MASTG: cryptographic binding for biometric authentication](https://mas.owasp.org/MASTG/best-practices/MASTG-BEST-0036/)
 - [Frida documentation: modes of operation](https://frida.re/docs/modes/)
+- Based on: TryHackMe, [*Mobile Application Security*](https://tryhackme.com/room/mobilesecurity)

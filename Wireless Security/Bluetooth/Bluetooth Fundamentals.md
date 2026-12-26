@@ -1,37 +1,36 @@
 ---
 title: "Bluetooth Fundamentals"
 created: 2026-11-16
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [wireless, bluetooth, concept]
 ---
 
-Bluetooth enables direct wireless communication between devices over short range (typically 10-100m) on the 2.4 GHz band. No router or AP needed — devices talk peer-to-peer.
-
-Common devices: wireless keyboards/mice, headphones, smartwatches, car infotainment, IoT/smart home devices.
+Bluetooth is a short-range wireless standard that connects devices directly over the 2.4 GHz band, without a router or access point. The typical range is 10 to 100 m, depending on the transmit power. Common devices are headsets, keyboards, watches, cars, door locks and other smart home products.
 
 ## Classic Bluetooth vs BLE
 
+Both use the same band, but they are separate radio systems and aren't compatible with each other. A device that supports both is called dual-mode.
+
 | | Classic Bluetooth | BLE (Bluetooth Low Energy) |
 |---|------------------|---------------------------|
-| **Purpose** | Continuous streams (audio, file transfer) | Small data bursts (heart rate, sensor readings) |
-| **Power** | Higher | Very low |
-| **Connection** | Stays connected | Quick send, back to sleep |
-| **Analogy** | Phone call | Text message |
-| **Devices** | Headphones, speakers, keyboards | Fitness trackers, smart locks, beacons |
+| **Built for** | A steady stream: audio, file transfer | Short, occasional messages: a heart rate, a sensor reading |
+| **Connection** | Stays open | Opened briefly, then the radio sleeps |
+| **Power use** | Higher | Very low, a small battery can last for months |
+| **Found in** | Headphones, car kits, keyboards | Beacons, smart locks, fitness trackers |
 | **Pairing** | PIN (legacy), SSP (2.1+) | LE Legacy Pairing, LE Secure Connections (4.2+) |
 
 Both can use **Just Works** pairing when a device has no screen or buttons. It encrypts the link but verifies nothing, so an attacker in the middle during pairing isn't noticed. It is common on low-cost IoT devices.
 
 ## How Pairing Works
 
-Before two Bluetooth devices communicate, they must pair — establish a secure connection.
+Pairing gives two devices shared keys, which they use to encrypt the link. If they also store the keys (**bonding**), they reconnect later without asking the user again. How much the pairing protects depends on the Bluetooth version.
 
-### Old Way (pre-2.1): PIN-Based
+### Legacy Pairing (Before 2.1): PIN
 
-Both devices agree on a PIN code. One displays it, the other enters it (or both enter the same code). Problem: most people leave it as `0000` or `1234`, and the exchange can be intercepted or brute-forced.
+Both sides derive the link key from a PIN. Many devices have a fixed PIN such as `0000` or `1234`, and PINs chosen by users are usually short. An attacker who records the pairing can test PINs offline against the recorded messages.
 
-### Modern Classic Bluetooth (2.1+): Secure Simple Pairing (SSP)
+### Classic Bluetooth (2.1+): Secure Simple Pairing (SSP)
 
 Replaced PIN-based pairing with cryptographic key exchange (Elliptic Curve Diffie-Hellman). How the user confirms it depends on what the devices can display or type:
 
@@ -44,19 +43,22 @@ Replaced PIN-based pairing with cryptographic key exchange (Elliptic Curve Diffi
 
 ![Numeric comparison with an attacker in the middle: each device sees a different public key, so the phone shows 418 206 and the lock shows 730 951.](../../Attachments/figures/ble-numeric-comparison.svg)
 
-The six digits are a check value over both public keys, not a password. The protection depends on the user really comparing them, and on the attacker not being able to push both devices into Just Works by claiming to have no display. Devices that need protection should refuse unauthenticated keys.
+The six digits are a check value over both public keys, not a password. The protection depends on the user comparing them, and on the attacker not being able to push both devices into Just Works by claiming to have no display. Devices that need protection should refuse unauthenticated keys.
 
-### Modern BLE (4.2+): LE Secure Connections
+### BLE (4.2+): LE Secure Connections
 
-Similar cryptographic approach to SSP, with the same four methods. BLE 4.0 and 4.1 only have **LE Legacy Pairing**. There the keys depend on one small temporary value: zero with Just Works, or a number below one million with Passkey Entry. Whoever records the pairing tries them all and gets the long-term key. NIST calls every Legacy method broken except Out of Band with a full 128-bit value.
+Similar cryptographic approach to SSP, with the same four methods. BLE 4.0 and 4.1 only have **LE Legacy Pairing**. There the keys depend on one small temporary value: zero with Just Works, or a number below one million with Passkey Entry. An attacker who records the pairing can test every value and obtain the long-term key. NIST calls every Legacy method broken except Out of Band with a full 128-bit value.
 
 ## Security Risks
 
-- **Unnecessary discoverability** — leaving a device in discoverable mode exposes it to nearby attackers
-- **Weak pairing** — older devices with simple PINs or "Just Works" mode
-- **Open services** — many BLE devices let anyone connect and read or write GATT characteristics without pairing at all
-- **Lack of updates** — outdated firmware with known vulnerabilities
-- **Proximity ≠ safety** — Bluetooth's limited range gives a false sense of security, but conferences, airports, and offices are full of potential attackers within range
+| Weakness | Consequence |
+|----------|---------------------------|
+| **Device stays discoverable** | A scan reveals its name, address and device type |
+| **PIN or Just Works pairing** | The key can be recovered from a recorded PIN pairing, and Just Works doesn't detect a man in the middle |
+| **Open GATT services** | Many BLE devices let anyone connect and read or write characteristics without pairing at all |
+| **Old firmware** | Published attacks still work. See [[Bluetooth Attacks]] |
+
+The short range is not a security control. In offices, at conferences and in airports, many untrusted devices are within range.
 
 ## Related Notes
 
@@ -65,4 +67,5 @@ Similar cryptographic approach to SSP, with the same four methods. BLE 4.0 and 4
 
 ## References
 
+- Based on: TryHackMe, [*Wireless Security*](https://tryhackme.com/room/wirelesssecurity)
 - [NIST SP 800-121 Rev. 2: Guide to Bluetooth Security](https://csrc.nist.gov/pubs/sp/800/121/r2/upd1/final)

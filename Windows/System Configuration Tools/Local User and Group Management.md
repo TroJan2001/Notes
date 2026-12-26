@@ -6,11 +6,11 @@ type: concept
 tags: [concept, sysadmin, windows]
 ---
 
-Local accounts and groups are stored on the machine itself, in the SAM database, and apply only there. There are several ways to list and manage them.
+Local accounts and groups are stored on the machine itself, in the SAM database, and apply only there. They can be managed from a console, from Settings, or from the command line.
 
 ## lusrmgr.msc
 
-The built-in snap-in. Open it from Run or cmd:
+The built-in management console. Open it from Run or cmd:
 
 ```cmd
 lusrmgr.msc
@@ -30,7 +30,7 @@ start ms-settings:otherusers
 
 ## Command Line
 
-Works on every edition, and is what you use from a shell:
+Available on every edition, and the only option from a remote shell:
 
 ```cmd
 net user
@@ -44,7 +44,7 @@ Get-LocalUser | Select-Object Name, Enabled, LastLogon, SID
 Get-LocalGroupMember -Group Administrators
 ```
 
-Add an account, put it in a group and remove it again, from an elevated prompt. The `*` asks for the password, so it doesn't end up in the command line:
+Add an account, put it in a group and remove it again, from an elevated prompt. The `*` makes `net user` prompt for the password, which keeps it out of the command line:
 
 ```cmd
 net user labuser * /add
@@ -70,14 +70,14 @@ Group names are translated on other Windows languages (`Administratoren` on a Ge
 Get-LocalGroupMember -SID S-1-5-32-544
 ```
 
-Groups are the part to check with care. **Backup Operators** can read every file, and **Remote Management Users** can log on through WinRM without being administrators.
+Review group membership as well as accounts. **Backup Operators** can read every file, and **Remote Management Users** can log on through WinRM without being administrators.
 
 ## Security Relevance
 
-- **RID 500** — the built-in Administrator can be renamed or disabled but keeps this RID. For a long time it couldn't be locked out either. Since the October 2022 updates a policy can lock it for network logons, and it is on for computers set up since then. Look at the SID and not the name
-- **Remote use** — UAC gives local administrators a filtered token when they connect over the network, so they can't reach `C$` or `ADMIN$`, unless `LocalAccountTokenFilterPolicy` is set to 1
-- **Shared passwords** — the same local administrator password on many hosts means one stolen hash opens all of them. LAPS gives each host its own. Where nobody needs it, deny network and RDP logon to local administrators through *User Rights Assignment*. Windows has a ready-made SID for them, `S-1-5-114`
-- **What gets logged** — on the machine itself, **4720** for a new account, **4732** for a new group member and **4799** when a program lists the members of a local group. A burst of 4799 from an unusual process is what discovery tools look like
+- **RID 500**: the built-in Administrator can be renamed or disabled but keeps this RID. For a long time it couldn't be locked out either. Since the October 2022 updates a policy can lock it for network logons, and it is on for computers set up since then. Identify it by its SID, not by its name
+- **Remote use**: UAC gives local administrators a filtered token when they connect over the network, so they can't reach `C$` or `ADMIN$`, unless `LocalAccountTokenFilterPolicy` is set to 1
+- **Shared passwords**: the same local administrator password on many hosts means that one stolen hash gives access to all of them. LAPS sets a different password on each host. Where it isn't needed, deny network and RDP logon to local administrators through *User Rights Assignment*. The built-in SID `S-1-5-114` covers all of them
+- **What gets logged**: on the machine itself, **4720** for a new account, **4732** for a new group member and **4799** when a program lists the members of a local group. A burst of 4799 from an unusual process indicates a discovery tool
 
 ![A local administrator who connects over the network gets a filtered token and is refused.](../../Attachments/figures/local-account-over-network.svg)
 

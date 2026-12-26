@@ -1,7 +1,7 @@
 ---
 title: "Adversarial ML Evasion"
 created: 2026-11-25
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [ml-security, adversarial-ml, malware-detection, evasion, concept]
 credit: "CSCE 704 (Dr. Marcus Botacin, Texas A&M) — my synthesis"
@@ -9,16 +9,16 @@ credit: "CSCE 704 (Dr. Marcus Botacin, Texas A&M) — my synthesis"
 
 ## Overview
 
-Treat malware detection as adversarial: change the **input** just enough to cross the decision boundary
-while the program still runs. Two constraints define the whole field — the edit must be
-**functionality-preserving**, and the detector only sees what its **representation** exposes.
+Evasion changes the **input** of a malware detector just enough to cross its decision boundary while the
+program still runs. Two constraints define the field: the edit must be **functionality-preserving**, and the
+detector only sees what its **representation** exposes.
 
 ## Representation decides the attack surface
 
 - **Raw-byte models** (MalConv) learn from the file's bytes. Powerful, but sensitive to layout: padding or new sections can shift the prediction without touching execution.
-- **Feature-based models** read PE headers, imports, strings, section sizes. More stable to byte noise, but easy to mimic and **blind to embedded payloads** (so droppers walk through). They can also learn meaningless correlations: the detector in *Shallow Security* that reads the PE structure flagged every UPX-packed file as malware.
+- **Feature-based models** read PE headers, imports, strings, section sizes. More stable against byte noise, but easy to mimic and **blind to embedded payloads**, so droppers pass. They can also learn meaningless correlations: the detector in *Shallow Security* that reads the PE structure flagged every UPX-packed file as malware.
 
-The Windows loader ignores some PE header fields, such as version numbers and the checksum, and data appended to the file doesn't stop it from running. Evasion lives in that gap.
+Windows doesn't validate every byte of a PE file. An ordinary program still starts if the checksum or the linker version in its header is wrong, or if data has been appended to the file. (Windows verifies the checksum only for drivers and for DLLs that load at boot or into critical processes.) If a detector learned from such bytes, an attacker can change them freely to influence its result.
 
 One proposed hardening forces **non-negative network weights** so benign-looking bytes can't cancel
 malicious signal. It changes what the network can learn, not the data it learns from, so a biased training set stays a problem.
@@ -36,16 +36,16 @@ malicious signal. It changes what the network can learn, not the data it learns 
 
 ## Black-box, query-efficient evasion
 
-Without model internals, framing is an **optimization under a query budget** (real detectors log/limit attempts):
+Without access to the model's internals, evasion becomes an **optimization under a query budget**, because real detectors log and limit attempts:
 
-- **Hard labels** (just "malicious"/"benign") make it harder — no gradient of closeness. **Soft labels** (confidence scores) help: Demetrio et al. reached similar evasion rates with smaller payloads.
+- **Hard labels** (just "malicious"/"benign") make it harder, because they don't show how close a sample is to the boundary. **Soft labels** (confidence scores) help: Demetrio et al. reached similar evasion rates with smaller payloads.
 - **Learned generators (GANs):** a generator proposes variants, a discriminator judges them. In MalGAN that discriminator is itself the **surrogate**: it learns to imitate the target from the labels the target returns, and the generator only adds features, so nothing the program needs is removed.
 - **Transferability:** samples that fool the surrogate can also fool detectors the attacker never queried. In the same study, payloads tuned against one model lowered the average number of VirusTotal engines that detected a sample from 46.6 to 34.5. Random payloads got it to 40.8.
 
 ## Takeaway
 
-Evasion succeeds when **appearance changes without behaviour changing**. Defenses in [[Defending ML Models]]
-raise the *cost* of that, they don't eliminate it.
+Evasion succeeds when the **appearance of a file changes without its behaviour changing**. The defenses in
+[[Defending ML Models]] raise the *cost* of such changes but don't eliminate them.
 
 ## How It Relates
 

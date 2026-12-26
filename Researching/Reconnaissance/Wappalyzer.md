@@ -1,14 +1,14 @@
 ---
 title: "Wappalyzer"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [tool, osint, recon]
 ---
 
 # Wappalyzer
 
-Identifies what technologies a website uses — frameworks, CMS, server software, JS libraries, analytics, CDNs, and version numbers.
+Wappalyzer is a browser extension that fingerprints the technology stack of a website: CMS, web server, programming language, JavaScript libraries, analytics and CDN, often with version numbers. It matches known patterns against the loaded page and its response headers.
 
 ---
 
@@ -16,8 +16,8 @@ Identifies what technologies a website uses — frameworks, CMS, server software
 
 | Method | Details |
 |--------|---------|
-| **Browser extension** | Install for Chrome/Firefox → click icon on any page → see tech stack |
-| **Online lookup** | `wappalyzer.com/lookup/` → enter any URL |
+| **Browser extension** | Install it in Chrome or Firefox, open the site and click the icon to see the detected technologies |
+| **Online lookup** | `wappalyzer.com/lookup/` checks a URL without installing anything |
 | **CLI** | No longer maintained. The npm package `wappalyzer` had its last release in August 2023. Use `whatweb`, or a tool built on the community fork of its fingerprints, [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer) |
 
 The extension looks at the page your own browser has loaded, so it also works behind a login. That means it can see every page you visit: check its privacy settings before you use it on a client's internal site.
@@ -58,7 +58,7 @@ One pattern can also imply another technology: WordPress implies PHP.
 
 **A result is a hint, not proof.** Detection reads headers, cookies, HTML and scripts, and each of those can be hidden, outdated or faked. Confirm a version before you build on it.
 
-A test shows how easy that is. A static page served by Python, with one invented `generator` tag in the HTML:
+Example: a static page served by Python, with a false `generator` tag added to the HTML:
 
 ```text
 $ whatweb http://127.0.0.1:8099/
@@ -66,16 +66,18 @@ http://127.0.0.1:8099/ [200 OK] HTTPServer[SimpleHTTP/0.6 Python/3.13.18], MetaG
 Python[3.13.18], Title[Harbourline Logistics], WordPress[6.8.1]
 ```
 
-WhatWeb reports WordPress 6.8.1, and there is no WordPress. The contradiction is in the same line: WordPress runs on PHP, not on Python's `SimpleHTTP`. Look for a second, independent clue, such as `/wp-login.php` or `/wp-json/` answering.
+WhatWeb reports WordPress 6.8.1 although WordPress isn't installed. The same output contradicts the result: WordPress runs on PHP, not on Python's `SimpleHTTP`. Confirm a detection with a second, independent indicator, such as a response from `/wp-login.php` or `/wp-json/`.
 
-**The version isn't the whole story either.** Ubuntu and other distributions put security fixes into the version they shipped and leave its number alone. `Apache/2.4.58 (Ubuntu)` can be fully patched although it looks old, and scanners that go by the banner report it anyway.
+**A version number doesn't show the patch level.** Ubuntu and other distributions backport security fixes without changing the upstream version. `Apache/2.4.58 (Ubuntu)` can be fully patched, yet scanners that rely on the banner still report it as vulnerable.
 
-What to do with a confirmed result:
+Next steps for a confirmed result:
 
-1. **Version numbers → exploit search** — if it shows `Apache 2.4.49`, search [[ExploitDB]] for known CVEs
-2. **CMS identification → pick the right scanner** — WordPress → [[WPScan]], Joomla → `joomscan`
-3. **Framework identification → pick the right wordlist** — Laravel app → use SecLists Laravel routes in [[ffuf]]
-4. **Tech stack → narrow attack surface** — PHP + MySQL → test for [[SQL Injection]], Node.js + MongoDB → test for NoSQL injection
+| Confirmed | Next step |
+|-----------|-----------|
+| Exact version | Search [[ExploitDB]] and the vendor's advisories. Apache 2.4.49, for example, has a path traversal, CVE-2021-41773 |
+| CMS | Run its dedicated scanner: [[WPScan]] for WordPress, `joomscan` for Joomla |
+| Framework | Use a matching wordlist in [[ffuf]], such as `Java-Spring-Boot.txt` from SecLists for Spring Boot |
+| Language and database | Select the injection tests: [[SQL Injection]] for PHP with MySQL, NoSQL injection for Node.js with MongoDB |
 
 ---
 
@@ -86,7 +88,7 @@ What to do with a confirmed result:
 
 ## Defence
 
-Remove version numbers from headers and error pages (`ServerTokens Prod` in Apache, `server_tokens off` in Nginx, `expose_php = Off`). This takes away an easy clue and stops no attacker who tests the exploit anyway, so patching comes first.
+Remove version numbers from headers and error pages (`ServerTokens Prod` in Apache, `server_tokens off` in Nginx, `expose_php = Off`). This removes an easy source of information but doesn't stop an attacker who simply tries an exploit, so patching has priority.
 
 ---
 
@@ -102,3 +104,4 @@ Remove version numbers from headers and error pages (`ServerTokens Prod` in Apac
 - [urbanadventurer/WhatWeb: README](https://github.com/urbanadventurer/WhatWeb)
 - [Ubuntu security documentation: daemon version banners](https://documentation.ubuntu.com/security/security-features/network/version-banners/)
 - [Snyk Advisor: npm package wappalyzer](https://snyk.io/advisor/npm-package/wappalyzer)
+- Based on: TryHackMe, [*Content Discovery*](https://tryhackme.com/room/contentdiscoveryx)

@@ -1,7 +1,7 @@
 ---
 title: "Organizational Units & DACLs"
 created: 2026-11-12
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, active-directory, windows]
 ---
@@ -10,7 +10,7 @@ tags: [concept, active-directory, windows]
 
 ## Organizational Units (OUs)
 
-OUs are **folders inside Active Directory** for organizing objects — users, computers, groups, printers, and other OUs. They serve two purposes:
+An OU is an **Active Directory object that holds other objects**: users, computers, groups, printers, and other OUs. OUs serve two purposes:
 
 ### 1. Organization
 
@@ -34,11 +34,11 @@ This delegation is controlled by **DACLs** — the permission lists attached to 
 
 ### OUs vs Groups vs Containers
 
-These are different things that beginners often confuse:
-
-- **OU** — a folder for organizing objects AND applying policies/permissions. You can apply Group Policy to an OU.
-- **Security Group** — a list of members. Used to grant access to resources (file shares, applications). You CANNOT apply Group Policy to a group.
-- **Container** — a default AD folder like `CN=Users` or `CN=Computers`. Unlike OUs, you cannot apply Group Policy to containers. AD creates them by default, and Microsoft recommends leaving their permissions alone and delegating on OUs instead.
+| | OU | Security group | Container |
+|---|---|---|---|
+| **Purpose** | Organizes objects, and is the unit for policy and delegation | Lists members to grant them access to resources, such as file shares and applications | Default location for objects, such as `CN=Users` and `CN=Computers` |
+| **Group Policy can be linked** | Yes | No, but a group can filter which members a GPO applies to | No |
+| **Delegation** | Recommended place to delegate rights | Receives the delegated rights | Microsoft recommends leaving the default permissions unchanged |
 
 ---
 
@@ -48,11 +48,11 @@ Every AD object — every user, computer, group, OU, GPO — has a **DACL** atta
 
 > "This principal has this permission on this object."
 
-Example ACEs on `OU=LabOU`:
+Example ACEs on `OU=Staff`:
 
 | Principal | Permission | Meaning |
 |-----------|-----------|---------|
-| `tbyte` | CreateChild | Can create new objects inside this OU |
+| `anna` | CreateChild | Can create new objects inside this OU |
 | `Domain Admins` | GenericAll | Full control over the OU and everything in it |
 | `Helpdesk` group | ResetPassword | Can reset passwords of user objects inside this OU |
 
@@ -61,10 +61,10 @@ Example ACEs on `OU=LabOU`:
 | Permission | What It Grants | Why It's Dangerous |
 |-----------|---------------|-------------------|
 | **CreateChild** | Create new objects inside the OU | Can create dMSA objects leading to [[BadSuccessor Attack]] (DCs without the August 2025 patch) |
-| **GenericAll** | Full control — read, write, delete, create children, modify DACL | Complete ownership of the object |
+| **GenericAll** | Full control: read, write, delete, create children, modify DACL | Complete control of the object |
 | **WriteDACL** | Modify the permission list itself | Self-escalating — can grant yourself any other permission |
 | **WriteOwner** | Change who owns the object | The owner can always read and rewrite the DACL, so ownership is one step from full control |
-| **WriteProperty** | Modify specific attributes on the object | Impact depends on which attributes — some are harmless, others devastating |
+| **WriteProperty** | Modify specific attributes on the object | Impact depends on the attributes: some are harmless, others lead to account takeover |
 | **Self** | Add/remove yourself from a group | Can add yourself to Domain Admins if the group's DACL allows it |
 
 ### Permission Inheritance
@@ -73,14 +73,14 @@ Inheritance is set **per ACE**. An ACE flagged as inheritable on a parent OU flo
 
 ![An inheritable entry on OU=Staff flows through OU=Sales to the user objects, but not to a computer or to a user with inheritance switched off](../../../Attachments/figures/ou-acl-inheritance.svg)
 
-But it also means a single misconfigured ACE at a high-level OU can expose a large attack surface.
+For the same reason, one misconfigured ACE on a top-level OU can affect a large part of the domain.
 
 ### The Delegation Problem
 
-Permissions like CreateChild seem harmless — "you can create objects, so what?" But:
+CreateChild and similar permissions look harmless, but three properties make them dangerous:
 
-1. Different object **types** have wildly different security implications. Creating a user is relatively safe. Creating a `msDS-DelegatedManagedServiceAccount` (dMSA) could lead to full domain compromise before the August 2025 patch — see [[BadSuccessor Attack]]
-2. **WriteDACL is self-escalating** — once you can change the permissions, you can give yourself any other permission, then remove your tracks
+1. Different object **types** have very different security implications. Creating a user is relatively safe. Creating a `msDS-DelegatedManagedServiceAccount` (dMSA) could lead to full domain compromise before the August 2025 patch. See [[BadSuccessor Attack]]
+2. **WriteDACL is self-escalating**: once you can change the permissions, you can give yourself any other permission, then restore the original DACL
 3. The object types you can create aren't always obvious from the permission name. CreateChild on an OU covers ALL child object types unless restricted to specific ones
 
 ---
@@ -91,7 +91,7 @@ Permissions like CreateChild seem harmless — "you can create objects, so what?
 
 ```powershell
 # Read the ACL on a specific OU
-(Get-Acl "AD:\OU=LabOU,DC=domain,DC=local").Access |
+(Get-Acl "AD:\OU=Staff,DC=domain,DC=local").Access |
     Where-Object { $_.ActiveDirectoryRights -match 'CreateChild|GenericAll|WriteDacl|WriteOwner' }
 
 # Dedicated scripts exist for finding BadSuccessor-exploitable permissions
@@ -140,4 +140,5 @@ See [[Enumeration & Reconnaissance]] for more AD enumeration tools.
 - [Microsoft: Inheritance and delegation of administration](https://learn.microsoft.com/en-us/windows/win32/ad/inheritance-and-delegation-of-administration)
 - [Microsoft MS-ADTS: Checking simple access](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/c55e113e-25a2-45eb-abba-bf5a9e521a8f)
 - [Microsoft: LDAP signing for Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing)
+- Based on: TryHackMe, [*AD: BadSuccessor*](https://tryhackme.com/room/adbadsuccessor)
 

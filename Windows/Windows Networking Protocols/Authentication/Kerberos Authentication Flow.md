@@ -1,36 +1,44 @@
 ---
 title: "Kerberos Authentication Flow"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [active-directory, concept, network, protocols, windows]
 ---
 
-**Kerberos** is the ticket-based protocol Active Directory uses by default. The client proves its identity once to the domain controller, gets a ticket, and uses that ticket to obtain further tickets for each service. Passwords and hashes never go to the service. This note follows one logon, from Alice’s sign-in to a file share.
+**Kerberos** is the ticket-based protocol that Active Directory uses by default. The client proves its identity once to the domain controller, receives a ticket, and uses that ticket to obtain further tickets for each service. Passwords and hashes are never sent to the service. This note follows one logon, from Anna's sign-in to her access to a file share.
 
-| Acronym     | Stands For                      | Purpose                                               |
-| ----------- | ------------------------------- | ----------------------------------------------------- |
-| **AS**      | Authentication Service          | Logs you in to the domain and gives you a TGT         |
-| **TGT**     | Ticket Granting Ticket          | Proves you logged in — used to get more tickets       |
-| **TGS**     | Ticket Granting Service         | Gives you a **Service Ticket** when you present a TGT |
-| **SPN**     | Service Principal Name          | The service you want (like `cifs/server01`)           |
-| **PAC**     | Privilege Attribute Certificate | Contains your SID, groups, etc. — like your badge     |
-| **AP**      | Client/Server (AP) exchange     | The step where you present the ticket to the service  |
-| **KDC**     | Key Distribution Center         | Lives on the Domain Controller — runs both AS + TGS   |
-| **REQ/REP** | Request/Reply                   | Message types (just like SYN/ACK in TCP)              |
+| Acronym | Stands for | Purpose |
+| --- | --- | --- |
+| **KDC** | Key Distribution Center | Runs on the domain controller and contains the AS and the TGS |
+| **AS** | Authentication Service | Verifies the user at logon and issues the TGT |
+| **TGT** | Ticket Granting Ticket | Proves the logon to the KDC when further tickets are requested |
+| **TGS** | Ticket Granting Service | Issues a **service ticket** in exchange for a TGT |
+| **AP** | Application (client/server) exchange | The client presents the service ticket to the service |
+| **SPN** | Service Principal Name | Identifies the requested service, such as `cifs/fs01` |
+| **PAC** | Privilege Attribute Certificate | Data in the ticket with the SID and group memberships of the user |
+| **REQ/REP** | Request/Reply | The two messages of each exchange |
 
 ![The six Kerberos messages between a client, the domain controller and a file server, with the key that protects each ticket](../../../Attachments/figures/kerberos-ticket-exchange.svg)
 
-### Step 1: AS-REQ — Alice logs into the domain
+| Data | Encrypted with | Can be read by |
+| --- | --- | --- |
+| Pre-authentication timestamp | Anna's long-term key | KDC |
+| TGT | Key of the `krbtgt` account | KDC |
+| Service ticket | Long-term key of the service account | The service |
+| Session key `K_s` (in the AS-REP) | Anna's long-term key | Anna. A second copy is in the TGT |
+| Session key `K_s2` (in the TGS-REP) | `K_s` | Anna. A second copy is in the service ticket |
 
-**Alice → KDC (UDP/88 or TCP/88)**
+### Step 1: Logon Request (AS-REQ)
+
+**Anna → KDC (UDP/88 or TCP/88)**
 
 ```text
 AS-REQ:
-  cname: alice
+  cname: anna
   realm: DOMAIN.LOCAL
   pre-auth data:
-    encrypted_timestamp = Enc(Timestamp, key=Alice's long-term key)
+    encrypted_timestamp = Enc(Timestamp, key=Anna's long-term key)
 ```
 
 The long-term key depends on the encryption type:
@@ -42,64 +50,55 @@ The long-term key depends on the encryption type:
 
 With RC4 the Kerberos key *is* the NT hash, which is what makes **overpass-the-hash** possible.
 
-This says:
-
-> "Hey KDC, I’m Alice. Here’s an encrypted timestamp proving I know my password."
-
-Pre-authentication is enabled → so Alice has to prove knowledge of her password-derived key before getting any ticket.
+The encrypted timestamp is the pre-authentication data. It proves that Anna knows the password before the KDC issues any ticket. Pre-authentication is enabled by default. For an account without it, anyone can request an AS-REP and attack it offline (**AS-REP roasting**).
 
 ---
 
-### Step 2: AS-REP — KDC responds with TGT
+### Step 2: TGT Response (AS-REP)
 
-**KDC → Alice**
+**KDC → Anna**
 
 ```text
 AS-REP:
-  Encrypted part (with Alice’s password key):
+  Encrypted part (with Anna's long-term key):
     session_key = K_s
     tgt_lifetime = 10h
   Ticket Granting Ticket (TGT):
     {
-      client: alice
+      client: anna
       session_key = K_s
       validity: 10h
-      PAC: SID, groups, privileges
-    } encrypted with krbtgt hash
+      PAC: SID, groups
+    } encrypted with the krbtgt key
 ```
 
-TGT is opaque to Alice — she can’t decrypt it, because it is encrypted with the krbtgt key. It’s just proof of who she is, issued by the DC.  
-K_s is the shared secret for talking to the KDC in the next step.
+Anna can't decrypt the TGT, because it is encrypted with the krbtgt key. She can decrypt the other part, which gives her K_s, the session key for the next exchange with the KDC.
 
-Alice stores the TGT and session key in memory (LSASS/kerberos cache).
+Windows keeps the TGT and the session key in memory, in the ticket cache managed by [[lsass.exe]].
 
 ---
 
-### Step 3: TGS-REQ — Alice wants access to a service
+### Step 3: Service Ticket Request (TGS-REQ)
 
-**Alice → KDC**
+**Anna → KDC**
 
 ```text
 TGS-REQ:
-  tgt = (TGT from before)
+  tgt = (TGT from step 2)
   authenticator = {
-    cname: alice
+    cname: anna
     timestamp: now
   } encrypted with session_key = K_s
-  service: cifs/fileserver01.domain.local
+  service: cifs/fs01.domain.local
 ```
 
-This says:
-
-> "Hey KDC, I have this valid TGT. Can I get a ticket to access \fileserver01?"
-
-The Authenticator ensures freshness and confirms Alice knows the session key (K_s).
+Anna presents the TGT and names the service by its SPN. The authenticator proves that she holds K_s, and its timestamp limits replay.
 
 ---
 
-### Step 4: TGS-REP — KDC issues service ticket
+### Step 4: Service Ticket Response (TGS-REP)
 
-**KDC → Alice**
+**KDC → Anna**
 
 ```text
 TGS-REP:
@@ -108,77 +107,56 @@ TGS-REP:
     ticket_lifetime = 10h
   Service Ticket:
     {
-      client: alice
+      client: anna
       session_key_2 = K_s2
       validity: 10h
       PAC: SID, groups
-    } encrypted with service account hash (e.g., fileserver01$)
-
+    } encrypted with the key of the service account (here fs01$)
 ```
 
-Alice now has:
-
-- A **Service Ticket** encrypted for the file server
-    
-- A **Session Key (K_s2)** to talk to it
-    
+Anna now has a **service ticket**, which only fs01 can decrypt, and the **session key K_s2**, which she shares with fs01.
 
 ---
 
-### Step 5: AP-REQ — Alice connects to the file server
+### Step 5: Service Access (AP-REQ)
 
-**Alice → fileserver01** (TCP/445, inside SMB or RPC)
+**Anna → fs01** (TCP/445, inside SMB)
 
 ```text
 AP-REQ:
-  ticket = {alice, K_s2, PAC}_enc_with_fileserver_key
+  ticket = service ticket from step 4
   authenticator = {
-    cname: alice
+    cname: anna
     timestamp: now
   } encrypted with K_s2
 ```
 
-This says:
-
-> "Here’s my service ticket. I’m Alice, and I just encrypted this with the session key inside the ticket — prove it."
-
-**The file server decrypts the ticket using its own password hash**, and checks the authenticator timestamp.
+**The ticket opens with the file server's own key.** Inside is K_s2, which the server uses to decrypt the authenticator and check its timestamp. A valid authenticator proves that the sender holds K_s2 and didn't only copy the ticket.
 
 ---
 
-### Step 6: AP-REP (optional) — File server proves it’s legit
+### Step 6: Server Authentication (AP-REP, Optional)
 
-**fileserver01 → Alice**
+**fs01 → Anna**
+
 ```text
 AP-REP:
-  {Alice's timestamp} encrypted with K_s2
+  {timestamp from Anna's authenticator} encrypted with K_s2
 ```
 
-This says:
-
-> "You’re talking to the real file server — here's your own timestamp back as proof."
-
-Only someone holding K_s2 could encrypt it. The “timestamp + 1” reply described in older material is Kerberos v4. Version 5 (RFC 4120) returns the client’s timestamp unchanged.
+This message is sent only when the client requests mutual authentication. A server that couldn't decrypt the ticket doesn't have K_s2 and can't produce the reply. The "timestamp + 1" reply described in older material is Kerberos v4. Version 5 (RFC 4120) returns the client's timestamp unchanged.
 
 ---
 
-### Step 7: Access granted
+### Step 7: Authorization
 
-File server reads Alice’s PAC (Privilege Attribute Certificate) → sees:
-
-- User SID
-    
-- Group memberships (Domain Users, Domain Admins, etc.)
-    
-Alice gets a **security token** locally on the server and now has access to the share.
-
-Authentication is complete — authorization happens using the PAC.
+fs01 reads the PAC from the service ticket, with Anna's SID and group memberships, and builds an [[Windows Tokens|access token]] from it. Access to the share and its files is then checked against that token. Kerberos provides the authentication, and the permissions on the resource decide the authorization.
 
 ---
 
-## RC4 Is Being Switched Off
+## RC4 Deprecation
 
-Service tickets encrypted with RC4 are the easy case for **Kerberoasting**. Microsoft changed the domain controller default in 2026, under **CVE-2026-20833**:
+Service tickets encrypted with RC4 are the fastest to crack in a **Kerberoasting** attack. Microsoft changed the domain controller default in 2026, under **CVE-2026-20833**:
 
 | Update | Change |
 | --- | --- |

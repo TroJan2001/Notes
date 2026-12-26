@@ -1,14 +1,14 @@
 ---
 title: "John Basics"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [tool, cracking, hashing]
 ---
 
 # John the Ripper
 
-Versatile password cracker, mostly run on the CPU. Handles a wide range of hash formats, including many non-standard ones. Good auto-detection, excellent for Unix shadow files and quick attempts.
+Password cracker that runs mainly on the CPU. It reads Unix shadow files directly, detects many hash formats automatically, and includes converters for encrypted files such as SSH keys and archives. For large jobs on fast hashes, [[Hashcat]] on a GPU is faster.
 
 Two editions exist. **Jumbo** is the one these notes assume: it has the `raw-*` and `nt` formats, the `*2john` tools and GPU support for some formats. **Core** only knows a handful of Unix hashes, and it is what `apt install john` gives you on Ubuntu 24.04. If `--format=raw-md5` answers `Unknown ciphertext format name requested`, you have core.
 
@@ -28,7 +28,7 @@ john [options] <hash_file>
 john --format=raw-md5 --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt
 ```
 
-Always specify `--format=` when you know the hash type. Auto-detect can guess wrong — an MD5 hash can be loaded as LM, and nothing cracks.
+Specify `--format=` whenever you know the hash type. Without it, John chooses a format from the length and characters of the hash, and 32 hex characters fit several formats. An MD5 hash loaded as LM never cracks, even if the password is in the wordlist. John prints the loaded format at the start of each run, so check that line.
 
 ## Auto-Detect (when unsure)
 
@@ -36,7 +36,7 @@ Always specify `--format=` when you know the hash type. Auto-detect can guess wr
 john --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt
 ```
 
-If it picks the wrong format, re-run with explicit `--format=`.
+Automatic detection is reliable for hashes with a prefix, such as `$6$` or `$2b$`. If John loads the wrong format, stop and run it again with `--format=`.
 
 ## Rule-Based Attack
 
@@ -62,7 +62,7 @@ john --format=raw-md5 --wordlist=/usr/share/wordlists/rockyou.txt --rules=wordli
 | NTLM | `nt` |
 | bcrypt | `bcrypt` |
 
-Standard hash types need the `raw-` prefix. Check available formats:
+`raw-` means the plain algorithm without a salt. Schemes that build on MD5 or SHA, such as `md5crypt`, have their own format names. Search the list of formats:
 
 ```bash
 john --list=formats | grep -iF "md5"
@@ -76,7 +76,7 @@ john --list=formats | grep -iF "md5"
 john --show --format=raw-md5 hashes.txt
 ```
 
-Always include `--format` with `--show` — otherwise John may not find the entries in the potfile.
+Use the same `--format` for `--show` as for the cracking run. John loads the hash file again and looks the hashes up in the potfile, and it finds none if it detects a different format.
 
 Potfile location: `~/.john/john.pot` for a packaged install, `run/john.pot` in a source build.
 
@@ -88,13 +88,13 @@ Potfile location: `~/.john/john.pot` for a packaged install, `run/john.pot` in a
 hashid '<hash_string>'
 ```
 
-For 32-char hex hashes (MD5 vs NTLM), use context: Windows SAM/AD → NTLM, web app → likely MD5.
+With 32 hex characters, use `--format=nt` if the hash comes from Windows (SAM or Active Directory) and try `--format=raw-md5` first for anything else, such as a web application database. [[Password Hashing]] explains the difference and lists more prefixes and lengths.
 
 ---
 
 ## Specialized Converters
 
-John includes `*2john` tools that convert protected files into crackable hash format:
+John can't attack an encrypted file directly. A `*2john` converter extracts the salt, the key derivation settings and the check data into a hash line that John can load:
 
 | Tool | Converts |
 |------|----------|
@@ -104,7 +104,7 @@ John includes `*2john` tools that convert protected files into crackable hash fo
 | `rar2john` | Password-protected RAR files |
 | `keepass2john` | KeePass databases |
 
-Usage pattern:
+Each converter is used in the same way:
 
 ```bash
 ssh2john id_rsa > ssh_hash.txt
@@ -126,3 +126,5 @@ john --wordlist=/usr/share/wordlists/rockyou.txt ssh_hash.txt
 
 - [Openwall: John the Ripper documentation](https://www.openwall.com/john/doc/)
 - [John the Ripper jumbo: source and docs](https://github.com/openwall/john)
+- Based on: TryHackMe, [*Password Cracking*](https://tryhackme.com/room/passwordcracking)
+- Based on: TryHackMe, [*John the Ripper: The Basics*](https://tryhackme.com/room/johntheripperbasics)

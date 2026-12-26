@@ -1,12 +1,12 @@
 ---
 title: "Windows Update"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, windows]
 ---
 
-**Windows Update** is the Microsoft service that delivers security fixes, feature updates and patches for Windows and other Microsoft products, including Microsoft Defender.
+**Windows Update** is the built-in patch management component of Windows. Its client checks for updates at Microsoft, or at an internal update server, then downloads and installs them. It distributes security fixes, new Windows versions, updates for other Microsoft products, and Microsoft Defender detection updates. During a test, the patch level of a host shows which known vulnerabilities still apply to it.
 
 ## Release Schedule
 
@@ -21,9 +21,9 @@ tags: [concept, windows]
 
 Because updates are cumulative, the latest one contains the earlier fixes. A host's build number therefore says more about its patch level than a list of old KBs.
 
-**Hotpatching** changes the reboot part, for machines enrolled in it: a normal update with a restart once per quarter, and security-only updates without a restart in the two months between.
+**Hotpatching** reduces the number of restarts on enrolled machines: one regular update with a restart per quarter, and security-only updates without a restart in the two months between.
 
-## Reading a Host's Patch Level
+## Determining the Patch Level
 
 `winver` shows the full build, and so does the registry:
 
@@ -60,9 +60,9 @@ systeminfo
 
 `systeminfo` output is also what WES-NG uses to list missing patches. See [[Windows Automated Enumeration Tools]].
 
-`Get-HotFix` reads the `Win32_QuickFixEngineering` class, which lists operating system updates only. Don't use an empty or short list as proof that something is missing: check the build.
+`Get-HotFix` reads the `Win32_QuickFixEngineering` class, which lists operating system updates only. An empty or short list doesn't prove that an update is missing. Check the build instead.
 
-### When an update fails
+### Update Failures
 
 The System log has the result under the source `WindowsUpdateClient`: event **19** for an update that installed, **20** for one that failed, with the error code. For details, turn the trace files into a readable log on the desktop:
 
@@ -79,18 +79,18 @@ reg query HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate /v WUServer
 reg query HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU /v UseWUServer
 ```
 
-Two findings to look for:
+Two issues to check:
 
-- **`http://` in `WUServer`, with `UseWUServer` set to 1** — the metadata that says what to install travels without protection. Someone on the path can change it and have the client run a program as SYSTEM. It must be a file signed by Microsoft, so the public tools send PsExec with a command. The fix is HTTPS on port 8531 for the metadata. Port 8530 stays in use for the update files themselves
-- **An unpatched WSUS server** — CVE-2025-59287 is remote code execution in its reporting web services, fixed out-of-band in October 2025
+- **`http://` in `WUServer`, with `UseWUServer` set to 1**: the update metadata is transferred without protection. An attacker on the network path can modify it and make the client run a program as SYSTEM. The program must be signed by Microsoft, so public tools deliver PsExec with a command. The fix is HTTPS on port 8531 for the metadata. Port 8530 stays in use for the update files themselves
+- **An unpatched WSUS server**: CVE-2025-59287 is remote code execution in its reporting web services, fixed out-of-band in October 2025
 
-WSUS is deprecated. It stays supported on the servers that have it, but Windows Server 2028 removes the role, so ask what replaces it.
+WSUS is deprecated. It stays supported on the servers that have it, but Windows Server 2028 removes the role, so plan a replacement.
 
 ## Common Mistakes
 
-- **Assuming "installed" means "active"** — many fixes need the restart, because a file in use is replaced during the next boot. See [[smss.exe]]
-- **Forgetting everything that isn't Windows** — browsers, drivers and other vendors' software need their own process. See [[Abusing vulnerable software]]
-- **Leaving out versions past support** — they get no fixes on Patch Tuesday, however often Windows Update runs. Home and Pro releases get 24 months, Enterprise and Education 36
+- **Treating "installed" as "active"**: many fixes need the restart, because a file in use is replaced during the next boot. See [[smss.exe]]
+- **Overlooking third-party software**: browsers, drivers and other vendors' software need their own process. See [[Abusing vulnerable software]]
+- **Overlooking unsupported versions**: they receive no regular security updates, even though Windows Update still runs. Home and Pro releases get 24 months, Enterprise and Education 36
 
 ## Related Notes
 
@@ -108,3 +108,4 @@ WSUS is deprecated. It stays supported on the servers that have it, but Windows 
 - [Microsoft Support: KB5070893, WSUS update for CVE-2025-59287](https://support.microsoft.com/help/5070893)
 - [Microsoft Learn: Deploy Windows updates as Win32 apps](https://learn.microsoft.com/en-us/intune/app-management/deployment/deploy-win32-update-package) (CurrentBuildNumber and UBR)
 - [GoSecure: PyWSUS](https://github.com/GoSecure/pywsus) (conditions for the HTTP attack)
+- Based on: TryHackMe, [*Windows Fundamentals 3*](https://tryhackme.com/room/windowsfundamentals3xzx)

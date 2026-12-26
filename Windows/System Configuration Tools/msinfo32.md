@@ -1,12 +1,12 @@
 ---
 title: "msinfo32"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, sysadmin, windows]
 ---
 
-**msinfo32** (System Information) collects the machine's hardware, components and software environment in one read-only view. It is a fast way to document a host.
+**msinfo32** (System Information) is a read-only inventory of a computer: its devices, its loaded drivers and services, and its boot configuration. Because it changes nothing, it is a safe way to document a host.
 
 | Section | What it shows |
 | --- | --- |
@@ -25,11 +25,11 @@ msinfo32 /nfo C:\Temp\report.nfo
 msinfo32 /computer <computername>
 ```
 
-## What to Read First
+## Security Checks
 
-**System Summary** answers several security questions about a host without any extra tool:
+**System Summary** shows several security settings without any additional tool:
 
-| Line | Good value | What it tells you |
+| Line | Expected value | Meaning |
 | --- | --- | --- |
 | **BIOS Mode** | `UEFI` | `Legacy` rules out Secure Boot |
 | **Secure Boot State** | `On` | Boot code is checked against trusted signatures |
@@ -37,22 +37,30 @@ msinfo32 /computer <computername>
 
 This view is also the check Microsoft recommends for Credential Guard, instead of looking for `lsaiso.exe` in Task Manager.
 
-For incident response, the value of `/report` is in comparison. Save one from a clean build and a new one from the suspect host, then compare drivers, services and startup programs:
+During incident response, use `/report` for a comparison. Save a report from a clean build and one from the suspect host, then compare drivers, services and startup programs:
 
 ```powershell
 Compare-Object (Get-Content clean.txt) (Get-Content suspect.txt)
 ```
 
-It isn't stealthy and it isn't fast, because it collects everything before it writes the file. For one fact, `systeminfo` or a single CIM query is quicker.
+A report takes time, because msinfo32 collects everything before it writes the file. For a single value, `systeminfo` or a CIM query is faster.
 
 ## Environment Variables
 
-Besides **Software Environment > Environment Variables**, you can reach them from:
+msinfo32 displays them under **Software Environment** but can't change them. Other ways to view and edit them:
 
-- `Control Panel > System and Security > System > Advanced system settings > Environment Variables`
-- `Settings > System > About > Advanced system settings > Environment Variables`
-- cmd: `set`
-- PowerShell: `Get-ChildItem Env:`
+| Task | Command or location |
+| --- | --- |
+| List all variables in cmd | `set` |
+| List all variables in PowerShell | `Get-ChildItem Env:` |
+| Set a variable for the current user, for new processes | `setx NAME "value"` |
+| Set a system variable | `setx NAME "value" /M`, from an elevated prompt |
+| Open the editor directly | `SystemPropertiesAdvanced`, then **Environment Variables** |
+| Open the editor from Settings | **System > About > Advanced system settings > Environment Variables** |
+
+`setx` cuts values after 1,024 characters, so don't use it to extend a long `PATH`.
+
+Up to Windows 10 2004, the **System** page of the Control Panel has the same link. Since 20H2 that page opens Settings instead.
 
 `%windir%` and `%SystemRoot%` both point to the Windows folder, usually `C:\Windows`. Paths written with them keep working when Windows is installed elsewhere.
 

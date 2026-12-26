@@ -1,49 +1,62 @@
 ---
 title: "Software Development Models"
 created: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [devsecops, sdlc, concept]
 ---
 
-The evolution from rigid hierarchies to collaborative, automated development.
+A software development model defines how work is divided, who is responsible for each part and when results are checked. It therefore also decides when security testing happens. The three models below differ mainly in how quickly a team gets feedback on a change.
+
+| | Waterfall | Agile | DevOps |
+|---|-----------|-------|--------|
+| Common since | 1970s | Early 2000s | About 2008 |
+| Unit of work | Phases: requirements, design, code, test, operation | Short iterations with a usable result | Small changes, each ready to deploy |
+| Feedback | At the end | After every iteration | After every push, and from production |
+| Operated by | A separate operations team | Still a separate operations team | The team that wrote it, together with operations |
 
 ## Waterfall (1970s)
 
-- Linear, hierarchical project management
-- Rigid roles: sysadmins, devs, QA — each isolated
-- Problems: blame games, backlogged bugs, communication gaps, friction
-- Not scalable when release frequency and customer expectations grew
+The project runs through fixed phases, and each phase is completed and approved before the next one starts. The work is divided between separate groups: developers write the code, QA tests it and system administrators install it. The model suits projects with stable requirements, such as a control system with a fixed specification.
+
+- **Late feedback.** A bug found in the test phase returns to developers who have moved on to other work, so it ends up in a backlog
+- **Handovers between groups.** Information is lost, and responsibility for a failure is disputed
+- **Slow releases.** The model doesn't scale when customers expect a new version every few weeks
 
 ## Agile (early 2000s)
 
-- Agile Manifesto — four values:
-  - Individuals and interactions over processes and tools
-  - Working software over comprehensive documentation
-  - Customer collaboration over contract negotiation
-  - Responding to change over following a plan
-- Self-organizing teams, client focus, flexibility
-- Still missing: teams remained **siloed** (dev, ops, QA working in isolation)
+Agile teams organise their own work in iterations of a few weeks and show a usable result to the customer after each one. The *Manifesto for Agile Software Development* (2001) names four values:
+
+- Individuals and interactions over processes and tools
+- Working software over comprehensive documentation
+- Customer collaboration over contract negotiation
+- Responding to change over following a plan
+
+Agile shortened the path from an idea to finished **code**, not the path from code to production. Operations, and often QA, stayed separate departments with conflicting goals: development is measured by the changes it delivers, operations by stability.
 
 ## DevOps (2008)
 
-Grew out of a conversation between Andrew Clay Shafer and Patrick Debois at the Agile 2008 conference about Agile's gap between development and operations. The name spread with the first **DevOpsDays**, organised by Debois in Ghent, Belgium, in 2009.
+DevOps grew out of a conversation between Andrew Clay Shafer and Patrick Debois at the Agile 2008 conference about Agile's gap between development and operations. The name spread with the first **DevOpsDays**, organised by Debois in Ghent, Belgium, in 2009.
 
-- Drives **cultural change** through integration and automation
-- Cross-integration: dev + ops + QA all share visibility and tools
-- Changes are small, reversible, visible to all teams
-- Philosophy: **building trust** between developers and other teams
+DevOps closes that gap by giving development, QA and operations shared responsibility for a service, from the first commit to production. Two principles support it:
 
-### Key DevOps Tools & Processes
+- **Small, reversible changes.** A small release is easy to review. If it causes a failure, the cause is quick to find and the change is quick to undo.
+- **Shared visibility.** Development, QA and operations use the same tools and see the same data, from planned changes to production metrics.
 
-| Concept | What it does |
-|---------|-------------|
-| **CI/CD** | Frequent code merging + automated testing on every push. Detects bugs early, reliable rollbacks |
-| **Infrastructure as Code (IaC)** | Provision infrastructure through code (Terraform, OpenTofu, CloudFormation; Vagrant for local VMs). Reusable, consistent |
-| **Configuration Management** | Keep servers in a defined state (Ansible, Puppet, Chef) |
-| **Orchestration** | Automate workflows — resource planning, health checks, fast responses |
-| **Monitoring** | Collect performance/stability data. Faster recovery, root-cause analysis |
-| **Microservices** | Break app into small independent services. Flexible scaling, reduced complexity |
+### Key Practices and Tools
+
+In the order in which a change passes through them:
+
+| Practice | Purpose | Example tools | What to check in a security test |
+|----------|---------|---------------|----------------------------------|
+| **Continuous integration (CI)** | Builds and tests every push to the shared repository, so conflicts and bugs are found within hours | GitHub Actions, GitLab CI/CD, Jenkins | Which secrets a build of an untrusted pull request can read |
+| **Infrastructure as code (IaC)** | Creates servers and networks from versioned files, so test and production are built the same way | Terraform, OpenTofu, CloudFormation. Vagrant for local VMs | Credentials in the code and in Terraform state files |
+| **Configuration management** | Keeps software and settings on existing servers in a defined state and corrects manual changes | Ansible, Puppet, Chef | The control server, which can change every managed host |
+| **Continuous delivery or deployment (CD)** | Releases the tested build and can return to the previous one | Argo CD, GitLab CI/CD, Jenkins | Who can start a deployment, and with which rights it runs |
+| **Orchestration** | Decides where workloads run, checks their health and replaces failed ones | [[Kubernetes]] | Access to the control plane |
+| **Monitoring** | Collects metrics and logs to detect failures and find their cause | Prometheus, Grafana | Dashboards without a login, secrets in logs |
+
+**Microservices** are often listed with these practices, but they are an architecture, not a process. The application is split into small services that are deployed and scaled separately. Each service is simpler, while the system as a whole becomes more complex: calls that used to stay inside one program now cross the network and need authentication.
 
 ### Two Deployment Approaches
 

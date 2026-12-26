@@ -1,56 +1,71 @@
 ---
 title: "IoT Wireless Protocols"
 created: 2026-11-16
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [wireless, iot, concept]
 ---
 
-Wireless protocols used in smart devices and IoT systems beyond Wi-Fi and Bluetooth.
+Many IoT devices use wireless protocols other than Wi-Fi and Bluetooth. The security of most of them depends on how a device receives its key and on what an attacker in range can record or change at that moment.
+
+| Protocol | Radio | Topology | Key management |
+| --- | --- | --- | --- |
+| **Zigbee** | Mostly 2.4 GHz | Mesh | One network key, sent to each device when it joins |
+| **Z-Wave** | Below 1 GHz | Mesh | Network key, sent at pairing under S0 or S2 |
+| **LoRaWAN** | Below 1 GHz | Devices send to gateways, which forward to a network server | Root key per device (OTAA) or fixed session keys (ABP) |
+| **LTE-M, NB-IoT** | Licensed mobile bands | Mobile network | Keys in the SIM |
+| **Infrared** | Light, line of sight | One remote control to one receiver | None |
 
 ## Zigbee
 
-Low-power, short-range **mesh protocol** for smart home devices (lights, sensors, smart plugs). Mains-powered devices (routers) relay data for their neighbors and extend the network's range. Battery-powered end devices only talk to their parent.
+Zigbee connects lights, plugs, sensors and other smart home devices in a low-power **mesh**. Mains-powered devices act as routers and forward messages, which extends the range of the network. Battery-powered end devices sleep most of the time and communicate only with their parent.
 
-**Security risk:** When a new device joins without a pre-configured key, the coordinator may transmit the network encryption key protected only by a well-known default link key (`ZigBeeAlliance09`). Certified Zigbee 3.0 devices come with an install code, a random value that reaches the installer outside the radio network, but older stacks and devices still pair with the default key. Record that one moment and you can decrypt all network layer traffic. A single compromised device in the mesh can relay malicious commands to every other device.
+**Security risk:** all devices share one network key, and a new device has to receive it when it joins. The key is sent encrypted, but if the device has no key of its own yet, the encryption uses a default link key that is public (`ZigBeeAlliance09`). An attacker who records the join obtains the network key and can decrypt all network layer traffic. With that key, or with one compromised device, the attacker can also send commands to the other devices.
+
+Certified Zigbee 3.0 devices come with an **install code**: a random value, printed on the device, that the installer enters into the hub. Older stacks and devices still join with the default key.
 
 ![Zigbee join: the trust center sends the network key encrypted with a link key. With the public default key a sniffer reads it, with an install code it can not.](../Attachments/figures/zigbee-network-key-join.svg)
 
-**Mitigation:** Use install codes for device pairing — derives a unique link key per device. Keep the join window closed when you aren't adding devices.
+**Mitigation:** Join devices with their install code, from which a unique link key is derived for each device. Permit joining only while a device is being added.
 
 ## Z-Wave
 
-Similar to Zigbee — home automation (thermostats, locks, blinds). Runs below 1 GHz (908 MHz in the US, 868 MHz in Europe), so it reaches further through walls and doesn't share 2.4 GHz with Wi-Fi.
+Z-Wave covers the same home automation tasks as Zigbee, such as locks, thermostats and blinds. It runs below 1 GHz (908 MHz in the US, 868 MHz in Europe), so its signal passes through walls better and doesn't interfere with Wi-Fi.
 
-Has two security frameworks:
-- **S0** (old) — sends the network key encrypted with a fixed key of **all zeroes**. Anyone in range during pairing gets it.
-- **S2** (new) — proper Diffie-Hellman key exchange. But devices supporting both can be forced into a **downgrade from S2 to S0** by an attacker present at pairing, because the node information that lists supported security is sent unencrypted and unauthenticated (**Z-Shave**, 2018).
+The version of the security framework decides how the network key reaches a new device:
+
+| | Key transfer | Attack |
+|---|---|---|
+| **S0** (old) | Encrypted with a fixed key of **all zeroes** | An attacker who records the pairing obtains the network key |
+| **S2** (new) | Diffie-Hellman key exchange | **Z-Shave** (2018): the message that lists what a device supports is neither encrypted nor authenticated. An attacker present at pairing changes it, and both sides fall back to S0 |
 
 **Mitigation:** Use S2-only devices, enter the device code when asked, and treat the controller's S0 warning as a failed pairing.
 
 ## LoRa (Long Range)
 
-**LoRa** is the radio modulation. **LoRaWAN** is the network protocol on top, and the part that has the security. Designed for **long-distance, low-power** IoT: environmental monitoring, agricultural sensors, smart streetlights. Sends small amounts of data over several kilometers.
+**LoRa** is the radio modulation. **LoRaWAN** is the network protocol on top, and the part that has the security. It carries small amounts of data over several kilometers at low power, for uses such as soil sensors, water level gauges and parking sensors.
 
-**Security risk:** Devices activated by personalization (ABP) use static session keys. If the frame counter resets, for example after a reboot, and the server accepts that, an attacker can replay captured traffic. Devices in remote locations are physically accessible to tampering.
+**Security risk:** a device can be activated in two ways. With activation by personalization (ABP) the session keys are written into it once and never change. Its frame counter often goes back to zero after a restart. If the server is set to accept that, frames recorded earlier become valid again and can be replayed. The devices are also often installed outdoors without supervision, so an attacker with physical access can extract the keys.
 
-**Mitigation:** Use over-the-air activation (OTAA) which generates fresh session keys per join. Keep frame counter checks on and give every device its own root key.
+**Mitigation:** Prefer over-the-air activation (OTAA), where every join creates new session keys. Keep frame counter checks on and give every device its own root key, so that one compromised sensor doesn't expose the others.
 
 ## Cellular (LTE-M, NB-IoT)
 
-IoT devices using the mobile phone network. Smart meters, vehicle trackers, remote sensors. Better security than the others (SIM-based auth, LTE encryption), but devices are often remote, hard to patch, and run minimal software stacks.
+LTE-M and NB-IoT connect devices such as vehicle trackers and electricity meters through the mobile network. The SIM authenticates the device and the operator's network encrypts the radio link, so the radio link is better protected than with the protocols above.
 
-**Mitigation:** Change default credentials, place behind VPN/private APN, apply firmware updates.
+**Security risk:** the main risk is the device itself. It may stay in service for years, is rarely updated, and has few functions to log or block an attack. If it has a public IP address and a default password, it can be attacked from the whole internet.
+
+**Mitigation:** Put the devices in a private APN or behind a VPN, change the default credentials before they are installed, and plan how firmware updates reach them.
 
 ## Infrared
 
-Uses light signals for line-of-sight communication. TV remotes, AC remotes, projectors. **Zero authentication, zero encryption.** Anyone can capture and replay the signal. Commands follow publicly documented protocols (NEC, RC5) — an attacker can construct valid commands from the spec without capturing anything.
+Remote controls for TVs, projectors and air conditioners send light pulses, which need a line of sight. The protocols have **no authentication and no encryption**, so a receiver accepts any valid pulse sequence. Replaying a recorded command is sufficient to operate a device. Formats such as NEC and RC5 are published, so a microcontroller with an infrared LED can also send every command of a known device code.
 
-**Mitigation:** Deactivate unused IR receivers on network-connected devices.
+**Mitigation:** If a device can also be controlled over the network, disable or cover its unused IR receiver.
 
-## General IoT Principle
+## Network Segmentation
 
-Always **segment IoT devices onto dedicated network segments** — isolate them from systems handling sensitive data. A compromised smart bulb shouldn't be a path to the domain controller.
+Assume that an IoT device can be compromised, and limit in advance what it can reach. IoT devices and their hubs belong in a **separate network segment**, with only the connections they need and none to systems that hold sensitive data. A compromised light bulb then gives no path to a domain controller.
 
 ## Related Notes
 
@@ -60,6 +75,7 @@ Always **segment IoT devices onto dedicated network segments** — isolate them 
 
 ## References
 
+- Based on: TryHackMe, [*Wireless Security*](https://tryhackme.com/room/wirelesssecurity)
 - [Silicon Labs: Zigbee standard security](https://docs.silabs.com/zigbee/8.2.2/zigbee-security/03-standard-security)
 - [Black Hills Information Security: understanding Zigbee](https://www.blackhillsinfosec.com/understanding-zigbee-and-wireless-mesh-networking/)
 - [Pen Test Partners: Z-Shave, exploiting Z-Wave downgrade attacks](https://pentestpartners.com/security-blog/z-shave-exploiting-z-wave-downgrade-attacks)

@@ -8,62 +8,54 @@ tags: [concept, hashing, authentication, defense]
 
 # Password Hashing
 
-A system never needs to know a user's password, only to recognise it. So it stores a **hash** — when a user logs in, hash what they typed and compare it to the stored hash. The original password is never kept.
+A system stores a **hash** of each password instead of the password. At login it hashes the submitted password again and compares the result with the stored value. An attacker who steals the hashes has to guess: hash a candidate, compare, repeat. Password storage therefore aims to make each guess expensive.
 
 ---
 
-## Properties of a Good Hash Function
+## Properties of a Password Hash
 
-| Property | Meaning |
-|----------|---------|
-| **One-way** | Can't reverse the hash to recover the original input |
-| **Deterministic** | Same input always produces the same output |
-| **Fixed-length** | Output is always the same size regardless of input length |
-| **Collision-resistant** | Computationally infeasible for two inputs to produce the same hash |
+| Property | Requirement | Why it matters for passwords |
+|----------|-------------|------------------------------|
+| **Slow, with an adjustable cost** | Each calculation takes noticeable time, and the cost can be raised as hardware improves | Limits the number of guesses per second. General-purpose hashes fail here |
+| **Memory-hard** (scrypt, Argon2) | Each calculation needs a configurable amount of memory | Limits how many guesses a GPU can run in parallel |
+| **One-way** | No practical method derives the input from the hash | Leaves guessing as the only attack |
+| **Deterministic** | The same password and salt always give the same hash | Makes the comparison at login possible |
+| **Fixed output length** | The hash doesn't grow with the input | Hides the length of the password |
+| **Collision-resistant** | No practical method finds two inputs with the same hash | Broken for MD5 and SHA-1. This affects signatures and file checks far more than stored passwords |
+
+MD5, SHA-1, SHA-256 and the MD4 inside NTLM were designed to process large amounts of data quickly. One GPU tests billions of candidates per second against them, with or without a salt.
 
 ---
 
-## Common Algorithms
+## Algorithms for Storage
 
-| Algorithm | Output | Good for Passwords? | Speed |
-|-----------|--------|---------------------|-------|
-| **MD5** | 32 hex chars | No — fast, collision-prone | Billions/sec on GPU |
-| **SHA-1** | 40 hex chars | No — deprecated | Billions/sec on GPU |
-| **SHA-256** | 64 hex chars | No — fast, even with a salt | Billions/sec on GPU |
-| **NTLM** | 32 hex chars | Legacy Windows only | Billions/sec on GPU |
-| **PBKDF2** | Variable | Yes, when FIPS 140 is required | Iteration count |
-| **bcrypt** | 60 chars, `$2a$`/`$2b$`/`$2y$` prefix | Legacy systems — slow, but only reads the first 72 bytes | Cost-configurable |
-| **scrypt** | Variable | Yes, if Argon2id isn't available | Memory-hard |
-| **Argon2id** | Variable, `$argon2id$` prefix | Yes — first choice | Memory-hard |
-
-The key: MD5/SHA/NTLM were designed for **speed** (file integrity, signatures). That's terrible for passwords — attackers can test their whole wordlist in seconds. bcrypt, scrypt and Argon2 are deliberately **slow**, with a tunable cost factor.
-
-### Minimum Settings (OWASP)
-
-| Algorithm | Minimum |
-|-----------|---------|
-| Argon2id | 19 MiB memory, 2 iterations, 1 lane |
-| scrypt | N = 2^17, r = 8, p = 1 |
-| bcrypt | Work factor 10, passwords up to 72 bytes |
-| PBKDF2-HMAC-SHA256 | 600,000 iterations |
+| Algorithm | Use for passwords | Cost setting | Minimum (OWASP) |
+|-----------|-------------------|--------------|-----------------|
+| **Argon2id** | Yes, first choice | Memory, iterations, parallelism | 19 MiB memory, 2 iterations, 1 lane |
+| **scrypt** | Yes, if Argon2id isn't available | N (CPU and memory), r, p | N = 2^17, r = 8, p = 1 |
+| **bcrypt** | Legacy systems. Only the first 72 bytes of a password count | Work factor | Work factor 10 |
+| **PBKDF2** | Yes, when FIPS 140 is required | Iterations | 600,000 iterations with HMAC-SHA256 |
+| **NTLM** | No. Windows still uses it | None | |
+| **MD5, SHA-1, SHA-256, SHA-512** | No, not even with a salt | None | |
 
 ---
 
 ## Salting
 
-Without a salt, identical passwords produce identical hashes → vulnerable to **rainbow tables** (pre-computed hash lookups).
+Without a salt, equal passwords have equal hashes. If two users both chose `Lantern42`, one cracked hash opens both accounts. An attacker can also compare the hashes with a **precomputed table**, such as a rainbow table, instead of cracking them.
 
-A **salt** is a unique random string per user, combined with the password before hashing:
+A **salt** is a random value, unique for each user, that is hashed together with the password:
 
 ```
-stored_value = hash(password + salt)
+stored_value = salt + hash(salt, password)
 ```
 
-- Salt is stored alongside the hash (not secret)
-- Every user gets a different salt → same password = different hash
-- Rainbow tables become useless
-- bcrypt and Argon2 libraries usually generate and store the salt themselves
-- A **pepper** is a second secret shared by all hashes and kept outside the database, so a database dump alone can't be cracked
+- Equal passwords produce different hashes
+- Precomputed tables become useless, because each salt would need its own table
+- The salt isn't secret. It is stored next to the hash, because the login check needs it
+- bcrypt and Argon2 libraries normally generate the salt and include it in the output string
+
+A **pepper** is a secret value shared by all hashes and kept outside the database, so the hashes can't be cracked from a database dump alone.
 
 ![Without a salt: two users with the same password have the same hash, and one table lookup reveals both.](../../Attachments/figures/hash-without-salt.svg)
 
@@ -71,9 +63,9 @@ stored_value = hash(password + salt)
 
 A salt doesn't make one guess slower. An attacker who wants **one** account still tests the wordlist at full speed, which is why the algorithm must be slow as well.
 
-### How Big the Difference Is
+### Speed Comparison
 
-`hashcat -b` (6.2.6) on one 4-core server CPU, no GPU. A GPU is far faster in every row, but the distance between the rows is the point:
+`hashcat -b` (6.2.6) on one 4-core server CPU, no GPU. A GPU is faster in every row. What matters is the ratio between the fast and the slow hashes:
 
 | Algorithm | Guesses per second | Time for 14 million words |
 |-----------|--------------------|---------------------------|
@@ -88,17 +80,24 @@ Hashcat's bcrypt benchmark uses cost 5. Each step doubles the work, so cost 10 t
 
 ## Hash Identification
 
-### Visual — Length and Prefix
+Check for a prefix first, because it names the algorithm. A plain hex string has only its length, which can fit several algorithms.
 
-| Type | Length | Distinguishing Feature |
-|------|--------|----------------------|
-| MD5 | 32 hex | Ambiguous with NTLM |
-| SHA-1 | 40 hex | — |
-| SHA-256 | 64 hex | — |
-| NTLM | 32 hex | Ambiguous with MD5 — use context |
-| bcrypt | 60 chars | `$2a$`, `$2b$`, or `$2y$` prefix |
+| Hash | Prefix or length | Hashcat `-m` | John `--format=` |
+|------|------------------|--------------|------------------|
+| MD5 | 32 hex | 0 | raw-md5 |
+| NTLM | 32 hex | 1000 | nt |
+| SHA-1 | 40 hex | 100 | raw-sha1 |
+| SHA-256 | 64 hex | 1400 | raw-sha256 |
+| SHA-512 | 128 hex | 1700 | raw-sha512 |
+| md5crypt | `$1$` | 500 | md5crypt |
+| sha256crypt | `$5$` | 7400 | sha256crypt |
+| sha512crypt | `$6$` | 1800 | sha512crypt |
+| bcrypt | `$2a$`, `$2b$` or `$2y$`, 60 characters in total | 3200 | bcrypt |
+| Argon2id | `$argon2id$` | 34000, from Hashcat 7 | argon2 |
+| scrypt | Depends on the software | 8900 | scrypt |
+| PBKDF2-HMAC-SHA256 | Depends on the software | 10900 | PBKDF2-HMAC-SHA256 |
 
-MD5 vs NTLM: same length, context resolves it. Windows SAM/AD → NTLM. Web app database → likely MD5.
+**MD5 or NTLM?** The strings look the same, so the origin has to settle it. Windows stores account passwords as NTLM and never as plain MD5, which covers every dump of a SAM file or of `NTDS.dit`. Outside Windows, for example in a web application's user table, expect MD5. If the origin is unknown, run a short wordlist in both modes (`-m 0` and `-m 1000`).
 
 ### Tools
 
@@ -107,25 +106,14 @@ hashid '<hash_string>'
 hashcat --identify '<hash_string>'
 ```
 
-`--identify` lists every mode that fits the shape. A 32 character hex string gives 11 candidates in Hashcat 6.2.6, MD5 and NTLM among them.
+Both list every algorithm that fits the format. Hashcat 6.2.6 returns 11 modes for a 32-character hex string, MD5 and NTLM among them.
 
-### Online Lookups (CTF only — never on real engagements)
+### Online Lookups
 
-- **crackstation.net** — pre-computed lookup table
-- **hashes.com** — identifies type + attempts lookup
+Use these for CTF hashes only. Submitting a client's hash discloses a credential to a third party.
 
----
-
-## Mode/Format Reference
-
-| Algorithm | Hashcat `-m` | John `--format=` |
-|-----------|-------------|------------------|
-| MD5 | 0 | raw-md5 |
-| SHA-1 | 100 | raw-sha1 |
-| SHA-256 | 1400 | raw-sha256 |
-| SHA-512 | 1700 | raw-sha512 |
-| NTLM | 1000 | nt |
-| bcrypt | 3200 | bcrypt |
+- **crackstation.net**: searches a large precomputed table of unsalted hashes
+- **hashes.com**: identifies the type and searches for known results
 
 ---
 
@@ -139,3 +127,5 @@ hashcat --identify '<hash_string>'
 ## References
 
 - [OWASP Cheat Sheet Series: Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [hashcat wiki: example hashes](https://hashcat.net/wiki/doku.php?id=example_hashes)
+- Based on: TryHackMe, [*Password Cracking*](https://tryhackme.com/room/passwordcracking)

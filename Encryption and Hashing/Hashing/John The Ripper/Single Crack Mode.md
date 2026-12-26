@@ -1,7 +1,7 @@
 ---
 title: "Single Crack Mode"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [technique, cracking, hashing]
 ---
@@ -20,7 +20,7 @@ john --single --format=raw-md5 hashes.txt
 
 ## File Format Requirement
 
-Single crack mode needs the username prepended to each hash, separated by a colon:
+Each line needs the login name, a colon and the hash, as in a passwd file. John builds its candidates from the name:
 
 ```
 rima:227612654eebfa9de89c08c333f55ef3
@@ -89,3 +89,4 @@ Check new passwords against the user's own name, login and department. On Linux,
 
 - [Openwall: John the Ripper cracking modes](https://www.openwall.com/john/doc/MODES.shtml)
 - [libpwquality: pam_pwquality options](https://github.com/libpwquality/libpwquality/blob/master/doc/man/pam_pwquality.8.pod)
+- Based on: TryHackMe, [*John the Ripper: The Basics*](https://tryhackme.com/room/johntheripperbasics)

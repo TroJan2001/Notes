@@ -1,21 +1,21 @@
 ---
 title: "dirb"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [tool, enumeration, recon]
 ---
 
 # dirb
 
-Web content scanner that finds hidden directories and files by running a dictionary attack against a web server. Simpler than [[ffuf]] or [[Gobuster]] but single-threaded and slower on large wordlists.
+dirb is a command-line tool that finds directories and files on a web server by requesting every entry of a wordlist and reporting the paths that exist. It needs no options beyond the URL and searches recursively by default. Because it sends one request at a time, [[ffuf]] or [[Gobuster]] are better suited to large wordlists.
 
 ---
 
 ## Basic Usage
 
 ```bash
-dirb http://target.com
+dirb http://example.com
 ```
 
 Uses the default wordlist at `/usr/share/dirb/wordlists/common.txt`.
@@ -23,13 +23,13 @@ Uses the default wordlist at `/usr/share/dirb/wordlists/common.txt`.
 With a custom wordlist:
 
 ```bash
-dirb http://target.com /usr/share/wordlists/dirb/big.txt
+dirb http://example.com /usr/share/wordlists/dirb/big.txt
 ```
 
 With extensions:
 
 ```bash
-dirb http://target.com -X .php,.html,.txt
+dirb http://example.com -X .php,.html,.txt
 ```
 
 ---

@@ -8,13 +8,13 @@ tags: [technique, exploitation, shells, post-exploitation]
 
 # Post-Shell Actions
 
-What to do in the first minutes on a host: find out where you are, look for credentials, and keep access where the engagement allows it.
+Actions after gaining a shell on a host: establish the context, search for credentials, maintain access where the engagement allows it, and clean up.
 
 ---
 
 ## First: Where Am I?
 
-Answer four questions before you change anything. They decide every later step, and they are the first lines of your notes.
+Collect this information before you change anything on the host. It determines the next steps and belongs at the start of your notes.
 
 | Question | Linux | Windows |
 |----------|-------|---------|
@@ -23,10 +23,10 @@ Answer four questions before you change anything. They decide every later step, 
 | Which networks does it reach? | `ip a`, `ip route`, `ss -tlnp` | `ipconfig /all`, `netstat -ano` |
 | What runs here, and who is logged in? | `ps aux`, `w` | `tasklist /svc`, `query user` |
 
-- **A second network interface** often means a way into another network, see [[Post-Shell Actions#Upgrading Access|Upgrading Access]].
-- **Ports that listen only on `127.0.0.1`** are services you couldn't see from outside. Local databases and admin panels are often there.
+- **A second network interface** often gives access to another network, see [[Post-Shell Actions#Upgrading Access|Upgrading Access]].
+- **Ports that listen only on `127.0.0.1`** belong to services that aren't visible from outside, often databases and admin panels.
 - **A container?** A `/.dockerenv` file, a hostname of random hex characters (Docker uses the container ID unless told otherwise) or almost no processes in `ps` point to one. Files and users you find then belong to the container, not to the host.
-- **Write down the time** of each action and each file you create. The defenders will ask, and you need the list for the cleanup.
+- **Write down the time** of each action and each file you create. The client's security team needs it to correlate alerts, and you need it for the cleanup.
 
 ---
 
@@ -40,7 +40,7 @@ find / -name "authorized_keys" 2>/dev/null
 ls -la /home/*/.ssh/
 ```
 
-If you find a private key, copy it to your machine and use it directly:
+A private key without a passphrase can be used directly. The files `known_hosts` and `config` in the same directory show which hosts it may open, although Debian and Ubuntu store the names in `known_hosts` as hashes. Copy the key to your machine and log in with it:
 
 ```bash
 chmod 600 id_rsa
@@ -54,7 +54,7 @@ cat /etc/shadow          # hashes — needs root or misconfigured permissions
 cat /etc/passwd          # check for password hashes in field 2 (old systems)
 ```
 
-A writable `/etc/passwd` or `/etc/shadow` lets you add your own user or replace a hash.
+Check whether you can write to them as well. Then you can add a user with root rights or replace a password hash, see [[Weak File Permissions]].
 
 ### Credentials in files
 
@@ -87,7 +87,9 @@ reg query "HKCU\Software\SimonTatham\PuTTY\Sessions" /s
 reg query "HKLM\SOFTWARE\RealVNC" /s
 ```
 
-VNC servers frequently store passwords in the registry in plaintext or weak encoding.
+- **Winlogon** holds `DefaultPassword` in clear text when automatic logon was set up by hand.
+- **PuTTY** doesn't save SSH passwords, but a saved session can contain a proxy password and shows host names and key files.
+- **VNC:** if the value isn't clear text already, it is encrypted with DES and a key that is the same in every installation. Public tools decrypt it.
 
 ### Service credentials in files
 
@@ -95,10 +97,11 @@ VNC servers frequently store passwords in the registry in plaintext or weak enco
 type "C:\Program Files\FileZilla Server\FileZilla Server.xml"
 type "C:\xampp\FileZilla Server\FileZilla Server.xml"
 type C:\Windows\Panther\Unattend.xml
-type C:\Windows\Panther\unattended.xml
+type C:\Windows\Panther\Unattended.xml
 ```
 
-FileZilla credentials may be plaintext or MD5 depending on version. Unattend files contain deployment passwords (often base64-encoded, not encrypted).
+- **Answer files** (`Unattend.xml`) set the local administrator's password during an automated installation. The value is stored in clear text or as Base64, which is an encoding and not encryption.
+- **FileZilla Server** 0.9 keeps its accounts in this XML file. Releases before 0.9.54 store the password as plain MD5, later 0.9 releases as salted SHA-512. Some setups hold it in clear text. Try a recovered password on the Windows accounts too.
 
 ### Saved credentials
 
@@ -111,7 +114,12 @@ runas /savecred /user:admin cmd.exe
 
 ## Creating a Persistent Account
 
-When you have SYSTEM or admin-level access and need a way back in. On a client engagement, do this only if the rules of engagement allow it, use a strong unique password, write down the account and the time, and remove it at the end. New accounts are also easy to spot: Windows logs event **4720** when one is created.
+A shell obtained through an exploit can end at any time. A separate account provides a stable login, but it requires administrator or root rights and changes the client's system. Therefore:
+
+- Create one only if the rules of engagement allow it
+- Use a strong, unique password, because others could abuse the account
+- Record the account name and the time, and remove the account at the end
+- Expect detection: Windows logs event **4720** for every new account
 
 ### Linux
 
@@ -128,18 +136,18 @@ net user newuser Harbor-Slate-27 /add
 net localgroup administrators newuser /add
 ```
 
-Then connect via RDP, WinRM, SSH, or any remote access service running on the box.
+Then log in through a remote access service of the host: SSH (22), WinRM (5985, 5986) or RDP (3389). Because the account is a **local** administrator, Windows filters its rights in WinRM and SMB sessions unless `LocalAccountTokenFilterPolicy` is set to 1. RDP isn't affected.
 
 ---
 
 ## What the Defender Sees
 
-Everything on this page falls under *Unsecured Credentials* (T1552) and *Create Account* (T1136) in ATT&CK, and none of it is quiet:
+Everything on this page falls under *Unsecured Credentials* (T1552) and *Create Account* (T1136) in MITRE ATT&CK, and each action leaves traces:
 
 | Action | Trace |
 |--------|-------|
 | `find /` and `grep -r` over the whole disk | Thousands of file reads by a web server or service account within seconds, and "Permission denied" for the folders it may not open |
-| Reading private keys, `.bash_history`, `/etc/shadow` | A process that has no reason to touch them. Easy to alert on, because normal use is rare |
+| Reading private keys, `.bash_history`, `/etc/shadow` | Access by a process that doesn't normally read these files. Alerts on it are reliable, because legitimate access is rare |
 | `reg query` for `password` and Winlogon | Registry reads by a process that isn't part of Windows or the application |
 | A new account | Windows event 4720, on Linux an entry from `useradd` in the authentication log |
 
@@ -160,21 +168,21 @@ Everything on this page falls under *Unsecured Credentials* (T1552) and *Create 
 
 ## Clean Up and Hand Over
 
-The engagement isn't finished with the last shell. The client has to get the machine back as it was, with a list of everything that changed. That is easy if you prepare it at the start:
+At the end of the engagement, return the host to its original state and give the client a list of all changes. Prepare for this at the start:
 
 ```bash
 touch /dev/shm/.start          # first command after landing: a time mark
 ```
 
-At the end, everything you created or changed since then:
+At the end, list all files created or changed since then:
 
 ```bash
 find / /tmp /dev/shm /home -xdev -cnewer /dev/shm/.start -type f 2>/dev/null
 ```
 
-`-cnewer` matters. `wget` gives a file the date it had on the server, so `-newer` overlooks your own tool. `/tmp` and `/dev/shm` are often file systems of their own, so they are named separately. On a busy machine, filter with `-user` for each account you used, and delete `.start` last.
+Use `-cnewer`, not `-newer`: `wget` sets the modification time to the date the file had on the server, so `-newer` misses downloaded tools. `/tmp` and `/dev/shm` are often file systems of their own, so they are named separately. On a busy machine, filter with `-user` for each account you used, and delete `.start` last.
 
-Check each of these, on every machine you were on:
+Check each of these on every host you accessed:
 
 | What | Look with |
 |------|-----------|
@@ -183,11 +191,11 @@ Check each of these, on every machine you were on:
 | SSH keys | `authorized_keys` of every account you used |
 | Jobs and services | `crontab -l`, `systemctl list-timers`, `schtasks /query` |
 | Running shells and tunnels | `ss -tnp`, `netstat -ano` |
-| Settings you changed | Your notes. Put the old value back, not the usual one |
+| Settings you changed | Your notes. Restore the original value, not the default |
 
 - **Don't delete logs or history.** The client needs them to check its detection. Clearing them is an attack technique of its own (T1685.005 on Windows, T1685.006 on Linux).
-- **What you can't remove goes into the report**, with path and checksum, so that nobody finds it a year later and starts an investigation.
-- **Passwords and hashes you found** are client data. Store them encrypted, shorten them in the report and delete them at the agreed time.
+- **What you can't remove goes into the report**, with path and checksum, so that a later discovery isn't mistaken for a new incident.
+- **Passwords and hashes you found** are client data. Store them encrypted, redact them in the report and delete them at the agreed time.
 
 ---
 
@@ -206,3 +214,5 @@ Check each of these, on every machine you were on:
 - [MITRE ATT&CK: Unsecured Credentials (T1552)](https://attack.mitre.org/techniques/T1552/)
 - [MITRE ATT&CK: Create Account (T1136)](https://attack.mitre.org/techniques/T1136/)
 - [MITRE ATT&CK: Clear Linux or Mac System Logs (T1685.006)](https://attack.mitre.org/techniques/T1685/006/)
+- [Microsoft Support: User Account Control and remote restrictions](https://support.microsoft.com/help/951016)
+- Based on: TryHackMe, [*What the Shell?*](https://tryhackme.com/room/introtoshells)

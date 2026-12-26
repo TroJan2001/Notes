@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 448" width="760" height="448" role="img" aria-labelledby="t d">
-<title id="t">ps asks once a second, pspy is woken up by the process itself</title><desc id="d">A root backup script runs for 40 milliseconds, between two calls of ps that are one second apart, so ps never shows it. pspy watches /usr with inotify. When the new process opens a library there, pspy scans /proc at once and prints the command line.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+<title id="t">ps asks once a second, pspy is triggered by the process</title><desc id="d">A root backup script runs for 40 milliseconds, between two calls of ps that are one second apart, so ps never shows it. pspy watches /usr with inotify. When the new process opens a library there, pspy scans /proc at once and prints the command line.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
 @media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
 text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
 .m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
@@ -8,7 +8,7 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 <rect x=".75" y=".75" width="758.5" height="446.5" rx="12" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/>
 <text x="26" y="36" font-size="12.5" class="m" letter-spacing=".9" style="fill:var(--accent)">PROCESS SNOOPING / TIMING</text>
 <text x="734" y="36" font-size="12" class="m" text-anchor="end" style="fill:var(--dim)">diagram</text>
-<text x="26" y="64" font-size="20" class="h">ps asks once a second, pspy is woken up by the process itself</text>
+<text x="26" y="64" font-size="20" class="h">ps asks once a second, pspy is triggered by the process</text>
 <text x="26" y="124" font-size="15.5" font-weight="600" style="fill:var(--info)">ps</text>
 <text x="26" y="142" font-size="13" style="fill:var(--dim)">every second</text>
 <polyline points="156,127 728,127" style="fill:none;stroke:var(--edge)" stroke-width="1.4" stroke-linejoin="round"/>

@@ -38,10 +38,13 @@ find / -perm -g=s -type f 2>/dev/null                    # SGID
 find / -type f -perm /6000 -exec ls -l {} + 2>/dev/null  # either one, with details
 ```
 
-- **`-perm -u=s`** — the `-` means "all of these bits are set", whatever the other bits are.
-- **`-perm /6000`** — the `/` means "any of these bits is set".
-- **`-type f`** — regular files only.
-- **`2>/dev/null`** — hides permission errors.
+| Form | Matches |
+|------|---------|
+| `-perm -u=s` | Files with the SUID bit set, regardless of the other bits |
+| `-perm u=s` | Files whose mode is exactly the SUID bit, so practically none |
+| `-perm /6000` | Files with the SUID bit, the SGID bit, or both |
+
+`2>/dev/null` discards the errors for directories you can't read. [[Find Command]] explains the permission tests in detail.
 
 # What to Do With Them
 

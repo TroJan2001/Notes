@@ -1,23 +1,29 @@
 ---
 title: "Find Command"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [enumeration, linux, privesc, tool]
 ---
 
-`find` searches a directory tree by name, type, owner, permissions, size, and time. It is on almost every Linux system, so it is the default tool for spotting files that lead to privilege escalation.
+`find` searches a directory tree by name, type, owner, permissions, size, and time. It is installed on almost every Linux system, which makes it the standard tool for locating files that allow privilege escalation.
 
-Add `2>/dev/null` when searching from `/` to hide permission errors.
+```bash
+find START_DIR TESTS [ACTION]
+find / -type f -user root -writable 2>/dev/null     # files owned by root that you can modify
+```
+
+A file is printed when it passes all tests. `2>/dev/null` hides the errors for directories you can't read.
 
 # By Name and Type
 
 | Command | Finds |
 |---------|-------|
-| `find . -name deploy.key` | Files with that name under the current directory |
-| `find /home -iname '*.kdbx'` | Any case, with a wildcard |
-| `find / -type d -name backups` | Directories named `backups` |
-| `find /home -user nadia` | Everything owned by `nadia` |
+| `find /home /opt -iname '*.kdbx'` | KeePass databases, in upper or lower case |
+| `find / -user nadia -not -path '/proc/*'` | Everything that `nadia` owns, including files outside the home directory |
+| `find / -group backup -type f` | Files that belong to a group you are a member of |
+| `find / -name deploy.key` | Files with exactly this name |
+| `find / -type d -name '*backup*'` | Directories with `backup` in the name |
 
 Quote patterns that contain `*`. Otherwise the shell expands them first, and `find` fails if the current directory has matching files.
 
@@ -33,13 +39,16 @@ The character in front of the mode decides how it is compared:
 
 Symbolic modes work the same way: `-perm -u=s` is the SUID bit, `-perm -o=w` is writable by others.
 
+Common searches:
+
 ```bash
-find / -perm -u=s -type f 2>/dev/null            # SUID
-find / -perm -g=s -type f 2>/dev/null            # SGID
-find / -perm /6000 -type f -exec ls -l {} + 2>/dev/null    # either, with details
-find / -perm -o=w -type d 2>/dev/null            # world-writable directories
-find / -perm -o=x -type d 2>/dev/null            # directories anyone can enter
-find / -perm /a=x -type f 2>/dev/null            # files executable by someone
+find / -perm -u=s -type f 2>/dev/null                         # SUID
+find / -perm -g=s -type f 2>/dev/null                         # SGID
+find / -perm /6000 -type f -exec ls -l {} + 2>/dev/null       # SUID or SGID, with details
+find / -perm -o=w -type f -not -path '/proc/*' 2>/dev/null    # world-writable files
+find / -perm -o=w -type d -not -perm -1000 2>/dev/null        # world-writable directories without the sticky bit
+find /opt /srv /usr/local -perm /a=x -type f 2>/dev/null      # executables in directories for local software
+find /home /root -maxdepth 1 -perm -o=x -type d 2>/dev/null   # home directories that every user can enter
 ```
 
 **`-writable`** asks a different question: can the **current user** write to it, through any of owner, group, or others? It is usually the more useful test:
@@ -51,29 +60,42 @@ find / -writable -type f -not -path '/proc/*' -not -path '/sys/*' 2>/dev/null
 
 # By Time and Size
 
-A plain number means exactly that many, `-` means less, and `+` means more:
+Each file has three timestamps, which can be tested in days or in minutes:
 
-| Command | Finds |
-|---------|-------|
-| `find / -mtime -7` | Content modified in the last 7 days |
-| `find / -mtime 3` | Modified between 3 and 4 days ago |
-| `find / -atime -7` | Accessed in the last 7 days |
-| `find / -cmin -60` | Metadata or content changed in the last hour |
-| `find / -amin -60` | Accessed in the last hour |
-| `find / -size +200M` | Larger than 200 MiB |
+| Time | Changes when | Days | Minutes |
+|------|--------------|------|---------|
+| Modification | The content is written | `-mtime` | `-mmin` |
+| Change | The content, owner, mode, or name changes | `-ctime` | `-cmin` |
+| Access | The file is read. Unreliable, because most systems mount with `relatime` or `noatime` | `-atime` | `-amin` |
 
-- `-mtime`, `-atime`, and `-ctime` count in days. `-mmin`, `-amin`, and `-cmin` count in minutes.
-- Access times are unreliable, because most systems mount with `relatime` or `noatime`.
+The sign sets the comparison. `find` drops the fraction of the age before comparing, which shifts the limits:
+
+| Form | Meaning | Example |
+|------|---------|---------|
+| `-n` | Less than n | `-mtime -7`: modified less than 7 days ago |
+| `n` | Exactly n | `-mtime 3`: modified between 3 and 4 days ago |
+| `+n` | More than n | `-mtime +7`: modified at least 8 days ago |
+
+```bash
+find /etc -mtime -7 -type f 2>/dev/null                    # configuration modified in the last 7 days
+find / -xdev -cmin -60 -type f 2>/dev/null                 # changed in the last hour, on this file system only
+find / -xdev -amin -60 -type f 2>/dev/null                 # accessed in the last hour
+find /home /var -type f -size +200M 2>/dev/null            # larger than 200 MiB, such as dumps and archives
+```
 
 # Development Tools
 
-Shows which languages you can use on the target:
+Before choosing an exploit, check which compilers and interpreters the target has:
 
 ```bash
-find / \( -name 'perl*' -o -name 'python*' -o -name 'gcc*' \) -type f 2>/dev/null
+for c in gcc cc python3 perl ruby php; do command -v "$c"; done
 ```
 
-`which perl python3 gcc` is faster if they are in your `PATH`.
+`command -v` searches only your `PATH`. To find copies elsewhere, such as in an application directory:
+
+```bash
+find / -type f -perm /a=x \( -name 'python*' -o -name 'perl*' -o -name 'gcc*' \) 2>/dev/null
+```
 
 ## Related Notes
 

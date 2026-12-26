@@ -8,52 +8,56 @@ tags: [social-engineering, phishing, technique]
 
 # Phishing Attacks
 
-Phishing uses social engineering to trick people into revealing sensitive information or running malware. Attackers impersonate legitimate sources via email, SMS, phone, or fake websites. It exploits [[Social Engineering Principles|human psychology]], not technical vulnerabilities.
+Phishing is a social engineering attack in which a message that appears to come from a trusted sender persuades the recipient to disclose credentials, open a malicious file or run a command. The delivery is often technically simple. The attack depends on a credible pretext and on pressure such as urgency or authority, see [[Social Engineering Principles]].
 
 ---
 
 ## Types of Phishing
 
-| Type | Target | Scale | Goal |
-|------|--------|-------|------|
-| **Phishing** | Anyone | Mass — same message to thousands | Quick wins: stolen passwords, card details |
-| **Spear Phishing** | Specific person | Targeted — researched and customized | Foothold into the organization |
-| **Whaling** | C-level executives (CEO, CFO) | Targeted | Money transfers, regulated data, override controls |
-| **Smishing** | Anyone | Mass or targeted via **SMS** | Credential theft, malware install |
-| **Vishing** | Anyone, often the help desk | Targeted via **voice calls** | Credential theft, a reset password. See [[Vishing and Help Desk Attacks]] |
-| **Quishing** | Anyone | Mass or targeted via **QR codes** | The same as phishing, but on the phone |
+The terms describe either the target group or the delivery channel, so they can be combined, for example a spear phishing campaign by text message.
+
+| Type | Defined by | Characteristics | Typical objective |
+|------|------------|-----------------|-------------------|
+| **Phishing** (bulk) | Target: any recipient | One generic message to many addresses, with a common pretext such as a parcel or a full mailbox. A very low success rate is sufficient | Account credentials, payment card data |
+| **Spear phishing** | Target: a selected person or team | Tailored with details about the recipient's work, which requires research | Initial access to an organization |
+| **Whaling** | Target: senior management | Spear phishing against executives. Requests sent from a compromised executive mailbox are rarely questioned | Fraudulent payments, confidential data, see [[Business Email Compromise]] |
+| **Smishing** | Channel: text message | Bypasses the email filter. Short links are common in legitimate messages as well | Credentials, installation of a malicious app |
+| **Vishing** | Channel: telephone | Pressure in real time, often directed at the help desk | Password or MFA reset, see [[Vishing and Help Desk Attacks]] |
+| **Quishing** | Channel: QR code | Moves the login from the managed computer to a phone | Credentials |
 
 ---
 
 ## URL and Domain Manipulation
 
-| Technique | How It Works | Example |
-|-----------|-------------|---------|
-| **URL Masking** | Display a legitimate URL as hyperlink text, actual link goes elsewhere | Shows `https://portal.example.com`, links to `http://login.attacker.example` |
-| **Homograph Attacks** | Use visually similar characters (Cyrillic, zero vs O) | `go0gle.com` looks like `google.com` |
-| **Typosquatting** | Register domains with common typos | `exmaple.com` instead of `example.com` |
-| **URL Shorteners** | Hide the real destination behind a short link | `bit.ly/x3kf9` → malicious site |
+The first two techniques use a false domain. The other two hide the destination of the link:
+
+| Technique | Method | Example | Check |
+|-----------|--------|---------|-------|
+| **Typosquatting** | The attacker registers a common misspelling of the domain, which also catches users who mistype the address | `protal.example` for `portal.example` | Compare the domain letter by letter, and monitor new registrations |
+| **Lookalike characters** (homograph) | A character is replaced by one that looks similar, such as `0` for `o` or a Cyrillic letter for a Latin one | `p0rtal.example`, or `portаl.example` with a Cyrillic `а`, encoded as `xn--portl-7ve.example` | Look for the encoded form, which starts with `xn--`. Browsers display it for many mixed-script names |
+| **Link masking** | The visible link text differs from the link target | Text `https://portal.example.com`, target `http://login.attacker.example` | Hover over the link, or read the `href` in the message source |
+| **URL shortener** | A redirect service hides the destination | `https://short.example/x3kf9` | Expand the link in a sandbox, or with a link scanner |
 
 ### QR Codes
 
-A QR code is a link that nobody can read before opening it. For the attacker it has two advantages: many filters check text and links but not pictures, and the victim moves from the managed work computer to a **private phone**, where the company sees nothing.
+A QR code hides its URL until it is scanned. This gives an attacker two advantages: many email filters check text and links but not images, and the victim moves from the managed work computer to a **private phone** without corporate monitoring.
 
-Microsoft counted 18.7 million such mails in March 2026, up from 7.6 million in January. Most codes were inside a PDF attachment.
+Microsoft counted 18.7 million QR code phishing emails in March 2026, up from 7.6 million in January. Most of the codes were inside a PDF attachment.
 
-- **As a reader:** look at the address the phone shows before you open it. Log in to work accounts only through the app or a bookmark, never through a scanned code.
-- **As a defender:** use a filter that reads codes in pictures and PDF files, and require a managed device for company logins. Then the stolen password is of no use on the attacker's machine.
-- **In public places** a sticker over the real code is the usual trick, for example on parking meters. According to the NCSC, most fraud with QR codes happens in open spaces such as stations and car parks, but it is small compared with other online fraud. It also sees more and more codes in phishing mails.
+- **Users:** check the address that the phone displays before opening it. Open work logins only through the app or a bookmark, never through a scanned code.
+- **Defenders:** use an email filter that decodes QR codes in images and PDF files, and require a managed device for company logins, so that a stolen password can't be used from the attacker's device.
+- **Public places:** attackers place a sticker over a legitimate code, for example on a parking meter. According to the NCSC, most QR code fraud happens in open spaces such as stations and car parks, but it is small compared with other online fraud. The NCSC also reports increasing use of QR codes in phishing emails.
 
 ---
 
 ## Email Spoofing
 
-SMTP has no built-in sender authentication. Attackers exploit this to forge the "From" field.
+An email has two sender addresses: the envelope sender, which the servers exchange in the SMTP dialogue, and the From header, which the recipient sees. SMTP itself verifies neither of them, so a sending server can claim any address.
 
 ### Techniques
 
-- **Header spoofing:** Modify email headers so the From field shows a trusted address. Check Return-Path, Received and Authentication-Results for where it really came from. Reply-To shows where the attacker wants the answers to go
-- **Display name spoofing:** Set the sender name to "IT Support" while using a random email address. Mobile clients often only show the display name
+- **Header spoofing:** the From header contains a forged address of the real domain. Check the other headers: `Return-Path` and `Received` show the route of the message, `Authentication-Results` shows the SPF, DKIM and DMARC results of the receiving server, and `Reply-To` shows where replies are sent
+- **Display name spoofing:** only the name is false, such as "Service Desk" with an address at a free email provider. SPF, DKIM and DMARC pass, because the address itself is genuine. On a phone the address is often visible only after tapping the name
 - **Lookalike domains:** `support@example-secure.com` instead of `support@example.com`. SPF, DKIM and DMARC don't help here, because the attacker owns the domain and can pass all three
 
 ### Email Security Defenses
@@ -64,9 +68,7 @@ SMTP has no built-in sender authentication. Attackers exploit this to forge the 
 | **DKIM** (DomainKeys Identified Mail) | Cryptographic signature on the email. Receiving server verifies the signature against a public key in DNS |
 | **DMARC** (Domain-based Message Authentication, Reporting & Conformance) | Policy that tells receiving servers what to do when a message fails (reject, quarantine, or none). A message passes if SPF **or** DKIM passes for a domain that **aligns** with the visible From address. Also enables reporting |
 
-All three work together. SPF checks the server, DKIM checks the message integrity, DMARC sets the policy.
-
-**The part people miss is alignment.** SPF looks at the envelope sender and DKIM at the domain in the signature (`d=`). The reader sees neither. Only DMARC compares them with the visible From address:
+**Alignment** connects these results with the sender that the recipient sees. SPF checks the domain of the envelope sender, and DKIM checks the domain in the signature (`d=`). The recipient sees neither of them. Only DMARC compares them with the domain in the From header:
 
 ![A mail shows ceo at example.com but is sent and signed by evil.example. SPF and DKIM pass for evil.example, neither domain matches the visible sender, so DMARC fails.](../Attachments/figures/dmarc-alignment-check.svg)
 
@@ -74,11 +76,20 @@ All three work together. SPF checks the server, DKIM checks the message integrit
 |-----------|-----|------|-------|
 | The attacker sends From `example.com` with their own server and signature | pass | pass | **fail**, not aligned |
 | A lookalike domain `example-secure.com` with its own records | pass | pass | pass, for the lookalike |
-| A real mail that is forwarded unchanged | usually fails | pass | pass, thanks to DKIM |
+| A real mail that is forwarded unchanged | usually fails | pass | pass, because of DKIM |
 
-`p=reject` is a request to the receiver, not a switch. RFC 9989 lets receivers accept a failing mail anyway, and tells them not to reject **only** because of `p=reject`: without further analysis they should treat it like `quarantine`. So expect the spam folder as a possible result when you test a domain with `p=reject`.
+**`p=reject` is a request that the receiver can override.** RFC 9989 lets receivers accept a message that fails DMARC, and tells them not to reject it **only** because of `p=reject`. Without further analysis they should treat the policy like `quarantine`. When you test a domain with `p=reject`, the message can therefore arrive in the spam folder.
 
-DMARC was rewritten in May 2026: **RFC 9989** (protocol), **9990** (aggregate reports) and **9991** (failure reports) replace RFC 7489 and are now on the Standards Track. For a tester, the useful change is the new `np=` tag, a policy for subdomains that don't exist (without it, `sp=` applies, then `p=`). Check it along with `p=` and `sp=` when you look for a name you can spoof. The `pct=` tag is deprecated.
+DMARC was revised in May 2026: **RFC 9989** (protocol), **9990** (aggregate reports) and **9991** (failure reports) replace RFC 7489 and are on the Standards Track.
+
+| Tag | Meaning |
+|-----|---------|
+| `p=` | Policy for the domain: `none`, `quarantine` or `reject` |
+| `sp=` | Policy for subdomains. Without it, `p=` applies |
+| `np=` | New: policy for subdomains that don't exist. Without it, `sp=` applies, then `p=` |
+| `pct=` | Deprecated |
+
+Check all three policy tags when you look for a name that can be spoofed:
 
 ```bash
 dig +short TXT _dmarc.<DOMAIN>
@@ -88,25 +99,44 @@ dig +short TXT _dmarc.<DOMAIN>
 
 ## Credential Harvesting
 
-Clone a legitimate login page, host it on a deceptive domain. Victim enters credentials → sent to attacker's server → victim redirected to real site. Victim thinks they had a failed login. Attacker has the password.
+The attacker hosts a copy of a login page that the target uses, on a domain that resembles the real one. The target notices little, because the visible result is a login that works on the second attempt:
+
+| Action of the target | What the target sees | Attacker's server |
+|----------------------|----------------------|-------------------|
+| Opens the link | A familiar login page | Serves the copy |
+| Submits the form | The login page again, this time the real one | Stores the username and password, and answers with a redirect |
+| Logs in again | A successful login. Most users blame a typing error for the first attempt | No longer involved |
 
 See [[Credential Harvesting with SET]] for a practical walkthrough.
 
-### When the Fake Page Is a Proxy
+### Adversary-in-the-Middle Proxies
 
-A cloned page only collects a password. A proxy passes everything between the victim and the real site, so the login succeeds and the proxy keeps what matters, the **session cookie**:
+A cloned page captures only the password. An adversary-in-the-middle (AiTM) proxy such as Evilginx relays all traffic between the victim and the real site. The login, including MFA, succeeds, and the proxy captures the **session cookie**:
 
 ![The victim logs in through a proxy with password and MFA code. The real site answers with a session cookie, the proxy keeps it, and the attacker uses it in another browser.](../Attachments/figures/phishing-aitm-proxy.svg)
 
-**What gives it away:** a session that suddenly continues from another address or browser right after the login, a sign-in from a country the user can't have reached in that time, and new inbox rules soon after. **What helps:** ending sessions when a device or location changes, and allowing logins only from managed devices.
+- **Detection:** a session that continues from another address or browser directly after the login, impossible travel between two sign-ins, and new inbox rules shortly afterwards
+- **Mitigation:** end sessions when the device or location changes, and allow logins only from managed devices
 
-**Ordinary MFA doesn't end this.** Codes by SMS, codes from an app and push approvals can all be phished through a proxy like Evilginx. Only **phishing-resistant MFA** holds: FIDO/WebAuthn (security keys, passkeys) or PKI smart cards. CISA calls it the gold standard, so make it the headline recommendation when a campaign collects credentials. NIST SP 800-63B-4 says it as plainly: one-time codes and out-of-band codes are not phishing-resistant, and verifiers at AAL2 must offer at least one option that is.
+### Phishing-Resistant MFA
 
-The reason is technical and has nothing to do with training. A passkey belongs to a domain, and the **browser** compares it with the page that asks:
+Codes sent by SMS, codes from an authenticator app and push approvals can all be relayed by a proxy. Only **phishing-resistant MFA** prevents this attack:
+
+| MFA method | Resists an AiTM proxy |
+|------------|-----------------------|
+| SMS or voice code | No |
+| Authenticator app code (TOTP) | No |
+| Push approval, with or without number matching | No |
+| FIDO/WebAuthn (security key, passkey) | Yes |
+| PKI smart card | Yes |
+
+CISA calls phishing-resistant MFA the gold standard. NIST SP 800-63B-4 states that one-time codes and out-of-band codes are not phishing-resistant, and that verifiers at AAL2 must offer at least one option that is. Make it the main recommendation when a campaign collects credentials.
+
+The protection is technical and doesn't depend on the user recognizing the attack. A passkey is bound to a domain, and the **browser** compares that domain with the page that requests the login:
 
 ![The proxy passes on the challenge of the real site. The browser sees that the page is evil.example and the passkey belongs to portal.example, and refuses to sign.](../Attachments/figures/phishing-passkey-origin.svg)
 
-The weak point moves to the fallback: if "I lost my key" still accepts a code by SMS, the attacker asks for that one instead. Test the recovery path too.
+The remaining weakness is the fallback method. If account recovery still accepts an SMS code, an attacker requests that code instead, so include the recovery process in the test.
 
 ---
 
@@ -114,88 +144,99 @@ The weak point moves to the fallback: if "I lost my key" still accepts a code by
 
 ### Macro Documents
 
-1. Attacker sends a `.docm` file (Word with macros)
-2. Victim opens it, sees "Enable Content" prompt
-3. Victim enables macros
-4. VBA macro runs silently — downloads malware or beacons back to attacker
-5. In pentests, replaced with a benign beacon that just confirms execution
+A macro is a VBA program embedded in an Office file, such as a `.docm`. A typical attack runs as follows:
+
+1. The target receives a document by email or through a download link
+2. The document displays a pretext, for example "protected content", that instructs the user to click **Enable Content**
+3. The macro runs with the user's rights and usually downloads the actual malware
+
+In a pentest, the macro should send only one web request that contains the recipient's tracking ID. The entry in your web server log proves execution, and no cleanup is needed on the computer.
 
 **Since 2022 this rarely works by email alone.** Microsoft 365 Apps on Windows block macros in files that came from the internet (Mark of the Web), and the red **Security Risk** banner has no "Enable Content" button. The victim has to unblock the file in Properties first.
 
-Where the default block does **not** apply, so check what the client runs:
+The default block does **not** apply in these cases, so check which versions and settings the client uses:
 
 - Perpetual versions such as Office 2019 and Office LTSC 2021
-- Office on Mac, mobile and web (other rules there)
+- Office on Mac, mobile and web, which follow other rules
 - Files without Mark of the Web, for example copied from a FAT32 drive
 - Trusted Locations, trusted sites, and macros signed by a trusted publisher
 
-**Fix to recommend:** the policy "Block macros from running in Office files from the Internet", which covers the versions the default misses.
+**Recommended fix:** the policy "Block macros from running in Office files from the Internet", which also covers the versions without the default block.
 
-### ClickFix: The Victim Runs It
+### ClickFix
 
-Since attachments are blocked so well, attackers let the victim do the work. A web page claims that something has to be repaired or that you have to prove you are human. It gives instructions, and the "solution" is a command:
+In a ClickFix attack, the victim runs the malicious command. A web page displays a fake error message or a fake CAPTCHA and gives instructions to resolve it. The page places a command in the clipboard, and the instructions tell the user to paste and run it:
 
 ![A page shows a fake check and puts a command into the clipboard. The user opens the Run dialog, pastes and presses Enter, and Windows starts PowerShell for the user.](../Attachments/figures/clickfix-flow.svg)
 
-No file is attached and no weakness is used. For Windows it looks as if the user typed a command, because that is what happened. The clipboard is filled by the page, and the visible part of the line often ends with a harmless comment such as "verification ID".
+The attack needs no attachment and no software vulnerability, and Windows records the command as normal user activity. The visible part of the pasted line often ends with a harmless comment such as "verification ID".
 
-| | |
-|--|--|
-| **Rule for users** | No CAPTCHA, error message or meeting page needs `Win+R` or a terminal. If one asks for it, close it |
-| **Trace** | The Run dialog keeps its history in the registry: `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU` |
-| **Process** | `explorer.exe` starts `powershell.exe`, `mshta.exe` or `curl.exe` with a long command line |
-| **Block** | Remove the Run dialog by policy for people who don't need it, an allow list for programs, and the logging from [[Windows Shells]] |
+| Aspect | Details |
+|--------|---------|
+| **User guidance** | No legitimate CAPTCHA, error message or meeting page requires `Win+R` or a terminal. Close any page that does |
+| **Forensic trace** | History of the Run dialog in the registry: `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU` |
+| **Process trace** | `explorer.exe` starts `powershell.exe`, `mshta.exe` or `curl.exe` with a long command line |
+| **Prevention** | Disable the Run dialog by policy for users who don't need it, use application allowlisting, and enable the logging described in [[Windows Shells]] |
 
 ```powershell
 Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU'
 ```
 
-ATT&CK: **T1204.004**, Malicious Copy and Paste. Variants use the terminal on macOS or the address bar of the file explorer.
+MITRE ATT&CK lists the technique as **T1204.004**, Malicious Copy and Paste. Variants use the terminal on macOS or the address bar of File Explorer.
 
 ---
 
 ## Phishing Campaign Lifecycle
 
-For penetration testing engagements:
+An authorized phishing test involves employees, so it requires more coordination than a technical scan.
 
-### 1. Planning & Scoping
-- Define goals, target groups, techniques in scope
-- Separate metrics: "clicked link" vs "submitted credentials"
-- Get legal sign-off, set kill switch and emergency contacts
+### Agree with the Client
 
-### 2. Reconnaissance
-- OSINT only: company website, press releases, LinkedIn, public social media
-- Find pretexts: recent announcements, policy changes, org structure
-- Stay within scope, document all sources
+The objective determines most of the other choices:
 
-### 3. Scenario & Payload Development
-- Craft realistic but harmless messages (invoice reminder, IT notification, HR update)
-- Tracking links, branded landing pages, benign attachments
-- No real malware — simulated login pages and fake accounts only
+| Objective | Sending | Main result |
+|-----------|---------|-------------|
+| Measure how many recipients respond | In small groups, so that one internal warning doesn't end the test early | Opened links and submitted forms, counted separately |
+| Test how quickly the attack is reported and handled | To all recipients at once | Time to the first report, and the actions of the security team |
 
-### 4. Exploitation
-- Send in waves or single batch per the plan
-- Monitor opens, clicks, submissions, and reports in real time
-- Keep kill switch ready, pause if anything leaks outside scope
+Also required in writing, see [[Planning & Scoping]]:
 
-### 5. Reporting & Debriefing
-- Analyze results without naming individuals
-- Present metrics with recommendations
-- Agree on follow-up actions and re-testing cadence
+- authorization, target groups, permitted techniques, dates and data handling
+- the contacts who know about the test
+- a procedure to stop it
+
+### Prepare the Message
+
+- **Pretext:** use sources the organization publishes itself, such as job ads that name internal systems, news about a new office and public posts by employees. Private accounts and leaked data need separate permission. Record the source of every detail for the report
+- **Landing page:** assign one tracking ID per recipient and store no passwords. Recording that the form was submitted is sufficient
+- **Payload:** harmless only, such as a document that sends one web request
+- **Trial run:** send the message to yourself and the client contact, to check filters, links and tracking
+
+### Run the Campaign
+
+Monitor deliveries, clicks, submissions and reports. Stop if the message leaves the agreed scope, for example if it is forwarded to a customer or reported to the police.
+
+### Evaluate the Results
+
+- Report results by department at most, never by name
+- Explain what made the message credible, and which control would have stopped it
+- Agree on corrective actions and a date for the next campaign, because a trend requires at least two measurements
 
 ---
 
 ## Campaign Metrics & Benchmarks
 
-The benchmark column holds vendor averages from simulated campaigns, not pass marks. Results depend on how hard the lure is, so compare a client with its own earlier campaigns first. For scale: KnowBe4's 2026 report says that **33.2%** of staff worldwide fall for a simulated phish before training, 20.1% after 90 days and 4.2% after a year (vendor data from its own customers).
+The benchmarks are vendor averages from simulated campaigns, not targets. Results depend on the difficulty of the lure, so compare a client with its own earlier campaigns first. For scale: KnowBe4's 2026 report states that **33.2%** of staff worldwide fall for a simulated phish before training, 20.1% after 90 days and 4.2% after a year (vendor data from its own customers).
 
-| Metric | What It Measures | Benchmark | Recommendation |
-|--------|-----------------|-----------|----------------|
-| **Open Rate** | % who opened the email | None worth using: Apple Mail can download remote content in the background whether or not the message is opened, so tracking pixels overcount | Targeted refresher training |
-| **Click Rate** | % who clicked a link | 5.4% average (Fortra 2025) | Focused security awareness training |
-| **Credential Entry Rate** | % who entered credentials | 2.0% (Fortra 2025), 2.5% (Proofpoint, 2024 data) | Phishing site ID training, MFA |
-| **Attachment Detonation Rate** | % who opened/executed attachment | 6.6% (Proofpoint, 2024 data) | Safe attachment handling training, sandboxing |
-| **Reporting Rate (24h)** | % who reported within 24h | 10.5% (Fortra 2025), 18.7% (Proofpoint, 2024 data). These are overall rates, not 24-hour ones | Reporting awareness campaign |
+| Metric | Recipients who | Benchmark | Response to a poor result |
+|--------|----------------|-----------|---------------------------|
+| **Report rate** | Reported the message to the security team | 10.5% (Fortra 2025), 18.7% (Proofpoint, 2024 data), both without a time limit | Simplify reporting, for example with a button in the mail client, and publicize it |
+| **Credential submission rate** | Submitted data in the form | 2.0% (Fortra 2025), 2.5% (Proofpoint, 2024 data) | Introduce phishing-resistant MFA, and train users to check the domain |
+| **Click rate** | Opened the link | 5.4% average (Fortra 2025) | Improve web filtering, and provide awareness training |
+| **Attachment execution rate** | Opened or ran the file | 6.6% (Proofpoint, 2024 data) | Restrict macros and scripts, and sandbox attachments |
+| **Open rate** | Loaded the tracking image | None. Apple Mail can download remote content in the background whether or not the message is opened, so tracking pixels overcount | Don't use this metric as a result |
+
+Also record the **time to first report**, and the number of reports within a fixed period such as 24 hours. Both show how much time the security team has to respond.
 
 ---
 
@@ -203,9 +244,9 @@ The benchmark column holds vendor averages from simulated campaigns, not pass ma
 
 | Tool | Purpose |
 |------|---------|
-| **GoPhish** | Web-based phishing campaign framework — templates, scheduling, analytics dashboard |
-| **Evilginx** | Man-in-the-middle proxy that gets past MFA — captures credentials AND session cookies in real time |
-| **SET** (Social Engineering Toolkit) | Spear phishing, credential harvesting, fake websites. See [[Credential Harvesting with SET]] |
+| **SET** (Social-Engineer Toolkit) | Clones login pages, records submitted credentials and sends emails. See [[Credential Harvesting with SET]] |
+| **GoPhish** | Phishing campaign framework with a web interface: email templates, landing pages, scheduled sending, and results per recipient |
+| **Evilginx** | AiTM proxy for testing MFA. Captures credentials and session cookies |
 
 ---
 

@@ -1,16 +1,12 @@
 ---
 title: "NetBIOS"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, linux, network, protocols, windows]
 ---
 
-**NetBIOS** is a legacy API and protocol suite originally designed for small networks in the 1980s. It allows applications on separate computers to communicate over a LAN (Local Area Network). Microsoft later adapted it to work over TCP/IP, even though it was originally designed for non-routable protocols like NetBEUI.
-
-- **NetBIOS is not a protocol by itself** — it's an API used by programs, and protocols like **NetBIOS over TCP/IP (NBT)** implement the functionality.
-    
-- Still present in many Windows systems for backward compatibility and legacy applications.
+**NetBIOS** (Network Basic Input/Output System) is an API from the 1980s with which programs on a local network register names, find each other and exchange data. It defines no wire format, so it depends on a transport protocol. The first transports, such as NetBEUI, couldn't be routed. Today NetBIOS runs over TCP/IP as **NetBIOS over TCP/IP (NBT)**, which Windows still includes for old applications and devices.
 
 | Term             | Description                                                                                 |
 | ---------------- | ------------------------------------------------------------------------------------------- |
@@ -18,79 +14,51 @@ tags: [concept, linux, network, protocols, windows]
 | **Sessions**     | Persistent connections between two NetBIOS-enabled devices                                  |
 | **Datagrams**    | Connectionless messages sent to multiple hosts                                              |
 | **Name Service** | Resolves NetBIOS names to IP addresses (UDP 137)                                            |
+
 ## NetBIOS Components
 
-### 1. **Name Service (UDP 137)**
+### 1. Name Service (UDP 137)
 
-- Resolves NetBIOS names → IP addresses
-    
-- Works like DNS, but only for NetBIOS names
-    
-- Can be **broadcast-based** or use a centralized **WINS server**
-#### Example
+- Resolves NetBIOS names to IP addresses
+- Has the same role as DNS, but only for NetBIOS names
+- Uses **broadcasts** or a central **WINS server**
 
-When a computer wants to access `\\HR-SERVER`, it sends a **broadcast** like:
+**Example:** a computer that opens `\\HR-SERVER` broadcasts a query for `HR-SERVER<20>`, where `<20>` is the hex suffix of the File Server Service. Every host on the subnet receives the query. Only the owner of the name should answer, but nothing verifies the answer.
 
-`"Who has HR-SERVER<20>? Tell 192.168.1.10"`
+> Vulnerability: tools such as **Responder** exploit this. If the real HR-SERVER is offline or slow, an attacker can answer first and receive the authentication attempt of the client.
 
-Where:
+### 2. Datagram Service (UDP 138)
 
-- `HR-SERVER` is the NetBIOS name
-    
-- `<20>` = hex code for “File Server Service”
-    
-- Every host on the subnet hears the request. Only the one that owns the name should answer, but nothing checks who does
-    
+- Sends **connectionless** messages to one host or to a group
+- Often used for **broadcast** announcements
 
-> Vulnerability: This is what tools like **Responder** exploit. If the real HR-SERVER is offline or slow, an attacker can reply and receive sensitive authentication info.
+**Example:** a computer announces itself to the subnet as `HR-SERVER`, so that it appears in the network browser list. No connection is set up and no reply is expected.
 
----
-### 2. **Datagram Service (UDP 138)**
-
-- Used for sending **connectionless** messages
-    
-- Often for **broadcasting** announcements (e.g., “I am here”)
-    
-#### Example
-
-A PC announces itself on the LAN:
-
-`"HR-SERVER is available at 192.168.1.50"`
-
-No connection is required, just a message fired off to the local subnet.
-
----
-
-### 3. **Session Service (TCP 139)**
+### 3. Session Service (TCP 139)
 
 - Establishes a **connection-oriented** session between two hosts
-    
-- Used for **file sharing, remote administration**, etc.
-    
-- Used to tunnel **SMB traffic** in legacy configurations
-    
+- Carries **SMB** in legacy configurations, for file sharing and remote administration
 
-> TCP 139 is how SMB worked before SMB over port 445 was introduced. Still sometimes seen in segmented or older networks.
+> SMB used TCP 139 before Windows 2000 introduced SMB directly over TCP 445. Port 139 still appears in older networks.
 
-|Application or Service|Notes|
-|---|---|
-|**Messenger Service**|Net send messages (`net send`) used NetBIOS sessions|
-|**Remote administration tools**|Like early Radmin or LANDesk over NetBIOS|
-|**DOS-based chat tools**|Early tools that did chat/file transfer using `NetBIOSSend()`|
-|**MS NetDDE (Dynamic Data Exchange)**|Used NetBIOS to sync spreadsheet data over the LAN|
-|**LAN Manager**|Microsoft's pre-Windows NT network OS|
-|**Lotus Notes (early versions)**|Some deployments used NetBIOS|
+Other software that used NetBIOS:
+
+| Application or service | Use of NetBIOS |
+| --- | --- |
+| **LAN Manager** | Microsoft's network operating system before Windows NT, with SMB over NetBIOS |
+| **Messenger Service** | Pop-up messages sent with `net send` |
+| **Network DDE (NetDDE)** | Exchange of data between programs on different computers |
+| **Lotus Notes and Domino** | NetBIOS as one of the supported network ports |
 
 ---
 ## NetBIOS Name Details
 
 - **Name length**: 16 bytes (15 characters + 1-byte suffix)
-    
-- **Suffix** identifies service type (e.g., <20> = File Server)
+- **Suffix**: identifies the service type, such as `<20>` for File Server
 
 ![A NetBIOS name is 16 bytes: up to 15 characters filled up with spaces, then one suffix byte that names the service](../../Attachments/figures/netbios-name-bytes.svg)
 
-Example Suffixes:
+Common suffixes:
 
 | Suffix (Hex) | Meaning                   |
 | ------------ | ------------------------- |
@@ -101,8 +69,7 @@ Example Suffixes:
 | 1C           | Domain Controllers        |
 | 1D           | Master Browser            |
 
-> Tip: You can see suffixes using `nbtstat -A <IP>` or `nbtstat -n` in Windows.
-> Recon tools like **nbtscan** or `nmblookup` dump these suffixes and map out what role each machine plays in the network.
+On Windows, `nbtstat -n` and `nbtstat -A <IP>` show the suffixes. On Linux, `nbtscan` and `nmblookup` list them for remote hosts, which reveals the role of each machine.
 
 ---
 
@@ -121,13 +88,22 @@ nbtstat -A 192.168.1.100
 nbtstat -a HR-SERVER
 ```
 
-### Linux/Responder Enumeration
+### Linux
 
 ```bash
+# Names and suffixes of one host
+nmblookup -A 192.168.1.100
+
+# Names of every host in a range
+nbtscan 192.168.1.0/24
+```
+
+```bash
+# Answers name queries with the attacker's address (poisoning)
 python3 Responder.py -I eth0
 ```
 
-> Captures NetBIOS name requests and poisons them (e.g., responds to “Who has HR-SERVER?” with attacker's IP)
+Responder answers LLMNR, NBT-NS and mDNS queries on the subnet and affects every client on it. Use it only with permission. Its analyze mode (`-A`) listens without answering.
 
 ---
 ## NetBIOS vs DNS
@@ -143,29 +119,21 @@ python3 Responder.py -I eth0
 
 ## Security Implications
 
-- **Broadcast-based name resolution is spoofable**
-    
-- **Responder, [[Metasploit]], and NBNS Spoof** tools rely on this
-    
-- **NetBIOS over TCP/IP (NBT)** should be disabled unless required
-    
-- Modern systems prefer **DNS** + **SMB over TCP 445**
-    
+- **Broadcast-based name resolution can be spoofed.** Responder and the NBNS modules of [[Metasploit]] rely on this
+- **NetBIOS over TCP/IP** should be disabled unless an application requires it. Current systems use **DNS** and **SMB over TCP 445**
 - From **Windows 11 24H2** and **Server 2025**, creating an SMB share no longer opens the NetBIOS ports (137-139) in Windows Firewall
-    
 - The **Computer Browser** service, the main user of the browser suffixes above, is deprecated and is removed together with SMBv1
-    
 
 ---
 
 ## Recommendations
 
-|Action|Why|
-|---|---|
-|Disable NBT-NS if unused|Prevent spoofing attacks|
-|Use DNS for all resolution|Modern and secure|
-|Monitor UDP 137/138 traffic|Detect unexpected NetBIOS use|
-|Use Responder in lab|Understand internal attack surface|
+| Action | Reason |
+| --- | --- |
+| Disable NBT-NS where it isn't used | Prevents name spoofing |
+| Use DNS for all name resolution | Queries go to a known server, not to the whole subnet |
+| Monitor UDP 137 and 138 | Shows unexpected NetBIOS use |
+| Test with Responder in analyze mode | Shows which hosts still send broadcast queries |
 
 ---
 
@@ -179,5 +147,6 @@ python3 Responder.py -I eth0
 ## References
 
 - [Microsoft Learn: NetBIOS names reference](https://learn.microsoft.com/en-gb/previous-versions/windows/it-pro/windows-server-2003/cc779578(v=ws.10))
+- [HCL Domino: Planning the NetBIOS network](https://help.hcl-software.com/domino/12.0.0/admin/plan_planningthenetbiosnetwork_c.html)
 - [Microsoft Learn: SMB security hardening](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security-hardening)
 - [Microsoft Learn: SMBv1 is not installed by default](https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/smbv1-not-installed-by-default-in-windows)

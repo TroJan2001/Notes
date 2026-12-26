@@ -1,7 +1,7 @@
 ---
 title: "Over-Privileged Containers"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [containers, devsecops, hardening, linux, technique]
 ---
@@ -28,7 +28,7 @@ docker run --rm --privileged alpine grep -E 'CapEff|Seccomp:' /proc/self/status
 
 ## Capabilities
 
-Linux capabilities split root's power into separate units, so a process can hold the one it needs instead of all or nothing. **Process** capabilities belong to a running process. **File** capabilities are granted when that file is executed.
+Linux capabilities split root's power into separate units, so a process can hold the one it needs instead of all or nothing. The kernel checks the capabilities of the calling process. A process inherits them from its parent, or receives them when it executes a program with **file capabilities**, which are stored in an extended attribute of the file.
 
 Docker keeps 14 by default: `AUDIT_WRITE`, `CHOWN`, `DAC_OVERRIDE`, `FOWNER`, `FSETID`, `KILL`, `MKNOD`, `NET_BIND_SERVICE`, `NET_RAW`, `SETFCAP`, `SETGID`, `SETPCAP`, `SETUID`, `SYS_CHROOT`.
 

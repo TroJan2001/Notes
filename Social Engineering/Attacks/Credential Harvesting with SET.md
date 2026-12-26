@@ -8,57 +8,77 @@ tags: [social-engineering, phishing, tool, technique]
 
 # Credential Harvesting with SET
 
-The **Social Engineering Toolkit (SET)** can clone a login page and host it locally. When a target submits credentials on the fake page, SET captures them and displays them in the terminal.
+The credential harvester of the **Social-Engineer Toolkit (SET)** is a web server that serves a copy of a login page, records the submitted form data and redirects the browser to the real login page. This note covers its use in an authorized phishing test. The campaign around it is covered in [[Phishing Attacks]].
 
 ---
 
+## Harvester Modes
+
+| Mode | Source of the page | Use |
+|------|--------------------|-----|
+| **Site Cloner** | SET downloads the URL you specify | Simple HTML login forms, and most real tests |
+| **Custom Import** | Your own `index.html` | Pages rendered by JavaScript that don't clone correctly, or pages you need to modify |
+| **Web Templates** | Generic pages supplied with SET | Demonstrations. They are dated and rarely match a client |
+
 ## Setup Steps
 
-### 1. Launch SET
+**1. Start SET** as root:
 
 ```bash
 sudo setoolkit
 ```
 
-### 2. Navigate the Menus
+**2. Select the harvester** and the mode:
 
 ```
 1) Social-Engineering Attacks
-  → 2) Website Attack Vectors
-    → 3) Credential Harvester Attack Method
-      → 3) Custom Import     (or 2 for Site Cloner in real engagements)
+   2) Website Attack Vectors
+      3) Credential Harvester Attack Method
+         2) Site Cloner     or     3) Custom Import
 ```
 
-### 3. Configure the Harvester
+**3. Answer the prompts:**
 
-- **IP for POST back:** your attacker IP (where credentials get sent)
-- **Path to website:** folder containing your `index.html` (e.g., `/srv/campaign/login/`). Custom Import expects only that one file
-- **Copy option:** `1` (Copy just the index.html)
-- **URL of imported site:** the typosquatted domain (e.g., `http://portal.exmaple.com`). Victims are sent here after they submit, so in practice use the **real** login page
+| Prompt | Mode | Value |
+|--------|------|-------|
+| IP address for the POST back | Both | The address at which the target reaches your machine. Behind NAT this is the public address, not the one of the network interface |
+| Path to the website | Custom Import | The directory with your `index.html`, for example `/srv/campaign/login/`. SET expects only that file in it |
+| Copy only `index.html` or the entire folder | Custom Import | `1` copies only `index.html`, `2` the folder |
+| URL to clone, or URL of the imported website | Both | The client's **real** login page. SET redirects the target to this URL after the form is submitted |
 
-SET starts listening on port 80. Leave the terminal open, and press **Ctrl+C** when you're finished: that is what writes the report.
+**4. Test the page.** SET now listens on port 80. Open the page in a browser and submit a test entry. Check that images and styles load, that the form data appears in the terminal, and that the redirect works.
 
-Settings worth changing in the SET config file before a campaign:
+**5. Send the message** with the link to the page, see [[#Delivering the Message]].
+
+**6. Stop SET with Ctrl+C** when the test is over. SET writes the report at this point, so keep the terminal open until then.
+
+### Configuration
+
+Review these settings in the SET configuration file before a campaign:
 
 | Setting | Default | Use |
 |---------|---------|-----|
 | `WEB_PORT` | `80` | Listening port |
 | `WEBATTACK_SSL` | `OFF` | Serve the page over HTTPS |
-| `HARVESTER_LOG_PASSWORDS` | `ON` | Set to `OFF` so real passwords are not shown or kept. Most clients only need proof that someone submitted |
-| `HARVESTER_REDIRECT` / `HARVESTER_URL` | `OFF` | Send victims somewhere else afterwards, such as a training page |
+| `HARVESTER_LOG_PASSWORDS` | `ON` | Set to `OFF` to keep real passwords out of the output and the report. Most clients only need proof that a form was submitted. The configuration file warns that this filter isn't always reliable, so submit a test entry first and check the report |
+| `HARVESTER_REDIRECT` / `HARVESTER_URL` | `OFF` | Redirect targets to another page after the submission, such as a training page |
 
-### 4. Send the Phishing Email
+### Delivering the Message
 
-Use a mail client, GoPhish, or SET's own Mass Mailer to send an email containing the fake URL to the target. Key techniques:
+The sender, the pretext and the landing page have to be consistent:
 
-- **From address:** use an alias or spoofed address that looks internal (e.g., `support@example.com`)
-- **Subject:** something urgent — "Password Expiration Notice", "Account Verification Required"
-- **Body:** reference a real policy, include the fake URL, apply [[Social Engineering Principles|urgency/authority]]
-- **Domain:** use a typosquatted domain for the link (e.g., one letter missing)
+| Element | Requirement |
+|---------|-------------|
+| **Sender** | A name and address that match the pretext. A forged address of a DMARC-protected domain fails the check, so use a lookalike domain registered for the test |
+| **Pretext** | A plausible business reason that refers to a system the staff really use, combined with [[Social Engineering Principles\|urgency or authority]] |
+| **Link** | A domain that resembles the real one, such as `portal.example.net` for `portal.example.com`, with a valid TLS certificate so that the browser shows no warning |
+| **Approval** | The client has approved the pretext, and every person or brand that it names |
 
-### 5. Capture Credentials
+SET includes a Mass Mailer. By default it doesn't record who clicked. That requires `TRACK_EMAIL_ADDRESSES`, `WEBATTACK_EMAIL` and `APACHE_SERVER` in the configuration file. For larger campaigns GoPhish is better suited, because it tracks each recipient.
 
-When the target submits the form, SET displays:
+### Captured Credentials
+
+SET searches the submitted form for field names such as `username` and `password` and prints them:
 
 ```
 [*] WE GOT A HIT! Printing the output:
@@ -67,46 +87,39 @@ POSSIBLE PASSWORD FIELD FOUND: password=<PASSWORD>
 [*] WHEN YOU'RE FINISHED, HIT CONTROL-C TO GENERATE A REPORT.
 ```
 
-The target sees a login page again, this time the real one. They try again, it works, and most people blame a typing mistake.
+After the redirect the target sees the real login page. The second login succeeds, so most users assume that they mistyped the password the first time.
 
 ![The target submits name and password to the cloned page. SET prints them and sends the browser on to the real login page, where the second attempt works.](../../Attachments/figures/set-credential-harvester.svg)
 
 ---
 
-## Harvester Modes
+## Requirements for an Engagement
 
-| Mode | Use Case |
-|------|----------|
-| **Web Templates** | Pre-built clones of common sites (Google, Facebook, etc.) |
-| **Site Cloner** | Clones any URL automatically — best for real engagements |
-| **Custom Import** | Use your own HTML — full control over the fake page |
-
----
-
-## Tips for Real Engagements
-
-- **Site Cloner** is usually better than Custom Import — it replicates the real page perfectly
-- Host the harvester on a typosquatted domain with a valid TLS certificate for credibility
-- Keep sessions short — the captured credentials might rotate or get invalidated
-- A harvester only gets the password. If the client uses MFA, a proxy such as Evilginx, which also takes the session cookie, is the realistic test. The fix to recommend is phishing-resistant MFA (FIDO/WebAuthn). See [[Phishing Attacks]]
-- Combine with email spoofing (display name + lookalike domain) for maximum effectiveness
-- Always have legal authorization before running credential harvesting
+- **Written authorization.** The harvester receives real employee passwords. Obtain written approval, and keep password logging off unless the client explicitly requires it
+- **Data handling.** If passwords were stored, agree on a deletion date and ask the client to have them reset
+- **MFA.** The harvester captures only the password, and SET doesn't relay the login. If the client uses MFA, a proxy such as Evilginx, which also captures the session cookie, is the realistic test. Recommend phishing-resistant MFA (FIDO/WebAuthn), see [[Phishing Attacks]]
+- **Timing.** Record the time of each submission and of the first report. The interval shows how long an attacker could have used the credentials before the response began
 
 ---
 
 ## What the Defender Can See
 
-A cloned page is a copy, and copies leave traces. Tell the client which of these their monitoring noticed:
+A cloned page leaves traces. Report which of them the client's monitoring detected:
 
 | Trace | Where |
 |-------|-------|
-| The copied page still loads pictures or styles from the real site. The real server sees requests with a foreign `Referer` | Web server log of the client |
-| A login after which the user comes from an outside page to the real login page | The same |
+| The cloned page loads images or styles from the real site, so the real server receives requests with a foreign `Referer` | The client's web server log |
+| The redirect after the submission: a user arrives at the real login page from an external page | The client's web server log |
 | A new certificate for a similar name | Certificate Transparency logs, for example on `crt.sh` |
-| A young domain that resembles your own | DNS and proxy logs, mail gateway |
-| The first employee who reports it | The report button. Usually the fastest source |
+| A recently registered domain that resembles the organization's own | DNS and proxy logs, mail gateway |
+| A report from an employee | The report button or the help desk. Often the fastest source |
 
-After a hit: block the address, search the proxy log for everyone who opened it, end their sessions, and reset their passwords. Someone who only opened the page and entered nothing needs no reset, only a friendly word.
+Response to a confirmed submission:
+
+1. Block the domain and address of the page
+2. Search the proxy and DNS logs for all users who opened it
+3. Reset the passwords and end the sessions of everyone who submitted credentials
+4. Inform the users who only opened the page. They don't need a reset
 
 ---
 

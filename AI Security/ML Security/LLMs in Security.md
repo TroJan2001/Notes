@@ -1,7 +1,7 @@
 ---
 title: "LLMs in Security"
 created: 2026-11-25
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [ml-security, llm, code-security, offensive-ai, concept]
 credit: "CSCE 704 (Dr. Marcus Botacin, Texas A&M) — my synthesis"
@@ -9,9 +9,9 @@ credit: "CSCE 704 (Dr. Marcus Botacin, Texas A&M) — my synthesis"
 
 ## Overview
 
-LLMs as a **factor** in security — writing code, repairing bugs, explaining malware, generating it, and
-driving attacks. The through-line: **LLMs don't understand, they predict.** They reproduce statistical
-patterns, so they fail on multi-step reasoning and happily emit insecure code. For attacking LLM
+LLMs affect security in several roles: they write code, repair bugs, explain malware, generate it, and
+drive attacks. One property explains most of the results below: **LLMs predict likely text, they don't verify it.**
+They reproduce statistical patterns, so they are unreliable at multi-step reasoning and also reproduce insecure code. For attacking LLM
 *applications* instead, see [[LLM Security MOC]].
 
 ## Insecure code generation
@@ -27,12 +27,15 @@ patterns, so they fail on multi-step reasoning and happily emit insecure code. F
 
 ## Bug repair, reverse engineering
 
-- LLMs do best with **short, local fixes**. They get worse when a repair needs a lot of new code or wide context. The
-  zero-shot study allowed changes in one place of one file only, so it says nothing about bugs that span several files. They fill a gap fuzzers (show a bug exists, not where) and static
-  analysers (point at bugs, not repairs) leave open. In the zero-shot study the tested models together repaired every
-  synthetic and hand-made case, but only 8 of the 12 real project bugs, and some of those patches were implausible.
-- For reverse engineering they summarise disassembly, map APIs and describe behaviour — a usability win —
-  but stay surface-level: they don't rebuild control flow or infer timing. They generalise *linguistically*, not logically.
+- Repair works best when the fix consists of a **few lines close to the bug**. Results get worse when the model has to write
+  a lot of new code or needs context from distant parts of the program.
+- LLMs fill a gap between fuzzers, which show that a bug exists but not where, and static analysers, which locate bugs but
+  don't repair them.
+- In the zero-shot study the tested models together repaired every synthetic and hand-made case, but only 8 of the 12 real
+  project bugs, and some of those patches were implausible. The study allowed changes in one place of one file only, so it
+  says nothing about bugs that span several files.
+- For reverse engineering they summarise disassembly, map APIs and describe behaviour, which saves time.
+  The results stay on the surface: they don't rebuild control flow or infer timing.
   In *Pop Quiz!* Codex answered 53% of 136,260 questions about programs correctly, so check every answer against the code.
 
 ## Malware generation and jailbreaks
@@ -44,16 +47,16 @@ patterns, so they fail on multi-step reasoning and happily emit insecure code. F
 - The same split also gets around **guardrails**, because no single request looks harmful. **Jailbreaking** tries to break
   the guardrails outright instead. See [[LLM Jailbreaking]].
 - **Attack-as-a-Service (AaaS):** classic exploit kits ship the same payload; LLM-backed services generate
-  **fresh unique variants** per request. With server-side polymorphism, signature detection collapses — a
-  kind of reverse concept drift where attackers evolve faster than defenders retrain. See [[Concept Drift and Evolution]].
+  a **new variant** per request. Signatures lose most of their value against such server-side polymorphism, and
+  models have to be retrained faster than the attacker changes. See [[Concept Drift and Evolution]].
 
 ## LLM-driven attack agents
 
-An LLM becomes an **orchestrator**, not just an exploit writer. A representative agent (AutoAttacker) has
+In an attack agent, the LLM **orchestrates** the attack instead of only writing exploits. A representative agent (AutoAttacker) has
 four modules: **Summarizer** (track state), **Planner** (choose next step), **Navigator** (run/select
-commands), **Experience Manager** (store & reuse past successes = **RAG** long-term memory). This turns a
-chatbot into an operator that plans, executes and learns across a full post-breach workflow — a force
-multiplier for small red teams, and a risk if the agent itself is compromised.
+commands), **Experience Manager** (store & reuse past successes = **RAG** long-term memory). Such an
+agent plans, executes and learns across a full post-breach workflow. That helps small red teams, and it is a
+risk of its own if the agent is compromised.
 
 ![The AutoAttacker loop: summarizer, planner, experience manager, navigator, target, and back](../../Attachments/figures/llm-attack-agent-loop.svg)
 

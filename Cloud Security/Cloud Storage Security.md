@@ -1,16 +1,16 @@
 ---
 title: "Cloud Storage Security"
 created: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [cloud, storage, technique]
 ---
 
-Public storage buckets are the #1 source of cloud breach headlines. Someone creates a bucket, uploads sensitive data, leaves access controls wrong.
+Object storage services keep files in buckets that are addressed through a public API endpoint. By default, access control is the only barrier: a request from the internet reaches the endpoint without passing the customer's network, so a single misconfiguration can expose the content to everyone.
 
 ## Object Storage Basics
 
-Flat namespace: **buckets** (top-level containers) hold **objects** (files + metadata). Every object accessible by URL:
+An **object** consists of a file and its metadata. It is stored in a **bucket** (a *container* in Azure) and identified by its **key**. The namespace is flat: a key such as `reports/2026/q3.pdf` contains slashes but no real folders. Each object has a URL:
 
 | Provider | URL Pattern |
 |----------|-------------|
@@ -18,49 +18,60 @@ Flat namespace: **buckets** (top-level containers) hold **objects** (files + met
 | Azure Blob | `https://<account>.blob.core.windows.net/<container>/<blob>` |
 | GCP | `https://storage.googleapis.com/<bucket>/<object>` |
 
-## Three Access Control Mechanisms
+## Access Control Mechanisms
 
 | Mechanism | How it fails |
 |-----------|-------------|
 | **Bucket policies** (IAM JSON) | `"Principal": "*"` grants access to anyone on the internet |
-| **ACLs** (per-object) | "Public read" set without understanding implications |
+| **ACLs** (per bucket or object) | A single object can be public although the bucket policy grants nothing |
 | **Signed URLs** (time-limited) | The URL itself leaks. S3 presigned URLs last 7 days at most, and no longer than the credential that signed them |
 
 ![An anonymous request is refused if Block Public Access is on at any level. Otherwise a bucket policy for everyone or a public ACL opens the object](../Attachments/figures/s3-anonymous-request.svg)
 
-## How Buckets End Up Public
+## Common Causes of Public Buckets
 
-1. **Dev defaults in prod** — public during testing, forgotten when real data goes in
-2. **Block Public Access disabled** — on by default for new S3 buckets since April 2023 (ACLs are disabled by default too), then turned off "to make something work". Older buckets kept whatever they had
-3. **Wildcard principals** — `"Principal": "*"` in bucket policy
-   - Azure is similar: a storage account created through Resource Manager refuses anonymous blob access until someone allows it
-4. **Leaked signed URLs** — a URL that is still valid gets posted in a ticket or indexed by search engines
+New storage is private by default. For S3 buckets created since April 2023, Block Public Access is on and ACLs are off. An Azure storage account created through Resource Manager refuses anonymous access until someone allows it. Public access therefore usually has one of these causes:
 
-## Attacker Enumeration Workflow
+| Setting | What went wrong | Check with read access (S3) |
+|---------|-----------------|-----------------------------|
+| **Bucket policy** | `"Principal": "*"` without a condition was meant as "every user of the account", but it means everyone on the internet | `aws s3api get-bucket-policy-status --bucket <bucket>` |
+| **ACLs** | They are still active on a bucket from before the change, and one grants read access to `AllUsers` | `aws s3api get-bucket-acl --bucket <bucket>` |
+| **Block Public Access** | Never enabled, because the new defaults didn't change existing buckets, or switched off while solving an access problem | `aws s3api get-public-access-block --bucket <bucket>` |
+| **None, the bucket is public on purpose** | It was opened for a website or for test data, and confidential files were added later | Compare the content with the purpose of the bucket |
+| **None, the bucket is private** | A signed URL that is still valid appears in a ticket or in a search engine | Search for `X-Amz-Signature` |
 
-1. **Guess bucket names** — `<company>-backups`, `<company>-dev`, `<company>-prod`, `<company>-assets`
-2. **Probe endpoints** — HTTP request to provider URL pattern for each candidate
-3. **List contents** — plain GET to a public bucket returns object index
-4. **Download** — try the objects too. Listing and reading are separate permissions in S3 (`s3:ListBucket` on the bucket, `s3:GetObject` on `bucket/*`), so a bucket can list but refuse downloads, or refuse to list but serve any key you can guess
+## Enumeration Workflow
 
-Tools: `s3scanner`, `cloud_enum`, or simple `curl`.
+1. **Collect candidate names.** Take real names from the image and script URLs of the website, then combine the company name with common purposes: `<company>-backups`, `<company>-assets`, `<company>-dev`, `<company>-prod`. S3 bucket names are normally unique across all accounts, so one request per name is enough.
+2. **Check whether the bucket exists** by sending an unauthenticated request to the provider's URL pattern:
+
+   | S3 response | Meaning |
+   |-------------|---------|
+   | `404 NoSuchBucket` | The name is not in use |
+   | `403 AccessDenied` | The bucket exists, but anonymous listing is not allowed |
+   | `200` with an XML document | Anonymous listing is allowed |
+3. **Test reading separately from listing.** They are different permissions: `s3:ListBucket` on the bucket and `s3:GetObject` on `bucket/*`. A bucket can refuse the listing and still return any object whose key is known, or list all keys and refuse the download.
+4. **Confirm the impact** with a small sample. Download only what is needed as proof, because every copy of customer data is an additional exposure.
 
 ```bash
-curl -s "https://<bucket>.s3.amazonaws.com/?list-type=2&max-keys=10"
-aws s3 ls s3://<bucket> --no-sign-request
+curl -s "https://<bucket>.s3.amazonaws.com/?list-type=2&max-keys=10"      # list with curl
+curl -sI "https://<bucket>.s3.amazonaws.com/<key>"                        # test one object without downloading it
+aws s3 ls s3://<bucket> --no-sign-request                                 # list with the AWS CLI, unauthenticated
 ```
+
+`s3scanner` and `cloud_enum` automate the name guessing.
 
 ## What You Find in Open Buckets
 
-In rough order of impact:
+Prioritize the files that give further access:
 
-| Artifact | Why |
-|----------|-----|
-| **Backups** | Database dumps, full-disk snapshots — everything in one file |
-| **Source code / build artifacts** | Hardcoded secrets, internal API docs |
-| **Config files** | `.env`, `credentials.json`, K8s configs, CI/CD secrets |
-| **Logs** | Session tokens, internal IPs, passwords in error messages |
-| **Customer data** | PII — emails, addresses, payment info |
+| Content | Value |
+|----------|----------------------|
+| `.env`, `credentials.json`, Kubernetes and pipeline configuration | Credentials for other systems |
+| Database dumps and disk images | Complete data sets, password hashes, stored keys |
+| Source code and build artifacts | Hardcoded secrets, details of internal APIs |
+| Logs | Session tokens, internal addresses, passwords in error messages |
+| Personal data: names, addresses, payment details | No further access, but high impact and possible notification duties |
 
 ## Related Notes
 
@@ -74,3 +85,4 @@ In rough order of impact:
 - [Amazon S3 User Guide: blocking public access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
 - [Amazon S3 User Guide: presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
 - [Microsoft Learn: prevent anonymous read access to blobs](https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent)
+- Based on: TryHackMe, [*Cloud Security Fundamentals*](https://tryhackme.com/room/cloudsecurityfundamentals)

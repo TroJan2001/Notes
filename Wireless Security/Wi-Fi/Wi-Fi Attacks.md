@@ -1,7 +1,7 @@
 ---
 title: "Wi-Fi Attacks"
 created: 2026-11-16
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [wireless, wifi, technique]
 ---
@@ -10,7 +10,7 @@ Common attack concepts targeting Wi-Fi networks. For the practical commands (air
 
 ## Deauthentication Attack
 
-Forged "disconnect" frames that kick a client off the network. The attacker sends deauth packets pretending to be the AP, and the client's device obeys because management frames are unauthenticated unless **Protected Management Frames (PMF, 802.11w)** are on. PMF is optional in WPA2 and required in WPA3.
+The attacker sends forged deauthentication frames with the MAC address of the AP, and the client disconnects. The client accepts them because management frames are unauthenticated unless **Protected Management Frames (PMF, 802.11w)** are enabled. PMF is optional in WPA2 and required in WPA3.
 
 ![The attacker sends a deauth frame with the MAC of the access point, the client disconnects and reconnects, and the four-way handshake is recorded.](../../Attachments/figures/deauth-handshake-capture.svg)
 
@@ -24,21 +24,25 @@ sudo aireplay-ng --deauth 5 -a <BSSID> -c <client MAC> wlan0mon
 
 ## Evil Twin Attack
 
-A fake AP with the **same SSID** as a legitimate network. Victims' devices auto-connect to it (especially if the signal is stronger). All their traffic flows through the attacker.
+An evil twin is an AP that uses the SSID of a legitimate network. Clients recognize a network by its SSID, which anyone can broadcast, so a device may connect automatically to the AP with the stronger signal. Its traffic then passes through the attacker.
 
 ![Evil twin: two access points use the name Harbour-Cafe, the client joins the stronger one, and the attacker sits between client and internet.](../../Attachments/figures/evil-twin-access-point.svg)
 
-How far this goes depends on the network:
+The result depends on the type of network:
 
 - **Open network** (cafe, hotel): the client joins with no further check
 - **WPA2 or WPA3-Personal:** the client also expects the twin to know the passphrase, so the join fails without it. With WPA2 the failed attempt still leaks a handshake message that can be cracked offline
 - **Enterprise:** a client that doesn't validate the RADIUS certificate starts to log in, and the attacker collects the login exchange, for example MS-CHAPv2 with PEAP
 
-Unlike a rogue AP, an evil twin is **not plugged into the target network** — it operates independently. The goal is intercepting traffic or capturing credentials (e.g., presenting a fake captive portal).
+An evil twin needs no connection to the target network. The attacker can provide a separate internet link to keep the victims online, then intercept their traffic or collect passwords with a fake captive portal.
 
 ## Rogue Access Point
 
-An **unauthorized AP physically connected** to the target network. Could be set up intentionally by an attacker or accidentally by an employee plugging in a personal router. It provides a wireless entry point into the wired network, bypassing perimeter security.
+A rogue AP is an access point connected to an organization's wired network without authorization. Unlike an evil twin, it gives access to the real network.
+
+Many rogue APs are not attacks: staff connect a home router because the reception is poor. The effect is the same as with a device that an intruder hid in a meeting room. The LAN behind the firewall can be reached by radio, and only the settings of that one device protect it.
+
+**Detection:** compare the BSSIDs received on site with the list of approved APs, and check the switch ports for unknown MAC addresses. 802.1X on the wired ports makes it harder to connect such a device.
 
 ## Password Attacks
 
@@ -77,18 +81,30 @@ reaver -i wlan0mon -b <BSSID> -vv -K     # Pixie Dust: offline, only on chipsets
 
 ## Traffic Interception
 
-If encryption is weak (WEP) or improperly configured, an attacker can capture and read wireless traffic directly. Even with proper encryption, traffic is visible — the attacker just can't decrypt it without the key.
+Anyone in range can record the frames of any Wi-Fi network. The encryption determines what can be read from the recording:
+
+| Network | What an attacker can read |
+|---------|---------------------------|
+| Open | Everything that isn't encrypted by the application, for example with TLS |
+| WEP | The same, once the key is recovered |
+| WPA2-Personal | A client's traffic, if the attacker knows the passphrase and recorded that client's handshake |
+| WPA3-Personal | No content from the recording, even with the passphrase (forward secrecy) |
+
+The MAC addresses, the network name and the amount of traffic stay visible in every case.
 
 ## Protections
 
-- Use WPA3, or WPA2 with a long random passphrase and PMF set to required
-- Use WPA2/WPA3-Enterprise with certificate validation for companies: an evil twin can harvest credentials from clients that accept any RADIUS certificate
-- Disable WEP and WPA (legacy protocols)
-- Disable WPS if not needed
-- Change default admin credentials on APs
-- Segment guest networks from internal resources
-- Keep AP firmware updated
-- Monitor for rogue APs
+| Attack | Protection |
+|--------|------------|
+| Offline password guessing | WPA3, or WPA2 with a long random passphrase. No WEP or WPA on any SSID |
+| Deauthentication | PMF set to required |
+| WPS PIN guessing | WPS disabled |
+| Evil twin against Enterprise | RADIUS certificate validation on every client |
+| Evil twin of an open network | A VPN, and applications that use TLS. Remove open networks from the saved list |
+| Traffic interception | WPA3, or WPA2-Enterprise, which has no shared passphrase |
+| Rogue AP | Regular scans for unknown APs, by hand or with a wireless intrusion detection system |
+| Compromise of the AP itself | Current firmware and an admin password that isn't the default |
+| Access to internal systems from the guest Wi-Fi | A separate segment for guests with no route to internal systems |
 
 ## Related Notes
 
@@ -98,6 +114,7 @@ If encryption is weak (WEP) or improperly configured, an attacker can capture an
 
 ## References
 
+- Based on: TryHackMe, [*Wireless Security*](https://tryhackme.com/room/wirelesssecurity)
 - [hashcat forum: new attack on WPA/WPA2 using PMKID](https://hashcat.net/forum/thread-7717.html)
 - [Vanhoef and Piessens: Key Reinstallation Attacks, with a description of the 4-way handshake](https://papers.mathyvanhoef.com/ccs2017.pdf)
 - [CERT/CC VU#723755: WPS PIN brute force vulnerability](https://kb.cert.org/vuls/id/723755)

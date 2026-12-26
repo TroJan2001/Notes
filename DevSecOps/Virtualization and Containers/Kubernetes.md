@@ -32,10 +32,12 @@ Kubernetes (K8s) is a platform for running containers across many machines. You 
 
 ## What It Does for You
 
-- **Horizontal scaling** — adds or removes pod copies as load changes, instead of making one machine bigger
-- **Self-healing** — restarts failed containers and replaces pods on dead nodes
-- **Rollouts and rollbacks** — moves to a new version step by step and can go back
-- **Service discovery and load balancing** — finds and spreads traffic across pods
+Controllers continuously compare the desired state with the actual state and correct any difference. Most Kubernetes features follow from this:
+
+- **Self-healing**: a container crashes or a node fails, so fewer copies run than requested. The controller starts a replacement
+- **Horizontal scaling**: a higher replica count adds pods. An autoscaler can change that number with the load
+- **Rollout and rollback**: a new image version replaces the old pods a few at a time. If the new pods never become ready, the rollout stops, and `kubectl rollout undo` returns to the previous version
+- **Service discovery and load balancing**: pods and their addresses change, so a Service provides one stable address and distributes connections across the pods that are ready
 
 ![A Deployment asks for three pods. When one is lost, the controller sees two, creates a new one, and the scheduler places it on a healthy node](../../Attachments/figures/k8s-desired-state.svg)
 

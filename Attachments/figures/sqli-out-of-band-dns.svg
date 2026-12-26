@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 605" width="760" height="605" role="img" aria-labelledby="t d">
-<title id="t">The answer leaves as a host name in a DNS lookup</title><desc id="d">Out of band SQL injection. You inject a query that builds a host name from the database name. The database server tries to open that host and asks its DNS resolver. The resolver asks your name server for webapp_db.attacker.example, and your log shows webapp_db. The web response says nothing.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
+<title id="t">The answer leaves as a host name in a DNS lookup</title><desc id="d">Out of band SQL injection. You inject a query that builds a host name from the database name. The database server tries to open that host and asks its DNS resolver. The resolver asks your name server for shop_prod.attacker.example, and your log shows shop_prod. The web response says nothing.</desc><style>svg{--panel:#f2eee6;--code:#faf8f4;--line:#e2ddd3;--edge:#cfc8bb;--text:#1b1d22;--muted:#4a505b;--dim:#5b616c;--accent:#b4380f;--bad:#b3261e;--info:#1f5fbf;--good:#2f7d4f}
 @media (prefers-color-scheme:dark){svg{--panel:#12171d;--code:#0b0e11;--line:#232b35;--edge:#3a4553;--text:#e6eaf0;--muted:#b4bdc9;--dim:#9aa4b2;--accent:#ffb454;--bad:#ff7a7a;--info:#5cc8ff;--good:#7ce3a1}}
 text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
 .m{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
@@ -35,14 +35,14 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 </g>
 <g class="s2">
 <rect x="205.333" y="233" width="166" height="31" rx="6" style="fill:var(--panel);stroke:var(--info)" stroke-width="1.3"/>
-<text x="292.333" y="253" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--info)">result: webapp_db</text>
+<text x="292.333" y="253" font-size="14" text-anchor="middle" font-weight="600" style="fill:var(--info)">result: shop_prod</text>
 <circle cx="205.333" cy="248.5" r="11" style="fill:var(--info)"/><text x="205.333" y="252.9" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">2</text>
 </g>
 <g class="s3">
 <polygon class="hd" points="463.7,297.0 455.4,293.3 455.4,300.7" style="fill:var(--info)"/>
 <polyline class="dr" points="296.333,297 457.7,297.0" style="fill:none;stroke:var(--info)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
 <text x="380" y="288" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--info)">lookup</text>
-<text x="380" y="315" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">webapp_db</text>
+<text x="380" y="315" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">shop_prod</text>
 <text x="380" y="332" font-size="13.5" text-anchor="middle" style="fill:var(--muted)">.attacker.example</text>
 <circle cx="288.333" cy="297" r="11" style="fill:var(--info)"/><text x="288.333" y="301.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">3</text>
 </g>
@@ -57,7 +57,7 @@ text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-s
 <g class="s5">
 <polygon class="hd" points="113.0,439.0 121.2,442.7 121.2,435.3" style="fill:var(--good)"/>
 <polyline class="dr" points="647,439 119.0,439.0" style="fill:none;stroke:var(--good)" stroke-width="1.8" stroke-linejoin="round" pathLength="1"/>
-<text x="380" y="430" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">log entry: webapp_db</text>
+<text x="380" y="430" font-size="15" text-anchor="middle" font-weight="600" class="m" style="fill:var(--good)">log entry: shop_prod</text>
 <circle cx="655" cy="439" r="11" style="fill:var(--good)"/><text x="655" y="443.4" font-size="12.5" text-anchor="middle" font-weight="700" style="fill:var(--panel)">5</text>
 </g>
 <g class="s6">

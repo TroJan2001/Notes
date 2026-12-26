@@ -1,14 +1,14 @@
 ---
 title: "Crunch"
 created: 2026-11-15
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [tool, wordlists, brute-force]
 ---
 
 # Crunch
 
-Wordlist generator that creates every possible string matching a given length and character set. Use when you know the password **pattern** or **format**.
+Crunch generates every combination for a given length and character set, or for a template. Use it when the structure of a password is known but its value isn't, for example a fixed word followed by four digits.
 
 ---
 
@@ -74,11 +74,11 @@ With `-t`, the minimum and maximum length must both equal the length of the patt
 
 ## Count Before You Generate
 
-The number of words is the size of each position multiplied together. Fixed characters cost nothing, every open position multiplies the list by 10, 26 or more:
+The number of words is the size of each position multiplied together. Fixed characters don't increase the size, while every open position multiplies it by the size of its character set (10 for digits, 26 for lowercase letters):
 
 ![Three 8 character patterns: dock2 with three digits gives 1,000 words, dock with two letters and two digits gives 67,600, eight open lowercase letters give 208.8 billion.](../../Attachments/figures/crunch-pattern-keyspace.svg)
 
-Crunch prints the size and the number of lines before it starts. Read it, and stop with Ctrl+C when it is too much:
+Crunch prints the size and the number of lines before it starts. Check it, and stop with Ctrl+C if the output is too large:
 
 ```text
 $ crunch 8 8 -t @@@@@@@@
@@ -107,7 +107,7 @@ Hashcat does read candidates from stdin:
 crunch 8 8 -t dock20%% | hashcat -m 0 hashes.txt
 ```
 
-For cracking, a **mask** is the better choice: `hashcat -a 3 hashes.txt 'dock20?d?d'` tests the same words, but the GPU builds them itself instead of waiting for a pipe. Crunch is for tools that only accept a list, such as Hydra or [[ffuf]]. For a login form over the network even 1,000 words are a lot, so check the lockout policy first.
+For cracking, a **mask** is the better choice: `hashcat -a 3 hashes.txt 'dock20?d?d'` tests the same candidates, but generates them on the GPU instead of reading them from a pipe. Use Crunch for tools that only accept a wordlist, such as Hydra or [[ffuf]]. For a login form over the network even 1,000 words are a lot, so check the lockout policy first.
 
 ---
 
@@ -121,3 +121,4 @@ For cracking, a **mask** is the better choice: `hashcat -a 3 hashes.txt 'dock20?
 ## References
 
 - [Debian manpages: crunch(1)](https://manpages.debian.org/bookworm/crunch/crunch.1.en.html)
+- Based on: TryHackMe, [*Introduction to Wordlists*](https://tryhackme.com/room/introductiontowordlists)

@@ -1,14 +1,14 @@
 ---
 title: "Linux Page Cache"
 created: 2026-11-15
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [linux, kernel, memory, concept]
 ---
 
 # Linux Page Cache
 
-When a process reads a file from disk, the kernel doesn't throw the data away after. It keeps a copy in RAM so the next read is fast. That RAM copy is the **page cache**.
+The **page cache** is the part of RAM in which the kernel keeps file data it has read from disk, in pages of usually 4 KiB. Later reads are served from memory, which is much faster than the disk.
 
 ```
 Disk:  /usr/bin/su  [permanent, slow]
@@ -17,7 +17,7 @@ Disk:  /usr/bin/su  [permanent, slow]
 RAM:   page cache   [fast, shared by everyone]
 ```
 
-Every subsequent read of that file — by any process, any user, any container — comes from the page cache, not from disk. The kernel only goes back to disk if the page gets evicted (system needs the RAM for something else).
+All processes that read or execute the file share the same cached pages, regardless of the user. When the kernel needs the memory for something else, it evicts pages, and the next read loads them from disk again.
 
 ---
 
@@ -31,7 +31,7 @@ There is **one page cache per kernel**, and no isolation feature divides it. The
 
 ![The page cache holds one copy of /usr/bin/su that every shell, container and hash tool reads. A kernel bug that changes this copy changes what everyone runs, while the disk stays clean](../../Attachments/figures/page-cache-vs-disk.svg)
 
-If something corrupts the page cache copy of a file, **every process on the system sees the corrupted version**. In the 2026 bugs listed below, the file on disk stays clean. Normally a changed page gets a "dirty" mark, and the kernel writes marked pages back. These bugs change the bytes without setting the mark.
+Modifying a cached page therefore changes the file **for every process on the system**. In the 2026 bugs listed below, the file on disk stays clean. Normally a changed page gets a "dirty" mark, and the kernel writes marked pages back. These bugs change the bytes without setting the mark.
 
 That makes these attacks hard to see with file integrity checks:
 
@@ -50,14 +50,13 @@ The two hashes should be equal. A scheduled scan is likely to miss the window, s
 
 ## How Attackers Abuse It
 
-The general pattern for page-cache exploitation:
+The exploits follow the same pattern:
 
-1. Get the kernel to load a **setuid root binary** (like `/usr/bin/su`) into the page cache
-2. Find a way to **write** into the cached pages — this is the hard part, and each CVE finds a different write primitive
-3. Overwrite the binary's code with a small shellcode stub
-4. **Run the binary** — the kernel loads it from the corrupted cache, the setuid bit grants root privileges, and the shellcode runs as root
+1. Read a security-relevant file. Any user can read `/usr/bin/su` or `/etc/passwd`, which loads it into the page cache.
+2. Use a kernel vulnerability to write to the cached pages without write permission on the file.
+3. Gain root through the modified content. A SUID root program such as `/usr/bin/su` then runs the attacker's code with UID 0. In `/etc/passwd`, changing the UID field of an account to 0 has the same effect.
 
-Known vulnerabilities that abuse the page cache:
+The vulnerabilities differ in the write primitive:
 
 | CVE | Name | Write Primitive |
 |-----|------|----------------|
@@ -83,13 +82,15 @@ Stable branches got backports, so check your distribution's advisory rather than
 
 ## Cleanup
 
-Corrupted pages stay in the cache until evicted. To force the kernel to drop clean cached pages and reload from disk:
+The modified page isn't marked as dirty, so the kernel treats it as a clean page that can be discarded:
 
 ```bash
 sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
 ```
 
-A reboot also clears it. Until one of these happens, every execution of the corrupted binary runs the attacker's code.
+The next access reads the original file from disk. A reboot has the same effect. `drop_caches` skips pages that a running process has mapped, so end such processes first and compare the hashes again afterwards.
+
+Until the page is dropped, every start of the program runs the attacker's code, so clean up directly after a test. After an incident, save a copy of the modified file first if it is needed as evidence.
 
 ---
 

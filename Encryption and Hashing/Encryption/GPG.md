@@ -1,14 +1,14 @@
 ---
 title: "GPG"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, crypto, encryption, linux]
 ---
 
-GnuPG (GPG) is the GNU project's free implementation of the OpenPGP standard. It encrypts and signs files and mail with public key pairs, and can also encrypt with only a passphrase (see [[Symmetric Encryption]]).
+GnuPG (GPG) implements OpenPGP, the standard for encrypting and signing files and email, and is available on practically every Linux distribution. It normally uses key pairs, and it can also encrypt with a passphrase alone (see [[Symmetric Encryption]]).
 
-Private keys are usually protected by a passphrase, like SSH private keys. If you find an exported key during an engagement or CTF, that passphrase can be attacked offline with [[GPG2John]] and John the Ripper.
+An exported private key is a useful find in a penetration test. It is usually encrypted with a passphrase, which can be attacked offline with John the Ripper, without a lockout or a log entry on the target (see [[GPG2John]]).
 
 ## Keys
 

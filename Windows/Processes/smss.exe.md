@@ -1,23 +1,35 @@
 ---
 title: "smss.exe"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, processes, windows]
 ---
 
-**smss.exe**, the **Session Manager Subsystem**, is started by the kernel during boot, before the Windows subsystem is running. It creates sessions: for each new one, the master instance launches a copy of itself, that copy starts the session's processes, then exits.
+**smss.exe**, the **Session Manager Subsystem**, is the first user-mode process. The kernel starts it during boot, and this master instance runs until shutdown. For every new session it launches a copy of itself. The copy starts the processes of that session, then exits:
 
-| Session | Started by the smss.exe copy |
+| Session | Processes started by the copy |
 | --- | --- |
 | **Session 0** (services) | [[csrss.exe]] and [[wininit.exe]] |
 | **Session 1 and later** (users) | [[csrss.exe]] and [[winlogon.exe]] |
 
-Because Win32 isn't available yet, it uses the kernel's native API.
+smss.exe runs before the Windows subsystem is available, so it uses only the native API of the kernel.
 
-### What it does before the first session
+### Baseline and Anomalies
 
-Its instructions come from `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager`, roughly in this order:
+| Attribute | Expected | Investigate if |
+| --- | --- | --- |
+| **Parent** | [[System]] (4) for the master, the master for each copy | Any other parent |
+| **Image path** | `%SystemRoot%\System32\smss.exe` | Another folder, or a look-alike name |
+| **Account** | Local System | Any other account |
+| **Session and instances** | One master in Session 0, plus a short-lived copy while a session is created | A second instance keeps running |
+| **Start time** | Within seconds of boot for the master, at session creation for a copy | No new session explains a later start |
+
+![smss.exe in the start-up tree. The master copy starts one copy of itself per session, and each copy starts the session's processes and exits.](../../Attachments/figures/boot-tree-smss.svg)
+
+### Startup Tasks
+
+Before it creates the first session, smss.exe processes these entries under `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager`, in roughly this order:
 
 | Value or subkey | What smss.exe does with it |
 | --- | --- |
@@ -30,9 +42,9 @@ Its instructions come from `HKLM\SYSTEM\CurrentControlSet\Control\Session Manage
 
 It also loads the SAM, SECURITY and SOFTWARE hives from `C:\Windows\System32\config`.
 
-### Persistence check
+### Persistence Check
 
-Programs in `BootExecute` run before any user-mode security product has started, which makes the value attractive for persistence (ATT&CK **T1547.001**). It has one expected content:
+Programs in `BootExecute` run before any user-mode security product has started, which makes the value attractive for persistence (ATT&CK **T1547.001**). Query it with:
 
 ```cmd
 reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager" /v BootExecute
@@ -42,27 +54,7 @@ reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager" /v BootExecute
     BootExecute    REG_MULTI_SZ    autocheck autochk *
 ```
 
-Anything more in there needs an explanation. The same goes for new entries in `SetupExecute`, `S0InitialCommand` and `KnownDLLs`.
-
-### Normal State
-
-| Field | Expected |
-| --- | --- |
-| **Image Path** | `%SystemRoot%\System32\smss.exe` |
-| **Parent Process** | [[System]] (4) |
-| **Number of Instances** | One master, plus a short-lived copy per new session |
-| **User Account** | Local System |
-| **Start Time** | Within seconds of boot for the master |
-
-![smss.exe in the start-up tree. The master copy starts one copy of itself per session, and each copy starts the session's processes and exits.](../../Attachments/figures/boot-tree-smss.svg)
-
-### What is unusual?
-
-- A parent other than System (4)
-- An image path outside `C:\Windows\System32`
-- More than one instance that stays running (the per-session copies exit)
-- An account other than SYSTEM
-- Unexpected entries under the `Subsystems` registry key
+This is the default value. Investigate any other entry, and compare `SetupExecute`, `S0InitialCommand`, `KnownDLLs` and `SubSystems` with a clean machine. The programs listed in the `Required` value of `SubSystems` are started at every boot.
 
 ## Related Notes
 

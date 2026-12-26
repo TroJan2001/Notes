@@ -1,27 +1,27 @@
 ---
 title: "CeWL"
 created: 2026-11-15
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [tool, recon, wordlists, osint]
 ---
 
 # CeWL
 
-**Custom Word List generator** — a Ruby tool that spiders a website and extracts unique words from page content. Also harvests email addresses. Useful for building company-specific wordlists from the target's own language.
+CeWL (Custom Word List generator) is a crawler written in Ruby. It follows the links of a website and collects every unique word on its pages, and it can also extract email addresses and document metadata. The output is a base wordlist that contains the organization's own vocabulary, for password attacks or content discovery.
 
 ---
 
 ## Basic Usage
 
 ```bash
-cewl http://target.com -w output.txt
+cewl http://example.com -w output.txt
 ```
 
 ## Full Example
 
 ```bash
-cewl -d 2 -m 3 --lowercase --with-numbers -e --email_file emails.txt -w words.txt http://target.com
+cewl -d 2 -m 3 --lowercase --with-numbers -e --email_file emails.txt -w words.txt http://example.com
 ```
 
 ## Flags
@@ -65,13 +65,13 @@ Email addresses found
 nadia.haddad@example.com
 ```
 
-The value is at the top: `Osprey` and `Kestrel` are project names, `Piraeus` is a site, and none of them is in a generic list. People build passwords from exactly such words, so the next step is to mangle them, not to use them raw:
+The useful entries are the proper nouns: `Osprey` and `Kestrel` are project names and `Piraeus` is a site. Employees often build passwords from such words, but rarely use them unchanged, so apply mangling rules before cracking:
 
 ```bash
 hashcat --stdout -r rules/best66.rule words.txt | sort -u > candidates.txt
 ```
 
-`Osprey` alone cracks little. `Osprey2026!` is what a password policy produces from it (see [[Custom Rules]]).
+Rules turn `Osprey` into variants that satisfy a password policy, such as `Osprey2026!` (see [[Custom Rules]]).
 
 ---
 
@@ -84,8 +84,8 @@ hashcat --stdout -r rules/best66.rule words.txt | sort -u > candidates.txt
 ## Common Mistakes
 
 - **Pages built by JavaScript.** CeWL reads the HTML the server sends. A single page application gives almost no words, so save the rendered page or read the API answers instead
-- **Trusting the email list to be complete.** In a test, version 6.1 found an address written in the text but missed one that stood only in a `mailto:` link. `grep -Eoh 'mailto:[^"?]+'` over a saved copy catches those
-- **Forgetting it is a crawler.** It requests every linked page, including logout or delete links if you pass a session cookie
+- **Assuming the email list is complete.** In a test, version 6.1 found an address written in the text but missed one that stood only in a `mailto:` link. `grep -Eoh 'mailto:[^"?]+'` over a saved copy catches those
+- **Crawling with a session cookie.** CeWL requests every linked page, which includes logout and delete links
 
 ---
 
@@ -98,3 +98,4 @@ hashcat --stdout -r rules/best66.rule words.txt | sort -u > candidates.txt
 ## References
 
 - [digininja/CeWL: README](https://github.com/digininja/CeWL)
+- Based on: TryHackMe, [*Introduction to Wordlists*](https://tryhackme.com/room/introductiontowordlists)

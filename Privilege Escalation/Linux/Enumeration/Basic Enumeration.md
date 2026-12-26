@@ -1,7 +1,7 @@
 ---
 title: "Basic Enumeration"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [enumeration, linux, privesc, technique]
 ---
@@ -31,21 +31,21 @@ Manual checks to run right after getting a shell on a Linux host. They show who 
 hostname
 ```
 
-The name can be meaningless, but on company networks it often gives the role away, such as `FIN-DB-02`.
+Naming schemes often encode the department, role and number of a host. `FIN-DB-02` suggests a finance database server, and that a `FIN-DB-01` may exist.
 
 ### OS and kernel
 
 ```bash
 cat /etc/os-release      # distribution and version
-cat /etc/issue           # login banner, may be customized
 uname -a                 # kernel version and architecture
 cat /proc/version        # kernel version and the compiler that built it
+cat /etc/issue           # login banner, may be customized
 ```
 
-- The kernel version tells you which kernel exploits to consider, see [[Automated Enumeration Tools|Linux Exploit Suggester]].
-- Distributions backport fixes, so compare the full package version and not only the upstream number.
-- Any of these text files can be edited by an administrator. Check more than one.
-- `/proc/version` names the compiler used to **build** the kernel. It doesn't mean that `gcc` is installed. Check that with `which gcc cc`.
+- The **distribution release** shows whether the system still receives updates.
+- The **full kernel version**, including the package suffix, is the basis for finding kernel exploits, see [[Automated Enumeration Tools|Linux Exploit Suggester]]. The upstream version alone is misleading, because distributions backport fixes.
+- `uname` and `/proc/version` report the running kernel. `/etc/issue` is a banner that is often replaced with a legal notice, so don't rely on it.
+- `/proc/version` names the compiler that built the kernel, not one installed on this host. Check for a compiler with `which gcc cc`.
 
 ## Users and Privileges
 
@@ -64,7 +64,7 @@ Look for groups that lead to root on their own: `sudo`, `wheel`, `docker`, `lxd`
 sudo -l
 ```
 
-Lists what you may run through sudo, as which user, and whether a password is needed. See [[Sudo Exploitation]].
+Lists the commands you may run through sudo, as which user, and whether a password is needed. Run it early, because a single rule for an exploitable program is enough for root. It may prompt for your password, and sudo can log the call (`COMMAND=list`). [[Sudo Exploitation]] explains the output.
 
 ### /etc/passwd
 
@@ -82,7 +82,7 @@ history
 cat ~/.bash_history
 ```
 
-Old commands show how the system is used and sometimes hold passwords. More in [[History, Config and SSH Files]].
+Look for passwords passed as arguments, paths of scripts and backups, and other hosts the user connects to. More in [[History, Config and SSH Files]].
 
 ### Environment
 
@@ -90,31 +90,32 @@ Old commands show how the system is used and sometimes hold passwords. More in [
 (env || set) 2>/dev/null
 ```
 
-Look for passwords, tokens, and API keys. `PATH` may show a compiler or a scripting language, or a directory you can write to, see [[Exploiting PATH Variable]].
+- Passwords, tokens, and API keys are often passed to services in environment variables.
+- Directories in `PATH` such as `/opt/...` or `/usr/local/go/bin` point to manually installed software.
+- A writable directory in `PATH` can be exploited, see [[Exploiting PATH Variable]].
 
 ## Processes
 
 ```bash
-ps aux
+ps aux       # all processes with owner and full command line
+ps axjf      # process tree, shows which process started which
+ps -A        # all processes, program names only
 ```
 
-| Column | Meaning |
-|--------|---------|
-| `USER` | Owner of the process |
-| `PID` | Process ID |
-| `TTY` | Terminal it is attached to, `?` for none |
-| `TIME` | CPU time used, not how long it has been running |
-| `COMMAND` | Command line with its arguments |
+| Column of `ps aux` | What to look for |
+|--------------------|------------------|
+| `USER` | Services that run as root without needing to |
+| `COMMAND` | Passwords in arguments, scripts in writable directories |
+| `PID` | Process ID, for `/proc/PID/` |
+| `TTY` | `?` means no terminal, usually a service |
+| `START` | When the process was started |
+| `TIME` | CPU time consumed, not the running time. An idle service can show `0:00` after a month |
 
-- **`ps -A`** — every process, short format without arguments.
-- **`ps aux`** — processes of all users (`a`), with the owner (`u`), including those without a terminal (`x`).
-- **`ps axjf`** — the same processes as a tree, so you can see what started what.
-
-Look for services running as root that don't need to, and for passwords in arguments. Short-lived processes don't show up here, see [[Process Snooping]].
+Short-lived processes rarely appear in this output, see [[Process Snooping]].
 
 ## Files
 
-Always use `ls -la`, so hidden files and permissions are shown. For searching the whole system, see [[Find Command]].
+`ls -la` also lists hidden entries such as `.ssh`, `.env` and `.git`, together with the owner and mode. For searching the whole system, see [[Find Command]].
 
 ## Network
 
@@ -126,7 +127,7 @@ ip route
 ip neigh                 # hosts it talked to recently
 ```
 
-A second interface or an unknown route can mean that this host is a way into another network, see [[SSH Tunnels]].
+Compare the networks with the scope of the test. If the host is connected to a range you can't reach directly, it can serve as a pivot, see [[Pivoting Basics]] and [[SSH Tunnels]].
 
 ### Connections and listening ports
 
@@ -135,19 +136,18 @@ ss -tulpn                # listening TCP and UDP ports, numeric, with process
 ss -tan                  # all TCP connections
 ```
 
-Services on `127.0.0.1` matter most: they can't be seen from outside, and they are often less protected. `ss` replaces `netstat`, which many current distributions no longer install. When you do have `netstat`:
+Services on `127.0.0.1` matter most: they can't be seen from outside, and they are often less protected. `ss` replaces `netstat`, which many current distributions no longer install. The options are largely the same:
 
-| Command | Shows |
-|---------|-------|
-| `netstat -a` | All listening ports and connections |
-| `netstat -at`, `netstat -au` | TCP only, UDP only |
-| `netstat -lt` | TCP ports in listening mode |
-| `netstat -tpl` | Listening TCP ports with PID and program name |
-| `netstat -ano` | All sockets, numeric, with timers |
-| `netstat -s` | Statistics per protocol |
-| `netstat -i` | Interface statistics |
+| Output | `ss` | `netstat` |
+|--------|------|-----------|
+| Listening TCP and UDP ports with their programs | `ss -tulpn` | `netstat -tulpn` |
+| TCP only, UDP only | `ss -ta`, `ss -ua` | `netstat -ta`, `netstat -ua` |
+| All sockets, including established connections | `ss -an` | `netstat -an` |
+| All sockets, with timers | `ss -ano` | `netstat -ano` |
+| Totals per protocol | `ss -s` (shorter) | `netstat -s` |
+| Traffic per interface | `ip -s link` | `netstat -i` |
 
-The PID column is empty for processes of other users unless you are root.
+Without root, both tools show the process only for sockets of your own processes.
 
 ## Related Notes
 

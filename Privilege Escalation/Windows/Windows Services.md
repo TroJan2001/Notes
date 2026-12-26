@@ -1,12 +1,12 @@
 ---
 title: "Windows Services"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [privesc, technique, windows]
 ---
 
-Windows services run in the background under a set account, often `LocalSystem`. They are started and configured by the Service Control Manager ([[services.exe]]). If a low-privileged user can change what a service runs, or how it is configured, that user can run code as the service's account.
+A Windows service is a background program that runs without a user logon, under a configured account that is often `LocalSystem`. The Service Control Manager, or SCM ([[services.exe]]), starts services and manages their configuration. A low-privileged user who can modify the program of a service or its configuration can run code under that account.
 
 ---
 
@@ -20,9 +20,9 @@ sc qc <service>
 - **SERVICE_START_NAME** — the account it runs as
 - **START_TYPE** — auto, manual or disabled
 
-From PowerShell, write `sc.exe`. In Windows PowerShell plain `sc` is an alias for `Set-Content`.
+In Windows PowerShell, use `sc.exe` with the extension, because `sc` is an alias for `Set-Content`.
 
-Configuration is stored in the registry under `HKLM\SYSTEM\CurrentControlSet\Services\<service>`:
+The configuration is stored in the registry under `HKLM\SYSTEM\CurrentControlSet\Services\<service>`:
 
 ![The registry key of a service: Start, ImagePath and ObjectName tell services.exe what to run, when, and under which account.](../../Attachments/figures/service-registry-key.svg)
 
@@ -30,7 +30,7 @@ Configuration is stored in the registry under `HKLM\SYSTEM\CurrentControlSet\Ser
 - **ObjectName** — the account
 - **Security** — a subkey with the service's security descriptor, which holds the DACL. Not every service has it, and a default descriptor applies when it is missing
 
-Each service also has a **DACL** that decides who may start, stop or reconfigure it. By default only administrators can change a service. View the DACL with `sc sdshow <service>`, AccessChk, or System Informer (formerly Process Hacker).
+The **DACL** in that descriptor controls access to the service itself. The EXE file has its own permissions. Starting, stopping and reconfiguring a service are separate rights, and by default only administrators can reconfigure one. View it with `sc sdshow <service>`, AccessChk, or System Informer (formerly Process Hacker).
 
 ### Three Different Weaknesses
 
@@ -86,7 +86,7 @@ move C:\Windows\Temp\swap-svc.exe C:\path\to\service.exe
 icacls C:\path\to\service.exe /grant Everyone:F
 ```
 
-The service runs as another account, and `icacls` makes sure that account can execute the file.
+The `icacls` command ensures that the account of the service can read and execute the new file.
 
 **5. Start a listener, then restart the service:**
 
@@ -103,7 +103,7 @@ sc start <service>
 
 ## Unquoted Service Paths
 
-When a path contains spaces and has no quotes, Windows can't tell where the program name ends. It tries each possibility in turn. For this service path:
+If a service path contains spaces and isn't enclosed in quotes, Windows can't distinguish the program name from its arguments. It treats the part before each space as a possible program name and tries them from left to right. For this service path:
 
 ```
 C:\Apps\Print Queue Agent\bin\pqagent.exe
@@ -154,7 +154,7 @@ icacls C:\Apps\Print.exe /grant Everyone:F
 
 ## Insecure Service Permissions
 
-Here the weak ACL is on the **service itself**, not on its file. If you hold `SERVICE_CHANGE_CONFIG`, or `SERVICE_ALL_ACCESS` which includes it, you can point the service at any program and any account.
+This weakness concerns the permissions of the service object, not of its files. The right `SERVICE_CHANGE_CONFIG` allows a user to change the configuration of a service, including its program and account. `SERVICE_ALL_ACCESS` includes this right.
 
 ![Weak service permissions: with SERVICE_CHANGE_CONFIG you rewrite the program and the account of a service, and at the next start the Service Control Manager runs your file as SYSTEM](../../Attachments/figures/weak-service-permissions.svg)
 

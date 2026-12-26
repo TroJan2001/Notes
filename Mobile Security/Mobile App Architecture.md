@@ -1,12 +1,12 @@
 ---
 title: "Mobile App Architecture"
 created: 2026-11-16
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [mobile, architecture, concept]
 ---
 
-Understanding what's inside a mobile app package is the foundation of mobile pentesting. You can't find vulnerabilities if you don't know where to look.
+The structure of an app package, the sandbox it runs in and the ways apps communicate define the attack surface of a mobile application.
 
 ## The Application Package
 
@@ -26,7 +26,7 @@ Both can be unzipped and inspected. Inside you'll find:
 
 ## The Manifest
 
-The first file to check on every engagement. It's the app's declaration to the OS.
+The manifest declares the app's identity, permissions and components to the operating system. Check it first on every engagement.
 
 **Android** — `AndroidManifest.xml`:
 - App name, package name, SDK versions
@@ -42,7 +42,7 @@ The first file to check on every engagement. It's the app's declaration to the O
 
 ## The Sandbox
 
-Every app is locked into its own **sandbox**: it sees its own files and memory, and the operating system refuses everything else. The two platforms enforce it differently:
+Every app runs in its own **sandbox**: it can access its own files and memory, and the operating system blocks direct access to those of other apps. The two platforms enforce it differently:
 
 - **Android** gives each app its own Linux user ID and private directory (`/data/data/<package>`), with SELinux on top
 - **iOS** runs all third-party apps as the same `mobile` user and keeps them apart with a kernel sandbox policy and a random container path per app
@@ -56,7 +56,7 @@ adb shell ps -A -o USER,NAME | grep com.example
 adb shell run-as com.example.app ls -l shared_prefs databases
 ```
 
-The sandbox defines the attack surface — if an app weakens its own isolation (misconfiguration) or you find a sandbox escape, that's a serious finding.
+An app that weakens its own isolation through a misconfiguration is a finding, and a sandbox escape is a serious one.
 
 ## Application Components (Android)
 
@@ -73,11 +73,11 @@ Each component can be:
 - **Internal** — only accessible within the app
 - **Exported** (`android:exported="true"`) — accessible to other apps on the device, unless a permission is required
 
-An exported component that shouldn't be exposed = attack surface. A malicious app can call it directly, bypassing authentication.
+A component that is exported by mistake adds attack surface: a malicious app can call it directly and bypass the login.
 
 ## Inter-App Communication
 
-The sandbox doesn't mean zero communication — the OS provides **supervised channels**:
+Apps can still communicate through channels that the operating system controls:
 
 - **Intents** (Android) — messages routed through the OS. Explicit (targets a specific app) or implicit (any app that can handle it)
 - **Content Providers** — controlled data-sharing interfaces queried through the OS
@@ -97,3 +97,4 @@ Security risk: sensitive data passed through implicit intents or custom URL sche
 - [OWASP MASTG: Mobile Application Security Testing Guide](https://mas.owasp.org/MASTG/)
 - [Android Developers: application sandbox](https://source.android.com/docs/security/app-sandbox)
 - [Apple Platform Security: security of runtime process in iOS](https://support.apple.com/guide/security/security-of-runtime-process-sec15bfe098e/web)
+- Based on: TryHackMe, [*Mobile Application Security*](https://tryhackme.com/room/mobilesecurity)

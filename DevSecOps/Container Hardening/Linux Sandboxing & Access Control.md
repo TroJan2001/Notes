@@ -1,7 +1,7 @@
 ---
 title: "Linux Sandboxing & Access Control"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, containers, devsecops, hardening, linux]
 ---
@@ -42,7 +42,7 @@ tags: [concept, containers, devsecops, hardening, linux]
         
     - **AppArmor:** Uses filesystem paths to allow/deny access
         
-- **Key difference from DAC:** Rules are **mandatory**, not discretionary. Even root is temporarily blocked from disallowed actions.
+- **Key difference from DAC:** Rules are **mandatory**, not discretionary. While the policy is enforced, disallowed actions are blocked for root too.
     
 
 **SELinux example:**
@@ -110,7 +110,7 @@ tags: [concept, containers, devsecops, hardening, linux]
 
 ![A call to open passes seccomp first, then the owner and mode check with capabilities, then AppArmor or SELinux. Any of them can refuse it](../../Attachments/figures/syscall-check-order.svg)
 
-- **Definition:** Linux feature allowing userspace programs to define filters on allowed system calls
+- **Definition:** a kernel feature that restricts the system calls of a process. A small filter program (BPF) is installed for the process, and the kernel runs it on every system call to allow or refuse the call
     
 - **Scope:** Process-level syscall restriction
     
@@ -123,13 +123,13 @@ tags: [concept, containers, devsecops, hardening, linux]
 
 - **What it filters:** the number of the system call and its arguments. The filter can't follow a pointer, so it sees that a program calls `open`, but not which path it asks for.
     
-- **What that buys you:** a process can only reach the kernel code it is allowed to call. If `keyctl` has a bug that raises privileges, a container whose filter blocks `keyctl` can't use it. Docker's default profile does block it.
+- **Benefit:** the process can only reach kernel code behind the calls it is allowed to make, which reduces the attack surface of the kernel. If `keyctl` has a bug that raises privileges, a container whose filter blocks `keyctl` can't use it. Docker's default profile does block it.
     
-- **What it costs:** a tight filter needs a list of the calls the program really makes. Block one too many and the program fails, so most people start from a default profile.
+- **Cost:** a strict filter requires a complete list of the calls the program makes. If a required call is blocked, the program fails, so a default profile is the usual starting point.
     
-- **It is one layer.** The kernel documentation says that filtering system calls isn't a sandbox by itself, and expects it to be combined with other hardening, such as an LSM.
+- **One layer only:** the kernel documentation says that filtering system calls isn't a sandbox by itself, and expects it to be combined with other hardening, such as an LSM.
     
-- **It is inherited:** child processes run under the same filter. To install one, a process needs `no_new_privs` or `CAP_SYS_ADMIN`.
+- **Inheritance:** child processes run under the same filter. To install one, a process needs `no_new_privs` or `CAP_SYS_ADMIN`.
     
 - **Example:** Docker's default profile is an allowlist. It leaves out about 44 of the more than 300 system calls, among them `mount`, `unshare` and `kexec_load`. Some come back with a capability: a container started with `--cap-add SYS_ADMIN` may use `unshare`. `ptrace` is allowed again on kernels from 4.8, because before that it could be used to bypass seccomp.
     
@@ -162,7 +162,7 @@ tags: [concept, containers, devsecops, hardening, linux]
 
 ## 4. Capabilities — Fine-Grained Privilege Control
 
-- **Definition:** Mechanism to split root privileges into discrete units; processes can **drop capabilities**
+- **Definition:** the privileges of root divided into separate units. A process can hold individual capabilities without running as root, and can **permanently drop** those it doesn't need
     
 - **Example capabilities:** `CAP_NET_RAW`, `CAP_DAC_OVERRIDE`
     
@@ -172,16 +172,16 @@ tags: [concept, containers, devsecops, hardening, linux]
     
 - **Use case:** Reduce damage if a privileged process is compromised
     
-- **Limitation:** Limited number of capabilities; some are still effectively root-equivalent
+- **Limitation:** the capabilities differ widely in scope, and some of them, such as `CAP_SYS_ADMIN`, are close to full root privileges
     
 
 **In practice:**
 
-- A process that runs as root but has dropped `CAP_NET_RAW` can't open raw sockets. Without `CAP_DAC_OVERRIDE` it has to pass the normal file permission checks like everybody else.
+- A process that runs as root but has dropped `CAP_NET_RAW` can't open raw sockets. Without `CAP_DAC_OVERRIDE` it is subject to the normal file permission checks.
     
-- The units are coarse. `CAP_SYS_ADMIN` alone covers mounting, swap, the host name and much more, and capabilities(7) says it could be called "the new root".
+- Some capabilities are very broad. `CAP_SYS_ADMIN` alone covers mounting, swap, the host name and much more, and capabilities(7) says it could be called "the new root".
     
-- So check **which** capabilities are left, not how many. `CAP_SYS_MODULE` loads kernel modules, and code in the kernel can do anything.
+- Check **which** capabilities remain, not how many. `CAP_SYS_MODULE`, for example, allows loading a kernel module, which gives full control of the kernel.
     
 
 ---
@@ -192,7 +192,7 @@ tags: [concept, containers, devsecops, hardening, linux]
 |---|---|---|---|---|
 |seccomp|Syscalls per process|Low-level, syscall-based|Kernel|Cannot bypass while filter is active; must restart/change process|
 |AppArmor|Files, paths, process network/capabilities|Medium, path-based|Kernel/MAC|Root can edit policy, disable enforcement|
-|Capabilities|Privileges of process|Coarse-grained|Kernel|Root can regain privileges; limited fine-grained control|
+|Capabilities|Privileges of process|Coarse-grained|Kernel|Dropped from the bounding set, a capability can't be regained; broad ones that remain can defeat the restriction|
 
 ---
 

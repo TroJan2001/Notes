@@ -1,16 +1,16 @@
 ---
 title: "Cloud IAM"
 created: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [cloud, iam, concept]
 ---
 
-Identity is where most cloud compromises start. A leaked access key with over-permissive policies beats a memory-corruption exploit nine times out of ten.
+Identity and Access Management (IAM) controls which identity may perform which action on which cloud resource. Apart from resources that are public, every action in a cloud account, from reading a file to creating an administrator, is an authenticated API call. An attacker with valid credentials and broad permissions therefore doesn't need an exploit, which makes identities the main subject of a cloud assessment.
 
 ## IAM Policies
 
-JSON documents that specify who can do what to which resources. Three fields carry the meaning (AWS syntax; Azure and Google Cloud bind roles to identities at a scope instead):
+An AWS policy is a JSON document that is attached to a user, group, role or resource. (Azure and Google Cloud instead assign a predefined or custom role to an identity at a certain scope.) The main elements of a policy statement:
 
 | Field | Purpose | Example |
 |-------|---------|---------|
@@ -28,7 +28,10 @@ JSON documents that specify who can do what to which resources. Three fields car
 { "Effect": "Allow", "Action": "*", "Resource": "*" }
 ```
 
-First thing to check in any policy: **wildcards in Action and Resource**. `*` on both = do anything to anything.
+The second statement grants full administrative access. Check every policy for wildcards in `Action` and `Resource`. A wildcard in only **one** of them can also be a finding:
+
+- `"s3:*"` on a single bucket includes deleting its objects and changing its policy.
+- `"iam:PassRole"` on `"*"` allows an identity that can launch instances or create functions to assign them a more privileged role than its own, provided that the role trusts the service.
 
 ### How a Request Is Decided
 
@@ -41,39 +44,51 @@ First thing to check in any policy: **wildcards in Action and Resource**. `*` on
 
 ## Roles
 
-In AWS, a **role** is an identity with its own permission policies and no long-term password or access key. Whoever is trusted to assume it gets **temporary credentials** scoped to that role's policies.
+An AWS **role** is an identity with its own permissions but without a password or long-term access key. Its **trust policy** defines who may assume it: a user, an account, or a service such as EC2. The caller receives temporary credentials that expire.
 
-Why attackers care:
-1. **Privilege escalation** — compromised user may be able to assume a more powerful role
-2. **IMDS credentials** — VMs are assigned roles, and the metadata service hands out temporary creds for them
+Roles matter to an attacker for two reasons:
 
-## The IAM Enumeration Checklist
+- **Privilege escalation:** a user with few permissions may be allowed to assume a more privileged role. Review trust policies in addition to the user's own permissions.
+- **Instance credentials:** applications on a VM obtain the credentials of its role from the metadata service, and so can anyone who controls requests from that VM. See [[Cloud Compute & Metadata]].
 
-When you land cloud credentials (leaked config, SSRF, compromised service):
+## IAM Enumeration Checklist
 
-1. Which identity do these credentials belong to?
-2. What policies are attached (directly or through groups)?
-3. Which roles can this identity assume?
-4. Are any policies over-permissive (wildcards)?
-5. What's the scope — single resource or whole account?
+Use these read-only calls after obtaining AWS credentials. Each call is recorded in CloudTrail:
 
-Cloud equivalent of `whoami` → `sudo -l` → `id` on Linux. On AWS, start with:
+| Question | Command |
+|----------|---------|
+| Which account and identity is this? | `aws sts get-caller-identity` |
+| Which managed policies does the user have? | `aws iam list-attached-user-policies --user-name <user>` |
+| Which inline policies? | `aws iam list-user-policies --user-name <user>` |
+| Which groups is the user in? | `aws iam list-groups-for-user --user-name <user>` |
+| Which policies does a group have? | `aws iam list-attached-group-policies --group-name <group>` |
+| Which managed policies does a role have? | `aws iam list-attached-role-policies --role-name <role>` |
+| Which inline policies does a role have? | `aws iam list-role-policies --role-name <role>` |
+| Which version of a policy is active? | `aws iam get-policy --policy-arn <arn>` |
+| What does that version contain? | `aws iam get-policy-version --policy-arn <arn> --version-id <version>` |
+| Who may assume which role? | `aws iam list-roles --query "Roles[].[RoleName,AssumeRolePolicyDocument]"` |
 
-```bash
-aws sts get-caller-identity
-aws iam list-attached-user-policies --user-name <user>
-aws iam list-attached-role-policies --role-name <role>
-```
+`get-caller-identity` requires no permissions. The `iam` calls need read access to IAM and often fail, but the credentials can still be valid for other services such as S3 or EC2.
 
-## The Pattern Behind Most Cloud Breaches
+Evaluate the results by three criteria:
 
-**Over-permissive policies + exposed keys.** Keys leak constantly:
-- Committed to public Git repos
-- Embedded in container images on public registries
-- Left in config files backed up to public buckets
-- Visible in screenshots posted to tickets
+- **Excess:** wildcards or actions beyond the purpose of the identity
+- **Reach:** roles that the identity can assume, in this or another account
+- **Scope:** a single resource, a service or the whole account. The scope largely determines the severity in the report
 
-The keys are just strings. They become a breach when the identity behind them has wildcard permissions.
+## Common Key Exposure Paths
+
+A long-term access key consists of two strings and is accepted from any network unless a policy restricts it. Typical places where copies are exposed:
+
+| Where you are testing | Where keys are found | How to check |
+|-----------------------|----------------------|--------------|
+| **On a compromised host** | `~/.aws/credentials`, environment variables, shell history | Read the files, run `env` |
+| **Inside the company** | Ticket systems, chats and wikis, also as screenshots | Search for `AKIA`, the prefix of a long-term AWS access key ID. A text search misses images |
+| **From the internet** | Open storage with backups or `.env` files | [[Cloud Storage Security]] |
+| | Published container images, in any layer | `docker history`, `docker save`, see [[Docker]] |
+| | Public Git repositories, including files that were deleted later | Gitleaks or TruffleHog over the full history |
+
+The impact of an exposed key depends on its permissions, so document both in the report: how the key was exposed and what it allows. Temporary role credentials reduce the likelihood of exposure, and least-privilege policies limit the impact.
 
 ## Provider Mapping
 
@@ -94,3 +109,4 @@ The keys are just strings. They become a breach when the identity behind them ha
 - [AWS IAM User Guide: how enforcement logic evaluates requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html)
 - [AWS IAM User Guide: IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
 - [Amazon S3 User Guide: identity-based policy examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html)
+- Based on: TryHackMe, [*Cloud Security Fundamentals*](https://tryhackme.com/room/cloudsecurityfundamentals)

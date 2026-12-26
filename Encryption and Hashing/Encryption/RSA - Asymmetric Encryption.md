@@ -10,7 +10,7 @@ RSA (Rivest-Shamir-Adleman) is an asymmetric algorithm: anything encrypted with 
 
 ## The Maths
 
-RSA rests on factoring being hard. Multiplying two primes is quick (131 × 173 = 22663). Going back from 22663 to its two primes takes work, and with primes of 1024 bits each (more than 300 digits) it is out of reach.
+RSA's security rests on the difficulty of factoring large numbers. The modulus `n` is public, and anyone who can factor it into its two primes can compute the private key. A short loop factors 22663 into 131 × 173. For a 2048-bit `n`, whose primes have more than 300 digits each, no known method on current computers is practical.
 
 ### Variables
 
@@ -25,19 +25,21 @@ RSA rests on factoring being hard. Multiplying two primes is quick (131 × 173 =
 
 The public key is `(n, e)`. The private key is `(n, d)`.
 
-### Algorithm
+### Key Generation, Encryption and Decryption
 
-1. Pick two random primes `p` and `q`, and compute `n = p × q`.
-2. Compute `ϕ(n) = (p − 1)(q − 1) = n − p − q + 1`. Pick `e` and `d` so that `e × d ≡ 1 mod ϕ(n)`.
-3. Encrypt: c = m$^e$ mod n
-4. Decrypt: m = c$^d$ mod n. This works because m$^{ed}$ = m$^{kϕ(n)+1}$ = m (mod n), which is why step 2 ties `e` and `d` together.
+| Step | Formula | Worked example |
+|------|---------|--------------------|
+| 1. Choose two random primes | `p`, `q` | 211 and 241 |
+| 2. Compute the modulus | `n = p × q` | 50851 |
+| 3. Compute ϕ(n), kept secret | `ϕ(n) = (p − 1)(q − 1) = n − p − q + 1` | 210 × 240 = 50400 |
+| 4. Choose the public exponent | `e`, no common factor with `ϕ(n)` | 17 |
+| 5. Compute the private exponent | `d`, so that `e × d ≡ 1 mod ϕ(n)` | 20753, because 17 × 20753 = 352801 = 7 × 50400 + 1 |
+| Encrypt with `(n, e)` | c = m$^e$ mod n | 2024$^{17}$ mod 50851 = 16967 |
+| Decrypt with `(n, d)` | m = c$^d$ mod n | 16967$^{20753}$ mod 50851 = 2024 |
 
-### Worked Example
+Decryption reverses encryption because `e × d` is a multiple of `ϕ(n)` plus 1, and raising a number to such a power modulo `n` returns the same number: m$^{ed}$ = m$^{kϕ(n)+1}$ = m (mod n). Computing `d` requires `ϕ(n)`, and `ϕ(n)` requires `p` and `q`, so both primes must stay secret.
 
-1. `p = 211`, `q = 241`, so `n = 50851`.
-2. `ϕ(n) = 50851 − 211 − 241 + 1 = 50400`. With `e = 17` and `d = 20753`, `e × d = 352801` and `352801 mod 50400 = 1`. Public key `(50851, 17)`, private key `(50851, 20753)`.
-3. To send `m = 2024`: c = 2024$^{17}$ mod 50851 = 16967
-4. To decrypt: m = 16967$^{20753}$ mod 50851 = 2024
+The same example in Python:
 
 ```python
 p, q, e = 211, 241, 17
@@ -59,13 +61,13 @@ This is textbook RSA. Real use needs randomised padding: **OAEP** for encryption
 
 Challenges usually break the key generation, not the maths:
 
-- **Small or known `n`** — factor it, or look it up, then compute `d`
-- **Shared primes** — two moduli with a common factor fall to `gcd(n1, n2)`
-- **Close `p` and `q`** — Fermat factorisation
-- **Small `e`, no padding** — if m$^e$ < n, the ciphertext is just an integer root away
-- **Weak randomness** — if `p` and `q` can be guessed, nothing else matters
+- **Small or known `n`**: factor it, or look it up, then compute `d`
+- **Shared primes**: two moduli with a common factor fall to `gcd(n1, n2)`
+- **Close `p` and `q`**: Fermat factorisation
+- **Small `e`, no padding**: if m$^e$ < n, the ciphertext is just an integer root away
+- **Weak randomness**: a poor random number generator draws the primes from a small set that can be searched completely
 
-Tools: [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool) automates most of these. [rsatool](https://github.com/ius/rsatool) rebuilds a private key file from `p` and `q` or from `n` and `d`.
+[RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool) automates most of these attacks. [rsatool](https://github.com/ius/rsatool) rebuilds a private key file from `p` and `q` or from `n` and `d`.
 
 ## Useful Commands
 

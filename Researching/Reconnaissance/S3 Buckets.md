@@ -1,14 +1,14 @@
 ---
 title: "S3 Buckets"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [technique, osint, recon, cloud]
 ---
 
 # S3 Buckets
 
-Amazon S3 (Simple Storage Service) stores files in "buckets" accessible over HTTP/HTTPS. When access permissions are misconfigured, sensitive files become publicly readable — or even writable. New buckets block public access by default, so an open bucket today means someone turned that off, or it is an old one.
+Amazon S3 (Simple Storage Service) is the object storage service of AWS. It stores files as objects in **buckets**, and each bucket is reachable over HTTP(S) under its own address. The bucket policy and the ACLs determine whether anonymous users can list, read or write objects, and a misconfiguration there exposes the data. New buckets block public access by default, so an open bucket is either an old one or had this protection switched off.
 
 ---
 
@@ -22,19 +22,25 @@ https://{name}.s3.amazonaws.com                # legacy global endpoint
 
 A request to the wrong region gets a redirect (301 or 307) that points at the right one. When you search source code, match the regional form too, not only `s3.amazonaws.com`.
 
-The bucket name is chosen by the owner (e.g., `example-assets.s3.amazonaws.com`) and by default is unique across all AWS customers, which is what makes guessing names work. A name with dots breaks HTTPS in the virtual-hosted form, because the wildcard certificate covers only one label: use the path style for those.
+By default, bucket names are globally unique across all AWS accounts. The name alone is therefore enough to address a bucket, which makes guessing names practical. A name with dots breaks HTTPS in the virtual-hosted form, because the wildcard certificate covers only one label: use the path style for those.
 
 ---
 
 ## Discovery Methods
 
-| Method | How |
-|--------|-----|
-| **Page source** | `grep -Eo "[a-z0-9.-]*s3[a-z0-9.-]*\.amazonaws\.com[^\"' ]*" page.html` |
-| **GitHub repos** | Search target's repos for S3 URLs or AWS config files |
-| **DNS CNAME** | `dig target.com` — may show S3 CNAME records |
-| **Certificate transparency** | Check crt.sh for S3-related subdomains |
-| **Brute-force naming** | Try `{company}-backup`, `{company}-logs`, `{company}-media`, `{company}-uploads`, `{company}-staging`, `{company}-terraform` |
+Bucket names usually appear in public sources, because websites and applications load files directly from the bucket. Search the sources that name real buckets before guessing:
+
+| Order | Source | Method |
+|-------|--------|--------|
+| 1 | **Pages and scripts of the site** | Search the HTML and JavaScript for S3 URLs (command below) |
+| 2 | **DNS** | `dig files.example.com`: a CNAME that ends in `amazonaws.com` |
+| 3 | **Certificate Transparency** | Collect hostnames from crt.sh and resolve them |
+| 4 | **Public repositories** | Search for `amazonaws.com`, `s3://` and AWS configuration files |
+| 5 | **Name guessing** | Company or product name plus `-backup`, `-logs`, `-media`, `-uploads`, `-staging` or `-terraform` |
+
+```bash
+curl -s https://example.com | grep -Eo "[a-z0-9.-]*s3[a-z0-9.-]*\.amazonaws\.com[^\"' ]*"
+```
 
 ### Automated Tools
 
@@ -54,7 +60,7 @@ cloud_enum -k target-company
 
 ![Status codes for a bucket name: 404 no such bucket, 403 exists but closed, 200 anyone can list it, 301 another region.](../../Attachments/figures/s3-bucket-status-codes.svg)
 
-A `404` for a name that the target's own DNS still points to is a finding of its own. A deleted name in the global namespace is free again, so anyone can create a bucket with it and serve content on the target's subdomain (**subdomain takeover**).
+A `404` for a name that the target's own DNS still points to is a separate finding. A deleted name in the global namespace is free again, so anyone can create a bucket with it and serve content on the target's subdomain (**subdomain takeover**).
 
 Newer buckets can live in an **account regional namespace** instead. You recognise them by the ending: `name-<12-digit account ID>-<region>-an`. Only the owning account can ever create names there, so they can't be taken over, but each URL gives away the account ID.
 
@@ -78,7 +84,7 @@ aws s3 ls s3://bucket-name --no-sign-request
 aws s3 cp s3://bucket-name/file.txt . --no-sign-request
 ```
 
-Then repeat with your own AWS account, without `--no-sign-request`. An ACL grant to the `AuthenticatedUsers` group sounds like "our staff" but covers every AWS account there is, and an anonymous test doesn't show it. Test write access only if the scope allows it, with one harmless, clearly named file that you delete afterwards.
+Then repeat with your own AWS account, without `--no-sign-request`. An ACL grant to the `AuthenticatedUsers` group covers every AWS account, not only those of the organization, and an anonymous test doesn't reveal it. Test write access only if the scope allows it, with one harmless, clearly named file that you delete afterwards.
 
 ---
 

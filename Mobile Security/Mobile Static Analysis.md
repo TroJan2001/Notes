@@ -1,12 +1,12 @@
 ---
 title: "Mobile Static Analysis"
 created: 2026-11-16
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [mobile, static-analysis, technique]
 ---
 
-Static analysis means pulling apart the app package and examining it **without running it**. Often yields the quickest findings.
+Static analysis means pulling apart the app package and examining it **without running it**. It often gives the first findings.
 
 ## Step 1: Get the Package
 
@@ -41,7 +41,7 @@ adb pull /data/app/~~<random>/com.example.app-<random>/base.apk
 
 | What to check | Why it matters | OWASP |
 |---------------|---------------|-------|
-| Over-requested permissions | Camera, contacts, mic on a calculator app? More permissions = bigger blast radius if compromised | M8 |
+| Over-requested permissions | A calculator that requests camera, contacts and microphone. Each extra permission increases the damage if the app is compromised | M8 |
 | `android:exported="true"` on components | Other apps can call them directly, bypassing authentication. Apps targeting Android 12+ must state it on every component with an intent filter | M8 |
 | `android:debuggable="true"` | Attacker can attach debugger, dump memory, intercept calls | M8 |
 | `android:allowBackup="true"` | App data goes into backups. ADB extraction no longer works for apps targeting Android 12+ unless debuggable | M8 |
@@ -57,7 +57,7 @@ adb pull /data/app/~~<random>/com.example.app-<random>/base.apk
 
 ## Step 4: Hunt for Hardcoded Secrets
 
-Developers leave things behind. Search everywhere:
+Search every part of the package:
 
 - **Decompiled source code** — API keys, passwords, encryption keys in Java/Kotlin/Swift/ObjC
 - **String resource files** — `strings.xml` (Android), `.plist` files (iOS)
@@ -87,7 +87,7 @@ What MobSF checks:
 - Transport security settings
 - Tracker detection
 
-Use MobSF as a **first pass** — surfaces obvious issues fast. Then do manual review for business logic flaws, subtle data handling issues, and context-dependent vulnerabilities that automation misses.
+Use MobSF as a **first pass** for the obvious issues. Then review manually for business logic flaws, subtle data handling issues, and context-dependent vulnerabilities that automation misses.
 
 ## Related Notes
 
@@ -99,3 +99,4 @@ Use MobSF as a **first pass** — surfaces obvious issues fast. Then do manual r
 
 - [OWASP MASTG: Mobile Application Security Testing Guide](https://mas.owasp.org/MASTG/)
 - [Android 12 behaviour changes](https://developer.android.com/about/versions/12/behavior-changes-12)
+- Based on: TryHackMe, [*Mobile Application Security*](https://tryhackme.com/room/mobilesecurity)

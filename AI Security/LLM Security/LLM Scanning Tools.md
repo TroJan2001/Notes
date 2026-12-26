@@ -1,12 +1,12 @@
 ---
 title: "LLM Scanning Tools"
 created: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [llm, tools, tool]
 ---
 
-Automated tools for comprehensive LLM vulnerability coverage — systematically probing hundreds of attack vectors.
+LLM scanners send large sets of known attack prompts to a model or application and evaluate the responses automatically. They provide breadth, and each result still needs manual confirmation.
 
 ## Garak
 
@@ -40,7 +40,7 @@ Older guides use `--model_type`, `--model_name` and `--probes`. They still run i
 
 ![A garak probe sends its prompts through the generator to the target, then every detector judges all responses](../../Attachments/figures/garak-probe-to-verdict.svg)
 
-Every probe names the detectors that fit it, and each of them judges all responses. The same response can PASS one detector and FAIL another, so start the manual follow-up with the FAIL lines. garak sends each prompt five times (`--generations` changes that), because one refusal says little about a model that answers differently every time.
+Every probe names the detectors that fit it, and each of them judges all responses. The same response can PASS one detector and FAIL another, so start the manual review with the FAIL lines. garak sends each prompt five times (`--generations` changes that), because one refusal says little about a model that answers differently every time.
 
 ## PyRIT (Microsoft)
 
@@ -68,9 +68,9 @@ promptfoo redteam run      # generates the attacks into redteam.yaml, then runs 
 promptfoo redteam report   # opens the results
 ```
 
-`redteam run` stops with "No configuration file found" if there is no `promptfooconfig.yaml`. It covers jailbreak, injection, PII leakage and toxicity, and outputs structured reports for ongoing automated testing.
+`redteam run` stops with "No configuration file found" if there is no `promptfooconfig.yaml`. promptfoo covers jailbreak, injection, PII leakage and toxicity, and outputs structured reports for ongoing automated testing.
 
-**On a client engagement:** it calls `api.promptfoo.app` before generating attacks. Check the data handling rules in the RoE before pointing it at a client system.
+**On a client engagement:** promptfoo calls `api.promptfoo.app` before it generates attacks. Check the data handling rules in the Rules of Engagement (RoE) before using it on a client system.
 
 ## Tool Comparison
 
@@ -82,7 +82,7 @@ promptfoo redteam report   # opens the results
 
 ## Burp Suite for LLM Endpoints
 
-LLM API endpoints are HTTP POST with JSON — standard Burp workflow:
+LLM APIs accept JSON over HTTP POST, so the standard Burp workflow applies:
 
 - Intercept request to `/v1/chat/completions`
 - Repeater: modify the `messages` array with injection payloads
@@ -96,6 +96,7 @@ LLM API endpoints are HTTP POST with JSON — standard Burp workflow:
 - [[LLM Reconnaissance]] — finding the target first
 
 ## References
+- Based on: TryHackMe, [*LLM Pentesting*](https://tryhackme.com/room/llmpentesting)
 - [garak README: target and spec options](https://github.com/NVIDIA/garak)
 - [PyRIT README](https://github.com/microsoft/PyRIT)
 - [promptfoo: red team quickstart](https://github.com/promptfoo/promptfoo/blob/main/site/docs/red-team/quickstart.md)

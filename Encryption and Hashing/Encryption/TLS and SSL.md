@@ -1,14 +1,20 @@
 ---
 title: "TLS and SSL"
 created: 2026-11-09
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, crypto, encryption, network]
 ---
 
 ## What Is TLS
 
-Transport Layer Security — encrypts communication between client and server. Successor to SSL. When someone says "SSL" today, they usually mean TLS.
+Transport Layer Security (TLS) protects the connection between a client and a server. It runs between TCP and the application protocol and provides three properties:
+
+- **Confidentiality**: the traffic is encrypted, so an eavesdropper can't read it
+- **Integrity**: a modified or injected message is detected
+- **Authentication**: a certificate proves the identity of the server and, optionally, of the client
+
+SSL is the predecessor of TLS, which replaced it in 1999. The term survives in expressions such as "SSL certificate", although all SSL versions are obsolete.
 
 | Version | Status |
 |---------|--------|
@@ -17,11 +23,9 @@ Transport Layer Security — encrypts communication between client and server. S
 | TLS 1.2 | Acceptable with ECDHE and AEAD cipher suites |
 | TLS 1.3 | Current (RFC 8446) |
 
-**Purpose:** Confidentiality (encryption), Integrity (tamper detection), Authentication (certificates prove identity).
-
 ## Why It Matters
 
-Without TLS, protocols like HTTP, FTP, SMTP, POP3, and IMAP send everything in **cleartext** — including credentials. Anyone on the network path (man-in-the-middle) can sniff the traffic.
+The original versions of HTTP, FTP and the mail protocols have no encryption. Anyone who can capture their packets, for example after ARP spoofing on the same network, can read credentials and content. TLS was added in two ways: on a separate port, or as an upgrade inside the cleartext connection:
 
 | Cleartext Protocol | Implicit TLS (own port) | Upgrade on the cleartext port |
 |-------------------|-------------------------|-------------------------------|
@@ -45,20 +49,26 @@ TLS 1.3, one round trip:
 
 ![TLS 1.3 handshake: ClientHello and ServerHello with key shares in cleartext, then encrypted certificate, signature and Finished, then application data.](../../Attachments/figures/tls13-handshake.svg)
 
-`openssl s_client -connect HOST:443 -msg` prints each message in this order, which is a good way to see a handshake once with your own eyes.
+`openssl s_client -connect HOST:443 -msg` prints each handshake message in this order.
 
 What a listener still learns from a TLS 1.3 connection: the IP addresses, the amount and timing of data, and usually the host name, because the SNI field in the ClientHello is sent in cleartext.
 
 TLS 1.2 takes two round trips, sends the certificate in cleartext before the key exchange, and still allows RSA key transport, which has no forward secrecy. TLS 1.3 removed static RSA and static DH, so recorded traffic stays safe if the server key leaks later.
 
-After the handshake, symmetric encryption is used (faster than asymmetric) for the actual data transfer.
+Asymmetric cryptography is used only during the handshake. Application data is encrypted with a symmetric cipher such as AES or ChaCha20, which is much faster (see [[Symmetric Encryption]]).
 
 ## Certificates
 
-- Issued by **Certificate Authorities (CAs)** — trusted third parties
-- Contain: domain names (Subject Alternative Name), public key, issuer, validity dates
-- Client checks: is the CA trusted? Is the domain correct? Is it in date? Details in [[PKI]]
-- **Self-signed certificates** — not trusted by browsers (no CA verification), common in labs/internal systems
+A certificate binds a public key to the host names it is valid for. A **Certificate Authority (CA)** signs it. Before a client continues, it checks:
+
+- **Trust**: the chain of signatures ends at a CA in the client's trust store
+- **Name**: the requested host name is listed in the Subject Alternative Name (SAN)
+- **Validity**: the current date is inside the validity period
+- **Possession**: the server's handshake signature matches the public key in the certificate
+
+[[PKI]] covers the chain, revocation and the OpenSSL commands.
+
+A **self-signed** certificate isn't issued by a CA, so browsers show a warning. It is common in labs and on internal devices. The traffic is encrypted all the same, but the client can't verify the server, and users who are used to clicking through the warning will also accept an attacker's certificate.
 
 ## Pentest Relevance
 

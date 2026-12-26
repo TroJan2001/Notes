@@ -1,12 +1,12 @@
 ---
 title: "regedit"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, sysadmin, windows]
 ---
 
-The **Windows Registry** is a hierarchical database that holds the configuration of Windows, its users, its hardware and its applications. Windows reads from it constantly while running. **regedit** is the editor that comes with it.
+**regedit** (Registry Editor) is the built-in editor for the **Windows Registry**, a tree of keys and named values in which Windows, its drivers and many programs store their settings. Many values are read throughout operation, not only at startup.
 
 > [!warning]
 > Changes take effect immediately and there is no undo. Export the key first (**File > Export**).

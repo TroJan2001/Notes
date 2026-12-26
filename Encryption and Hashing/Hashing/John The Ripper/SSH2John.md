@@ -1,7 +1,7 @@
 ---
 title: "SSH2John"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: tool
 tags: [tool, cracking, hashing, ssh]
 ---
@@ -106,3 +106,4 @@ ssh -i id_rsa user@target
 
 - [John the Ripper jumbo: ssh2john.py](https://github.com/openwall/john/blob/bleeding-jumbo/run/ssh2john.py)
 - [OpenSSH: private key format, PROTOCOL.key](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.key)
+- Based on: TryHackMe, [*John the Ripper: The Basics*](https://tryhackme.com/room/johntheripperbasics)

@@ -1,38 +1,46 @@
 ---
 title: "Passwords Usual Spots"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [privesc, technique, windows]
 ---
 
-Windows and the software on it leave credentials in predictable places. Check these first after landing on a host: reading a file is quieter and faster than any exploit, and one reused password can be enough to escalate.
+Windows and installed applications store credentials in well-known locations. Check them before trying an exploit: reading a file or registry key is fast, generates little noise and doesn't affect stability, and a single reused password can be enough to escalate.
+
+| Location | Quick check |
+|----------|-------------|
+| Automatic logon | `reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultPassword` |
+| PuTTY sessions | `reg query HKCU\Software\SimonTatham\PuTTY\Sessions /f "Proxy" /s` |
+| PowerShell history | `type %userprofile%\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt` |
+| IIS configuration | `findstr /si connectionString C:\inetpub\*.config` |
+| Answer files | `dir /s /b C:\*unattend.xml C:\*sysprep.inf C:\*sysprep.xml 2>nul` |
+| Credential Manager | `cmdkey /list` |
 
 ---
 
-## Unattended Installations
+## Winlogon AutoLogon
 
-Windows can be deployed to many hosts with an **answer file**, which may hold the administrator password used during setup. If nobody cleaned up, it stays on disk:
+Automatic logon is common on kiosks and lab machines. When it is configured through the registry, the password is stored in clear text in a key that every authenticated user can read. The exception is Sysinternals Autologon, which stores it as an LSA secret instead.
 
-```
-C:\Unattend.xml
-C:\Windows\Panther\Unattend.xml
-C:\Windows\Panther\Unattend\Unattend.xml
-C:\Windows\system32\sysprep.inf
-C:\Windows\system32\sysprep\sysprep.xml
+```cmd
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultUserName
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultPassword
 ```
 
-What you are looking for:
+---
 
-```xml
-<Credentials>
-    <Username>Administrator</Username>
-    <Domain>corp.local</Domain>
-    <Password>Harbor-Slate-27</Password>
-</Credentials>
+## PuTTY Proxy Credentials
+
+A saved PuTTY session can include the login for a **proxy**, and the registry holds it in clear text. The SSH password itself is never saved. Search all sessions of the current user:
+
+```cmd
+reg query HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\ /f "Proxy" /s
 ```
 
-Setup removes sensitive values from its cached copy in `Panther` as it finishes each stage, so that copy is often already clean. Copies left elsewhere, such as in the root of `C:` or in `Sysprep`, aren't.
+The relevant values are `ProxyUsername` and `ProxyPassword`. PuTTY creates the `SimonTatham` key itself, so the path is the same on every system.
+
+Other programs that remember logins keep them in stores of their own, for example VNC servers, [[FTP]] clients, browsers and email clients. Identify the installed programs, then look up the storage location of each.
 
 ---
 
@@ -58,32 +66,16 @@ Get-Content C:\Users\*\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\C
 
 ---
 
-## Saved Windows Credentials
-
-Windows can store another user's credentials. List them:
-
-```cmd
-cmdkey /list
-```
-
-The password isn't shown, but you can use it. If an entry looks useful, run a command as that user:
-
-```cmd
-runas /savecred /user:<username> cmd.exe
-```
-
----
-
 ## IIS Configuration (web.config)
 
-`web.config` often holds database connection strings and other credentials. Common locations:
+ASP.NET applications on IIS often store database credentials as connection strings in `web.config`. Each site has its own file, and a global one applies to the .NET installation:
 
 ```
 C:\inetpub\wwwroot\web.config
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\web.config
 ```
 
-Pull out the connection strings:
+Extract the connection strings:
 
 ```cmd
 type C:\inetpub\wwwroot\web.config | findstr /i connectionString
@@ -97,27 +89,44 @@ findstr /si connectionString C:\inetpub\*.config
 
 ---
 
-## PuTTY Proxy Credentials
+## Unattended Installations
 
-PuTTY doesn't save SSH passwords, but a saved session can hold **proxy** credentials in clear text:
+An **answer file** provides the settings for an unattended Windows installation and can include the password of the local administrator. The file may remain on disk after deployment:
 
-```cmd
-reg query HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\ /f "Proxy" /s
+```
+C:\Unattend.xml
+C:\Windows\Panther\Unattend.xml
+C:\Windows\Panther\Unattend\Unattend.xml
+C:\Windows\system32\sysprep.inf
+C:\Windows\system32\sysprep\sysprep.xml
 ```
 
-Look for `ProxyUsername` and `ProxyPassword`. Simon Tatham is PuTTY's author, so that part of the path is the same on every machine.
+Relevant section:
 
-Other software that stores passwords, such as browsers, email clients, [[FTP]] clients and VNC, has its own ways to recover them.
+```xml
+<Credentials>
+    <Username>Administrator</Username>
+    <Domain>corp.local</Domain>
+    <Password>Harbor-Slate-27</Password>
+</Credentials>
+```
+
+Setup removes sensitive values from its cached copy in `Panther` as it finishes each stage, so that copy is often already clean. Copies left elsewhere, such as in the root of `C:` or in `Sysprep`, aren't.
 
 ---
 
-## Winlogon AutoLogon
+## Saved Windows Credentials
 
-A host set to log on by itself keeps the password in the registry in clear text, in a key that any authenticated user can read. The exception is Sysinternals Autologon, which stores it as an LSA secret instead.
+Windows Credential Manager can hold credentials that the user saved for other accounts or servers. List the entries of the current user:
 
 ```cmd
-reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultUserName
-reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultPassword
+cmdkey /list
+```
+
+Each entry names a target and a user. `runas /savecred` starts a program as that user with the stored password, which is never displayed:
+
+```cmd
+runas /savecred /user:<username> cmd.exe
 ```
 
 ---

@@ -1,14 +1,14 @@
 ---
 title: "Google Hacking, Dorking"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [osint, recon, technique]
 ---
 
 ## What Is It
 
-Using Google's advanced search operators to find sensitive content indexed from a target — exposed admin panels, leaked documents, login pages, and more. It is passive: the queries go to Google, not to the target. Opening a result is a request to the target and shows in its logs.
+Google dorking, also called Google hacking, uses search operators to find content of a target that Google has indexed but that the owner didn't intend to expose, such as login pages, directory listings, logs and internal documents. Each operator restricts the results to a domain, a file type or a part of the page. The technique is passive: the queries go to Google, not to the target. Opening a result is a request to the target and shows in its logs.
 
 ## Operators
 
@@ -28,23 +28,27 @@ No space after the colon: `site: example.com` is an ordinary word search. Google
 
 ## Practical Examples
 
-- Find admin panels: `site:example.com inurl:admin`
-- Find log files with passwords: `filetype:log "password" site:example.com`
-- Find directory listings: `intitle:"index of" "backup" site:example.com`
-- Find exposed config files: `site:example.com (filetype:env OR filetype:cfg)`
-- Find login pages: `site:example.com intitle:login`
-- Find PDFs from a target: `site:example.com filetype:pdf`
-- Find documents hosted elsewhere: `"Example Corp" "confidential" filetype:pdf -site:example.com`
+| Target | Query |
+|-------------|-------|
+| Login and admin pages | `site:example.com (inurl:login OR inurl:admin OR intitle:"sign in")` |
+| Open directory listings | `site:example.com intitle:"index of"` |
+| Logs and database dumps | `site:example.com (filetype:log OR filetype:sql)` |
+| Configuration files | `site:example.com (filetype:env OR filetype:cfg)` |
+| Error messages with paths or queries | `site:example.com ("stack trace" OR "SQL syntax")` |
+| Published documents | `site:example.com filetype:pdf` |
+| Documents hosted elsewhere | `"Example Corp" "confidential" filetype:pdf -site:example.com` |
+
+Add a keyword such as `password` or `backup` to narrow a long result list, for example `site:example.com filetype:log "password"`.
 
 ## A Workflow That Finds Things
 
 1. **Start wide:** `site:example.com`, and look at which hosts appear
-2. **Subtract what you know:** add `-site:www.example.com`, then each host you have already seen. What is left are the forgotten subdomains
-3. **Go by type:** `filetype:` with `pdf`, `xlsx`, `docx`, `sql`, `log`, `bak`. Download documents and read their metadata with [[ExifTool]]
-4. **Leave the domain:** search the company name and email domain on code hosts, paste sites and shared document services, for example `site:docs.google.com "example.com"`
-5. **Take ideas from the GHDB:** the [Google Hacking Database](https://www.exploit-db.com/google-hacking-database) on Exploit-DB collects working queries by category
+2. **Exclude known hosts:** add `-site:www.example.com`, then each host already seen. The remaining results show less known subdomains
+3. **Search by file type:** `filetype:` with `pdf`, `xlsx`, `docx`, `sql`, `log`, `bak`. Download documents and read their metadata with [[ExifTool]]
+4. **Search outside the domain:** search the company name and email domain on code hosts, paste sites and shared document services, for example `site:docs.google.com "example.com"`
+5. **Use the GHDB:** the [Google Hacking Database](https://www.exploit-db.com/google-hacking-database) on Exploit-DB collects queries by category
 
-Google says itself that operator results are limited by what is indexed and retrieved, so an empty result doesn't prove that nothing is exposed. Other engines have other indexes: repeat the best queries in Bing and DuckDuckGo. Fast automated queries bring CAPTCHAs, so do this by hand or through an official search API.
+According to Google, operator results are limited by what is indexed and retrieved, so an empty result doesn't prove that nothing is exposed. Other engines have other indexes: repeat the best queries in Bing and DuckDuckGo. Fast automated queries bring CAPTCHAs, so do this by hand or through an official search API.
 
 ## Defence
 

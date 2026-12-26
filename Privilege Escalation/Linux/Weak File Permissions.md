@@ -19,7 +19,7 @@ ls -l /etc/passwd /etc/shadow
 
 # Readable /etc/shadow
 
-Copy the hash field (the second one, between the first two colons) into a file and crack it offline:
+An entry has the form `root:$6$...:19000:0:99999:7:::`. The part from `$6$` up to the next colon is the password hash. Save only this part on your own machine and crack it there:
 
 ```bash
 echo '$6$hV3nQz8s$1hh7DfNbtV3AcTyV.2NI/p9XA/LVg.b./KzLMIocw7Rejt11RCJtunWw3gLvHrcgEx8n0e9FCIOwHgqeyA8dB.' > hash.txt
@@ -42,7 +42,7 @@ su root
 
 # Writable /etc/passwd
 
-This often comes from a user added to a group that can write the file. Login programs still accept a hash in the second field of `/etc/passwd`, so you can add a second root user without touching `/etc/shadow`.
+Check the group of the file as well as its mode. With `-rw-rw-r-- root staff`, every member of `staff` can write to it. Login programs still accept a hash in the second field of `/etc/passwd`, so you can add a second root user without touching `/etc/shadow`.
 
 ![If the second field in /etc/passwd is x, the hash comes from /etc/shadow. If it holds a hash, that hash is used directly, so a new line with UID 0 is a second root account](../../Attachments/figures/passwd-second-field.svg)
 
@@ -77,19 +77,19 @@ olga:x:1004:1004:Olga Lind:/home/olga:/bin/bash
 
 | Field | Example | Meaning |
 |-------|---------|---------|
-| Username | `olga` | Login name |
-| Password | `x` | `x` means the hash is in `/etc/shadow`. A hash here is used directly |
-| UID | `1004` | User ID. 0 is root, whatever the name is |
-| GID | `1004` | Primary group ID |
-| Comment | `Olga Lind` | Full name or description (GECOS) |
-| Home | `/home/olga` | Directory the user starts in |
-| Shell | `/bin/bash` | Program run at login. It doesn't have to be a shell |
+| Username | `olga` | Login name. The kernel identifies users by UID, not by name |
+| Password | `x` | `x` means that the hash is stored in `/etc/shadow`. A hash in this field is used directly |
+| UID | `1004` | User ID, used for all permission checks. Every account with UID 0 is root |
+| GID | `1004` | Primary group ID. Additional groups are listed in `/etc/group` |
+| Comment | `Olga Lind` | GECOS field, usually the full name |
+| Home | `/home/olga` | Home directory, which also contains `.ssh/` |
+| Shell | `/bin/bash` | Program started after login. Service accounts often have `/usr/sbin/nologin`, which refuses the login |
 
-On Debian and Ubuntu, `/etc/login.defs` gives regular users UIDs from 1000 to 60000, and system accounts sit below 1000. The file has to be world-readable, because tools such as `ls` use it to turn UIDs into names. Only root should be able to write it.
+On Debian and Ubuntu, `/etc/login.defs` gives regular users UIDs from 1000 to 60000, and system accounts sit below 1000. The file is world-readable by design, because programs such as `ls -l` use it to map UIDs to names. This is why the hashes are stored separately in `/etc/shadow`. Only root should have write access.
 
 # Group Write vs Ownership
 
-Being in a group that grants write access to a file lets you modify its **content**, but NOT change its **permissions** or **ownership**. Only the file owner (or root) can `chmod` or `chown`.
+Being in a group that grants write access to a file lets you modify its **content**, but not its **permissions** or **ownership**. Only the file owner (or root) can `chmod` or `chown`.
 
 This matters for PATH hijacks: if a file in a privileged PATH directory is group-writable but not executable, you can change what's inside it but can't make it executable unless you're the owner. The workaround is to delete the file (requires write on the **directory**) and create a new one — the new file is owned by you, so you can chmod it.
 

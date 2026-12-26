@@ -1,12 +1,12 @@
 ---
 title: "OWASP LLM Top 10"
 created: 2026-11-17
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [llm, owasp, concept]
 ---
 
-The OWASP LLM Top 10 is the standard framework for classifying LLM vulnerabilities in pentest reports. The current edition is **2026**, released on August 4, 2026. Always write the year with the ID, because most numbers moved.
+The OWASP LLM Top 10 is the standard framework for classifying LLM vulnerabilities in pentest reports. The current edition is **2026**, released on August 4, 2026. Always cite the year with the ID, because most numbers changed between editions.
 
 ## Categories
 
@@ -19,7 +19,7 @@ The OWASP LLM Top 10 is the standard framework for classifying LLM vulnerabiliti
 | **LLM05** | Data and Model Poisoning | Manipulating training, fine-tuning or embedding data to alter model behavior | LLM04 | AML.T0020 |
 | **LLM06** | Unbounded Consumption | Uncontrolled inference: denial of service, runaway cost, model cloning | LLM10 | AML.T0029, AML.T0034 |
 | **LLM07** | Misinformation | Model generating false but convincing information that a person or agent acts on | LLM09 | — |
-| **LLM08** | Hidden Context Exposure | Getting out what the user is not meant to see: system prompt, developer notes, policy documents, tool schemas (was System Prompt Leakage) | LLM07 | AML.T0085.003 |
+| **LLM08** | Hidden Context Exposure | Internal context reaching the user, above all the system prompt, but also tool definitions and internal documents (was System Prompt Leakage) | LLM07 | AML.T0085.003 |
 | **LLM09** | Vector and Embedding Weaknesses | Attacks on RAG pipelines and embedding stores: poisoning, inversion, cross-tenant leakage | LLM08 | AML.T0070 |
 | **LLM10** | Improper Output Handling | Downstream systems trusting LLM output without sanitization (XSS, SSRF, injection via LLM) | LLM05 | — |
 
@@ -29,7 +29,7 @@ Findings about agents themselves (memory, tool registries, agent-to-agent channe
 
 ## Excessive Agency in Practice
 
-LLM03 climbed from sixth to third place, and it largely decides how much damage the other entries can do. OWASP names three root causes: too much **functionality**, too many **permissions**, too much **autonomy**. Check them one by one for every tool the model can call.
+Excessive Agency rose from sixth to third place in 2026. It largely determines how much damage the other entries can cause. OWASP names three root causes: too much **functionality**, too many **permissions**, too much **autonomy**. Check each of them for every tool the model can call.
 
 ![A mail assistant as built and as needed, compared by functionality, permissions and autonomy](../../Attachments/figures/excessive-agency-three-causes.svg)
 
@@ -44,7 +44,7 @@ For each LLM finding, document:
 
 ## Key Relationships
 
-- System prompt extraction (LLM08) → maps the target → enables prompt injection (LLM01)
+- System prompt extraction (LLM08) → knowledge of rules and tools → more precise prompt injection (LLM01)
 - Prompt injection (LLM01) + excessive agency (LLM03) → unintended real-world actions
 - Improper output handling (LLM10) → LLM output used unsanitized → XSS, SQLi via LLM
 

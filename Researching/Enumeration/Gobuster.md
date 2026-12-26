@@ -91,7 +91,7 @@ If the domain has a wildcard record every name resolves. Gobuster stops and tell
 
 ## vhost Mode
 
-Virtual hosts are different websites on one IP address, told apart by the `Host` header. They don't need a public DNS record, so `dns` mode can miss them.
+Name-based virtual hosting lets one web server serve many sites from the same IP address and select the site by the `Host` header. A site without a public DNS record, such as an internal one, can't be found in `dns` mode, but the server still returns it when the header contains the right name. `vhost` mode sends one request per name and compares the responses.
 
 ```bash
 gobuster vhost -u http://example.com -w WORDLIST --append-domain
@@ -100,7 +100,7 @@ gobuster vhost -u http://192.0.2.10 --domain example.com -w WORDLIST --append-do
 
 **`--append-domain` is needed** when the wordlist holds only the first label (`admin`, `dev`). Without it Gobuster sends the bare word as the host name.
 
-Most `dir` flags work here too. Filter the default page with `--exclude-length`.
+Unknown names usually return the default site. Filter it by size with `--exclude-length`. The options for cookies, headers, proxy and TLS are the same as in `dir` mode.
 
 ## Related Notes
 

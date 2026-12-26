@@ -1,14 +1,14 @@
 ---
 title: "Unshadowing"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [technique, cracking, hashing, linux]
 ---
 
 # Unshadowing
 
-John needs both user info and hash data in one file. On Linux, these live in two separate files — `unshadow` combines them.
+`unshadow` is a tool included with John. It merges `/etc/passwd` and `/etc/shadow` into one file, so that John has each hash together with the account details it can derive candidates from.
 
 ---
 
@@ -19,7 +19,7 @@ John needs both user info and hash data in one file. On Linux, these live in two
 | `/etc/passwd` | Usernames, UIDs, home dirs, shells — readable by all |
 | `/etc/shadow` | Password hashes, aging info — root only |
 
-John needs fields from both to crack effectively (especially for [[Single Crack Mode]] which uses the username).
+Early Unix systems stored the hash in `/etc/passwd`. Every program needs to read that file, so the hashes were moved to `/etc/shadow`, and an `x` marks their old place. `unshadow` replaces the `x` with the hash. The merged file matters most for [[Single Crack Mode]], which builds its candidates from the login name, full name and home directory.
 
 ![unshadow matches the login name in both files and puts the hash from the shadow file in place of the x in the passwd line.](../../../Attachments/figures/unshadow-join.svg)
 
@@ -48,7 +48,7 @@ unshadow /etc/passwd /etc/shadow > unshadowed.txt
 Copies work just as well, and so do single lines from an arbitrary file read:
 
 ```bash
-unshadow local_passwd local_shadow > unshadowed.txt
+unshadow passwd.copy shadow.copy > unshadowed.txt
 ```
 
 ```text
@@ -112,3 +112,4 @@ An old prefix is a finding by itself. The `crypt(5)` manual says `$1$` should no
 - [John the Ripper jumbo: source and docs](https://github.com/openwall/john)
 - [man7.org: shadow(5)](https://man7.org/linux/man-pages/man5/shadow.5.html)
 - [Debian manpages: crypt(5), hashing methods](https://manpages.debian.org/trixie/libcrypt-dev/crypt.5.en.html)
+- Based on: TryHackMe, [*John the Ripper: The Basics*](https://tryhackme.com/room/johntheripperbasics)

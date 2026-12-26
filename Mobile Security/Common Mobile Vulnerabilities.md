@@ -6,7 +6,7 @@ type: concept
 tags: [mobile, vulnerabilities, owasp, concept]
 ---
 
-The most common vulnerability categories found during mobile pentests, mapped to the OWASP Mobile Top 10 (2024 list). The full list is in [[Mobile Pentesting Methodology]].
+Frequent findings in mobile application tests, each with its category in the OWASP Mobile Top 10 (2024 list). [[Mobile Pentesting Methodology]] lists all ten categories.
 
 ## Insecure Data Storage (M9)
 
@@ -30,7 +30,7 @@ On Android the usual find is a plain XML file. `MODE_PRIVATE` keeps other apps o
 </map>
 ```
 
-Rate it by who can read it: root or malware with root, a backup, or somebody with the unlocked phone. Changing `is_admin` to `true` is a second test, because it shows whether the server trusts the app.
+Rate the finding by who can read the file: malware with root, someone with access to a backup, or someone with the unlocked phone. Also change `is_admin` to `true` to test whether the server trusts values stored in the app.
 
 **Fix:** Use platform secure storage (Android Keystore, iOS Keychain), encrypt local data, don't cache sensitive responses. Google has deprecated the `EncryptedSharedPreferences` library (Jetpack Security Crypto), so don't recommend it for new code: keep the key in the Keystore and encrypt with it.
 
@@ -121,3 +121,4 @@ These checks run on a device the attacker controls, so they slow an attacker dow
 - [OWASP MASTG: exported and unprotected activities](https://mas.owasp.org/MASTG/tests/android/MASVS-PLATFORM/MASTG-TEST-0364/)
 - [OWASP MASTG: Shared Preferences](https://mas.owasp.org/MASTG/knowledge/android/MASVS-STORAGE/MASTG-KNOW-0036/)
 - [Android 12 behaviour changes: ADB backup restrictions](https://developer.android.com/about/versions/12/behavior-changes-12)
+- Based on: TryHackMe, [*Mobile Application Security*](https://tryhackme.com/room/mobilesecurity)

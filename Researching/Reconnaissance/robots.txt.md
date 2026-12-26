@@ -1,16 +1,16 @@
 ---
 title: "robots.txt"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, recon, web]
 ---
 
 ## What Is It
 
-A file at the root of a website (`/robots.txt`) that tells crawlers which paths they should or shouldn't request.
+`/robots.txt` is a plain text file with rules for web crawlers. Compliant crawlers such as Googlebot read it first and don't request the disallowed paths.
 
-**Important:** This is a suggestion to bots, NOT a security control. You can still visit any path listed as Disallow directly in your browser. RFC 9309, the standard behind it, warns that a listed path becomes publicly known and points to real authentication instead.
+**The rules are advisory and not an access control.** The server doesn't enforce them, so a browser, `curl` or a non-compliant bot can request a disallowed page like any other. RFC 9309, the standard that defines the format, warns that listing a path makes it publicly known and recommends real authentication instead.
 
 ## Format
 
@@ -36,15 +36,16 @@ Crawling and indexing are different things. A disallowed page can still show up 
 
 ## Pentest Use
 
-By listing what they want to hide from search engines, site owners give you a **map of interesting directories**:
-- Admin panels (`/admin`, `/cms-login`)
-- Backup directories (`/backup`, `/old`)
-- Internal tools (`/internal`, `/api`)
-- Staging environments (`/staging`, `/dev`)
+The file is a list of paths that the owner considered worth excluding. Many entries are harmless, such as calendar pages or search results. Prioritize entries that indicate:
 
-Always check `/robots.txt` first — it's free recon.
+| Entry type | Examples | First check |
+|------------|----------|-------------|
+| Non-production system | `/staging`, `/dev` | Debug output, default credentials, outdated versions |
+| Internal interface | `/internal`, `/api` | Endpoints that respond without authentication |
+| Login or administration page | `/cms-login`, `/admin` | Product, version and default credentials |
+| Copy or old version | `/backup`, `/old` | Directory listing, downloadable archives |
 
-Request every listed path once and look at the status codes. Paths with wildcards are left out, because they aren't real URLs:
+Request every listed path once and review the status codes. The command skips paths with wildcards, because they aren't literal URLs:
 
 ```bash
 U=http://TARGET
@@ -58,12 +59,14 @@ done
 404 /docs/drafts/
 ```
 
-`200` is worth a visit. `403` confirms that something is there. `404` may be a leftover, or a directory whose files exist although the folder itself doesn't answer: use it as a base path for [[Gobuster]] or [[ffuf]].
+- `200`: open the page
+- `401` or `403`: the path usually exists but is protected
+- `404`: an outdated entry, or a directory that contains files but has no index page. Use it as a base path for [[Gobuster]] or [[ffuf]]
 
-**Read it for hints, too:**
-- **Software** — default files give the CMS away: `/wp-admin/` means WordPress, `/administrator/` Joomla
-- **History** — older versions in the [[Wayback Machine]] list paths that were removed since
-- **Other hosts** — each subdomain and port has its own file, so check them all
+**The file also reveals:**
+- **Software** — default entries identify the CMS: `/wp-admin/` indicates WordPress, `/administrator/` Joomla
+- **History** — older versions in the [[Wayback Machine]] list paths that have since been removed
+- **Other hosts** — each subdomain and port has its own file, so check all of them
 - **Comments** — lines with `#` sometimes hold names or ticket numbers
 
 A missing file (`404`) isn't a finding. Neither is a listed path that properly asks for a login.
@@ -72,7 +75,7 @@ A missing file (`404`) isn't a finding. Neither is a listed path that properly a
 
 - Don't list secret paths. Protect them with authentication, and leave them out of the file
 - If a whole area must stay out of crawlers, disallow a general prefix instead of naming each item
-- A made-up entry such as `/private-backup/` makes a cheap alarm: no legitimate visitor requests it
+- A decoy entry such as `/private-backup/` works as an alarm: no legitimate visitor requests it
 
 ## Related
 

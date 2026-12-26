@@ -1,7 +1,7 @@
 ---
 title: "Fragnesia Page Cache Corruption (CVE-2026-46300)"
 created: 2026-11-15
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [cve, linux, privesc, kernel, technique]
 ---
@@ -16,118 +16,87 @@ A local privilege escalation in the Linux kernel. CVSS v3.1 7.8 High (`AV:L/AC:L
 
 ---
 
-## Core Concepts
+## How It Works
 
-### Socket Buffers (skb)
+The kernel can place a page of a file into a network packet without copying it. Such a page must not be modified, so the packet carries a flag that marks it as shared. Fragnesia is a bug in the function that merges two packets: the flag is lost, and IPsec decryption then writes its output into the page. If that page belongs to `/usr/bin/su`, the attacker changes a SUID root program.
 
-When the kernel receives a network packet, it wraps it in an **sk_buff (skb)** — an envelope that holds metadata (source, destination, protocol) and **pointers to the actual data in RAM**. The data is stored in **fragments** — each fragment points to a page of RAM.
+Three kernel functions are involved:
 
-Normally, fragment pages are **private** to the network stack. Nobody else uses them. Writing to them is safe.
+| Function | Purpose | Role in the exploit |
+|------|-----------|-----------|
+| `splice()` | Moves file data to a socket without copying it | Places the [[Page Cache\|page cache]] page of the file in a packet |
+| `skb_try_coalesce()` | Merges two packet buffers to save memory | Loses the flag |
+| `esp_input()` | Decrypts incoming IPsec (ESP) packets | Writes into the page |
 
-### splice() and Shared Fragments
+### Socket Buffers and Shared Fragments
 
-`splice()` is a zero-copy system call. Instead of copying file data into a new buffer, it makes the skb's fragment point directly at the **[[Page Cache|page cache]]** — the kernel's RAM copy of the file. Now the fragment and the page cache are the **same physical memory**.
+The kernel stores a packet in a `struct sk_buff`, or **skb**. The payload can be held in **fragments**, each of which is a reference to a memory page with an offset and a length. For data received from a network card, these pages belong only to the packet.
 
-The kernel marks these fragments with a flag: **SKBFL_SHARED_FRAG** — a warning that says "this memory is shared, do NOT write to it." Any code that wants to modify the data must copy it to a private page first.
+After `splice()`, the reference points to the page cache, so the packet shares its memory with every program that reads the file. The kernel records this in the flag `SKBFL_SHARED_FRAG`. Code that modifies the payload has to check the flag and, if it is set, work on a private copy.
 
-### The Bug: skb_try_coalesce() Strips the Flag
+### The Bug: skb_try_coalesce() Drops the Flag
 
-When the kernel merges two skbs for efficiency, `skb_try_coalesce()` moves fragments from one skb to another. It copies the page references but **does not copy the SKBFL_SHARED_FRAG flag**. The flag stays on the old skb (which gets discarded).
+The flag is stored per skb, not per page or fragment. When `skb_try_coalesce()` appends the fragments of packet B to packet A, it transfers the references but not the flag. Packet A then references a page cache page while its flag says that all of its pages are private.
 
-After the merge, the fragment still points at the page cache, but now has **no warning flag**. The kernel treats it as private memory.
+![Packet B points to a page of /usr/bin/su in the page cache and is marked as shared. After the merge, packet A points to the same page without the flag, so the decryption writes into it](../../../Attachments/figures/fragnesia-flag-loss.svg)
 
-```
-Before merge:
-  skb B: [fragment → page cache]  flag: SHARED = true
-
-After merge:
-  skb A: [fragment → page cache]  flag: SHARED = ??? (lost!)
-
-  skb A thinks this is private memory. It's not.
-```
-
-![Packet B points to a page of /usr/bin/su in the page cache and is marked as shared. After the merge, packet A points to the same page without the mark, so the decryption writes into it](../../../Attachments/figures/fragnesia-flag-loss.svg)
-
-This bug existed since **2013** (commit cef401de7be8) but was dormant for 13 years.
+The faulty code dates from 2013, commit `cef401de7be8`.
 
 ---
 
-## The Dirty Frag Connection
+## Relation to Dirty Frag
 
-### The Original Dirty Frag Bug (CVE-2026-43284)
+The missing flag had no consequence for this attack as long as the ESP code didn't check it. That code had a separate vulnerability, **Dirty Frag** (CVE-2026-43284): `esp_input()` decrypted packets in place even when their pages belonged to a file.
 
-`esp_input()` — the function that decrypts incoming ESP (IPsec) packets — had a fast path that decrypted **in-place** without checking if fragments were shared. If a splice'd page-cache fragment reached it, it would write decrypted data directly into the page cache.
+| Kernel | `splice()` sets the flag | `esp_input()` checks the flag | Flag kept when packets are merged | Result |
+|--|--|--|--|--|
+| Before May 5, 2026 | For TCP, not for UDP | No | No | Vulnerable to Dirty Frag |
+| Dirty Frag patch, May 5 (commit `f4c50a4034e6`) | Yes | Yes, copies first | **No** | Dirty Frag fixed, vulnerable to Fragnesia |
+| Fragnesia patch (commit `f84eca581739`) | Yes | Yes | Yes | Fixed for this function |
 
-### The Dirty Frag Patch (May 5, 2026)
-
-The fix (commit f4c50a4034e6) did two things:
-1. Made splice paths **set** SKBFL_SHARED_FRAG on page-cache fragments
-2. Made `esp_input()` **check** the flag — if set, copy first, then decrypt
-
-This fix was correct. But for the **first time ever**, a critical security decision depended on the flag being accurate.
-
-### How the Patch Exposed Fragnesia (May 13, 2026)
-
-The 2013 flag-stripping bug in `skb_try_coalesce()` was suddenly exploitable:
-
-```
-2013–2026:  coalesce strips the flag → nobody checks it → harmless
-May 5:      esp_input() now trusts the flag for security
-May 13:     Strip flag via coalesce → esp_input() sees no flag →
-            decrypts in-place → page cache corrupted → root
-```
-
-**A security patch for one vulnerability activated a 13-year-old dormant bug.** Hyunwoo Kim, who found Dirty Frag, puts the effective window at roughly nine days, starting with that May 5 patch. Kernels without the Dirty Frag patch aren't safer: they are still open to Dirty Frag itself.
+The Dirty Frag patch is correct, but its new check relies on the flag being accurate. Fragnesia was published on May 13. Hyunwoo Kim, who found Dirty Frag, puts the effective window at roughly nine days, starting with the May 5 patch. Kernels without the Dirty Frag patch aren't safer: they are still open to Dirty Frag itself.
 
 ---
 
 ## The Exploit Chain
 
-### Step 1: Set Up Capabilities
+### Preparation
 
-The attacker creates a **[[User Namespaces|user namespace]]** to get `CAP_NET_ADMIN` (needed to configure IPsec/XFRM). Any unprivileged user can do this unless the distribution restricts it.
+1. Create a [[User Namespaces|user namespace]] with its own network namespace. This gives an ordinary user `CAP_NET_ADMIN`, which is required to configure IPsec, unless the distribution restricts unprivileged namespaces.
+2. Install an IPsec state with a known key.
+3. Open a TCP connection and control both ends of it. ESP can be encapsulated in TCP (**ESP-in-TCP**), which is how the packets reach `esp_input()`.
 
-### Step 2: Prepare the Target
+### Writing One Byte
 
-Opens `/usr/bin/su` (a setuid root binary) and uses `splice()` to pipe it into a TCP socket. The skb's fragment now points at the page cache, with the SKBFL_SHARED_FRAG flag set correctly.
+The packet references the cached page of `/usr/bin/su` the whole time. What changes is the flag, and how the kernel treats the data:
 
-### Step 3: Strip the Flag
+| After this action | Flag | Kernel's treatment of the page |
+|-------------------|------|--------------------------------|
+| `splice()` sends a part of the file through the TCP connection | Set | Shared. A change requires a private copy |
+| The receiving side merges the packet with the previous one | Lost | Private to the packet |
+| The socket is switched to ESP-in-TCP | Lost | Queued data is an encrypted packet and is decrypted in place, in the page cache |
 
-Network conditions trigger `skb_try_coalesce()`, which merges skbs and **drops the flag** from the page-cache fragment.
+The attacker still has to control the result. AES-GCM decryption XORs the data with a keystream that depends on the key and the nonce. The attacker knows the key and the current byte of the file, so they can calculate which keystream byte produces the desired value. A lookup table prepared in advance holds a nonce for each of the 256 possible keystream bytes.
 
-### Step 4: Trigger the Write
+### Payload
 
-The attacker sends crafted encrypted data through an **ESP-in-TCP** connection (IPsec encapsulated in TCP). The XFRM subsystem receives it, and `esp_input()` decrypts using **AES-GCM in-place**. Since the flag is gone, it writes directly into the page cache.
+The payload is a 192-byte ELF program that sets the UID and GID to 0 and starts `/bin/sh`. Repeating the write replaces the beginning of the cached `/usr/bin/su`. Bytes that already have the right value are skipped.
 
-AES-GCM decryption XORs the data with a keystream. The attacker picks the IV that gives the keystream byte they need, using a 256-entry lookup table, so each trigger sets **1 chosen byte**.
+### Root Shell
 
-### Step 5: Corrupt the Binary
-
-A small ELF stub that calls `setresuid`, `setresgid`, and `execve("/bin/sh")` is 192 bytes long. It replaces the start of the cached `/usr/bin/su` one byte at a time, and bytes that already have the right value need no trigger.
-
-### Step 6: Get Root
+The modified program has to be started outside the namespace, because UID 0 inside it isn't root on the host:
 
 ```bash
-# Exit the namespace
-exit
-
-# Run the corrupted binary from the host
-/usr/bin/su
-# Kernel loads from corrupted page cache
-# setuid bit grants UID 0
-# Shellcode executes → root shell
-whoami   # root
+exit              # leave the namespace
+/usr/bin/su       # SUID root, runs the modified copy from the page cache
+whoami            # root
 ```
-
-Nothing was written to the disk, so the file there still has its original hash.
-
----
 
 ## More Variants of the Same Bug (CVE-2026-43503)
 
-Fixing `skb_try_coalesce()` alone was not enough. Within two days, other helpers that move fragments were shown to lose the flag as well. One of them is `skb_segment()`, which splits large packets for GSO (Generic Segmentation Offload). V12 published a proof of concept for it on May 15, 2026.
+`skb_try_coalesce()` wasn't the only affected function. On May 15, 2026, V12 published a proof of concept for `skb_segment()`, which splits a large packet into smaller ones for GSO (Generic Segmentation Offload) and loses the flag in the same way.
 
-Commit `48f6a5356a33` fixed them together, tracked as **CVE-2026-43503** (CVSS v3.1 8.8 from the kernel CNA, 7.0 from Red Hat, no v4 score):
+Commit `48f6a5356a33` fixed the following functions together, tracked as **CVE-2026-43503** (CVSS v3.1 8.8 from the kernel CNA, 7.0 from Red Hat, no v4 score):
 
 - `__pskb_copy_fclone()`, `skb_shift()`, `skb_segment()`
 - `skb_gro_receive()`, `skb_gro_receive_list()`
@@ -139,20 +108,23 @@ They all end in the same place, the in-place decrypt in `esp4`/`esp6`, so blocki
 
 ## Detection
 
-The exploit produces a syscall sequence that ordinary applications have no reason to create.
+The file on disk stays unchanged, so detection has to rely on the system calls that the exploit needs. In order of signal strength:
 
-### Highest-Fidelity Signal
-
-`setsockopt(TCP_ULP, "espintcp")` from a non-IPsec process. Legitimate espintcp use is almost exclusively strongSwan NAT traversal. Anything else is suspicious.
+| Exploit step | System call | Signal strength |
+|---------------------|-------------|------------------|
+| Switches a TCP socket to ESP | `setsockopt(TCP_ULP, "espintcp")` | Very high. Only IPsec software uses it, such as libreswan when it encapsulates ESP in TCP |
+| Sends a SUID program into a socket | `splice()` with `/usr/bin/su` as the source | High. Ordinary software has no reason to do this |
+| Creates its own user and network namespace | `unshare(CLONE_NEWUSER \| CLONE_NEWNET)` | Medium. Useful on servers without containers, frequent on container hosts |
+| Uses the kernel's crypto interface | `socket(AF_ALG, SOCK_SEQPACKET)` | Low on its own. Copy Fail uses it as well, so one rule covers both |
 
 ### auditd Rules
 
 ```bash
 # setsockopt(fd, SOL_TCP=6, TCP_ULP=31, ...)
--a always,exit -F arch=b64 -S setsockopt -F a1=6 -F a2=31 -k fragnesia_ulp
+-a always,exit -F arch=b64 -S setsockopt -F a1=6 -F a2=31 -k tcp_ulp
 # unshare() with the CLONE_NEWUSER bit set, alone or combined with other flags
--a always,exit -F arch=b64 -S unshare -F a0&=0x10000000 -k fragnesia_unshare
--a always,exit -F arch=b64 -S splice -F auid>=1000 -F auid!=unset -k fragnesia_splice
+-a always,exit -F arch=b64 -S unshare -F a0&=0x10000000 -k new_userns
+-a always,exit -F arch=b64 -S splice -F auid>=1000 -F auid!=unset -k user_splice
 ```
 
 - `&=` tests a bit. The common form `a0=0x10000000` matches only `CLONE_NEWUSER` on its own and misses `unshare -Urn`, which passes `0x50000000`.
@@ -162,30 +134,21 @@ The exploit produces a syscall sequence that ordinary applications have no reaso
 ### Falco Rule (sketch, not tested)
 
 ```yaml
-- list: setuid_binaries
-  items: [/usr/bin/su, /usr/bin/sudo, /usr/bin/passwd, /usr/bin/mount]
-
-- rule: Potential Fragnesia exploit (espintcp ULP after splice)
-  desc: Splice from a setuid binary, or TCP_ULP set by a process that isn't an IPsec daemon
+- rule: SUID program used as splice source
+  desc: A process splices a SUID root program, which ordinary software has no reason to do
   condition: >
-    (evt.type = splice and fd.name in (setuid_binaries)) or
-    (evt.type = setsockopt and evt.arg.optname = TCP_ULP and
-     not proc.name in (charon, charon-systemd, pluto, swanctl))
-  output: Possible page cache attack (proc=%proc.name cmd=%proc.cmdline user=%user.name file=%fd.name)
+    evt.type = splice and (evt.arg.fd_in endswith /usr/bin/su
+    or evt.arg.fd_in endswith /usr/bin/sudo
+    or evt.arg.fd_in endswith /usr/bin/passwd
+    or evt.arg.fd_in endswith /usr/bin/mount)
+  output: SUID program spliced (file=%evt.arg.fd_in command=%proc.cmdline parent=%proc.pname user=%user.name)
   priority: CRITICAL
-  tags: [host, exploit, privilege_escalation, cve_2026_46300]
+  tags: [host, page_cache, T1068]
 ```
 
-Check that your Falco version exposes `evt.arg.optname` for TCP-level options before relying on the second half.
+The rule covers any page cache attack that splices one of the listed files, so extend the list with the other SUID programs on your hosts. For a splice, `fd.name` is the destination, so the rule reads the source from `evt.arg.fd_in`.
 
-### Key Syscalls
-
-| Syscall | What to Watch | Signal Strength |
-|---------|--------------|-----------------|
-| `unshare(CLONE_NEWUSER \| CLONE_NEWNET)` | Unprivileged process creating both namespaces | High — first step |
-| `setsockopt(TCP_ULP, "espintcp")` | Non-strongSwan process | Highest — very low false positive |
-| `socket(AF_ALG, SOCK_SEQPACKET)` | Non-crypto process | Medium — also used in Copy Fail |
-| `splice()` from setuid binary to TCP socket | Page-cache page entering network | High — trigger preparation |
+Falco has no name for the `TCP_ULP` option, so the socket step can't be matched there. Use the auditd rule `tcp_ulp` for it.
 
 ### Blind Spots
 
@@ -197,7 +160,7 @@ The disk copy is clean, so any check of the on-disk file passes, and so does a n
 
 ### Kernel Patch
 
-The fix (commit `f84eca581739`) makes `skb_try_coalesce()` propagate the SKBFL_SHARED_FRAG flag when transferring fragments. It and the CVE-2026-43503 fix are both in these stable releases:
+Commit `f84eca581739` makes `skb_try_coalesce()` pass on the flag together with the fragments. These stable releases contain it and the CVE-2026-43503 fix:
 
 `5.10.257`, `5.15.208`, `6.1.174`, `6.6.141`, `6.12.91`, `6.18.33`, `7.0.10`, and mainline `7.1`.
 
@@ -205,7 +168,7 @@ Distributions backport fixes under their own version numbers, so compare `uname 
 
 ### Interim: Module Denylist
 
-Block the kernel modules the exploit depends on:
+Until the patched kernel is running, prevent the ESP modules from loading:
 
 ```bash
 sudo sh -c 'printf "install esp4 /bin/false\ninstall esp6 /bin/false\ninstall rxrpc /bin/false\n" > /etc/modprobe.d/dirtyfrag.conf'
@@ -215,7 +178,7 @@ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
 
 Only `esp4` and `esp6` matter for Fragnesia. `rxrpc` is there for Dirty Frag's second bug, CVE-2026-43500. If `rmmod` reports that a module is in use, reboot.
 
-**Warning:** This breaks legitimate IPsec (strongSwan, libreswan) and AFS. Safe for most server workloads that don't use these protocols. If you already applied the Dirty Frag modprobe denylist, you're already protected.
+Check first whether the host needs these modules. `esp4` and `esp6` carry IPsec tunnels (strongSwan, libreswan), and `rxrpc` belongs to the AFS file system. `ip xfrm state` lists active tunnels. If the same denylist is already in place against Dirty Frag, no further change is needed.
 
 ### Disable Unprivileged User Namespaces
 
@@ -224,13 +187,13 @@ sudo sysctl -w user.max_user_namespaces=0           # any distro, Red Hat's alte
 sudo sysctl -w kernel.unprivileged_userns_clone=0   # Debian kernels only, deprecated
 ```
 
-Blocks the exploit's first step but breaks rootless containers, Flatpak, and some browser sandboxing. See [[User Namespaces]].
+Without a user namespace, an ordinary user can't obtain `CAP_NET_ADMIN`, so the preparation fails. The setting also breaks rootless containers, Flatpak, and the sandbox of some browsers. See [[User Namespaces]].
 
 ---
 
 ## Bug Class
 
-Fragnesia is not a single bug — it's a **class**. Any kernel function that transfers fragments between skbs and fails to copy SKBFL_SHARED_FRAG is a potential variant. Six more were fixed in CVE-2026-43503 within two weeks. The ESP bug behind Dirty Frag sat unnoticed for about nine years, and Fragnesia was public about a week after its patch. Hyunwoo Kim expects more variants as long as ESP keeps its in-place decrypt path.
+Fragnesia is one instance of a bug class: every kernel function that moves fragments between skbs has to preserve `SKBFL_SHARED_FRAG`, and each one that doesn't is a potential variant. CVE-2026-43503 fixed six more within two weeks. Hyunwoo Kim expects further variants for as long as ESP decrypts in place. The ESP bug behind Dirty Frag went unnoticed for about nine years, while Fragnesia was public about a week after its patch.
 
 ---
 
@@ -238,10 +201,10 @@ Fragnesia is not a single bug — it's a **class**. Any kernel function that tra
 
 | Technique | ID | Where |
 |-----------|-----|-------|
-| Exploitation for Privilege Escalation | T1068 | The kernel LPE |
-| Abuse Elevation Control: Setuid/Setgid | T1548.001 | execve of corrupted `/usr/bin/su` |
+| Exploitation for Privilege Escalation | T1068 | Modifying the cached file through the kernel vulnerability |
+| Indicator Removal | T1070 | Running `drop_caches` afterwards, which restores the clean copy |
+| Abuse Elevation Control: Setuid/Setgid | T1548.001 | Running the modified `/usr/bin/su` |
 | Escape to Host | T1611 | Possible from inside a container. Canonical noted on May 14 that no public PoC did this yet |
-| Indicator Removal | T1070 | Manual `drop_caches` after exploitation |
 
 ---
 

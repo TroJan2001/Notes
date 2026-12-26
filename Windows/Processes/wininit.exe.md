@@ -1,18 +1,34 @@
 ---
 title: "wininit.exe"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: concept
 tags: [concept, processes, windows]
 ---
 
-**wininit.exe**, the **Windows Initialization Process**, sets up Session 0, the session where services run. It starts the processes the rest of the system depends on:
+**wininit.exe**, the **Windows Initialization Process**, sets up Session 0, the session reserved for services and system processes. It starts processes on which the rest of the system depends:
 
-- **[[services.exe]]** — the Service Control Manager
-- **[[lsass.exe]]** — the Local Security Authority
-- **lsaiso.exe** — the isolated LSA process, present only when **Credential Guard** is running
+| Child process | Function | Present |
+| --- | --- | --- |
+| [[lsass.exe]] | Authenticates users and issues access tokens | Always |
+| `lsaiso.exe` | Isolates credential secrets from lsass.exe | Only when **Credential Guard** is running |
+| [[services.exe]] | Starts and controls Windows services | Always |
 
-Expect Credential Guard on domain-joined machines with Windows 11 22H2 or later (Enterprise, Education) or Windows Server 2025. Microsoft turns it on there by default if the hardware qualifies, but not on domain controllers. Where it runs, NTLM hashes and Kerberos TGTs are kept out of lsass.exe memory. Seeing lsaiso.exe in a process list is a hint only: Microsoft advises against using it as the check. Ask Windows instead:
+### Baseline and Anomalies
+
+| Attribute | Expected | Investigate if |
+| --- | --- | --- |
+| **Parent** | None shown. The [[smss.exe]] copy that started it has exited | A running parent is listed |
+| **Image path** | `%SystemRoot%\System32\wininit.exe` | Another folder, or a look-alike name |
+| **Account** | Local System | Any other account |
+| **Session and instances** | One, in Session 0 | There is a second instance, or one in a user session |
+| **Start time** | Within seconds of boot | It started later |
+
+![wininit.exe in the start-up tree: started in session 0, it starts lsass.exe and services.exe.](../../Attachments/figures/boot-tree-wininit.svg)
+
+### Credential Guard
+
+Expect Credential Guard on domain-joined machines with Windows 11 22H2 or later (Enterprise, Education) or Windows Server 2025. Microsoft turns it on there by default if the hardware qualifies, but not on domain controllers. Where it runs, NTLM hashes and Kerberos TGTs are kept out of lsass.exe memory. The presence of lsaiso.exe is only an indication, and Microsoft advises against relying on it. Query the status instead:
 
 ```powershell
 (Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard).SecurityServicesRunning
@@ -20,41 +36,21 @@ Expect Credential Guard on domain-joined machines with Windows 11 22H2 or later 
 
 A `1` in the output means Credential Guard is running, and `0` means it isn't.
 
-### What it writes to the log
+### Event Log Entries
 
-wininit.exe is the source to filter on in the **System** log when you check how well a host protects its credentials:
+In the **System** log, filter on the source Wininit to check the credential protection of a host:
 
 | Event ID | Meaning |
 | --- | --- |
 | **12** | lsass.exe started as a protected process (LSA protection) |
 | **13** | Credential Guard started |
-| **15** | Credential Guard is configured, but the secure kernel isn't running, so it stays off |
+| **15** | Credential Guard is configured, but the secure kernel isn't running, so it doesn't start |
 | **16** | Credential Guard failed to start. The event holds the error code |
 
-### If it stops or is replaced
+### Termination and Replacement
 
-- **It is a critical process** — ending wininit.exe crashes Windows with bug check `0xEF` (CRITICAL_PROCESS_DIED)
-- **It can be swapped** — the first program of Session 0 comes from `S0InitialCommand` under `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager`, and wininit.exe is only the default. A write to that value deserves an alert
-
-### Normal State
-
-| Field | Expected |
-| --- | --- |
-| **Image Path** | `%SystemRoot%\System32\wininit.exe` |
-| **Parent Process** | None shown. The [[smss.exe]] copy that started it is gone by then |
-| **Number of Instances** | One |
-| **User Account** | Local System |
-| **Start Time** | Within seconds of boot |
-
-![wininit.exe in the start-up tree: started in session 0, it starts lsass.exe and services.exe.](../../Attachments/figures/boot-tree-wininit.svg)
-
-### What is unusual?
-
-- A parent process that is still running
-- An image path outside `C:\Windows\System32`
-- A name that is almost right
-- More than one instance
-- An account other than SYSTEM
+- **Critical process**: ending wininit.exe stops Windows with bug check `0xEF` (CRITICAL_PROCESS_DIED)
+- **Replaceable through the registry**: the initial program of Session 0 is read from `S0InitialCommand` under `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager`, and wininit.exe is the default. Alert on changes to that value
 
 ## Related Notes
 

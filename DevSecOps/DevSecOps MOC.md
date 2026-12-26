@@ -24,7 +24,7 @@ tags: [moc, devsecops, containers]
 
 ## Software Development & DevSecOps
 - [[Software Development Models]] — Waterfall → Agile → DevOps, CI/CD, IaC, monitoring, microservices
-- [[DevSecOps Fundamentals]] — Shifting Left, challenges (silos, visibility, stringent processes), culture (autonomy, transparency, empathy)
+- [[DevSecOps Fundamentals]] — shifting left, checks at every pipeline stage, common obstacles, working practices
 
 ---
 

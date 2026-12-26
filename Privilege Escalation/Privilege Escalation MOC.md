@@ -6,7 +6,7 @@ tags: [moc, privesc]
 
 ## Core
 - [[Overview]] — horizontal vs vertical escalation concepts
-- [[Methodology]] — structured enumeration framework, six misconfiguration categories, chaining findings
+- [[Methodology]] — structured enumeration, prioritizing and chaining findings, security baselines
 
 ## Linux Privilege Escalation
 

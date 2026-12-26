@@ -1,7 +1,7 @@
 ---
 title: "Password Protected Zip & RAR Files"
 created: 2026-03-11
-updated: 2026-12-24
+updated: 2026-12-25
 type: technique
 tags: [technique, cracking, hashing]
 ---
@@ -120,3 +120,4 @@ hashcat -m 13600 hc.txt wordlist.txt -r rules/best66.rule
 - [John the Ripper jumbo: source, with doc/README-ZIP](https://github.com/openwall/john)
 - [hashcat wiki: example hashes](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [bkcrack: known plaintext attack on ZipCrypto](https://github.com/kimci86/bkcrack)
+- Based on: TryHackMe, [*John the Ripper: The Basics*](https://tryhackme.com/room/johntheripperbasics)
