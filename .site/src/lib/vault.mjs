@@ -12,6 +12,7 @@ import { toString } from 'mdast-util-to-string';
 import { parse as yaml } from 'yaml';
 import { highlight } from './highlight.mjs';
 import { figure } from './figures.mjs';
+import { describe } from './describe.mjs';
 
 export const root = resolve(process.env.NOTES_DIR ?? '..');
 const base = import.meta.env?.BASE_URL?.replace(/\/?$/, '/') ?? '/TrojanAtlas/';
@@ -64,6 +65,8 @@ for (const n of notes) {
     return { depth: h.depth, text, id };
   });
 }
+// Read now, while the note still holds only its own words.
+for (const n of notes) n.description = describe(n);
 const findHeading = (n, wanted) => {
   const last = wanted.split('#').at(-1);
   return n.headings.find((h) => plain(h.text) === plain(last) || h.id === slug(last));
@@ -219,10 +222,10 @@ for (const n of notes) {
   if (lead) n.tree.children.shift();
   const render = (tree) => toHtml.stringify(toHtml.runSync(tree));
   n.summary = lead ? render({ type: 'root', children: lead.children }) : null;
-  n.description = (lead ? toString(lead) : n.text).slice(0, 180);
   n.html = render(n.tree);
   n.updated = date(n.front.updated);
   n.day = n.front.updated ? new Date(n.front.updated).toISOString().slice(0, 10) : null;
+  n.born = n.front.created ? new Date(n.front.created).toISOString().slice(0, 10) : null;
   n.tags = (n.front.tags ?? []).filter((t) => t !== n.front.type && t !== 'moc');
 }
 
@@ -232,6 +235,8 @@ const homeOrder = [...homeSource.matchAll(/^- \[\[([^\]]+?) MOC\]\](?: — (.*))
 export const areas = homeOrder.map(([, name, about]) => {
   const map = byName.get(`${name.toLowerCase()} moc`);
   const inside = notes.filter((n) => n.area === map.area && n !== map);
+  // An overview has little text of its own, so its description is the line that Home.md gives it.
+  map.description = `${map.title}: ${about.replace(/[.\s]+$/, '')}. ${inside.length} linked cybersecurity notes with commands and diagrams.`;
   return { name: map.title, about, map, count: inside.length, tree: folder(inside.filter((n) => n), 1) };
 }).sort((a, b) => a.name.localeCompare(b.name));
 function folder(list, depth) {
@@ -243,6 +248,8 @@ function folder(list, depth) {
 export const quick = [...homeSource.split('## Quick Access')[1].split('\n## ')[0].matchAll(/^### (.+)\n([\s\S]*?)(?=\n### |$(?![\s\S]))/gm)]
   .map(([, title, text]) => ({ title, notes: [...text.matchAll(/\[\[([^\]]+)\]\]/g)].map((m) => byName.get(m[1].toLowerCase())).filter(Boolean) }));
 export const pages = notes.filter((n) => n !== home);
+// The name of the picture for shared links.
+export const pictureOf = (n) => n.path.slice(0, -1).replaceAll('/', '--');
 export const numbers = {
   notes: pages.filter((n) => !n.isMap).length,
   areas: areas.length,

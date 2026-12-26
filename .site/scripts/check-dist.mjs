@@ -12,7 +12,11 @@ let links = 0;
 for (const [file, html] of pages) {
   const say = (m) => problems.push(`${file}: ${m}`);
   if (!html.includes('Content-Security-Policy')) say('no Content-Security-Policy');
-  if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html)) say('inline script');
+  if (/<script(?![^>]*\bsrc=)(?! type="application\/ld\+json">)[^>]*>/i.test(html)) say('inline script');
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(json); } catch { say('unreadable data for search engines'); } }
+  if (!/<meta name="description" content="[^"]+"/.test(html)) say('no description');
+  const picture = html.match(/<meta property="og:image" content="https:\/\/[^/]+([^"]+)"/)?.[1];
+  if (!picture?.startsWith(base) || !existsSync(join(dist, picture.slice(base.length)))) say('no picture for shared links');
   if (/<style[\s>]/i.test(html)) say('inline style block');
   if (/<[a-z][^>]*\sstyle=/i.test(html)) say('style attribute');
   if (/<[a-z][^<>]*\son[a-z]+=/i.test(html)) say('inline event handler');

@@ -10,11 +10,16 @@ import Sidebar from '../components/Sidebar.astro';
 import Search from '../components/Search.astro';
 import { site } from '../data/site';
 
-interface Props { title?: string; description?: string; type?: 'website' | 'article'; reading?: boolean; index?: boolean; path?: string; css?: string }
-const { title, description = site.lead, type = 'website', reading = false, index = true, path = '', css } = Astro.props;
+interface Props { title?: string; description?: string; type?: 'website' | 'article'; reading?: boolean; index?: boolean; path?: string; css?: string; area?: string; picture?: string; data?: object[] }
+const { title, description = site.lead, type = 'website', reading = false, index = true, path = '', css, area, picture = 'home', data = [] } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const full = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline.toLowerCase()}`;
+// The area helps where a note has a short name, like "System" or "Chisel". Long titles would only be cut in the results.
+const long = `${title} · ${area} · ${site.name}`;
+const full = !title ? `${site.name}: ${site.tagline.toLowerCase()}` : area && long.length <= 65 ? long : `${title} · ${site.name}`;
 const page = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(`${base}og/${picture}.png`, Astro.site).href;
+// Facts for search engines. This is data and not a script, so the policy below has nothing to allow.
+const facts = data.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c') : null;
 // GitHub Pages cannot send headers, so the policy lives here. Nothing inline, nothing from other sites.
 const csp = [
   "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self'", "font-src 'self'", "connect-src 'self'",
@@ -35,11 +40,18 @@ const csp = [
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={page} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title ? `${title}, a note in ${site.name}` : `${site.name}, ${site.tagline.toLowerCase()}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8F4" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0E11" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     {css && <link rel="stylesheet" href={css} />}
     <script is:inline src={`${base}theme.js`}></script>
+    {facts && <script is:inline type="application/ld+json" set:html={facts} />}
   </head>
   <body data-base={base} data-path={path} class:list={{ reading }}>
     <a class="skip" href="#main">Skip to content</a>

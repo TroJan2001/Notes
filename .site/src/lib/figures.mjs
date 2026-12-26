@@ -45,7 +45,7 @@ export function figure(file) {
     // A <title> inside the page shows as a tooltip on every hover. Keep the words for screen readers only.
     .replace(/<title id="([^"]+)">([\s\S]*?)<\/title>/, '<desc id="$1">$2</desc>')
     .replace(/\n/g, '');
-  const out = { id, svg, css, wide: Number(w), high: Number(h) };
+  const out = { id, file, svg, css, wide: Number(w), high: Number(h) };
   cache.set(file, out);
   return out;
 }

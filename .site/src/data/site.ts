@@ -12,3 +12,6 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/noureddin-lutfi',
   },
 } as const;
+
+// The author, in the words that search engines read.
+export const person = { '@type': 'Person', name: site.author, alternateName: site.alias, url: site.portfolio, sameAs: [site.links.github, site.links.linkedin] };

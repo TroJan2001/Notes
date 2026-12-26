@@ -1,7 +1,7 @@
 ---
 import Base from './Base.astro';
-import { areas } from '../lib/vault.mjs';
-import { site } from '../data/site';
+import { areas, pictureOf } from '../lib/vault.mjs';
+import { person, site } from '../data/site';
 const { note } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const area = areas.find((a) => a.map.area === note.area);
@@ -15,8 +15,21 @@ const facts = [
   note.updated && ['UPDATED', note.updated],
 ].filter(Boolean);
 const css = note.figures.length ? `${base}figures/${note.path.slice(0, -1).replaceAll('/', '--')}.css` : undefined;
+const own = area && area.map !== note ? area : undefined;
+const address = (path) => new URL(path, Astro.site).href;
+const data = [
+  {
+    '@type': 'Article', headline: note.title, description: note.description, inLanguage: 'en', mainEntityOfPage: address(note.url), image: address(`${base}og/${pictureOf(note)}.png`),
+    author: person, publisher: person, ...(note.born && { datePublished: note.born }), ...(note.day && { dateModified: note.day }),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: site.name, url: base }, ...(own ? [{ name: own.name, url: own.map.url }] : []), { name: note.title, url: note.url }]
+      .map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: address(x.url) })),
+  },
+];
 ---
-<Base title={note.title} description={note.description} type="article" reading path={note.path} css={css}>
+<Base title={note.title} description={note.description} type="article" reading path={note.path} css={css} area={own?.name} picture={pictureOf(note)} data={data}>
   <div class="write-up">
     <aside class="toc" aria-label="On this page">
       {sections.length > 0 && <>
