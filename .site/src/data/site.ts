@@ -7,6 +7,8 @@ export const site = {
   author: 'Noureddin Lutfi',
   alias: 'Tr0Jan',
   portfolio: 'https://trojan2001.github.io/',
+  // The code of the GoatCounter account that counts page views. While it is empty, nothing is counted and no page changes.
+  counter: 'trojan2001',
   links: {
     github: 'https://github.com/TroJan2001',
     linkedin: 'https://www.linkedin.com/in/noureddin-lutfi',

@@ -20,9 +20,13 @@ const page = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL(`${base}og/${picture}.png`, Astro.site).href;
 // Facts for search engines. This is data and not a script, so the policy below has nothing to allow.
 const facts = data.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c') : null;
-// GitHub Pages cannot send headers, so the policy lives here. Nothing inline, nothing from other sites.
+// Page views go to GoatCounter once src/data/site.ts holds an account code. Its script is served from here.
+const code: string = site.counter;
+if (code && !/^[a-z0-9-]+$/.test(code)) throw new Error('counter in src/data/site.ts: only the code, without .goatcounter.com');
+const counter = code && index ? `https://${code}.goatcounter.com/count` : undefined;
+// GitHub Pages cannot send headers, so the policy lives here. Nothing inline, and only the counter leaves the site.
 const csp = [
-  "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self'", "font-src 'self'", "connect-src 'self'",
+  "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self'", "font-src 'self'", `connect-src 'self'${counter ? ` ${counter}` : ''}`,
   "base-uri 'none'", "form-action 'none'", 'upgrade-insecure-requests',
 ].join('; ');
 ---
@@ -51,6 +55,7 @@ const csp = [
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     {css && <link rel="stylesheet" href={css} />}
     <script is:inline src={`${base}theme.js`}></script>
+    {counter && <script is:inline async src={`${base}count.js`} data-goatcounter={counter}></script>}
     {facts && <script is:inline type="application/ld+json" set:html={facts} />}
   </head>
   <body data-base={base} data-path={path} class:list={{ reading }}>
