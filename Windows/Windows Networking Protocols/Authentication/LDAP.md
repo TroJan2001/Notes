@@ -6,7 +6,7 @@ type: concept
 tags: [active-directory, concept, linux, network, protocols, windows]
 ---
 
-# 🧾 What is LDAP?
+# What is LDAP?
 
 **LDAP = Lightweight Directory Access Protocol**
 
@@ -16,7 +16,7 @@ Active Directory (AD) is Microsoft's implementation of a **directory service**, 
 
 ---
 
-## ✅ Where is LDAP Used?
+## Where is LDAP Used?
 
 - Logging in to domain
     
@@ -40,17 +40,17 @@ Active Directory (AD) is Microsoft's implementation of a **directory service**, 
 
 ---
 
-# 🔌 Protocol Basics
+# Protocol Basics
 
 | Variant                   | Port        | Secure?  | Notes                            |
 | ------------------------- | ----------- | -------- | -------------------------------- |
-| **LDAP**                  | 389         | ❌ No     | Often upgraded to TLS (STARTTLS) |
-| **LDAPS**                 | 636         | ✅ Yes    | LDAP over SSL/TLS                |
+| **LDAP**                  | 389         | No     | Often upgraded to TLS (STARTTLS) |
+| **LDAPS**                 | 636         | Yes    | LDAP over SSL/TLS                |
 | **Global Catalog (LDAP)** | 3268 / 3269 | Optional | Used for cross-domain lookups    |
 
 ---
 
-# 🔐 Authentication Over LDAP
+# Authentication Over LDAP
 
 LDAP supports multiple **auth methods**:
 
@@ -63,16 +63,16 @@ LDAP supports multiple **auth methods**:
 
 ---
 
-## ⚠️ Attacks Involving LDAP
+## Attacks Involving LDAP
 
-### 1. 🕵️ Anonymous or Weak Bind
+### 1. Anonymous or Weak Bind
 
 - Misconfigured servers may allow anonymous access.
     
 - Can be abused to enumerate users, groups, SPNs.
     
 
-### 2. 🔁 NTLM Relay to LDAP
+### 2. NTLM Relay to LDAP
 
 - Classic use of `ntlmrelayx`:
     
@@ -85,7 +85,7 @@ LDAP supports multiple **auth methods**:
 - **The victim has to come over HTTP or WebDAV.** An SMB client asks for signing inside NTLM, and the DC then insists on signed LDAP messages, which the attacker can't produce. See [[NTLM Relay and Coercion]].
 
 
-### 3. 🧨 LDAP Injection
+### 3. LDAP Injection
 
 - Custom web apps using LDAP backends may be vulnerable to injection:
     
@@ -98,7 +98,7 @@ Result:  (&(uid=*)(objectClass=person))   → matches every user
 
 - Fix: escape `* ( ) \ NUL` with the library’s LDAP filter encoder, and reject empty passwords before binding, since an empty password can produce an unauthenticated bind.
 
-### 4. 🎣 Credential Harvesting via Misused LDAP Tools
+### 4. Credential Harvesting via Misused LDAP Tools
 
 - Fake LDAP server tricks clients into authenticating
     
@@ -107,7 +107,7 @@ Result:  (&(uid=*)(objectClass=person))   → matches every user
 
 ---
 
-# 🔍 Common LDAP Queries
+# Common LDAP Queries
 
 ```bash
 # With ldapsearch (Linux):
@@ -123,7 +123,7 @@ Query Filters use a functional syntax:
 
 ---
 
-# 🧰 Real Examples
+# Real Examples
 
 - Dump all users:
     
@@ -140,7 +140,7 @@ Query Filters use a functional syntax:
 
 ---
 
-# 🔐 Defense Tips
+# Defense Tips
 
 - Force LDAPS (disable plain LDAP if possible)
     

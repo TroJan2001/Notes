@@ -21,9 +21,9 @@ tags: [active-directory, concept, network, protocols, windows]
 
 ![The six Kerberos messages between a client, the domain controller and a file server, with the key that protects each ticket](../../../Attachments/figures/kerberos-ticket-exchange.svg)
 
-### ✅ Step 1: AS-REQ — Alice logs into the domain
+### Step 1: AS-REQ — Alice logs into the domain
 
-🧑 **Alice → KDC (UDP/88 or TCP/88)**
+**Alice → KDC (UDP/88 or TCP/88)**
 
 ```text
 AS-REQ:
@@ -42,17 +42,17 @@ The long-term key depends on the encryption type:
 
 With RC4 the Kerberos key *is* the NT hash, which is what makes **overpass-the-hash** possible.
 
-🧠 This says:
+This says:
 
 > "Hey KDC, I’m Alice. Here’s an encrypted timestamp proving I know my password."
 
-✅ Pre-authentication is enabled → so Alice has to prove knowledge of her password-derived key before getting any ticket.
+Pre-authentication is enabled → so Alice has to prove knowledge of her password-derived key before getting any ticket.
 
 ---
 
-### ✅ Step 2: AS-REP — KDC responds with TGT
+### Step 2: AS-REP — KDC responds with TGT
 
-🖥️ **KDC → Alice**
+**KDC → Alice**
 
 ```text
 AS-REP:
@@ -68,16 +68,16 @@ AS-REP:
     } encrypted with krbtgt hash
 ```
 
-🧠 TGT is opaque to Alice — she can’t decrypt it, because it is encrypted with the krbtgt key. It’s just proof of who she is, issued by the DC.  
+TGT is opaque to Alice — she can’t decrypt it, because it is encrypted with the krbtgt key. It’s just proof of who she is, issued by the DC.  
 K_s is the shared secret for talking to the KDC in the next step.
 
-✅ Alice stores the TGT and session key in memory (LSASS/kerberos cache).
+Alice stores the TGT and session key in memory (LSASS/kerberos cache).
 
 ---
 
-### ✅ Step 3: TGS-REQ — Alice wants access to a service
+### Step 3: TGS-REQ — Alice wants access to a service
 
-🧑 **Alice → KDC**
+**Alice → KDC**
 
 ```text
 TGS-REQ:
@@ -89,7 +89,7 @@ TGS-REQ:
   service: cifs/fileserver01.domain.local
 ```
 
-🧠 This says:
+This says:
 
 > "Hey KDC, I have this valid TGT. Can I get a ticket to access \fileserver01?"
 
@@ -97,9 +97,9 @@ The Authenticator ensures freshness and confirms Alice knows the session key (K_
 
 ---
 
-### ✅ Step 4: TGS-REP — KDC issues service ticket
+### Step 4: TGS-REP — KDC issues service ticket
 
-🖥️ **KDC → Alice**
+**KDC → Alice**
 
 ```text
 TGS-REP:
@@ -116,7 +116,7 @@ TGS-REP:
 
 ```
 
-✅ Alice now has:
+Alice now has:
 
 - A **Service Ticket** encrypted for the file server
     
@@ -125,9 +125,9 @@ TGS-REP:
 
 ---
 
-### ✅ Step 5: AP-REQ — Alice connects to the file server
+### Step 5: AP-REQ — Alice connects to the file server
 
-🧑 **Alice → fileserver01** (TCP/445, inside SMB or RPC)
+**Alice → fileserver01** (TCP/445, inside SMB or RPC)
 
 ```text
 AP-REQ:
@@ -138,23 +138,23 @@ AP-REQ:
   } encrypted with K_s2
 ```
 
-🧠 This says:
+This says:
 
 > "Here’s my service ticket. I’m Alice, and I just encrypted this with the session key inside the ticket — prove it."
 
-📁 **The file server decrypts the ticket using its own password hash**, and checks the authenticator timestamp.
+**The file server decrypts the ticket using its own password hash**, and checks the authenticator timestamp.
 
 ---
 
-### ✅ Step 6: AP-REP (optional) — File server proves it’s legit
+### Step 6: AP-REP (optional) — File server proves it’s legit
 
-📁 **fileserver01 → Alice**
+**fileserver01 → Alice**
 ```text
 AP-REP:
   {Alice's timestamp} encrypted with K_s2
 ```
 
-🧠 This says:
+This says:
 
 > "You’re talking to the real file server — here's your own timestamp back as proof."
 
@@ -162,9 +162,9 @@ Only someone holding K_s2 could encrypt it. The “timestamp + 1” reply descri
 
 ---
 
-### ✅ Step 7: Access granted
+### Step 7: Access granted
 
-📁 File server reads Alice’s PAC (Privilege Attribute Certificate) → sees:
+File server reads Alice’s PAC (Privilege Attribute Certificate) → sees:
 
 - User SID
     
@@ -172,7 +172,7 @@ Only someone holding K_s2 could encrypt it. The “timestamp + 1” reply descri
     
 Alice gets a **security token** locally on the server and now has access to the share.
 
-✅ Authentication is complete — authorization happens using the PAC.
+Authentication is complete — authorization happens using the PAC.
 
 ---
 

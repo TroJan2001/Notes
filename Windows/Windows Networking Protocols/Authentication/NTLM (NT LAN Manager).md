@@ -12,7 +12,7 @@ It does **not use tickets** (like Kerberos) but instead relies on proving knowle
 
 ---
 
-# 📅 Current Status
+# Current Status
 
 | Version | Status |
 | --- | --- |
@@ -25,7 +25,7 @@ NTLM is still required in workgroups and for local account logons. Microsoft’s
 
 ---
 
-# 🔐 Legitimate NTLM Authentication Flow
+# Legitimate NTLM Authentication Flow
 
 **Actors:**
 
@@ -53,7 +53,7 @@ NTLM is carried **inside these protocols** using the `NTLMSSP` (NTLM Security Su
 
 ---
 
-## 🧩 Detailed Flow (NTLMv2)
+## Detailed Flow (NTLMv2)
 
 ![NTLM: negotiate, challenge, authenticate, and the check of the response by the domain controller](../../../Attachments/figures/ntlm-challenge-response.svg)
 
@@ -66,7 +66,7 @@ NTLM is carried **inside these protocols** using the `NTLMSSP` (NTLM Security Su
     - Lists capabilities (e.g., NTLMv1/NTLMv2, session security options).
         
 
-📡 Example inside SMB2 `Session Setup Request`:
+Example inside SMB2 `Session Setup Request`:
 
 `NTLMSSP_NEGOTIATE   Flags: NTLMv2, 128-bit encryption, signing`
 
@@ -80,7 +80,7 @@ NTLM is carried **inside these protocols** using the `NTLMSSP` (NTLM Security Su
     - Target information (domain name, [[NetBIOS]] name, etc.)
         
 
-📡 Example inside SMB2 `Session Setup Response`:
+Example inside SMB2 `Session Setup Response`:
 
 `NTLMSSP_CHALLENGE   ServerChallenge: 0x9c41e07b5d2a38f6   TargetInfo: DOMAIN\SERVER`
 
@@ -107,7 +107,7 @@ NTLM is carried **inside these protocols** using the `NTLMSSP` (NTLM Security Su
         - NTLMv2 Response blob
             
 
-📡 Example inside SMB2 `Session Setup Request`:
+Example inside SMB2 `Session Setup Request`:
 
 `NTLMSSP_AUTHENTICATE   User: Alice   Domain: ACME   NTLMv2 Response: <16-byte HMAC + client data>`
 
@@ -128,7 +128,7 @@ NTLM is carried **inside these protocols** using the `NTLMSSP` (NTLM Security Su
     3. If they match → authentication succeeds.
         
 
-📡 RPC call: `NetrLogonSamLogonEx` with NTLM challenge/response.
+RPC call: `NetrLogonSamLogonEx` with NTLM challenge/response.
 
 ---
 
@@ -143,7 +143,7 @@ NTLM is carried **inside these protocols** using the `NTLMSSP` (NTLM Security Su
 
 ---
 
-## 📊 Summary (Message Flow)
+## Summary (Message Flow)
 
 ```text
 [Client] → [Server]       NTLM NEGOTIATE
@@ -156,9 +156,9 @@ NTLM is carried **inside these protocols** using the `NTLMSSP` (NTLM Security Su
 
 ---
 
-# ⚠️ NTLM Attack Flows (Detailed)
+# NTLM Attack Flows (Detailed)
 
-## 🔑 Attack 1: Pass-the-Hash (PtH)
+## Attack 1: Pass-the-Hash (PtH)
 
 Actors:
 
@@ -192,11 +192,11 @@ Step 7. Target Server → Attacker: Access granted (as Alice)
 
 ![From password to NT hash to NTLMv2 key to response: an attacker with the hash starts at the second step](../../../Attachments/figures/pass-the-hash-entry-point.svg)
 
-👉 Why it works: the hash _is_ the password equivalent. The DC doesn’t know this is forged — it just recomputes with the stored hash and sees a match.
+Why it works: the hash _is_ the password equivalent. The DC doesn’t know this is forged — it just recomputes with the stored hash and sees a match.
 
 ---
 
-## 🔄 Attack 2: NTLM Relay
+## Attack 2: NTLM Relay
 
 Actors:
 
@@ -253,7 +253,7 @@ Step 8. DC → Target Server: OK
 Step 9. Target Server → Attacker: Access granted (as Victim)
 ```
 
-👉 The **victim never knows** this happened. They were tricked into authenticating because:
+The **victim never knows** this happened. They were tricked into authenticating because:
 
 - Windows will happily send NTLM when connecting to file shares, HTTP sites, etc.
     
@@ -263,13 +263,13 @@ Which victims can be relayed to which targets, how to coerce a machine, and what
 
 ---
 
-## 3. 🪪 **Token Impersonation / Theft**
+## 3. **Token Impersonation / Theft**
 
 **Goal:** Borrow the identity of someone who is logged on to the same host. You need neither their password nor their hash, only a token Windows already made for them.
 
 This isn’t Pass-the-Ticket, which reuses Kerberos tickets. It isn’t specific to NTLM either: Windows creates the same kind of token whichever protocol checked the logon.
 
-## 🔑 What is a Logon Token?
+## What is a Logon Token?
 
 - When you log in (via NTLM or Kerberos), LSASS (Local Security Authority Subsystem Service) creates a **logon session**.
     
@@ -288,7 +288,7 @@ See [[Windows Tokens]] for token types and impersonation levels.
 
 ---
 
-## ⚠️ Step-by-Step Flow
+## Step-by-Step Flow
 
 ```text
 [Host where Alice is logged on]
@@ -318,7 +318,7 @@ See [[Windows Tokens]] for token types and impersonation levels.
 
 ---
 
-## 4. 💥 **Brute-Force / Cracking NTLM Hashes**
+## 4. **Brute-Force / Cracking NTLM Hashes**
 
 **Goal:** Recover the plaintext password from an NT hash or a captured response.
 
@@ -343,11 +343,11 @@ See [[Windows Tokens]] for token types and impersonation levels.
 4. Once cracked, attacker has the **cleartext password** → can authenticate via Kerberos, RDP, VPN, etc.
     
 
-✅ Strong passwords resist, but weak/short ones fall quickly.
+Strong passwords resist, but weak/short ones fall quickly.
 
 ---
 
-## 5. 📉 **NTLM Downgrade Attack**
+## 5. **NTLM Downgrade Attack**
 
 **Goal:** Force system to use NTLM instead of Kerberos.
 
@@ -362,11 +362,11 @@ See [[Windows Tokens]] for token types and impersonation levels.
 4. Attacker now applies **Relay** or **Pass-the-Hash**.
     
 
-✅ Downgrade = enabler for other NTLM abuses.
+Downgrade = enabler for other NTLM abuses.
 
 ---
 
-## 6. ⏳ **NTLMv1 vs NTLMv2 Weakness**
+## 6. **NTLMv1 vs NTLMv2 Weakness**
 
 - **NTLMv1**
     
@@ -401,7 +401,7 @@ See [[Windows Tokens]] for token types and impersonation levels.
 | **Cross-Protocol Relay Scenarios** | Various                 | NTLM blobs relayed across protocols      |
 
 ---
-## 🛡️ Defenses Against NTLM Attacks
+## Defenses Against NTLM Attacks
 
 - **Disable NTLM where possible** (`Network security: Restrict NTLM`).
     
@@ -420,7 +420,7 @@ See [[Windows Tokens]] for token types and impersonation levels.
 
 ---
 
-## 📡 Example in Wireshark
+## Example in Wireshark
 
 1. `Negotiate Protocol Request` → client offers NTLM.
     

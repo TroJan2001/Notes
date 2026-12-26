@@ -6,7 +6,7 @@ type: concept
 tags: [concept, network, protocols, windows]
 ---
 
-# 🔹 RPC (Remote Procedure Call)
+# RPC (Remote Procedure Call)
 
 RPC = a mechanism that allows a program on one computer to execute a procedure (function) on another computer **as if it were local**.
 
@@ -17,7 +17,7 @@ RPC = a mechanism that allows a program on one computer to execute a procedure (
 
 ---
 
-## 🔹 General Concept
+## General Concept
 
 - **Client stub** marshals parameters into a message.
     
@@ -30,7 +30,7 @@ RPC = a mechanism that allows a program on one computer to execute a procedure (
 
 ---
 
-## 🔹 RPC Transports (Common Flavors)
+## RPC Transports (Common Flavors)
 
 ### 1. **SunRPC (ONC RPC)**
 
@@ -84,7 +84,7 @@ RPC = a mechanism that allows a program on one computer to execute a procedure (
 
 ---
 
-## 🔹 MSRPC Endpoints
+## MSRPC Endpoints
 
 - **Endpoint = concrete network address where an RPC service listens.**
     
@@ -108,7 +108,7 @@ Bindings:
 - ncacn_ip_tcp:49158
 ```
 
-👉 Client asks EPM: _“Where is SAMR?”_ → gets endpoint info → connects via chosen transport.
+Client asks EPM: _“Where is SAMR?”_ → gets endpoint info → connects via chosen transport.
 
 ![RPC over TCP: a service registers its dynamic port, the client asks port 135 for it and then connects to that port](../../Attachments/figures/rpc-endpoint-mapper.svg)
 
@@ -130,7 +130,7 @@ The mapper answered without credentials here. The interfaces behind it still che
 
 ---
 
-## 🔹 Stack Examples
+## Stack Examples
 
 ### RPC over TCP
 
@@ -151,7 +151,7 @@ TCP/443 (or 80) → HTTP(S), “RPC over HTTP v2” → RPC proxy on IIS (/rpc/r
 ```
 
 ---
-## 🔹 Security / Pentest Relevance
+## Security / Pentest Relevance
 
 - **Endpoint enumeration**: Use EPM to list RPC endpoints (UUIDs, transports).
     

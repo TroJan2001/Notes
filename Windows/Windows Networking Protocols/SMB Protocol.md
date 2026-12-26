@@ -6,7 +6,7 @@ type: concept
 tags: [concept, linux, network, protocols, windows]
 ---
 
-# 🔹 What is SMB?
+# What is SMB?
 
 - **SMB = Server Message Block**
     
@@ -18,7 +18,7 @@ tags: [concept, linux, network, protocols, windows]
     
 ---
 
-# 🔹 How SMB Works
+# How SMB Works
 
 ![One file read over SMB2: NEGOTIATE, SESSION_SETUP, TREE_CONNECT, CREATE and READ, in that order](../../Attachments/figures/smb-session-setup.svg)
 
@@ -49,7 +49,7 @@ tags: [concept, linux, network, protocols, windows]
 
 ---
 
-# 🔹 SMB Versions
+# SMB Versions
 
 |Version|First Windows release|Notes|
 |---|---|---|
@@ -66,7 +66,7 @@ SMB1 isn't installed by default on Windows 11, or on Server 2019 and later. Wind
 
 ---
 
-# 🔹 SMB Signing
+# SMB Signing
 
 Signing stops tampering and **NTLM relay** to the signed host. *Enabled* isn't enough: a relay fails only when the target **requires** it.
 
@@ -95,7 +95,7 @@ nmap -p445 --script smb2-security-mode <target>
 
 ---
 
-# 🔹 SMB Shares
+# SMB Shares
 
 - **File/Printer shares** → `\\HOST\share`
     
@@ -110,7 +110,7 @@ nmap -p445 --script smb2-security-mode <target>
 
 ---
 
-# 🔹 SMB vs NFS
+# SMB vs NFS
 
 |Feature|SMB|NFS|
 |---|---|---|
@@ -122,7 +122,7 @@ nmap -p445 --script smb2-security-mode <target>
 
 ---
 
-# 🔹 Security Relevance
+# Security Relevance
 
 - **SMBv1 must be disabled** (WannaCry, NotPetya).
     

@@ -6,7 +6,7 @@ type: concept
 tags: [concept, fundamentals, windows]
 ---
 
-### 🔹 What Is a Session?
+### What Is a Session?
 
 A **session** is a logical, stateful connection between two endpoints (e.g., processes, sockets, systems), maintained over time to exchange data.
 
@@ -14,18 +14,18 @@ A **session** is a logical, stateful connection between two endpoints (e.g., pro
 - In **IPC**, a session refers to an ongoing connection (e.g., a named pipe or socket) that allows continuous communication.
 
 ---
-### 🔁 Bidirectional vs Full Duplex
+### Bidirectional vs Full Duplex
 
 | Term              | Meaning                                                    |
 | ----------------- | ---------------------------------------------------------- |
 | **Bidirectional** | Data can flow in both directions (e.g., send then receive) |
 | **Full Duplex**   | Data can flow in **both directions simultaneously**        |
-#### 💡 Example:
+#### Example:
 - **Walkie-talkie**: bidirectional but not full duplex (only one side talks at a time)
 - **Phone call**: full duplex (both speak and hear at the same time)
 
 ---
-### 🔧 How Full Duplex Works (TCP-level Example)
+### How Full Duplex Works (TCP-level Example)
 
 - TCP connections are inherently **full duplex**
 - Two independent byte streams (A→B and B→A)
@@ -36,7 +36,7 @@ A **session** is a logical, stateful connection between two endpoints (e.g., pro
 **OS-level socket buffers** handle simultaneous read/write.
 
 ---
-### 🧪 TCP Full Duplex in Wireshark:
+### TCP Full Duplex in Wireshark:
 
 | Packet Direction | SEQ  | ACK  | Length | Meaning |
 |------------------|------|------|--------|---------|
@@ -50,21 +50,21 @@ A **session** is a logical, stateful connection between two endpoints (e.g., pro
 The ACK number is the next byte expected, so an ACK of 1001 on the server's data shows the two streams crossed on the wire.
 
 ---
-### 📦 IPC Mechanisms That Support Full Duplex
+### IPC Mechanisms That Support Full Duplex
 
 | IPC Type                 | Full Duplex?   | Notes                                          |
 | ------------------------ | -------------- | ---------------------------------------------- |
-| **TCP Socket**           | ✅ Yes          | Two-way communication, simultaneous            |
-| **UNIX Domain Socket**   | ✅ Yes          | Local full-duplex stream socket                |
-| **Named Pipe (Windows)** | ✅ Yes          | Duplex by design (if created that way)         |
-| **Named Pipe (Unix)**    | ⚠️ Half-duplex | Traditionally one-way; duplex needs two FIFOs  |
-| **Anonymous Pipe**       | ⚠️ Half-duplex | Unidirectional; full duplex requires two pipes |
-| **Shared Memory**        | ✅ Yes          | Bidirectional but requires manual sync         |
-| **Message Queue**        | ⚠️ Not by design | Any process can send or receive; use one `mtype` or one queue per direction |
+| **TCP Socket**           | Yes          | Two-way communication, simultaneous            |
+| **UNIX Domain Socket**   | Yes          | Local full-duplex stream socket                |
+| **Named Pipe (Windows)** | Yes          | Duplex by design (if created that way)         |
+| **Named Pipe (Unix)**    | Half-duplex | Traditionally one-way; duplex needs two FIFOs  |
+| **Anonymous Pipe**       | Half-duplex | Unidirectional; full duplex requires two pipes |
+| **Shared Memory**        | Yes          | Bidirectional but requires manual sync         |
+| **Message Queue**        | Not by design | Any process can send or receive; use one `mtype` or one queue per direction |
 
 ---
 
-### 🌐 WebSockets and Application-Layer Full Duplex
+### WebSockets and Application-Layer Full Duplex
 
 WebSockets provide **full duplex communication at the application layer**, built on top of TCP:
 

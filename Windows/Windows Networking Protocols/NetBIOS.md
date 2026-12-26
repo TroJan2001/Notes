@@ -18,7 +18,7 @@ tags: [concept, linux, network, protocols, windows]
 | **Sessions**     | Persistent connections between two NetBIOS-enabled devices                                  |
 | **Datagrams**    | Connectionless messages sent to multiple hosts                                              |
 | **Name Service** | Resolves NetBIOS names to IP addresses (UDP 137)                                            |
-## 🔧 NetBIOS Components
+## NetBIOS Components
 
 ### 1. **Name Service (UDP 137)**
 
@@ -27,7 +27,7 @@ tags: [concept, linux, network, protocols, windows]
 - Works like DNS, but only for NetBIOS names
     
 - Can be **broadcast-based** or use a centralized **WINS server**
-#### 🧪 Example
+#### Example
 
 When a computer wants to access `\\HR-SERVER`, it sends a **broadcast** like:
 
@@ -42,7 +42,7 @@ Where:
 - Every host on the subnet hears the request. Only the one that owns the name should answer, but nothing checks who does
     
 
-> 🛡️ Vulnerability: This is what tools like **Responder** exploit. If the real HR-SERVER is offline or slow, an attacker can reply and receive sensitive authentication info.
+> Vulnerability: This is what tools like **Responder** exploit. If the real HR-SERVER is offline or slow, an attacker can reply and receive sensitive authentication info.
 
 ---
 ### 2. **Datagram Service (UDP 138)**
@@ -51,7 +51,7 @@ Where:
     
 - Often for **broadcasting** announcements (e.g., “I am here”)
     
-#### 🧪 Example
+#### Example
 
 A PC announces itself on the LAN:
 
@@ -70,7 +70,7 @@ No connection is required, just a message fired off to the local subnet.
 - Used to tunnel **SMB traffic** in legacy configurations
     
 
-> ⚠️ TCP 139 is how SMB worked before SMB over port 445 was introduced. Still sometimes seen in segmented or older networks.
+> TCP 139 is how SMB worked before SMB over port 445 was introduced. Still sometimes seen in segmented or older networks.
 
 |Application or Service|Notes|
 |---|---|
@@ -82,7 +82,7 @@ No connection is required, just a message fired off to the local subnet.
 |**Lotus Notes (early versions)**|Some deployments used NetBIOS|
 
 ---
-## 🧠 NetBIOS Name Details
+## NetBIOS Name Details
 
 - **Name length**: 16 bytes (15 characters + 1-byte suffix)
     
@@ -101,14 +101,14 @@ Example Suffixes:
 | 1C           | Domain Controllers        |
 | 1D           | Master Browser            |
 
-> 📘 Tip: You can see suffixes using `nbtstat -A <IP>` or `nbtstat -n` in Windows.
+> Tip: You can see suffixes using `nbtstat -A <IP>` or `nbtstat -n` in Windows.
 > Recon tools like **nbtscan** or `nmblookup` dump these suffixes and map out what role each machine plays in the network.
 
 ---
 
-## 🧪 Tools & Commands
+## Tools & Commands
 
-### 🔹 Windows `nbtstat` Examples
+### Windows `nbtstat` Examples
 
 ```cmd
 :: Local NetBIOS names
@@ -121,7 +121,7 @@ nbtstat -A 192.168.1.100
 nbtstat -a HR-SERVER
 ```
 
-### 🔹 Linux/Responder Enumeration
+### Linux/Responder Enumeration
 
 ```bash
 python3 Responder.py -I eth0
@@ -130,18 +130,18 @@ python3 Responder.py -I eth0
 > Captures NetBIOS name requests and poisons them (e.g., responds to “Who has HR-SERVER?” with attacker's IP)
 
 ---
-## 💡 NetBIOS vs DNS
+## NetBIOS vs DNS
 
 | Feature         | NetBIOS                                           | DNS                           |
 | --------------- | ------------------------------------------------- | ----------------------------- |
 | Name Type       | 15-char NetBIOS names                             | FQDN (e.g., host.example.com) |
 | Port            | UDP 137                                           | UDP/TCP 53                    |
 | Discovery Style | Broadcast or WINS (Windows Internet Name Service) | Centralized or hierarchical   |
-| Routable?       | ❌ Broadcasts stay on the local subnet; ✅ WINS lookups are unicast and cross subnets | ✅ Yes |
+| Routable?       | Broadcasts stay on the local subnet; WINS lookups are unicast and cross subnets | Yes |
 
 ---
 
-## 🔐 Security Implications
+## Security Implications
 
 - **Broadcast-based name resolution is spoofable**
     
@@ -158,7 +158,7 @@ python3 Responder.py -I eth0
 
 ---
 
-## ✅ Recommendations
+## Recommendations
 
 |Action|Why|
 |---|---|

@@ -6,7 +6,7 @@ type: concept
 tags: [concept, network, protocols, windows]
 ---
 
-# 🗂 Management & Discovery
+# Management & Discovery
 
 ## 1. WinRM (Windows Remote Management)
 
@@ -125,11 +125,11 @@ Devices with matching service → respond with Hello/ProbeMatch
         
     - Often disabled in hardened enterprise networks.
 
-# 📍 Where WinRM and WMI Fit
+# Where WinRM and WMI Fit
 
 ![WMI over DCOM needs TCP 135 and a dynamic port, WinRM needs only 5985 or 5986, and both reach the same provider](../../Attachments/figures/wmi-vs-winrm-path.svg)
 
-## 🟦 WMI (Windows Management Instrumentation)
+## WMI (Windows Management Instrumentation)
 
 - **What it is:**  
     A management framework that exposes **system info, processes, services, hardware data** via the CIM (Common Information Model).
@@ -153,7 +153,7 @@ Devices with matching service → respond with Hello/ProbeMatch
 
 ---
 
-## 🟦 WinRM (Windows Remote Management)
+## WinRM (Windows Remote Management)
 
 - **What it is:**  
     Microsoft’s **standards-based remote management** service. Implements **WS-Management** (SOAP over HTTP/S).  
@@ -175,7 +175,7 @@ Devices with matching service → respond with Hello/ProbeMatch
 
 ---
 
-# 🔗 Putting It Together (Visual)
+# Putting It Together (Visual)
 
 ```text
 [Management Layer]
@@ -190,7 +190,7 @@ Devices with matching service → respond with Hello/ProbeMatch
 
 ---
 
-# 🧑‍💻 Attacker View
+# Attacker View
 
 - **WMI (DCOM/RPC)**
     
@@ -211,7 +211,7 @@ Devices with matching service → respond with Hello/ProbeMatch
 
 ---
 
-👉 So:
+So:
 
 - **WMI = COM/DCOM-based, RPC transport**.
     

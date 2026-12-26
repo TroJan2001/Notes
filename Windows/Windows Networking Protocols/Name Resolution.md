@@ -28,13 +28,13 @@ The last three only ask the local network, and none of them can tell a real answ
 
 ---
 
-## 🔹 1. HOSTS File
+## 1. HOSTS File
 
 **Location:** `C:\Windows\System32\drivers\etc\hosts`  
 **Scope:** Local only  
 **Purpose:** Static hostname-to-IP mapping
 
-### 🧩 How It Works
+### How It Works
 
 - This is a plaintext file checked **before** any external name resolution.
     
@@ -48,7 +48,7 @@ The last three only ask the local network, and none of them can tell a real answ
 - Useful for hard-coded overrides or internal testing.
     
 
-### 🧠 Use Cases
+### Use Cases
 
 - Dev/test environments
     
@@ -57,7 +57,7 @@ The last three only ask the local network, and none of them can tell a real answ
 - Overriding DNS during migration
     
 
-### 🔐 Risks
+### Risks
 
 - Can be abused by malware to redirect traffic
     
@@ -66,13 +66,13 @@ The last three only ask the local network, and none of them can tell a real answ
 
 ---
 
-## 🔹 2. DNS (Domain Name System)
+## 2. DNS (Domain Name System)
 
 **Port:** UDP/TCP 53  
 **Scope:** Global  
 **Purpose:** Resolve FQDNs via authoritative servers
 
-### 🧩 How It Works
+### How It Works
 
 - The question goes to one server, the one set on the network adapter (e.g. `8.8.8.8`)
     
@@ -83,28 +83,28 @@ The last three only ask the local network, and none of them can tell a real answ
 - Primary and preferred method in enterprise and internet scenarios
     
 
-### 🧠 Use Cases
+### Use Cases
 
 - Internal Active Directory domain resolution
     
 - External web access (`example.com`)
     
 
-### 🔐 Risks
+### Risks
 
 - Subject to DNS spoofing / poisoning if not secured (e.g., no DNSSEC)
     
 
 ---
 
-## 🔹 3. mDNS (Multicast DNS)
+## 3. mDNS (Multicast DNS)
 
 **Port:** UDP 5353  
 **Scope:** Local subnet  
 **Purpose:** Resolve `.local` hostnames via multicast  
 **Introduced:** Windows 10+ (Bonjour-like functionality)
 
-### 🧩 How It Works
+### How It Works
 
 - Sends a query to:
     
@@ -113,18 +113,18 @@ The last three only ask the local network, and none of them can tell a real answ
 - All devices listen and respond if the name matches
     
 
-### 🧪 Example
+### Example
 
 ```text
 mDNS query → 224.0.0.251:5353 → A? 3dprinter.local
 Response   ← 3dprinter.local = 192.168.1.77
 ```
 
-### 📸 Wireshark Filter
+### Wireshark Filter
 
 `udp.port == 5353`
 
-### 🔐 Risks
+### Risks
 
 - Passive enumeration (device names/services)
     
@@ -133,13 +133,13 @@ Response   ← 3dprinter.local = 192.168.1.77
 
 ---
 
-## 🔹 4. LLMNR (Link-Local Multicast Name Resolution)
+## 4. LLMNR (Link-Local Multicast Name Resolution)
 
 **Port:** UDP 5355  
 **Scope:** Local subnet  
 **Purpose:** Resolve single-label hostnames when DNS fails
 
-### 🧩 How It Works
+### How It Works
 
 - Sends a multicast query to:
     
@@ -148,18 +148,18 @@ Response   ← 3dprinter.local = 192.168.1.77
 - Any device with that name responds
     
 
-### 🧪 Example
+### Example
 
 ```text
 LLMNR query → 224.0.0.252:5355 → Who has "devhost"?
 Response    ← devhost = 192.168.1.44
 ```
 
-### 📸 Wireshark Filter
+### Wireshark Filter
 
 `udp.port == 5355`
 
-### 🔐 Risks
+### Risks
 
 - Spoofable — commonly exploited with **Responder**. The query is multicast, so an attacker on the same link sees its ID and can answer without guessing anything
     
@@ -170,13 +170,13 @@ Response    ← devhost = 192.168.1.44
 
 ---
 
-## 🔹 5. NetBIOS Name Service (NBT-NS)
+## 5. NetBIOS Name Service (NBT-NS)
 
 **Port:** UDP 137  
 **Scope:** Local broadcast  
 **Purpose:** Legacy name resolution (pre-DNS/AD)
 
-### 🧩 How It Works
+### How It Works
 
 - Sends a broadcast like:
     
@@ -185,18 +185,18 @@ Response    ← devhost = 192.168.1.44
 - The real host replies with its IP
     
 
-### 🧪 Example
+### Example
 
 ```text
 Broadcast → 192.168.1.255:137 → Who has PRINTSRV01?
 Response  ← PRINTSRV01 is at 192.168.1.50
 ```
 
-### 📸 Wireshark Filter
+### Wireshark Filter
 
 `udp.port == 137`
 
-### 🔐 Risks
+### Risks
 
 - Legacy and fully spoofable
     
@@ -207,27 +207,27 @@ Response  ← PRINTSRV01 is at 192.168.1.50
 
 ---
 
-# 📊 Summary Table: Name Resolution Protocols
+# Summary Table: Name Resolution Protocols
 
 |Protocol|Port|Scope|Purpose|Modern?|Risks|
 |---|---|---|---|---|---|
-|**HOSTS**|—|Local|Static name-to-IP entries|✅|Malware abuse|
-|**DNS**|53/udp/tcp|Global|Authoritative FQDN resolution|✅|Spoofing|
-|**mDNS**|5353/udp|Local|`.local` resolution via multicast|✅ Win10+|Recon, spoofable|
-|**LLMNR**|5355/udp|Local|Hostname fallback when DNS fails|✅ Vista+|Spoofable|
-|**NBT-NS**|137/udp|Broadcast|NetBIOS legacy fallback|❌ Legacy|Spoofable|
+|**HOSTS**|—|Local|Static name-to-IP entries|Yes|Malware abuse|
+|**DNS**|53/udp/tcp|Global|Authoritative FQDN resolution|Yes|Spoofing|
+|**mDNS**|5353/udp|Local|`.local` resolution via multicast|Yes, Win10+|Recon, spoofable|
+|**LLMNR**|5355/udp|Local|Hostname fallback when DNS fails|Yes, Vista+|Spoofable|
+|**NBT-NS**|137/udp|Broadcast|NetBIOS legacy fallback|No, legacy|Spoofable|
 
 ---
 
-# 🛡️ Security Hardening Recommendations
+# Security Hardening Recommendations
 
 |Action|How to Implement|
 |---|---|
-|❌ Disable LLMNR|GPO → `Computer Configuration > Admin Templates > Network > DNS Client` → **Turn off multicast name resolution** = **Enabled**|
-|❌ Disable NBT-NS|Adapter Settings → `Disable NetBIOS over TCP/IP`|
-|✅ Lock down HOSTS file|Use ACLs or AppLocker to restrict write access|
-|✅ Monitor mDNS/LLMNR|Wireshark: `udp.port == 5353 or udp.port == 5355`|
-|✅ Enforce DNS-only|GPO + local policy + firewall restrictions on fallback protocols|
+|Disable LLMNR|GPO → `Computer Configuration > Admin Templates > Network > DNS Client` → **Turn off multicast name resolution** = **Enabled**|
+|Disable NBT-NS|Adapter Settings → `Disable NetBIOS over TCP/IP`|
+|Lock down HOSTS file|Use ACLs or AppLocker to restrict write access|
+|Monitor mDNS/LLMNR|Wireshark: `udp.port == 5353 or udp.port == 5355`|
+|Enforce DNS-only|GPO + local policy + firewall restrictions on fallback protocols|
 
 ## Related Notes
 

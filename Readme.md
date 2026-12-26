@@ -6,6 +6,6 @@ A personal cybersecurity reference vault — built from hands-on labs, coursewor
 
 Topics span web pentesting, privilege escalation, binary exploitation, network exploitation, DevSecOps, cloud security, and more — structured around practical attack and defense workflows.
 
-⚠️ This repository is intended for educational and authorized security testing purposes only. Users are responsible for ensuring ethical and legal use of all materials.
+This repository is intended for educational and authorized security testing purposes only. Users are responsible for ensuring ethical and legal use of all materials.
 
-⭐ If you find this useful, please consider giving it a star!
+If you find this useful, please consider giving it a star!

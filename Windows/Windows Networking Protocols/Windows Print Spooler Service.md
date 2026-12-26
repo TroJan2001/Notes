@@ -84,7 +84,7 @@ tags: [concept, network, protocols, windows]
 - **Remotely:** Uses MSRPC, over SMB (IPC$ and the `spoolss` pipe) or over TCP.
     
 
-👉 The Print Spooler is a key example of a Windows service exposed through **both ALPC (local)** and **MSRPC (remote)**.
+The Print Spooler is a key example of a Windows service exposed through **both ALPC (local)** and **MSRPC (remote)**.
 
 ---
 

@@ -415,7 +415,7 @@ mimikatz # kerberos::golden /user:Administrator /domain:domain.local /sid:S-1-5-
 - **Kerberoasting** → request service tickets with low-priv user, crack offline.
     
 
-👉 _Goal: get a valid domain user credential or service account hash._
+_Goal: get a valid domain user credential or service account hash._
 
 ---
 
@@ -428,7 +428,7 @@ mimikatz # kerberos::golden /user:Administrator /domain:domain.local /sid:S-1-5-
 - **Rubeus** → pull Kerberos tickets, request new TGTs.
     
 
-👉 _Goal: escalate from one compromised host or user → capture more creds._
+_Goal: escalate from one compromised host or user → capture more creds._
 
 ---
 
@@ -441,7 +441,7 @@ mimikatz # kerberos::golden /user:Administrator /domain:domain.local /sid:S-1-5-
 - **Overpass-the-Hash** → turn NTLM hash into Kerberos TGT (pivot NTLM → Kerberos).
     
 
-👉 _Goal: laterally move inside the network using stolen creds/tickets._
+_Goal: laterally move inside the network using stolen creds/tickets._
 
 ---
 
@@ -452,7 +452,7 @@ mimikatz # kerberos::golden /user:Administrator /domain:domain.local /sid:S-1-5-
 - **Golden Ticket** → forge TGTs with `krbtgt` hash (full domain persistence).
     
 
-👉 _Goal: maintain long-term access and impersonate anyone until the keys are rotated._
+_Goal: maintain long-term access and impersonate anyone until the keys are rotated._
 
 ---
 

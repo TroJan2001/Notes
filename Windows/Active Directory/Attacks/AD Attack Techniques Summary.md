@@ -8,7 +8,7 @@ tags: [active-directory, exploitation, linux, network, protocols, technique, win
 
 This is a quick reference: what each Active Directory tool or technique does and what it uses on the wire. The linked notes below hold the commands, requirements and fixes.
 
-# 🔹 1. Remote Execution & Lateral Movement
+# 1. Remote Execution & Lateral Movement
 
 | Tool                                   | Flow                                                                                                                                             | Protocol/Transport                                              |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
@@ -21,7 +21,7 @@ This is a quick reference: what each Active Directory tool or technique does and
 | **WinRM / evil-winrm / PS Remoting**   | Uses WS-Management protocol (SOAP over HTTP/S) → remote PowerShell execution.                                                                    | **WinRM (5985/tcp HTTP, 5986/tcp HTTPS)**                       |
 
 ---
-# 🔹 2. Enumeration & Reconnaissance
+# 2. Enumeration & Reconnaissance
 
 | Tool / Technique               | Flow                                                                                 | Protocol/Transport                                |
 | ------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------- |
@@ -39,7 +39,7 @@ This is a quick reference: what each Active Directory tool or technique does and
 | **Kerberos Tools**             | Kerbrute (userenum/spray), Rubeus (roasting, ticket extraction/injection).           | **Kerberos (88/tcp & udp)**                       |
 
 ---
-# 🔹 3. Credential Extraction & Abuse
+# 3. Credential Extraction & Abuse
 
 | Tool                                      | Flow                                                                                   | Protocol/Transport                    |
 | ----------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------- |
@@ -51,7 +51,7 @@ This is a quick reference: what each Active Directory tool or technique does and
 | **Pass-the-Hash (PsExec, WMIExec, etc.)** | Reuses NTLM hash in authentication handshake over SMB/DCOM.                            | **SMB, RPC, WinRM depending on tool** |
 
 ---
-# 🔹 4. Privilege Escalation
+# 4. Privilege Escalation
 
 | Exploit / Technique                                               | Flow (what happens)                                                                                                                                                                  | Requirements / Starting Point                                                                  | Impact                                                             | Protocol / Transport                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

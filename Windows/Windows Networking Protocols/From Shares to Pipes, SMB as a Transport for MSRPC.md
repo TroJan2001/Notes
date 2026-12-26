@@ -6,7 +6,7 @@ type: concept
 tags: [concept, network, protocols, windows]
 ---
 
-# 🔹 What Is a Share?
+# What Is a Share?
 
 - A **share** in SMB is just a **named entry point** that clients can connect to.
     
@@ -17,10 +17,10 @@ tags: [concept, network, protocols, windows]
     - If it’s **IPC$** → it maps to a namespace of **named pipes** instead of files.
         
 
-👉 So `IPC$` isn’t “just a pipe” — it’s a **special share that exposes all the system’s pipes**.
+So `IPC$` isn’t “just a pipe” — it’s a **special share that exposes all the system’s pipes**.
 
 ---
-# 🔹 Named Pipes Over IPC$
+# Named Pipes Over IPC$
 
 - Locally on Windows: named pipes live under `\\.\pipe\` (e.g., `\\.\pipe\lsarpc`).
     
@@ -41,12 +41,12 @@ Example flow:
 
 ![Layers of a call over a named pipe: TCP 445, SMB session, IPC$, the pipe lsarpc, MSRPC, and the function call](../../Attachments/figures/smb-pipe-layers.svg)
 
-👉 From SMB’s perspective, it’s just “reading/writing a file in IPC$.”  
-👉 From Windows’ perspective, it’s “calling an API in LSASS remotely.”
+From SMB’s perspective, it’s just “reading/writing a file in IPC$.”  
+From Windows’ perspective, it’s “calling an API in LSASS remotely.”
 
 ---
 
-# 🔹 What Are SAMR, LSA, Spooler ... etc?
+# What Are SAMR, LSA, Spooler ... etc?
 
 These are **RPC interfaces**, each exposed via a named pipe in IPC$:
 
@@ -62,7 +62,7 @@ All of these are implemented as **MSRPC endpoints**, but accessed over SMB → I
 
 ---
 
-# 🔹 Why Does IPC$ Look Like a “Protocol”?
+# Why Does IPC$ Look Like a “Protocol”?
 
 Because SMB treats everything (files, printers, pipes) as “objects in a share.”
 
@@ -77,7 +77,7 @@ So when Wireshark or tools show “SMB → IPC$,” it looks like a **protocol**
 
 ---
 
-# 🔹 SMB Integration Summary
+# SMB Integration Summary
 
 - **File/Printer shares** → `\\HOST\share` → normal file/print access.
     
@@ -90,7 +90,7 @@ So when Wireshark or tools show “SMB → IPC$,” it looks like a **protocol**
     - They connect you to deep Windows services (SAMR, LSA, Netlogon, Spooler).
         
 
-👉 So:
+So:
 
 - A **share** is just the SMB entry point.
     
@@ -102,7 +102,7 @@ So when Wireshark or tools show “SMB → IPC$,” it looks like a **protocol**
     
 
 ---
-# 🔹 Default SMB Shares in Windows
+# Default SMB Shares in Windows
 
 Windows automatically creates some administrative shares. Most are hidden, which means their name ends with a `$` and they don’t show up in Explorer. NETLOGON and SYSVOL aren’t hidden.
 
@@ -119,7 +119,7 @@ To stop Windows creating the drive and ADMIN$ shares on a server, set `AutoShare
 
 ---
 
-# 🔹 Default Access Permissions
+# Default Access Permissions
 
 ### 1. **C$, D$, E$ (Drive Shares)**
 
@@ -162,7 +162,7 @@ To stop Windows creating the drive and ADMIN$ shares on a server, set `AutoShare
     - Remote administration, RPC calls, AD enumeration.
         
 
-👉 This is why IPC$ is such a big recon surface: even low-priv users can open it and query things like user lists.
+This is why IPC$ is such a big recon surface: even low-priv users can open it and query things like user lists.
 
 ---
 

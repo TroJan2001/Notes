@@ -20,7 +20,7 @@ tags: [concept, network, protocols, windows]
 
 ![An LPC connection: the server opens a named port, the client connects, and both sides get a private communication port](../../Attachments/figures/lpc-port-connection.svg)
 
-👉 Think of LPC as **RPC inside one computer**.
+Think of LPC as **RPC inside one computer**.
 
 ---
 

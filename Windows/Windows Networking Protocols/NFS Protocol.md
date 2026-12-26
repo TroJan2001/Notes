@@ -6,7 +6,7 @@ type: concept
 tags: [concept, linux, network, protocols, windows]
 ---
 
-# 🔹 What is NFS?
+# What is NFS?
 
 - **NFS = Network File System**
     
@@ -15,11 +15,11 @@ tags: [concept, linux, network, protocols, windows]
 - Goal: Let a client computer mount a remote directory and use it as if it were part of the local filesystem.
     
 
-👉 In simple terms: NFS makes **remote files look like local files**.
+In simple terms: NFS makes **remote files look like local files**.
 
 ---
 
-# 🔹 How NFS Works
+# How NFS Works
 
 1. **Server exports a directory**
     
@@ -44,7 +44,7 @@ tags: [concept, linux, network, protocols, windows]
 
 ---
 
-# 🔹 Protocols Behind NFS
+# Protocols Behind NFS
 
 NFS is built on **SunRPC (ONC RPC)**:
 
@@ -65,7 +65,7 @@ NFS is built on **SunRPC (ONC RPC)**:
 
 ---
 
-# 🔹 NFS Versions
+# NFS Versions
 
 |Version|Year|Key Features|
 |---|---|---|
@@ -76,7 +76,7 @@ NFS is built on **SunRPC (ONC RPC)**:
 
 ---
 
-# 🔹 NFS vs SMB (Windows File Sharing)
+# NFS vs SMB (Windows File Sharing)
 
 |Feature|NFS|SMB|
 |---|---|---|
@@ -88,7 +88,7 @@ NFS is built on **SunRPC (ONC RPC)**:
 
 ---
 
-# 🔹 Example Recon Output
+# Example Recon Output
 
 If you scan a Unix/Linux box:
 
@@ -120,7 +120,7 @@ That means `/srv/share` is available to the whole subnet.
 
 ---
 
-# 🔹 Security Relevance
+# Security Relevance
 
 By default (`sec=sys`) an NFS server believes the user and group IDs the client sends. Anyone who is root on a machine in the allowed range can create a user with the right UID and read that user’s files.
 
@@ -137,7 +137,7 @@ By default (`sec=sys`) an NFS server believes the user and group IDs the client 
 
 ---
 
-✅ In short:
+In short:
 
 - **NFS = the Unix/Linux “SMB equivalent.”**
     

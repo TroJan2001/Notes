@@ -12,11 +12,11 @@ Kerberos is a **network authentication protocol**.
 It was designed at MIT in the 1980s (Project Athena) and is now the **default authentication system in Windows Active Directory**.
 
 Its purpose is simple:  
-➡️ Allow a user or computer to prove their identity **securely** to a service over an insecure network, without sending passwords.
+Allow a user or computer to prove their identity **securely** to a service over an insecure network, without sending passwords.
 
 ---
 
-## 📌 Key Concepts
+## Key Concepts
 
 - **Trusted Third Party (KDC):**
     
@@ -38,7 +38,7 @@ Its purpose is simple:
         
 ---
 
-## 📊 Kerberos Components
+## Kerberos Components
 
 - **Client (User/Machine):** Wants to authenticate.
     
@@ -52,7 +52,7 @@ Its purpose is simple:
         
 - **krbtgt Account:** A special hidden account in AD whose password-derived key encrypts and signs TGTs.
 
-## 1. 📡 Legitimate Kerberos Flow
+## 1. Legitimate Kerberos Flow
 
 **Actors:**
 
@@ -70,10 +70,10 @@ Its purpose is simple:
 
 ---
 
-### 🧩 Step-by-Step
+### Step-by-Step
 
 ```text
-# 🧩 Legitimate Kerberos Authentication Flow (Windows AD)
+# Legitimate Kerberos Authentication Flow (Windows AD)
 
 Actors:
 - Client = Alice's machine
@@ -89,7 +89,7 @@ Step 1. Client → KDC (AS-REQ)
           - Realm (DOMAIN)
           - [If pre-auth enabled] Encrypted timestamp using Alice's password-derived key
 
-        🧠 Pre-authentication: 
+        Pre-authentication: 
         Stops anyone from requesting crackable material for Alice without knowing her password.
         (An attacker who captures this AS-REQ on the wire can still try to crack the timestamp.)
         The KDC requires Alice to encrypt the current timestamp using her password-derived key.
@@ -106,8 +106,8 @@ Step 2. KDC → Client (AS-REP)
               PAC (privilege info)
             } encrypted with KDC's krbtgt account key
 
-        🔒 Only the KDC can decrypt the TGT — it uses the krbtgt account's key (AES, or the NT hash for RC4).
-        🔑 The client can decrypt the session key because it was encrypted with Alice’s password-derived key.
+        Only the KDC can decrypt the TGT — it uses the krbtgt account's key (AES, or the NT hash for RC4).
+        The client can decrypt the session key because it was encrypted with Alice’s password-derived key.
 
 Step 3. Client → KDC (TGS-REQ)
         "I have a TGT, now I want a ticket for CIFS/fileserver01"
@@ -119,7 +119,7 @@ Step 3. Client → KDC (TGS-REQ)
             } encrypted with TGT session key
           - SPN (Service Principal Name): cifs/fileserver01.DOMAIN
 
-        🔐 Authenticator proves that the client knows the session key, and prevents replay.
+        Authenticator proves that the client knows the session key, and prevents replay.
 
 Step 4. KDC → Client (TGS-REP)
         "Here’s your Service Ticket for CIFS/fileserver01"
@@ -132,7 +132,7 @@ Step 4. KDC → Client (TGS-REP)
               PAC
             } encrypted with Service Account's key (e.g., fileserver01$)
 
-        🧠 Only the service can decrypt the ticket — it’s encrypted with a key derived from the service account’s password.
+        Only the service can decrypt the ticket — it’s encrypted with a key derived from the service account’s password.
 
 Step 5. Client → Target Service (AP-REQ)
         "Here’s my Service Ticket + proof I’m alive"
@@ -143,7 +143,7 @@ Step 5. Client → Target Service (AP-REQ)
               Timestamp
             } encrypted with Session Key2
 
-        🔐 This proves to the service that the client is fresh and not replayed.
+        This proves to the service that the client is fresh and not replayed.
 
 Step 6. Target Service → Client (AP-REP, optional)
         "I’m real too — here’s your timestamp back"
@@ -158,7 +158,7 @@ Step 7. Target Service grants session.
 
 ---
 
-### 🔍 What’s Inside
+### What’s Inside
 
 - **TGT (Ticket Granting Ticket)**
     
@@ -179,13 +179,13 @@ Step 7. Target Service grants session.
 
 ---
 
-## 2. ⚠️ Major Kerberos Attacks
+## 2. Major Kerberos Attacks
 
 ![The steps of a Kerberos sign-in on the left and the attack that targets each one on the right](../../../Attachments/figures/kerberos-attack-points.svg)
 
 ---
 
-### 1. 🟡 **Golden Ticket**
+### 1. **Golden Ticket**
 
 - Attacker steals the **krbtgt account's keys** (NT hash or AES) from a DC.
     
@@ -209,7 +209,7 @@ Attacker → authenticates anywhere as any user
 
 ---
 
-### 2. 🟠 **Silver Ticket**
+### 2. **Silver Ticket**
 
 - Attacker steals the **hash of a service account** (like SQLSvc or machine account).
     
@@ -231,7 +231,7 @@ Target Service → accepts (ticket decrypts correctly)
 
 ---
 
-### 3. 🔵 **Kerberoasting**
+### 3. **Kerberoasting**
 
 - Attacker requests Service Tickets for SPNs (Service Principal Names).
     
@@ -251,7 +251,7 @@ Attacker → cracks ticket offline with hashcat
 
 ---
 
-### 4. 🟣 **Overpass-the-Hash / Pass-the-Key**
+### 4. **Overpass-the-Hash / Pass-the-Key**
 
 - Attacker uses a **NT hash** (from LSASS) to request Kerberos TGTs directly.
     
@@ -269,7 +269,7 @@ Attacker → uses Kerberos normally (tickets, services)
 
 ---
 
-### 5. 🔻 **Kerberos Downgrade (Kerberoast/NTLM fallback)**
+### 5. **Kerberos Downgrade (Kerberoast/NTLM fallback)**
 
 - Attacker forces client/server to fall back to NTLM, which can then be captured or relayed.
     
@@ -282,7 +282,7 @@ Attacker → uses Kerberos normally (tickets, services)
 
 ---
 
-## 3. 📡 Kerberos in Wireshark
+## 3. Kerberos in Wireshark
 
 Filters:
 
@@ -312,7 +312,7 @@ Fields to notice:
 
 ---
 
-## 4. 🛡️ Defense
+## 4. Defense
 
 - **Service accounts** — use gMSAs, whose random passwords make Kerberoasting pointless. See [[Managed Service Accounts]]
 - **Encryption** — remove RC4 from `msDS-SupportedEncryptionTypes` wherever an account still has it

@@ -6,7 +6,7 @@ type: concept
 tags: [concept, containers, devsecops, hardening, linux]
 ---
 
-## 1️⃣ Access Control Models
+## 1. Access Control Models
 
 ### **1.1 Discretionary Access Control (DAC)**
 
@@ -106,7 +106,7 @@ tags: [concept, containers, devsecops, hardening, linux]
 
 ---
 
-## 2️⃣ seccomp — Syscall Filtering Sandbox
+## 2. seccomp — Syscall Filtering Sandbox
 
 ![A call to open passes seccomp first, then the owner and mode check with capabilities, then AppArmor or SELinux. Any of them can refuse it](../../Attachments/figures/syscall-check-order.svg)
 
@@ -137,7 +137,7 @@ tags: [concept, containers, devsecops, hardening, linux]
 
 ---
 
-## 3️⃣ AppArmor — MAC with Path-Based Policies
+## 3. AppArmor — MAC with Path-Based Policies
 
 - **Definition:** LSM (Linux Security Module) framework for Mandatory Access Control
     
@@ -160,7 +160,7 @@ tags: [concept, containers, devsecops, hardening, linux]
 
 ---
 
-## 4️⃣ Capabilities — Fine-Grained Privilege Control
+## 4. Capabilities — Fine-Grained Privilege Control
 
 - **Definition:** Mechanism to split root privileges into discrete units; processes can **drop capabilities**
     
@@ -186,7 +186,7 @@ tags: [concept, containers, devsecops, hardening, linux]
 
 ---
 
-## 5️⃣ Comparison Table: seccomp vs AppArmor vs Capabilities
+## 5. Comparison Table: seccomp vs AppArmor vs Capabilities
 
 |Feature|Scope|Granularity|Enforcement|Root Bypass Potential|
 |---|---|---|---|---|
@@ -196,7 +196,7 @@ tags: [concept, containers, devsecops, hardening, linux]
 
 ---
 
-## 6️⃣ Check What Is Active
+## 6. Check What Is Active
 
 ```bash
 grep -E 'Seccomp|CapEff|NoNewPrivs' /proc/self/status   # Seccomp: 0 off, 1 strict, 2 filter
@@ -208,7 +208,7 @@ docker run --rm --security-opt seccomp=unconfined --security-opt apparmor=unconf
 
 ---
 
-## 7️⃣ Takeaways
+## 7. Takeaways
 
 1. **Root vs System Enforcement**
     

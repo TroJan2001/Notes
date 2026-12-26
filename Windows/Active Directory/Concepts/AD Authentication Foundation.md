@@ -17,7 +17,7 @@ Authentication & Identity
 
 ---
 
-## 🔹 NTLM (NT LAN Manager)
+## NTLM (NT LAN Manager)
 
 **Type:** Challenge–Response protocol  
 **Ports Used:** Runs inside other protocols (SMB on 445/tcp, RPC, HTTP, LDAP), not standalone  
@@ -25,7 +25,7 @@ Authentication & Identity
 
 ![Opening a share by name uses Kerberos because an SPN exists for the name, opening it by IP address falls back to NTLM](../../../Attachments/figures/kerberos-or-ntlm.svg)
 
-### 🧩 How It Works
+### How It Works
 
 1. **Negotiate** – Client and server agree to use NTLM.
     
@@ -38,7 +38,7 @@ Authentication & Identity
 4. **Validation** – Server checks with the Domain Controller (if joined).
     
 
-### 📡 Packet Example (SMB session setup)
+### Packet Example (SMB session setup)
 
 - Server sends `NTLM_CHALLENGE` (contains nonce).
     
@@ -47,7 +47,7 @@ Authentication & Identity
 
 > In Wireshark: Filter `ntlmssp` → you’ll see fields like `NTLMv2 Response` and `Target Info`.
 
-### ⚠️ Security Issues
+### Security Issues
 
 - Password is never sent, but the **hash is enough** to replay → **Pass-the-Hash** attack.
     
@@ -59,14 +59,14 @@ Authentication & Identity
 
 ---
 
-## 🔹 Kerberos
+## Kerberos
 
 **Type:** Ticket-based protocol (shared secret + symmetric crypto)  
 **Port:** `88/tcp` and `88/udp`  
 **Default in AD:** Yes (preferred over NTLM since Windows 2000)  
 **Authority:** Domain Controller runs the **KDC (Key Distribution Center)**
 
-### 🧩 Flow
+### Flow
 
 1. **AS-REQ / AS-REP**
     
@@ -85,7 +85,7 @@ Authentication & Identity
     - Optional: Server returns AP-REP for mutual authentication.
         
 
-### 📡 Packet Example
+### Packet Example
 
 - Filter `kerberos` in Wireshark.
     
@@ -94,7 +94,7 @@ Authentication & Identity
 - `TGS-REP` will show an encrypted blob = the service ticket.
     
 
-### ⚠️ Security Notes
+### Security Notes
 
 - **Golden Ticket** – forged TGT with `krbtgt` hash = impersonate anyone.
     
@@ -103,7 +103,7 @@ Authentication & Identity
 - Tickets cached locally (`klist` in Windows).
     
 
-### ✅ Benefits
+### Benefits
 
 - Strong cryptography, replay protection (timestamps).
     
@@ -114,7 +114,7 @@ Authentication & Identity
 
 ---
 
-## 🔹 LDAP (Lightweight Directory Access Protocol)
+## LDAP (Lightweight Directory Access Protocol)
 
 **Purpose:** Querying and modifying directory services (like AD DS).  
 **Ports:**
@@ -126,7 +126,7 @@ Authentication & Identity
 - `3268/tcp` → Global Catalog queries (across domains), `3269/tcp` over TLS
     
 
-### 🧩 Common Use Cases
+### Common Use Cases
 
 - Login lookups (`bind` operation with username+password).
     
@@ -137,7 +137,7 @@ Authentication & Identity
 - Directory browsing. (Replication between DCs is a separate RPC protocol, MS-DRSR, which [[Windows AD Privilege Escalation|DCSync]] abuses.)
     
 
-### 📡 Packet Example
+### Packet Example
 
 - Filter `ldap` in Wireshark.
     
@@ -150,7 +150,7 @@ Authentication & Identity
     - `searchResEntry` → returns user attributes (cn, mail, memberOf, etc.).
         
 
-### ⚠️ Security Notes
+### Security Notes
 
 - If only LDAP/389 is used → passwords are transmitted in **cleartext** during simple binds.
     
@@ -163,7 +163,7 @@ Authentication & Identity
 
 ---
 
-## 📊 Comparison Table
+## Comparison Table
 
 |Protocol|Function|Default AD Role|Risks / Abuse|
 |---|---|---|---|
@@ -173,7 +173,7 @@ Authentication & Identity
 
 ---
 
-## 🔍 Tips
+## Tips
 
 - **Wireshark filters**:
     

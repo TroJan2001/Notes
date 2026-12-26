@@ -42,8 +42,8 @@ char *data = shmat(shmid, NULL, 0);
 strcpy(data, "hello from process A");
 ```
 
-**Full Duplex:** ✅ Yes  
-**Bidirectional:** ✅ Yes (but must implement your own synchronization)
+**Full Duplex:** Yes  
+**Bidirectional:** Yes (but must implement your own synchronization)
 ## 2. Signals (Unix/Linux)
 
 Asynchronous notifications used for control, not data transfer.
@@ -57,8 +57,8 @@ kill -SIGUSR1 1234
 
 Used for: ask to exit (`SIGTERM`), force kill (`SIGKILL`), pause/resume (`SIGSTOP`, `SIGCONT`), reload configs (`SIGHUP`, by convention). `SIGKILL` and `SIGSTOP` can't be caught or ignored
 
-**Full Duplex:** ❌  
-**Bidirectional:** ❌
+**Full Duplex:** No  
+**Bidirectional:** No
 ## 3. Semaphores
 
 Counters used to coordinate access to resources (especially shared memory).
@@ -83,8 +83,8 @@ sem_post(&sem);         // unlock
 
 The second argument decides who shares it: `0` means threads of one process. Between processes, pass `1` and place the semaphore in shared memory, or use a named one with `sem_open()`.
 
-**Full Duplex:** ❌  
-**Bidirectional:** ❌
+**Full Duplex:** No  
+**Bidirectional:** No
 ## 4. Memory-Mapped Files
 
 Allows multiple processes to share data through a file mapped into memory.
@@ -114,8 +114,8 @@ ls | grep ".txt"
 
 The shell creates a pipe: `ls` writes → kernel buffer → `grep` reads.
 
-**Full Duplex:** ❌  
-**Bidirectional:** ⚠️ One-way only (half-duplex). Full duplex needs two pipes.
+**Full Duplex:** No  
+**Bidirectional:** One-way only (half-duplex). Full duplex needs two pipes.
 ### Named Pipe (FIFO)
 
 - Persistent special file (`p` type).
@@ -133,13 +133,13 @@ cat < /tmp/mypipe             # reader
 
 - **On Unix:**
     
-    > **Full Duplex:** ❌  
-    > **Bidirectional:** ❌ (You need **two FIFOs** for full duplex)
+    > **Full Duplex:** No  
+    > **Bidirectional:** No (You need **two FIFOs** for full duplex)
     
 - **On Windows:**
     
-    > **Full Duplex:** ✅ Yes  
-    > **Bidirectional:** ✅ Yes (if created with `PIPE_ACCESS_DUPLEX`)
+    > **Full Duplex:** Yes  
+    > **Bidirectional:** Yes (if created with `PIPE_ACCESS_DUPLEX`)
 ---
 
 ## 6. Message Queues
@@ -165,8 +165,8 @@ msgsnd(qid, &msg, sizeof(msg.text), 0);
 msgrcv(qid, &msg, sizeof(msg.text), 1, 0);   // 1 = only messages of type 1
 ```
 
-**Full Duplex:** ⚠️ Not a two-way channel by design  
-**Bidirectional:** ✅ Possible on one queue: give each direction its own `mtype`. Two queues are simpler
+**Full Duplex:** Not a two-way channel by design  
+**Bidirectional:** Possible on one queue: give each direction its own `mtype`. Two queues are simpler
 
 ---
 ## 7. Sockets
@@ -195,8 +195,8 @@ socat UNIX-LISTEN:/tmp/mysock -        # terminal 1
 socat - UNIX-CONNECT:/tmp/mysock       # terminal 2
 ```
 
-**Full Duplex:** ✅ Yes  
-**Bidirectional:** ✅ Yes
+**Full Duplex:** Yes  
+**Bidirectional:** Yes
 
 ---
 ## 8. Higher-Level IPC
