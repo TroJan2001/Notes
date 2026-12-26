@@ -4,6 +4,7 @@ import '@fontsource-variable/space-grotesk/index.css';
 import '@fontsource-variable/jetbrains-mono/index.css';
 import '../styles/site.css';
 import '../styles/atlas.css';
+import '../styles/passage.css';
 import Icon from '../components/Icon.astro';
 import Link from '../components/Link.astro';
 import Sidebar from '../components/Sidebar.astro';
@@ -55,6 +56,7 @@ const csp = [
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     {css && <link rel="stylesheet" href={css} />}
     <script is:inline src={`${base}theme.js`}></script>
+    <script is:inline src={`${base}passage.js`}></script>
     {counter && <script is:inline async src={`${base}count.js`} data-goatcounter={counter}></script>}
     {facts && <script is:inline type="application/ld+json" set:html={facts} />}
   </head>
@@ -64,10 +66,10 @@ const csp = [
       <a class="brand" href={base}>{site.name}</a>
       <nav class="menu" aria-label="Main">
         <button type="button" class="tab notes-button js-only" data-open-notes aria-controls="notes" aria-expanded="false"><Icon name="menu" size={16} />Notes</button>
-        <a class="tab" href={`${base}#areas`} data-tab="areas">Areas</a>
-        <a class="tab" href={`${base}#quick`} data-tab="quick">Quick access</a>
-        <a class="tab" href={site.portfolio}>Portfolio</a>
-        <button type="button" class="resume search-button js-only" data-open-search><Icon name="search" size={15} />Search<kbd>/</kbd></button>
+        <a class="tab" href={`${base}#areas`} data-tab="areas"><Icon name="areas" size={16} />Areas</a>
+        <a class="tab" href={`${base}#quick`} data-tab="quick"><Icon name="quick" size={16} /><span>Quick<span class="more-long"> access</span></span></a>
+        <a class="door" href={site.portfolio} data-door><Icon name="portfolio" size={18} class="door-icon" />Portfolio<Icon name="away" size={13} class="away" /></a>
+        <button type="button" class="resume search-button js-only" data-open-search><Icon name="search" size={16} />Search<kbd>/</kbd></button>
         <div class="themes js-only" role="group" aria-label="Theme">
           <button type="button" data-set-theme="light" aria-label="Light theme" aria-pressed="false"><Icon name="sun" /></button>
           <button type="button" data-set-theme="dark" aria-label="Dark theme" aria-pressed="false"><Icon name="moon" /></button>
@@ -78,7 +80,7 @@ const csp = [
     </header>
     <Sidebar path={path} />
     <div id="page"><slot /></div>
-    <footer class="foot">
+    <footer class="foot" id="end">
       <span>© {site.author}</span>
       <span class="foot-links">
         <Link href={site.links.github}><Icon name="github" size={15} />GitHub</Link>

@@ -1,3 +1,5 @@
+import { starMap } from './map';
+
 const root = document.documentElement;
 const all = <T extends Element = HTMLElement>(s: string, from: ParentNode = document) => [...from.querySelectorAll<T>(s)];
 const one = <T extends Element = HTMLElement>(s: string, from: ParentNode = document) => from.querySelector<T>(s);
@@ -61,6 +63,7 @@ function setup() {
   watch.disconnect();
   all('[data-fig]').forEach((f) => watch.observe(f));
   if (!calm) all('[data-play]').forEach((e) => { e.classList.add('wait'); once.observe(e); });
+  starMap(base, address, calm);
   track();
 }
 addEventListener('atlas:page', setup);

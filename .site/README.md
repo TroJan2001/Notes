@@ -16,6 +16,8 @@ npm run build   # builds to dist/ and runs the safety check
 | Style shared with the portfolio | `src/styles/site.css` |
 | Style of lists, tables, figures, search | `src/styles/atlas.css` |
 | Search descriptions and pictures for shared links | made from each note at every build: `src/lib/describe.mjs`, `src/lib/card.mjs` |
+| Counts of notes, areas, figures, tools and techniques | never typed in: worked out from the notes at every build, in `src/lib/vault.mjs` |
+| The way to the portfolio and back | `public/passage.js`, `src/styles/passage.css`. The portfolio has the same two files |
 | How a note becomes a page | `src/lib/vault.mjs`, `src/lib/figures.mjs` |
 
 No ads, no cookies, and a strict Content Security Policy without inline scripts or styles. The one thing that can leave the site is a page view for [GoatCounter](https://www.goatcounter.com): the page, the site you came from, the screen size, the browser and a rough location. It is off while `counter` in `src/data/site.ts` is empty. Raw HTML in a note is shown as text, so no payload can run.

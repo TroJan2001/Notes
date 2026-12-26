@@ -8,6 +8,10 @@ export const icons = {
   system: { box: '0 0 24 24', fill: false, body: '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>' },
   search: { box: '0 0 24 24', fill: false, body: '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>' },
   menu: { box: '0 0 24 24', fill: false, body: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>' },
+  areas: { box: '0 0 24 24', fill: false, body: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>' },
+  quick: { box: '0 0 24 24', fill: false, body: '<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/>' },
+  portfolio: { box: '0 0 24 24', fill: false, body: '<path d="M18 21a6 6 0 0 0-12 0"/><circle cx="12" cy="11" r="4"/><rect width="18" height="18" x="3" y="3" rx="2"/>' },
+  away: { box: '0 0 24 24', fill: false, body: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>' },
 } as const;
 
 export type IconName = keyof typeof icons;

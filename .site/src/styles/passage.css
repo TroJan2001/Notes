@@ -1,0 +1,105 @@
+/* The passage between the portfolio and TrojanAtlas. The movement itself is the browser's page transition; passage.js sets the numbers. */
+.passage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90; pointer-events: none; view-transition-name: passage; }
+.passage-colors { position: fixed; visibility: hidden; color: var(--accent); background: var(--bg); border: 1px solid var(--edge); outline: 1px solid var(--dim); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-passage] .bar { view-transition-name: none; }
+  [data-passage]::view-transition { background: var(--bg); }
+  [data-passage]::view-transition-old(root), [data-passage]::view-transition-new(root) { animation: none; mix-blend-mode: normal; overflow: clip; }
+  [data-passage]::view-transition-new(passage) { animation: passage-lasts var(--passage) linear both; mix-blend-mode: normal; } /* keeps the movement going until the drawing is done */
+
+  /* One long zoom. TrojanAtlas waits inside the little screen and grows until it fills the window, or shrinks back into it.
+     It is a little shorter than the whole, so the cipher text has time to clear. */
+  [data-passage]::view-transition-old(root), [data-passage]::view-transition-new(root) { transform-origin: var(--fx) var(--fy); animation: calc(var(--passage) * 0.82) linear both; }
+  [data-passage='in']::view-transition-old(root) { animation-name: zoom-past; }
+  [data-passage='in']::view-transition-new(root) { animation-name: zoom-into; }
+  [data-passage='out']::view-transition-old(root) { animation-name: zoom-into; animation-direction: reverse; z-index: 1; }
+  [data-passage='out']::view-transition-new(root) { animation-name: zoom-past; animation-direction: reverse; }
+}
+@keyframes passage-lasts { from, to { opacity: 1; } }
+@keyframes zoom-past {
+  0% { transform: scale(pow(var(--k), 0)); opacity: 1; }
+  2.5% { transform: scale(pow(var(--k), 0.0045)); opacity: 1; }
+  5% { transform: scale(pow(var(--k), 0.0146)); opacity: 1; }
+  7.5% { transform: scale(pow(var(--k), 0.029)); opacity: 1; }
+  10% { transform: scale(pow(var(--k), 0.0474)); opacity: 1; }
+  12.5% { transform: scale(pow(var(--k), 0.0692)); opacity: 1; }
+  15% { transform: scale(pow(var(--k), 0.0944)); opacity: 1; }
+  17.5% { transform: scale(pow(var(--k), 0.1226)); opacity: 1; }
+  20% { transform: scale(pow(var(--k), 0.1539)); opacity: 1; }
+  22.5% { transform: scale(pow(var(--k), 0.188)); opacity: 1; }
+  25% { transform: scale(pow(var(--k), 0.2249)); opacity: 1; }
+  27.5% { transform: scale(pow(var(--k), 0.2644)); opacity: 1; }
+  30% { transform: scale(pow(var(--k), 0.3066)); opacity: 1; }
+  32.5% { transform: scale(pow(var(--k), 0.3513)); opacity: 0.9597; }
+  35% { transform: scale(pow(var(--k), 0.3985)); opacity: 0.7912; }
+  37.5% { transform: scale(pow(var(--k), 0.448)); opacity: 0.6141; }
+  40% { transform: scale(pow(var(--k), 0.5)); opacity: 0.4286; }
+  42.5% { transform: scale(pow(var(--k), 0.5514)); opacity: 0.2449; }
+  45% { transform: scale(pow(var(--k), 0.5995)); opacity: 0.0732; }
+  47.5% { transform: scale(pow(var(--k), 0.6443)); opacity: 0; }
+  50% { transform: scale(pow(var(--k), 0.6859)); opacity: 0; }
+  52.5% { transform: scale(pow(var(--k), 0.7244)); opacity: 0; }
+  55% { transform: scale(pow(var(--k), 0.7599)); opacity: 0; }
+  57.5% { transform: scale(pow(var(--k), 0.7925)); opacity: 0; }
+  60% { transform: scale(pow(var(--k), 0.8222)); opacity: 0; }
+  62.5% { transform: scale(pow(var(--k), 0.8492)); opacity: 0; }
+  65% { transform: scale(pow(var(--k), 0.8735)); opacity: 0; }
+  67.5% { transform: scale(pow(var(--k), 0.8953)); opacity: 0; }
+  70% { transform: scale(pow(var(--k), 0.9146)); opacity: 0; }
+  72.5% { transform: scale(pow(var(--k), 0.9316)); opacity: 0; }
+  75% { transform: scale(pow(var(--k), 0.9464)); opacity: 0; }
+  77.5% { transform: scale(pow(var(--k), 0.959)); opacity: 0; }
+  80% { transform: scale(pow(var(--k), 0.9696)); opacity: 0; }
+  82.5% { transform: scale(pow(var(--k), 0.9784)); opacity: 0; }
+  85% { transform: scale(pow(var(--k), 0.9854)); opacity: 0; }
+  87.5% { transform: scale(pow(var(--k), 0.9908)); opacity: 0; }
+  90% { transform: scale(pow(var(--k), 0.9948)); opacity: 0; }
+  92.5% { transform: scale(pow(var(--k), 0.9975)); opacity: 0; }
+  95% { transform: scale(pow(var(--k), 0.9991)); opacity: 0; }
+  97.5% { transform: scale(pow(var(--k), 0.9998)); opacity: 0; }
+  100% { transform: scale(pow(var(--k), 1)); opacity: 0; }
+}
+@keyframes zoom-into {
+  0% { transform: scale(pow(var(--k), -1)); opacity: 0; }
+  2.5% { transform: scale(pow(var(--k), -0.9955)); opacity: 0; }
+  5% { transform: scale(pow(var(--k), -0.9854)); opacity: 0; }
+  7.5% { transform: scale(pow(var(--k), -0.971)); opacity: 0; }
+  10% { transform: scale(pow(var(--k), -0.9526)); opacity: 0; }
+  12.5% { transform: scale(pow(var(--k), -0.9308)); opacity: 0; }
+  15% { transform: scale(pow(var(--k), -0.9056)); opacity: 0; }
+  17.5% { transform: scale(pow(var(--k), -0.8774)); opacity: 0.0005; }
+  20% { transform: scale(pow(var(--k), -0.8461)); opacity: 0.0764; }
+  22.5% { transform: scale(pow(var(--k), -0.812)); opacity: 0.2683; }
+  25% { transform: scale(pow(var(--k), -0.7751)); opacity: 0.5366; }
+  27.5% { transform: scale(pow(var(--k), -0.7356)); opacity: 0.8114; }
+  30% { transform: scale(pow(var(--k), -0.6934)); opacity: 0.9871; }
+  32.5% { transform: scale(pow(var(--k), -0.6487)); opacity: 1; }
+  35% { transform: scale(pow(var(--k), -0.6015)); opacity: 1; }
+  37.5% { transform: scale(pow(var(--k), -0.552)); opacity: 1; }
+  40% { transform: scale(pow(var(--k), -0.5)); opacity: 1; }
+  42.5% { transform: scale(pow(var(--k), -0.4486)); opacity: 1; }
+  45% { transform: scale(pow(var(--k), -0.4005)); opacity: 1; }
+  47.5% { transform: scale(pow(var(--k), -0.3557)); opacity: 1; }
+  50% { transform: scale(pow(var(--k), -0.3141)); opacity: 1; }
+  52.5% { transform: scale(pow(var(--k), -0.2756)); opacity: 1; }
+  55% { transform: scale(pow(var(--k), -0.2401)); opacity: 1; }
+  57.5% { transform: scale(pow(var(--k), -0.2075)); opacity: 1; }
+  60% { transform: scale(pow(var(--k), -0.1778)); opacity: 1; }
+  62.5% { transform: scale(pow(var(--k), -0.1508)); opacity: 1; }
+  65% { transform: scale(pow(var(--k), -0.1265)); opacity: 1; }
+  67.5% { transform: scale(pow(var(--k), -0.1047)); opacity: 1; }
+  70% { transform: scale(pow(var(--k), -0.0854)); opacity: 1; }
+  72.5% { transform: scale(pow(var(--k), -0.0684)); opacity: 1; }
+  75% { transform: scale(pow(var(--k), -0.0536)); opacity: 1; }
+  77.5% { transform: scale(pow(var(--k), -0.041)); opacity: 1; }
+  80% { transform: scale(pow(var(--k), -0.0304)); opacity: 1; }
+  82.5% { transform: scale(pow(var(--k), -0.0216)); opacity: 1; }
+  85% { transform: scale(pow(var(--k), -0.0146)); opacity: 1; }
+  87.5% { transform: scale(pow(var(--k), -0.0092)); opacity: 1; }
+  90% { transform: scale(pow(var(--k), -0.0052)); opacity: 1; }
+  92.5% { transform: scale(pow(var(--k), -0.0025)); opacity: 1; }
+  95% { transform: scale(pow(var(--k), -0.0009)); opacity: 1; }
+  97.5% { transform: scale(pow(var(--k), -0.0002)); opacity: 1; }
+  100% { transform: scale(pow(var(--k), 0)); opacity: 1; }
+}
